@@ -18,13 +18,28 @@
   },
   "sources": [
     {
+      "org": "Raising Children Network",
+      "title": "Premature babies: body language · Your premature baby is feeling relaxed: body language",
+      "url": "https://raisingchildren.net.au/newborns/premature-babies-sick-babies/connecting-communicating/premature-body-language"
+    },
+    {
       "org": "UNICEF · Bebbo Pacific",
       "title": "Your premature baby’s body language · About premature baby body language",
-      "url": "https://bebbopacific.app/share/fj-en/article/1046"
+      "url": "https://raw.githubusercontent.com/UNICEFECAR/parenting-app-bebbo-mobile/f2e1bd4428ab2f37b0dc975dc6508a3a9c01d89f/app/instances/bebboPacific/assets/offlinecontent/article.ts#L16893-L16899:~:text=2026-06-18T08%3A13%3A34%2B02%3A00"
     },
     {
       "org": "UNICEF · Bebbo Pacific",
       "title": "Playing with premature babies in the Neonatal Intensive Care Unit · Playing with premature babies",
+      "url": "https://raw.githubusercontent.com/UNICEFECAR/parenting-app-bebbo-mobile/f2e1bd4428ab2f37b0dc975dc6508a3a9c01d89f/app/instances/bebboPacific/assets/offlinecontent/article.ts#L13561-L13567:~:text=2026-06-20T22%3A41%3A21%2B02%3A00"
+    },
+    {
+      "org": "UNICEF · Bebbo Pacific",
+      "title": "Your premature baby’s body language · About premature baby body language (in the mobile app)",
+      "url": "https://bebbopacific.app/share/fj-en/article/1046"
+    },
+    {
+      "org": "UNICEF · Bebbo Pacific",
+      "title": "Playing with premature babies in the Neonatal Intensive Care Unit · Playing with premature babies (in the mobile app)",
       "url": "https://bebbopacific.app/share/fj-en/article/2031"
     }
   ]
