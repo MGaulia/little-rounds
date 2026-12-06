@@ -1,0 +1,31 @@
+{
+  "id": "clubfoot-heel-seating-red-mark",
+  "sets": [
+    "everyday",
+    "gait"
+  ],
+  "question": "What could explain a bright rubbing mark at the back of the heel?",
+  "followup": {
+    "prompt": "During the boots-and-bar phase after Ponseti correction, a parent notices a bright red rubbing mark at the back of the baby’s heel. When the team checks the boot, the heel lifts as the baby moves. Which feature should the team reassess first?",
+    "options": [
+      "Whether the child is learning to kick both legs together with the bar.",
+      "Whether the heel stays down and securely seated in the boot.",
+      "Whether changing to an articulated bar would allow more independent leg movement."
+    ],
+    "correct": 1,
+    "rationale": "A rubbing mark at the back of the heel can occur when the heel slips within the boot. The team should examine the skin and reassess how the heel sits and how the boot is fitted.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "American Academy of Orthopaedic Surgeons",
+      "title": "Clubfoot · Helpful Tips for Bracewear, skin and redness",
+      "url": "https://orthoinfo.aaos.org/en/diseases--conditions/clubfoot/"
+    },
+    {
+      "org": "Ponseti International Association, University of Iowa",
+      "title": "Bracing Tips · Helpful advice for parents, skin and brace fit",
+      "url": "https://ponseti.medicine.uiowa.edu/parent-information/bracing-tips"
+    }
+  ]
+}
