@@ -1,0 +1,57 @@
+{
+  "id": "spasticity",
+  "answer": "Spasticity",
+  "aliases": [
+    "Spastic hypertonia",
+    "Velocity-dependent hypertonia"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Movement finding",
+  "question": "Why does her ankle catch when it is moved quickly but give more easily when the therapist slows down?",
+  "clues": [
+    {
+      "label": "At school",
+      "text": "A child with cerebral palsy notices stiffness in her calves when moving between positions."
+    },
+    {
+      "label": "Examination",
+      "text": "The therapist supports the leg so the child does not need to hold it up or push against anything."
+    },
+    {
+      "label": "Available range",
+      "text": "The ankle can move farther when the examiner moves it gently and slowly."
+    },
+    {
+      "label": "Change of speed",
+      "text": "When the examiner repeats the same passive movement faster, resistance increases."
+    },
+    {
+      "label": "Mechanism",
+      "text": "This form of hypertonia is defined by resistance to stretch that depends on how fast the muscle is lengthened."
+    }
+  ],
+  "explanation": "Spasticity is velocity-dependent resistance to passive stretch. It may coexist with fixed loss of joint range or dystonia. An examination at different speeds helps identify its contribution.",
+  "sources": [
+    {
+      "org": "AACPDM",
+      "title": "Cerebral Palsy and Dystonia · Definitions: spastic cerebral palsy and dystonic hypertonia",
+      "url": "https://www.aacpdm.org/publications/care-pathways/dystonia-in-cerebral-palsy"
+    },
+    {
+      "org": "NICE",
+      "title": "Spasticity in under 19s: management · Recommendation 1.6.6, balancing tone reduction against function",
+      "url": "https://www.nice.org.uk/guidance/cg145/chapter/recommendations"
+    }
+  ],
+  "followup": {
+    "prompt": "A teenager uses leg stiffness to support a standing transfer. Before a pump trial aimed at reducing tone, what should the PT and family discuss?",
+    "options": [
+      "How to eliminate all resistance before checking transfers again.",
+      "Whether reducing tone could take away support she currently uses to transfer.",
+      "Whether an easier passive stretch guarantees an easier transfer."
+    ],
+    "correct": 1,
+    "rationale": "Tone can sometimes compensate for weakness. Discuss how a change in tone could affect this specific transfer and balance that possibility against the potential benefits.",
+    "source": 1
+  }
+}
