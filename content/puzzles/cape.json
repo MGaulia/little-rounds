@@ -1,0 +1,52 @@
+{
+  "id": "cape",
+  "answer": "Children’s Assessment of Participation and Enjoyment",
+  "aliases": [
+    "CAPE",
+    "Children's Assessment of Participation and Enjoyment"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Assessment",
+  "question": "I go to swimming with my brother and draw by myself. Is there an assessment where I can tell you what I do for fun and how much I like it?",
+  "clues": [
+    {
+      "label": "Reporter",
+      "text": "A child or young person can complete the questions, with interviewer assistance if needed."
+    },
+    {
+      "label": "Leisure",
+      "text": "The focus is activities outside required school classes."
+    },
+    {
+      "label": "Context",
+      "text": "The child reports where activities happen and who takes part with them."
+    },
+    {
+      "label": "Experience",
+      "text": "The profile distinguishes the range of activities, participation frequency and enjoyment."
+    },
+    {
+      "label": "Companion",
+      "text": "A companion questionnaire called the PAC asks which activities the child would prefer."
+    }
+  ],
+  "explanation": "The CAPE records the child’s participation in recreation and leisure, including what they actually do and how much they enjoy it.",
+  "sources": [
+    {
+      "org": "CanChild, McMaster University",
+      "title": "Measures of Children’s Participation and Enjoyment: CAPE & PAC",
+      "url": "https://canchild.ca/resources/43-measures-of-children-s-participation-and-enjoyment-cape-pac/"
+    }
+  ],
+  "followup": {
+    "prompt": "A child has never tried wheelchair basketball. The team wants to know whether they would like to try it. Which information best addresses that question?",
+    "options": [
+      "The child’s stated activity preference, using the companion PAC if appropriate",
+      "The CAPE enjoyment rating for an activity the child already does",
+      "The total number of physical activities reported on the CAPE"
+    ],
+    "correct": 0,
+    "rationale": "Interest in a possible activity is a preference. Enjoyment of a different activity and the overall number of activities do not establish that preference.",
+    "source": 0
+  }
+}
