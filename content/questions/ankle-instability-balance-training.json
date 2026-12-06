@@ -1,0 +1,31 @@
+{
+  "id": "ankle-instability-balance-training",
+  "sets": [
+    "gait",
+    "everyday"
+  ],
+  "question": "What should rehab address when an ankle still gives way?",
+  "followup": {
+    "prompt": "A 15-year-old has been assessed for recurrent lateral ankle sprains. The ankle is comfortable during straight-line walking, but it still gives way on uneven ground. She struggles to stay balanced on that leg. She wears a brace for court sports and asks what else can help. Which plan best addresses the finding?",
+    "options": [
+      "Concentrate on ankle stretching and use painless walking as the main goal",
+      "Add progressive single-leg balance and ankle muscle-control exercises tailored to her ability",
+      "Tighten the sports brace and postpone active rehabilitation until she can balance normally"
+    ],
+    "correct": 1,
+    "rationale": "Comfortable walking can return before ankle control recovers. Progressive balance and muscle-control exercises practice the skill she finds difficult and are part of rehabilitation for recurrent ankle instability.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "The Royal Children’s Hospital Melbourne",
+      "title": "Ankle Sprains · section 10, rehabilitation and follow-up",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Ankle_Sprains_-_Emergency_Department/"
+    },
+    {
+      "org": "Cain and colleagues, Journal of Athletic Training",
+      "title": "Four-Week Ankle-Rehabilitation Programs in Adolescent Athletes With Chronic Ankle Instability",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7462179/"
+    }
+  ]
+}
