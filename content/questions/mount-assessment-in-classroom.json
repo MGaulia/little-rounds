@@ -1,0 +1,25 @@
+{
+  "id": "mount-assessment-in-classroom",
+  "sets": [
+    "assessment"
+  ],
+  "question": "Where should we try his communication device?",
+  "followup": {
+    "prompt": "A child uses his wheelchair for the journey to school. Most of the day he sits in a supportive classroom chair. He wants to use his communication device to tell teammates where to roll a ball during a table game. Where would you start the mounting assessment?",
+    "options": [
+      "In the wheelchair at clinic because it travels between settings.",
+      "At an empty desk with the device at the height normally used for his age.",
+      "With him in his classroom chair at the table where he plays."
+    ],
+    "correct": 2,
+    "rationale": "Try the device where he wants to take part, in the position he uses for the game. This shows where he can reach or see it and whether he can still join in with his teammates.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "MAT-DOC working party (Ace Centre and partner services)",
+      "title": "Mounting Assistive Technology Documentation: Usage Notes · Best Practice Guidelines and Section 1, Pre Assessment Information",
+      "url": "https://github.com/AceCentre/MAT-doc/blob/97675aa7c1d898a579a9e6a41ff2fbc065e76fb2/MAT-DOC%20Usage%20Notes.doc"
+    }
+  ]
+}
