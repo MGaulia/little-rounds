@@ -1,0 +1,56 @@
+{
+  "id": "copm",
+  "answer": "Canadian Occupational Performance Measure",
+  "aliases": [
+    "COPM"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Assessment",
+  "question": "My teenager wants to carry his own lunch tray. Can he choose that goal and tell us whether therapy makes a difference to him?",
+  "clues": [
+    {
+      "label": "Conversation",
+      "text": "The starting point is a semi-structured interview about daily life."
+    },
+    {
+      "label": "Daily occupations",
+      "text": "The interview can cover self-care, productivity and leisure."
+    },
+    {
+      "label": "Importance",
+      "text": "The person receiving services chooses which problems matter most."
+    },
+    {
+      "label": "Two ratings",
+      "text": "For chosen activities, doing the task and being satisfied with how it goes receive separate ratings."
+    },
+    {
+      "label": "Reassessment",
+      "text": "The same person rates the problems addressed again so that change in each rating can be examined."
+    }
+  ],
+  "explanation": "The COPM records which daily occupations matter to the client and how the client perceives their own performance and satisfaction over time.",
+  "sources": [
+    {
+      "org": "Canadian Occupational Performance Measure",
+      "title": "Learn to Use the COPM",
+      "url": "https://www.thecopm.ca/learn/"
+    },
+    {
+      "org": "Academy of Pediatric Physical Therapy",
+      "title": "2026 DCD Clinical Practice Guideline, clinical reasoning flowchart",
+      "url": "https://pediatricapta.org/sl_files/145BF3A7-FBF7-4457-A0884E354351E1C5.pdf"
+    }
+  ],
+  "followup": {
+    "prompt": "The teenager has finished working on carrying a tray and now wants to learn to cook. How can the therapist capture change on the original goal?",
+    "options": [
+      "Ask the therapist to replace the teenager’s original ratings with observed performance",
+      "Ask the teenager to rate performance and satisfaction with carrying the tray again",
+      "Compare the first tray-carrying rating with the teenager’s current cooking rating"
+    ],
+    "correct": 1,
+    "rationale": "Change scores compare the client’s ratings of the same occupational performance problem. Cooking can be discussed as a new priority.",
+    "source": 0
+  }
+}
