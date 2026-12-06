@@ -1,0 +1,54 @@
+{
+  "id": "botulinum-toxin-type-a",
+  "answer": "Botulinum toxin type A",
+  "aliases": [
+    "Botulinum toxin A",
+    "BoNT-A",
+    "BoNT A",
+    "Botulinum neurotoxin type A"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Intervention",
+  "question": "A small number of overactive arm muscles are getting in the way of dressing. Which temporary focal treatment might the team discuss?",
+  "clues": [
+    {
+      "label": "Goal",
+      "text": "The young person wants an easier time getting a hand through a sleeve."
+    },
+    {
+      "label": "Distribution",
+      "text": "The specialist team is considering a local intervention for selected overactive muscles."
+    },
+    {
+      "label": "Rehabilitation",
+      "text": "The intervention is accompanied by an adapted physical therapy programme directed at the agreed goal."
+    },
+    {
+      "label": "Course",
+      "text": "The effect wears off, so the team reassesses the result before considering another treatment."
+    },
+    {
+      "label": "Family discussion",
+      "text": "Unlike a spinal infusion or an oral medicine, this treatment is delivered by injections into the particular muscles contributing to the problem."
+    }
+  ],
+  "explanation": "Botulinum toxin type A is a specialist focal treatment option when spasticity interferes with function or care. Reassessment includes the goal that mattered to the child and the family.",
+  "sources": [
+    {
+      "org": "NICE",
+      "title": "Spasticity in under 19s: management · Recommendations 1.5.1, 1.5.7–8, 1.5.17–18 and 1.2.15",
+      "url": "https://www.nice.org.uk/guidance/cg145/chapter/recommendations"
+    }
+  ],
+  "followup": {
+    "prompt": "The first treatment made dressing easier, its effect has worn off, and dressing remains her goal. According to NICE, what is a reasonable topic for review?",
+    "options": [
+      "Consider repeat treatment in light of the previous goal-related benefit and current needs.",
+      "Book repeat treatment on a fixed schedule irrespective of the family’s experience.",
+      "Use the immediate change in passive tone as the sole criterion for another treatment."
+    ],
+    "correct": 0,
+    "rationale": "NICE says to consider repeat injections when the response in relation to the treatment goal was satisfactory and has worn off, or when new goals amenable to treatment are identified.",
+    "source": 0
+  }
+}
