@@ -1,0 +1,36 @@
+{
+  "id": "plagiocephaly-sleep-pillow",
+  "sets": [
+    "everyday",
+    "development"
+  ],
+  "question": "Should we use a pillow with a hollow for his flat spot?",
+  "followup": {
+    "prompt": "The parents of a healthy three-month-old with positional flattening ask about a pillow with a hollow in the middle. They plan to place him on his back in his cot and use it only overnight. What should his physiotherapist advise for sleep?",
+    "options": [
+      "Use the pillow under a tightly fitted sheet while he sleeps on his back.",
+      "Use the pillow only after he has fallen asleep so his head stays in the hollow.",
+      "Put him down on his back on a firm, flat sleep surface with no pillow."
+    ],
+    "correct": 2,
+    "rationale": "A pillow used to reshape the head still creates a sleep hazard. Keep the sleep space clear and use supervised awake activities for the head-shape programme.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Clinical Practice Guidelines: Positional plagiocephaly · Management, Treatment",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Positional_plagiocephaly/"
+    },
+    {
+      "org": "American Academy of Pediatrics",
+      "title": "How to Keep Your Sleeping Baby Safe: AAP Policy Explained · Keep soft objects & loose bedding out of your baby’s sleep area",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx"
+    },
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Kids Health Info: Plagiocephaly and brachycephaly (misshapen head) · Common questions about plagiocephaly and brachycephaly",
+      "url": "https://www.rch.org.au/kidsinfo/fact_sheets/Plagiocephaly_Misshapen_head/"
+    }
+  ]
+}
