@@ -1,0 +1,31 @@
+{
+  "id": "acl-hop-landing-quality",
+  "sets": [
+    "assessment",
+    "gait"
+  ],
+  "question": "What can equal hop distances hide after a childhood ACL injury?",
+  "followup": {
+    "prompt": "Late in rehabilitation after an ACL injury, an 11-year-old who has not yet reached puberty hops about the same distance on each leg. On the injured side, he lands stiffly and repeatedly loses control of the landing. His family takes the equal distances as a green light for cutting drills. What should the physiotherapist prioritize?",
+    "options": [
+      "Use the distance symmetry as clearance and review the landing after team training",
+      "Average more distance trials and use that result alone to choose his next phase",
+      "Assess and train landing control, then review movement quality alongside the other readiness criteria"
+    ],
+    "correct": 2,
+    "rationale": "Hop distance captures how far he travels. It can miss how he absorbs the landing and controls his leg. In a prepubertal child, movement quality and the wider clinical assessment are important when deciding whether to progress.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "International Olympic Committee",
+      "title": "2018 consensus statement on paediatric ACL injuries · Considerations for the prepubescent child",
+      "url": "https://bjsm.bmj.com/content/52/7/422"
+    },
+    {
+      "org": "International adolescent ACL rehabilitation consensus panel",
+      "title": "Adolescent ACL rehabilitation practice guidelines (2023) · table 8 and discussion",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10363891/"
+    }
+  ]
+}
