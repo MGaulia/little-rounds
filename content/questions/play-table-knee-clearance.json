@@ -1,0 +1,25 @@
+{
+  "id": "play-table-knee-clearance",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Can I pull up to the water table with my class?",
+  "followup": {
+    "prompt": "An eight-year-old wants to use both hands to build a water channel straight in front of him. He can reach the pieces when his wheelchair fits under a table. At the school play table his knees meet a solid front panel before he can get close. Which feature should his physio and teacher look for in another table?",
+    "options": [
+      "A wider path to a table with the same solid panel.",
+      "A clear space beside the table so he can approach it side-on.",
+      "An open space underneath that fits his knees and chair so he can reach the play surface head-on."
+    ],
+    "correct": 2,
+    "rationale": "Room under the table lets him bring his seated position close to the activity. A side approach can work for some games, but here he wants to use both hands in front of him.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "U.S. Access Board",
+      "title": "Play Areas — Play Tables; Reach Ranges (Advisory)",
+      "url": "https://www.access-board.gov/ada/guides/chapter-10-play-areas/#play-tables"
+    }
+  ]
+}
