@@ -1,0 +1,25 @@
+{
+  "id": "cf-clearance-independent-choice",
+  "sets": [
+    "everyday"
+  ],
+  "question": "How can a teenager take more ownership of airway clearance?",
+  "followup": {
+    "prompt": "A fourteen-year-old with cystic fibrosis usually relies on a parent to help with airway clearance. After-school timetables have changed and sessions are being missed. She asks about a technique she could do on her own. What should the physiotherapist do at this review?",
+    "options": [
+      "Keep the existing technique until she can complete every scheduled session with a parent.",
+      "Assess how well she clears mucus, try suitable options with her and agree on one she can carry out and review.",
+      "Choose the most elaborate device available because independent techniques are always less effective."
+    ],
+    "correct": 1,
+    "rationale": "An effective plan has to fit both her clearance needs and her life. NICE asks the team to consider her preferences and barriers to carrying it out, then reassess how the chosen technique works.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Cystic fibrosis: diagnosis and management (NG78, 2017), recommendations 1.6.13–1.6.14",
+      "url": "https://www.nice.org.uk/guidance/ng78/chapter/recommendations#pulmonary-monitoring-assessment-and-management"
+    }
+  ]
+}
