@@ -1,0 +1,25 @@
+{
+  "id": "playground-ramp-to-friends",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Can I take my chair up to the lookout?",
+  "followup": {
+    "prompt": "At recess, a seven-year-old wants to play lookout with friends on the top deck of the school’s new play structure. She wants to drive her power chair there and stay in it. Which detail would you check on a visit with her?",
+    "options": [
+      "Whether a transfer platform with handholds is available at the foot of the steps.",
+      "Whether a ramp reaches the lookout deck with space to turn her chair there.",
+      "Whether an adult can reach the deck from the playground gate without using steps."
+    ],
+    "correct": 1,
+    "rationale": "A ramp can take her and her chair up to the game. A transfer platform gives a different way onto the structure, with the chair left behind. Follow the route with her to the deck where her friends play.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "U.S. Access Board",
+      "title": "Play Areas — Elevated Accessible Routes; Maneuvering Space Where Ramps are Provided",
+      "url": "https://www.access-board.gov/ada/guides/chapter-10-play-areas/#elevated-accessible-routes"
+    }
+  ]
+}
