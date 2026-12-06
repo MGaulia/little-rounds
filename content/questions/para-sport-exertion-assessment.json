@@ -1,0 +1,25 @@
+{
+  "id": "para-sport-exertion-assessment",
+  "sets": [
+    "assessment"
+  ],
+  "question": "How can a wheelchair athlete complete an exertion assessment?",
+  "followup": {
+    "prompt": "A 16-year-old wheelchair basketball player is having a supervised exertion assessment during recovery from a sports concussion. She uses her arms to propel her chair and cannot walk on a treadmill or pedal a leg cycle. Which approach best lets the team assess symptoms as her effort increases?",
+    "options": [
+      "Use a seated symptom checklist alone, recording it as an exertion assessment",
+      "Ask a teammate to push her chair at progressively faster speeds",
+      "Use an arm ergometer to increase her own effort under clinical supervision"
+    ],
+    "correct": 2,
+    "rationale": "An arm ergometer lets the athlete generate and increase her own workload. The team can observe her symptoms during exertion and interpret them alongside her usual function and other clinical findings.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Concussion in Sport Group",
+      "title": "Amsterdam consensus on concussion in sport · Para sport, pp. 705–706",
+      "url": "https://doi.org/10.1136/bjsports-2023-106898"
+    }
+  ]
+}
