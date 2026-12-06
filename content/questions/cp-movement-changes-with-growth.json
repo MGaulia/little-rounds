@@ -1,0 +1,30 @@
+{
+  "id": "cp-movement-changes-with-growth",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Can walking change as I grow taller?",
+  "followup": {
+    "prompt": "At a routine visit, a teenager with cerebral palsy says it takes more work to keep pace with friends since a growth spurt. The team is assessing what has changed. The family asks whether this means the original brain injury itself is spreading. How would you explain the difference?",
+    "options": [
+      "The original brain injury gets worse each time the body grows rapidly.",
+      "A stable brain injury means walking ability should stay the same during growth.",
+      "The original brain disturbance is non-progressive, but the demands of walking can change as the body grows."
+    ],
+    "correct": 2,
+    "rationale": "Growing taller can change how a young person manages walking even though the original brain disturbance is stable. Ask what has become harder and assess the change with them.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "UNICEF",
+      "title": "Bebbo Pacific: Cerebral palsy — Symptoms and effects of cerebral palsy",
+      "url": "https://bebbopacific.app/share/fj-en/article/7716"
+    },
+    {
+      "org": "CDC",
+      "title": "About Cerebral Palsy — Signs and symptoms",
+      "url": "https://www.cdc.gov/cerebral-palsy/about/index.html"
+    }
+  ]
+}
