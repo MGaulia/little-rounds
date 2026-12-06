@@ -1,0 +1,36 @@
+{
+  "id": "newborn-hearing-pass-later-concern",
+  "sets": [
+    "assessment",
+    "development"
+  ],
+  "question": "Does a passed newborn hearing screen settle a new concern?",
+  "followup": {
+    "prompt": "At a developmental visit, a ten-month-old turns to games she can see but often misses familiar sounds behind her. Her dad has noticed the same thing at home. He asks whether hearing could still be relevant because she passed her newborn screen. What is the most accurate reply?",
+    "options": [
+      "Passing the screen rules out hearing difficulties until she begins talking.",
+      "The screen checked hearing at birth. Tell her healthcare team about what you are seeing now.",
+      "These behaviours establish that she has lost hearing in both ears."
+    ],
+    "correct": 1,
+    "rationale": "A newborn screen describes the result at that time. Some hearing difficulties show up later or are mild enough to be missed. The family’s observations belong in the assessment; they cannot identify the type or degree of any hearing loss.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "NHS",
+      "title": "Newborn hearing screening - NHS · Results of newborn hearing screening",
+      "url": "https://www.nhs.uk/baby/newborn-screening/hearing-test/"
+    },
+    {
+      "org": "UNICEF · Bebbo Pacific",
+      "title": "Newborn hearing test · Newborn hearing test, discussion following the initial screen",
+      "url": "https://raw.githubusercontent.com/UNICEFECAR/parenting-app-bebbo-mobile/f2e1bd4428ab2f37b0dc975dc6508a3a9c01d89f/app/instances/bebboPacific/assets/offlinecontent/article.ts#L22203-L22209:~:text=%22title%22%3A%20%22Newborn%20hearing%20test%22"
+    },
+    {
+      "org": "UNICEF · Bebbo Pacific",
+      "title": "Newborn hearing test · Newborn hearing test, discussion following the initial screen (in the mobile app)",
+      "url": "https://bebbopacific.app/share/fj-en/article/7886"
+    }
+  ]
+}
