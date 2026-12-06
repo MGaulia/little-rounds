@@ -1,0 +1,31 @@
+{
+  "id": "carry-a-skill-into-childcare",
+  "sets": [
+    "development",
+    "everyday"
+  ],
+  "question": "She can get up at home. How can we help her use the skill at nursery?",
+  "followup": {
+    "prompt": "A three-year-old with developmental delay can stand from her low chair at home without hands-on help. At nursery, an adult still lifts her from a chair of the same height before outdoor play. She is comfortable trying with that adult. What change would help her use the skill there?",
+    "options": [
+      "Increase the number of stands she does on her home chair each evening.",
+      "Move on to standing from a lower chair at home to build a reserve of strength.",
+      "Arrange for the nursery adult to give her time to stand herself as the group gets ready to go out."
+    ],
+    "correct": 2,
+    "rationale": "She has learned the movement in one setting. A chance to do the same thing in the nursery routine helps her use it with a different adult at the moment she needs it.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "UNICEF · Bebbo Pacific",
+      "title": "Developmental delay · The needs of children whose development takes place differently",
+      "url": "https://bebbopacific.app/share/fj-en/article/3441"
+    },
+    {
+      "org": "UNICEF · Bebbo Pacific",
+      "title": "Using routines to support your child with disabilities · Opening paragraph",
+      "url": "https://bebbopacific.app/share/fj-en/article/8926"
+    }
+  ]
+}
