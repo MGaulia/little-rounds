@@ -1,0 +1,25 @@
+{
+  "id": "auditory-scanning-with-one-signal",
+  "sets": [
+    "everyday"
+  ],
+  "question": "How can I pick my next activity when my arms are tired?",
+  "followup": {
+    "prompt": "At the end of a school therapy session, Maya is too tired to point to her activity chart. She understands spoken choices and can still give her agreed ‘yes’ signal, but has no reliable ‘no’ signal today. How can she choose between the three games herself?",
+    "options": [
+      "Read the choices, then offer each in turn and pause for her ‘yes’.",
+      "Offer each game and wait for a definite ‘no’ before moving to the next.",
+      "Ask her familiar assistant to pick the game Maya usually enjoys."
+    ],
+    "correct": 0,
+    "rationale": "With partner-assisted scanning, Maya can give one signal when she hears the game she wants. Say all the options first, then allow enough time at each one for her to respond.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Ace Centre",
+      "title": "Getting Started with AAC: Access to low tech symbol based resources when pointing is difficult · Chapter 7, Listener Mediated Scanning, Making a Selection and Going Through the Options",
+      "url": "https://github.com/AceCentre/GettingStartedwithAAC/blob/2def78bfaf4e3b978e30908f5a01294264daea9b/AdaptingLowTech/Main.adoc?plain=1#L717-L774"
+    }
+  ]
+}
