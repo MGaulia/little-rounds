@@ -1,0 +1,31 @@
+{
+  "id": "birth-plexus-one-month-referral",
+  "sets": [
+    "referrals",
+    "development"
+  ],
+  "question": "His elbow still does not move at a month. Should we keep watching?",
+  "followup": {
+    "prompt": "At one month, a baby in Canada with a diagnosed brachial plexus birth injury still has no active elbow flexion or extension on examination. Some finger movement has returned. What does the Canadian Paediatric Society recommend next?",
+    "options": [
+      "Wait until a surgical decision is due before referring the baby.",
+      "Continue community follow-up alone because the fingers have started moving.",
+      "Refer immediately to a multidisciplinary brachial plexus team."
+    ],
+    "correct": 2,
+    "rationale": "Incomplete recovery at one month triggers specialist team assessment in this pathway. Return of finger movement does not cancel the persistent elbow deficit. Referral gives the family access to specialist assessment and continuing rehabilitation.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Canadian Paediatric Society, Fetus and Newborn Committee",
+      "title": "The evaluation and management of neonatal brachial plexus palsy · Recommendations, second bullet",
+      "url": "https://cps.ca/en/documents/position/neonatal-brachial-plexus-palsy"
+    },
+    {
+      "org": "Malessy, Pondaag and colleagues",
+      "title": "Severe Obstetric Brachial Plexus Palsies Can Be Identified at One Month of Age · Abstract, Conclusions/Significance; Figure 2; Discussion",
+      "url": "https://doi.org/10.1371/journal.pone.0026193"
+    }
+  ]
+}
