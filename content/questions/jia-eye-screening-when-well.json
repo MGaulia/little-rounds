@@ -1,0 +1,30 @@
+{
+  "id": "jia-eye-screening-when-well",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Why keep the eye appointment when her eyes feel fine?",
+  "followup": {
+    "prompt": "During physiotherapy, the parent of a child with juvenile idiopathic arthritis says the rheumatology team has classified her as high risk for chronic anterior uveitis. She sees well, her eyes look normal, and an eye screening visit is booked. What would you tell the family?",
+    "options": [
+      "Keep the planned ophthalmology screening because this type of eye inflammation can be quiet.",
+      "Have her vision checked at school and keep the eye appointment only if she cannot read the chart.",
+      "Wait until eye pain or redness develops to book the specialist visit."
+    ],
+    "correct": 0,
+    "rationale": "Chronic anterior uveitis in JIA often causes no obvious symptoms at first. Feeling well or reading a vision chart does not rule it out. The planned eye examination is intended to detect inflammation.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "American College of Rheumatology",
+      "title": "2026 ACR Juvenile Idiopathic Arthritis Guidelines Summary — Ophthalmic screening (p. 7)",
+      "url": "https://assets.contentstack.io/v3/assets/bltee37abb6b278ab2c/blt4e307b8933591fa5/jia-guidelines-summary-2026.pdf#page=7"
+    },
+    {
+      "org": "American College of Rheumatology and Arthritis Foundation",
+      "title": "2019 American College of Rheumatology/Arthritis Foundation Guideline for the Screening, Monitoring, and Treatment of Juvenile Idiopathic Arthritis-Associated Uveitis (2019) — Introduction, first three paragraphs",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6777949/#S45"
+    }
+  ]
+}
