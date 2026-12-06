@@ -1,0 +1,30 @@
+{
+  "id": "cp-primary-sleep-positioning-system",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Would a positioning system help a toddler whose only problem is falling asleep?",
+  "followup": {
+    "prompt": "A twenty-month-old with cerebral palsy has been assessed for difficulty settling to sleep. The team has found no pain, disordered breathing or night-time postural care need. The family asks to try a sleep positioning system just to get him off to sleep. What does NICE advise?",
+    "options": [
+      "Offer the system as a short trial before discussing the bedtime routine.",
+      "Do not offer a positioning system for this purpose; work with the family on the sleep routine.",
+      "Offer the system if the child’s daytime seating already provides good support."
+    ],
+    "correct": 1,
+    "rationale": "NICE advises against offering a sleep positioning system solely for a primary sleep disorder. A review of the bedtime routine and environment fits the reason the family is asking for help.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Cerebral palsy in under 25s: assessment and management (NG62) · 1.14.9",
+      "url": "https://www.nice.org.uk/guidance/ng62/chapter/recommendations#ng62-1_14_9"
+    },
+    {
+      "org": "International early intervention guideline panel (Morgan et al.)",
+      "title": "Early Intervention for Children Aged 0 to 2 Years With or at High Risk of Cerebral Palsy: International Clinical Practice Guideline Based on Systematic Reviews · recommendation 19",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9677545/#T1"
+    }
+  ]
+}
