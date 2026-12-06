@@ -1,0 +1,58 @@
+{
+  "id": "guillain-barre-syndrome",
+  "answer": "Guillain–Barré syndrome",
+  "aliases": [
+    "Guillain-Barre syndrome",
+    "Guillain Barre syndrome",
+    "GBS"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Acquired peripheral nerve disorder",
+  "question": "A teenager is beginning rehabilitation after a rapidly evolving illness left both legs weak. Which diagnosis fits the hospital findings?",
+  "clues": [
+    {
+      "label": "Background",
+      "text": "A short time before the weakness began, the teenager had recovered from a gastrointestinal infection."
+    },
+    {
+      "label": "First symptoms",
+      "text": "Tingling began in the feet and walking became difficult over several days."
+    },
+    {
+      "label": "Distribution",
+      "text": "Weakness developed in both legs and then also involved the arms."
+    },
+    {
+      "label": "Examination",
+      "text": "The hospital team found markedly reduced tendon reflexes."
+    },
+    {
+      "label": "Mechanism",
+      "text": "The neurologist explained that an acute immune attack on the peripheral nerves was affecting movement and sensation."
+    }
+  ],
+  "explanation": "Guillain–Barré syndrome is an acute immune-mediated disorder of peripheral nerves. In a common presentation, weakness and tingling begin in the legs and spread, with reduced or absent tendon reflexes.",
+  "sources": [
+    {
+      "org": "World Health Organization",
+      "title": "Guillain–Barré syndrome · Symptoms; Causes; Diagnosis; Treatment and care, last recommendation",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/guillain-barr%C3%A9-syndrome"
+    },
+    {
+      "org": "NHS",
+      "title": "Guillain-Barré syndrome · Recovering from Guillain-Barré syndrome; How you get Guillain-Barré syndrome",
+      "url": "https://www.nhs.uk/conditions/guillain-barre-syndrome/"
+    }
+  ],
+  "followup": {
+    "prompt": "The acute illness has stabilized after immunotherapy. The teen still needs help to stand and asks what physiotherapy is for now. Which explanation best answers?",
+    "options": [
+      "Physiotherapy treats the immune attack directly, taking over the role of immunotherapy.",
+      "Rehabilitation can help rebuild movement and function while weakness persists after the acute illness.",
+      "Rehabilitation is mainly for permanent deficits, so it starts once the final amount of recovery is known."
+    ],
+    "correct": 1,
+    "rationale": "Acute immune treatment and rehabilitation address different needs. Persistent weakness can be addressed during recovery, including through PT directed at movement goals.",
+    "source": 0
+  }
+}
