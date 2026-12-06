@@ -1,0 +1,36 @@
+{
+  "id": "infant-play-squat-to-reach",
+  "sets": [
+    "development",
+    "everyday"
+  ],
+  "question": "Where could Dad put a toy to help her practise lowering herself?",
+  "followup": {
+    "prompt": "An eleven-month-old pulls herself up at a sturdy sofa and can briefly bend her knees while holding on. Her dad wants a game that lets her practise lowering herself from standing. With Dad beside her, where could he put a favourite soft toy?",
+    "options": [
+      "On the floor just in front of her feet.",
+      "Along the sofa cushion, a short sideways step away.",
+      "On top of the sofa back, within reach when she stands tall."
+    ],
+    "correct": 0,
+    "rationale": "A toy down low gives her a reason to bend at her hips and knees from standing. Moving the toy along the sofa would give her practice stepping sideways instead.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Raising Children Network",
+      "title": "Play ideas for baby physical activity · Play ideas to encourage physical activity for your baby",
+      "url": "https://raisingchildren.net.au/babies/play-learning/play-baby-development/movement-play-babies"
+    },
+    {
+      "org": "UNICEF · Bebbo Pacific",
+      "title": "Movement and play: babies · Play ideas to encourage movement, babies aged 6–12 months",
+      "url": "https://raw.githubusercontent.com/UNICEFECAR/parenting-app-bebbo-mobile/f2e1bd4428ab2f37b0dc975dc6508a3a9c01d89f/app/instances/bebboPacific/assets/offlinecontent/article.ts#L10422-L10428:~:text=2026-06-16T01%3A52%3A48%2B02%3A00"
+    },
+    {
+      "org": "UNICEF · Bebbo Pacific",
+      "title": "Movement and play: babies · Play ideas to encourage movement, babies aged 6–12 months (in the mobile app)",
+      "url": "https://bebbopacific.app/share/fj-en/article/196"
+    }
+  ]
+}
