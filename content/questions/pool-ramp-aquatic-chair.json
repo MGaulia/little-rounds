@@ -1,0 +1,25 @@
+{
+  "id": "pool-ramp-aquatic-chair",
+  "sets": [
+    "everyday"
+  ],
+  "question": "There’s a pool ramp. What chair will I use?",
+  "followup": {
+    "prompt": "A ten-year-old is joining a family swim. He cannot walk down the pool ramp, but can transfer with his usual help into a suitable chair on deck. His power chair is for dry use. The pool has a sloped entry and no lift. What would you ask the pool before the first visit?",
+    "options": [
+      "How wide is the ramp compared with his own power chair?",
+      "Is there a rail on the ramp that he can hold while someone walks beside him?",
+      "Is a pool wheelchair available that fits him and can be used on the ramp with his usual help?"
+    ],
+    "correct": 2,
+    "rationale": "A sloped entry gives a pool wheelchair a route into the water. Ask about the chair and the help he needs on deck so his own power chair can stay dry.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "U.S. Access Board",
+      "title": "Accessible Swimming Pools and Spas — Sloped Entry, p. 12",
+      "url": "https://www.access-board.gov/ada/guides/chapter-10-swimming-pools-wading-pools-and-spas/#sloped-entry"
+    }
+  ]
+}
