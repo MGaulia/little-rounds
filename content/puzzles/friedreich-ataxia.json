@@ -1,0 +1,58 @@
+{
+  "id": "friedreich-ataxia",
+  "answer": "Friedreich ataxia",
+  "aliases": [
+    "Friedreich’s ataxia",
+    "FRDA",
+    "Friedreichs ataxia"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Neurological condition",
+  "question": "Why is balance getting worse even though the school and family have kept her practice routine the same?",
+  "clues": [
+    {
+      "label": "Time course",
+      "text": "An adolescent has become progressively less coordinated in walking and using her arms."
+    },
+    {
+      "label": "Sensation",
+      "text": "Changes in leg sensation accompany the difficulty balancing; this is more than an isolated joint problem."
+    },
+    {
+      "label": "Other findings",
+      "text": "Her spine is being monitored for scoliosis and the cardiology team follows an associated cardiomyopathy."
+    },
+    {
+      "label": "Inheritance",
+      "text": "The diagnosis under discussion is an autosomal recessive neurodegenerative ataxia."
+    },
+    {
+      "label": "Gene",
+      "text": "The specialist report describes disease-causing changes affecting both copies of FXN, which encodes frataxin."
+    }
+  ],
+  "explanation": "Friedreich ataxia is a progressive inherited multisystem condition. Impaired coordination and sensory loss affect movement, and evaluation also considers cardiac, spinal, auditory and other manifestations.",
+  "sources": [
+    {
+      "org": "U.S. National Library of Medicine",
+      "title": "Friedreich ataxia · MedlinePlus Genetics · Description and Causes",
+      "url": "https://medlineplus.gov/genetics/condition/friedreich-ataxia/"
+    },
+    {
+      "org": "Friedreich Ataxia Clinical Management Guidelines working group",
+      "title": "Clinical management guidelines for Friedreich ataxia: best practice in rare diseases · Section 3.10, Auditory and vestibular function",
+      "url": "https://doi.org/10.1186/s13023-022-02568-3"
+    }
+  ],
+  "followup": {
+    "prompt": "She misses spoken instructions in a busy gym, and audiology has confirmed an auditory deficit. Which support do the Friedreich ataxia guidelines specifically suggest discussing?",
+    "options": [
+      "A remote microphone that brings the speaker’s voice to her listening device.",
+      "A cochlear implant as the preferred first option for everyone with this diagnosis.",
+      "More balance practice as the only response to missed verbal cues."
+    ],
+    "correct": 0,
+    "rationale": "The guidelines suggest remote-microphone listening devices for people with Friedreich ataxia and auditory deficits. Choice and fitting should be discussed with the hearing team.",
+    "source": 1
+  }
+}
