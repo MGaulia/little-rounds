@@ -1,0 +1,57 @@
+{
+  "id": "ataxia-telangiectasia",
+  "answer": "Ataxia-telangiectasia",
+  "aliases": [
+    "Ataxia telangiectasia",
+    "Louis-Bar syndrome"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Inherited coordination disorder",
+  "question": "A child began walking at the expected age but never grew steadier. Which inherited disorder links her movement, eye and immune findings?",
+  "clues": [
+    {
+      "label": "Course",
+      "text": "Her unsteady toddler gait persisted; by primary school she steadies herself on walls more often."
+    },
+    {
+      "label": "Hand use",
+      "text": "She now finds guiding a pencil and bringing utensils to her mouth difficult."
+    },
+    {
+      "label": "Gaze",
+      "text": "Shifting her gaze quickly from one target to another is difficult, even though she can see each target."
+    },
+    {
+      "label": "Other systems",
+      "text": "The team has also investigated recurrent chest infections and prominent fine blood vessels on the whites of her eyes."
+    },
+    {
+      "label": "Genetics",
+      "text": "The genetics service identified disease-causing changes in both copies of ATM, a gene involved in repairing damaged DNA."
+    }
+  ],
+  "explanation": "Ataxia-telangiectasia can cause progressive childhood incoordination, abnormal eye movements, dilated surface vessels and immune dysfunction. The features need not all develop together.",
+  "sources": [
+    {
+      "org": "U.S. National Library of Medicine",
+      "title": "Ataxia-telangiectasia · MedlinePlus Genetics · Description and Causes",
+      "url": "https://medlineplus.gov/genetics/condition/ataxia-telangiectasia/"
+    },
+    {
+      "org": "Johns Hopkins Ataxia Telangiectasia Clinical Center and collaborators",
+      "title": "Ataxia telangiectasia: a review · Clinical description: Ataxia and other neurological manifestations; Telangiectasia; Eye and vision",
+      "url": "https://doi.org/10.1186/s13023-016-0543-7"
+    }
+  ],
+  "followup": {
+    "prompt": "Her parents ask whether the absence of visible eye vessels at her early motor assessment should have ruled out this diagnosis. What should the PT explain?",
+    "options": [
+      "The eye vessels can appear later or never become visible, so their absence early does not exclude the condition.",
+      "The characteristic eye vessels must appear before the walking difficulty for this diagnosis to fit.",
+      "The absence of the eye vessels at the first visit distinguishes an acquired coordination problem from an inherited one."
+    ],
+    "correct": 0,
+    "rationale": "The motor changes may be evident before the visible vessels develop. The course and accompanying neurologic and medical findings remain important when this diagnosis is considered.",
+    "source": 1
+  }
+}
