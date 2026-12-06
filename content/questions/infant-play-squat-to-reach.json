@@ -1,0 +1,26 @@
+{
+  "id": "infant-play-squat-to-reach",
+  "sets": [
+    "development",
+    "everyday"
+  ],
+  "question": "Where could Dad put a toy to help her practise lowering herself?",
+  "followup": {
+    "prompt": "An eleven-month-old pulls herself up at a sturdy sofa and can briefly bend her knees while holding on. Her dad wants a game that lets her practise lowering herself from standing. With Dad beside her, where could he put a favourite soft toy?",
+    "options": [
+      "On the floor just in front of her feet.",
+      "Along the sofa cushion, a short sideways step away.",
+      "On top of the sofa back, within reach when she stands tall."
+    ],
+    "correct": 0,
+    "rationale": "A toy down low gives her a reason to bend at her hips and knees from standing. Moving the toy along the sofa would give her practice stepping sideways instead.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "UNICEF · Bebbo Pacific",
+      "title": "Movement and play: babies · Play ideas to encourage movement, babies aged 6–12 months",
+      "url": "https://bebbopacific.app/share/fj-en/article/196"
+    }
+  ]
+}
