@@ -1,0 +1,26 @@
+{
+  "id": "cp-vision-beyond-acuity",
+  "sets": [
+    "assessment",
+    "referrals"
+  ],
+  "question": "Why ask for a visual assessment if she could see the letters?",
+  "followup": {
+    "prompt": "A preschooler with cerebral palsy picks out single symbols in a quiet room but has difficulty finding her things in a busy classroom. A previous check found no need for glasses. The family and physiotherapist both notice the difference between settings. What should the team consider?",
+    "options": [
+      "A specialist assessment of her whole visual system, informed by what happens in both settings.",
+      "Repeating the same isolated-symbol task and closing the question if the result is unchanged.",
+      "Recording cerebral visual impairment as confirmed from the classroom observation alone."
+    ],
+    "correct": 0,
+    "rationale": "Checking whether glasses are needed addresses only part of vision. Concerns about how she uses vision in everyday settings can justify specialist assessment, including eye function and how visual information is processed.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Cerebral palsy in under 25s: assessment and management (NG62) · 1.17.6",
+      "url": "https://www.nice.org.uk/guidance/ng62/chapter/recommendations#ng62-1_17_6"
+    }
+  ]
+}
