@@ -1,0 +1,54 @@
+{
+  "id": "mfm32",
+  "answer": "Motor Function Measure 32",
+  "aliases": [
+    "MFM-32",
+    "MFM32",
+    "32-item Motor Function Measure",
+    "Motor Function Measure"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Assessment",
+  "question": "My teenager with muscular dystrophy uses a wheelchair now. Which assessment can still describe changes in his trunk, arms and hands?",
+  "clues": [
+    {
+      "label": "Population",
+      "text": "Children and adults with several different neuromuscular diseases took part in its development."
+    },
+    {
+      "label": "Mobility",
+      "text": "It can describe function in people who walk and in people who use wheelchairs."
+    },
+    {
+      "label": "Structure",
+      "text": "Each task contributes to one of three domains and to a total."
+    },
+    {
+      "label": "Domains",
+      "text": "The domains cover standing and transfers, axial and proximal movement, and distal movement."
+    },
+    {
+      "label": "Version",
+      "text": "The original long form has 32 items. A shorter version was developed for younger children."
+    }
+  ],
+  "explanation": "The MFM-32 profiles motor function across three domains in neuromuscular disease. Continuing to measure seated and distal abilities is possible as walking ability changes.",
+  "sources": [
+    {
+      "org": "Motor Function Measure study group",
+      "title": "Learn more about MFM",
+      "url": "https://mfm-nmd.org/learn-more-about-mfm/?lang=en"
+    }
+  ],
+  "followup": {
+    "prompt": "At review, the team wants to describe change specifically in distal motor function. Which result should they examine?",
+    "options": [
+      "The D3 domain score",
+      "The D1 standing and transfers score",
+      "The D2 axial and proximal score"
+    ],
+    "correct": 0,
+    "rationale": "The developers define D3 as distal motor function. The other two domains address different functions and can change differently.",
+    "source": 0
+  }
+}
