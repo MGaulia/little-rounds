@@ -1,0 +1,58 @@
+{
+  "id": "lateral-patellar-dislocation",
+  "answer": "Lateral patellar dislocation",
+  "aliases": [
+    "Dislocated kneecap",
+    "Lateral kneecap dislocation",
+    "Patellar dislocation"
+  ],
+  "topic": "Orthopedics",
+  "category": "Injury",
+  "question": "For a moment there was a lump on the outside of her knee. Where did it go?",
+  "clues": [
+    {
+      "label": "Mechanism",
+      "text": "A teenager pivots on a planted foot and the knee buckles inwards."
+    },
+    {
+      "label": "History",
+      "text": "A teammate notices a bulge at the outside of the knee while the player holds it bent."
+    },
+    {
+      "label": "Later appearance",
+      "text": "The shape looks more familiar by the time she is examined, but the knee has a large effusion."
+    },
+    {
+      "label": "Tenderness",
+      "text": "The inner border of the kneecap and the outer side of the femoral condyle are sore."
+    },
+    {
+      "label": "Movement",
+      "text": "The kneecap slipped out of its groove towards the outside and then slid back in."
+    }
+  ],
+  "explanation": "A kneecap can relocate spontaneously after a lateral dislocation. Swelling and the pattern of tenderness may remain, and articular cartilage or bone can have been damaged.",
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Patellar Dislocation - Emergency Department",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Patellar_Dislocation_-_Emergency_Department/"
+    },
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Acute knee injuries - emergency department",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Acute_knee_injuries_-_emergency_department/"
+    }
+  ],
+  "followup": {
+    "prompt": "After a first-time dislocation has relocated, her X-ray shows a tiny fleck of bone inside the joint. Why does the treating team pay attention to even a small fleck?",
+    "options": [
+      "It measures how far the kneecap shifted during the injury.",
+      "It can mark a larger piece of damaged joint cartilage attached to a little bone.",
+      "It proves the kneecap is still out of its groove."
+    ],
+    "correct": 1,
+    "rationale": "The bony part of an osteochondral fragment may be small even when the cartilage injury is substantial. Restored kneecap alignment does not exclude that injury.",
+    "source": 0
+  }
+}
