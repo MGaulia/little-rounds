@@ -1,0 +1,30 @@
+{
+  "id": "ais-exercises-during-bracing",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Do the prescribed exercises stop when the brace starts?",
+  "followup": {
+    "prompt": "A growing teen with idiopathic scoliosis has been doing individualized scoliosis-specific exercises. Her scoliosis team adds a brace and keeps the exercises in her care plan. She asks how the two fit together. Which explanation matches SOSORT guidance?",
+    "options": [
+      "Exercises can continue as part of brace treatment; agree with the team how to fit both into her day.",
+      "Doing a longer exercise session earns an equivalent reduction in prescribed brace hours.",
+      "Wait until bracing finishes before doing any scoliosis-specific practice."
+    ],
+    "correct": 0,
+    "rationale": "SOSORT recommends scoliosis-specific exercises during brace treatment. The team can help her plan both parts of care. Exercise minutes and prescribed brace hours are not interchangeable.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Society on Scoliosis Orthopaedic and Rehabilitation Treatment (SOSORT)",
+      "title": "2016 SOSORT guidelines: orthopaedic and rehabilitation treatment of idiopathic scoliosis during growth (2018) — Table 12, recommendations 1 and 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5795289/#Tab12"
+    },
+    {
+      "org": "CONTRAIS investigators",
+      "title": "Nighttime Bracing or Exercise in Moderate-Grade Adolescent Idiopathic Scoliosis: A Randomized Clinical Trial (2024) — Conclusions; see Design, Setting, and Participants for eligibility",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10825714/#H1-5-ZOI231539"
+    }
+  ]
+}
