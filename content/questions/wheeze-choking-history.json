@@ -1,0 +1,25 @@
+{
+  "id": "wheeze-choking-history",
+  "sets": [
+    "assessment"
+  ],
+  "question": "What would you ask the person who saw this cough begin?",
+  "followup": {
+    "prompt": "A three-year-old who was well this morning developed a sudden cough at nursery. In hospital the team hears wheeze mainly on the right. A nursery worker who was with the child is on the phone. Which question would best help the team assess the possibility of an inhaled object?",
+    "options": [
+      "“Does anyone in the family have eczema or asthma?”",
+      "“Did the coughing start with a choking episode while the child was eating or playing?”",
+      "“Has this cough been waking the child night after night?”"
+    ],
+    "correct": 1,
+    "rationale": "The timing of a witnessed choking episode can connect abrupt symptoms with possible inhalation. Focal wheeze adds to that concern. The witness’s account belongs in the handover even if nobody saw an object enter the airway.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "World Health Organization",
+      "title": "Pocket book of hospital care for children, 2nd ed. (2013), §4.5, Table 8, Foreign body, p. 93",
+      "url": "https://iris.who.int/server/api/core/bitstreams/8f110da0-22e6-4ef1-90e4-c9f1b7daa363/content#page=117"
+    }
+  ]
+}
