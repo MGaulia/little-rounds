@@ -1,0 +1,31 @@
+{
+  "id": "positional-flattening-clinical-diagnosis",
+  "sets": [
+    "assessment",
+    "everyday"
+  ],
+  "question": "Does this typical flat spot need a scan?",
+  "followup": {
+    "prompt": "A four-month-old developed flattening on one side of the back of her head after birth. From above, the clinician sees a parallelogram outline and the ear on the flat side is slightly forward. The history and examination are typical of positional plagiocephaly, with no features suggesting a fused suture. Her parent asks how the team confirms the diagnosis. What would you explain?",
+    "options": [
+      "A skull X-ray is needed even when the history and examination are typical.",
+      "The clinical history and examination are enough in this situation.",
+      "A CT scan is needed to measure how much the forehead has moved."
+    ],
+    "correct": 1,
+    "rationale": "Typical positional plagiocephaly is diagnosed clinically. If findings instead raise suspicion of craniosynostosis, the child needs a different assessment pathway.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Clinical Practice Guidelines: Positional plagiocephaly · Management, Investigations",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Positional_plagiocephaly/"
+    },
+    {
+      "org": "American Academy of Pediatrics",
+      "title": "When a Baby’s Head is Misshapen: Positional Skull Deformities · 3 common misshapen head types",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/Cleft-Craniofacial/Pages/Positional-Skull-Deformities-and-Torticollis.aspx"
+    }
+  ]
+}
