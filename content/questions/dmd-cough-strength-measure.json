@@ -1,0 +1,26 @@
+{
+  "id": "dmd-cough-strength-measure",
+  "sets": [
+    "assessment",
+    "everyday"
+  ],
+  "question": "Which measure tells us how strongly he can cough?",
+  "followup": {
+    "prompt": "At a respiratory review, a fourteen-year-old with Duchenne muscular dystrophy who uses a wheelchair has completed seated spirometry. His dad says it takes several coughs to bring up mucus during colds. Which additional measurement most directly checks how forcefully he can cough?",
+    "options": [
+      "Repeat the forced vital capacity and use the exhaled volume as his cough strength.",
+      "Measure peak cough flow during a coached cough.",
+      "Record his oxygen saturation while he breathes quietly."
+    ],
+    "correct": 1,
+    "rationale": "Peak cough flow measures the highest airflow he generates during a cough. Forced vital capacity measures the volume he can exhale. The team interprets cough flow alongside his history of clearing secretions.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "DMD Care UK Respiratory Working Group (endorsed by the British Thoracic Society)",
+      "title": "Development of respiratory care guidelines for Duchenne muscular dystrophy in the UK (Thorax, 2024), Box 2 and “Cough augmentation”",
+      "url": "https://thorax.bmj.com/content/79/5/476"
+    }
+  ]
+}
