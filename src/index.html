@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2e2c6a">
+  <meta name="theme-color" content="#f9f8f3">
   <meta name="description"
     content="Play a daily pediatric physiotherapy puzzle. Uncover five clinical clues, practice by topic, and explore the original sources.">
   <title>Little Rounds · Pediatric physiotherapy puzzles</title>
@@ -18,20 +18,18 @@ $styles
   <a class="skip-link" href="#main">Skip to puzzle</a>
   <header class="masthead">
     <div class="bar wrap">
-      <a class="brand" href="#daily" aria-label="Little Rounds home"><img src="$icon" alt="" width="38"
-          height="38"><span>Little Rounds</span></a>
-      <nav aria-label="Main navigation">
-        <a href="#daily" data-nav="daily"><span data-icon="sun"></span>Daily round</a>
-        <a href="#practice" data-nav="practice"><span data-icon="stack"></span>Practice</a>
-        <a href="#questions" data-nav="questions"><span data-icon="clipboard"></span>Clinic Q&amp;A</a>
-        <a href="#sources" data-nav="sources"><span data-icon="book"></span>Sources</a>
-      </nav>
-      <div class="top-actions">
-        <button class="plain how" data-action="help"><span
-            data-icon="help"></span><span>How to play</span></button>
-        <button class="stats-btn" aria-label="Your statistics" title="Your statistics" data-action="stats"><span
-            data-icon="chart"></span></button>
+      <div class="mast-line">
+        <a class="brand" href="#daily" aria-label="Little Rounds home"><img src="$icon" alt="" width="34" height="34">Little Rounds</a>
+        <div class="utilities">
+          <button type="button" class="tool" data-action="help" aria-label="How to play" title="How to play"><span data-icon="help"></span></button>
+          <button type="button" class="tool" data-action="stats" aria-label="Your statistics" title="Your statistics"><span data-icon="chart"></span></button>
+        </div>
       </div>
+      <nav class="mode-nav" aria-label="Game modes">
+        <a href="#daily" data-nav="daily">Daily round</a>
+        <a href="#practice" data-nav="practice">Practice</a>
+        <a href="#questions" data-nav="questions">Clinic Q&amp;A</a>
+      </nav>
     </div>
   </header>
   <main class="wrap" id="main" tabindex="-1"></main>
@@ -39,10 +37,9 @@ $styles
     <p>This puzzle needs JavaScript to track your clues and guesses. Enable JavaScript to play Little Rounds.
     </p>
   </noscript>
-  <footer class="wrap foot">
-    <div><img src="$icon" width="23" height="23" alt=""><b>Little Rounds</b><span
-        class="foot-rule"></span><span>Pediatric physiotherapy</span></div><button class="plain"
-      data-action="about">About the evidence</button>
+  <footer class="foot wrap">
+    <span>Pediatric physiotherapy puzzles</span>
+    <nav aria-label="Evidence"><a href="#sources" data-nav="sources">Sources</a><button type="button" data-action="about">About the evidence</button></nav>
   </footer>
   <dialog id="overlay" aria-labelledby="dialog-title">
     <div id="dialog-content"></div>
