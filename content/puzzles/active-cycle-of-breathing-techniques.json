@@ -1,0 +1,53 @@
+{
+  "id": "active-cycle-of-breathing-techniques",
+  "answer": "Active cycle of breathing techniques",
+  "aliases": [
+    "ACBT",
+    "active cycle of breathing technique",
+    "active cycle of breathing"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Intervention",
+  "question": "My daughter has a way to clear mucus without equipment. Why does she switch between three kinds of breathing?",
+  "clues": [
+    {
+      "label": "Independence",
+      "text": "An older child can practise this sequence using their breathing alone."
+    },
+    {
+      "label": "Recovery",
+      "text": "One part uses relaxed, normal-sized breaths with the shoulders at ease."
+    },
+    {
+      "label": "Expansion",
+      "text": "In another part, the child takes deeper breaths to help get air behind mucus."
+    },
+    {
+      "label": "Clearance",
+      "text": "Open-mouth forced breaths move secretions toward the larger airways."
+    },
+    {
+      "label": "Sequence",
+      "text": "Breathing control, chest expansion exercises and huffing are combined and repeated."
+    }
+  ],
+  "explanation": "The active cycle of breathing techniques alternates relaxed control, thoracic expansion and forced expiration. These parts have different jobs within the same airway-clearance session.",
+  "sources": [
+    {
+      "org": "Cystic Fibrosis Foundation",
+      "title": "Active Cycle of Breathing Technique (ACBT)",
+      "url": "https://www.cff.org/managing-cf/active-cycle-breathing-technique-acbt"
+    }
+  ],
+  "followup": {
+    "prompt": "During the chest expansion part, a child takes a deep breath and then pushes the air out as hard as possible. What cue fits this part of the cycle?",
+    "options": [
+      "Take another small breath without letting air out",
+      "Keep the deep inspiration and let the breath out without forcing it",
+      "Turn every deep breath into a maximal cough"
+    ],
+    "correct": 1,
+    "rationale": "In the expansion phase, the breath in is deep and the breath out is unforced. Controlled forced expiration belongs to the huffing phase.",
+    "source": 0
+  }
+}
