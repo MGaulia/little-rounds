@@ -1,0 +1,25 @@
+{
+  "id": "cf-ward-exercise-access",
+  "sets": [
+    "everyday"
+  ],
+  "question": "How can a teenager keep exercising during a CF admission?",
+  "followup": {
+    "prompt": "A fifteen-year-old with cystic fibrosis is improving on the ward. Her team agrees she can resume some exercise and she wants to keep cycling. Another patient with CF from a different household is using the ward gym. Which plan best supports her?",
+    "options": [
+      "Wait until discharge before assessing exercise because an inpatient programme requires a shared gym.",
+      "Run a joint cycling session now if both teenagers grew the same organism on their latest cultures.",
+      "Assess her current capacity and arrange suitable equipment or a separate session under the ward’s infection-control plan."
+    ],
+    "correct": 2,
+    "rationale": "During inpatient care, NICE recommends assessing exercise capacity and supporting continuation of an appropriate programme. The team can preserve the opportunity to exercise while arranging equipment, space or timing to prevent cross-infection.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Cystic fibrosis: diagnosis and management (NG78, 2017), recommendation 1.7.33; see also section 1.8",
+      "url": "https://www.nice.org.uk/guidance/ng78/chapter/recommendations#other-monitoring-assessment-and-management"
+    }
+  ]
+}
