@@ -1,0 +1,51 @@
+{
+  "id": "macs",
+  "answer": "Manual Ability Classification System",
+  "aliases": [
+    "MACS"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Assessment",
+  "question": "My nine-year-old can open her lunch box in therapy but usually asks someone at school. Which scale describes how she handles everyday objects?",
+  "clues": [
+    {
+      "label": "Everyday activities",
+      "text": "A child with cerebral palsy may need different amounts of help with dressing, eating and play."
+    },
+    {
+      "label": "Who knows?",
+      "text": "The therapist asks people who regularly see the child carry out these activities."
+    },
+    {
+      "label": "Focus",
+      "text": "The description covers how the child uses their hands together or separately in daily life."
+    },
+    {
+      "label": "Performance",
+      "text": "A particularly good attempt in the clinic can differ from the ability the family describes."
+    },
+    {
+      "label": "Levels",
+      "text": "There are five broad levels of object handling for school-age children and adolescents. A separate mini version covers early childhood."
+    }
+  ],
+  "explanation": "MACS summarizes how a child with cerebral palsy usually handles objects in everyday activities and how much help or adaptation they need.",
+  "sources": [
+    {
+      "org": "CanChild, McMaster University",
+      "title": "Manual Ability Classification System (MACS)",
+      "url": "https://canchild.ca/resources/manual-ability-classification-system-macs/"
+    }
+  ],
+  "followup": {
+    "prompt": "A child manages an object independently once in the clinic. At home and school they usually need someone to set it up. What should guide the MACS level?",
+    "options": [
+      "Their best independent attempt during testing",
+      "How they usually manage objects across everyday activities",
+      "Separate clinic scores for the right and left hands"
+    ],
+    "correct": 1,
+    "rationale": "People who know the child can describe ordinary object handling and the assistance it takes. A single successful trial gives a different kind of information.",
+    "source": 0
+  }
+}
