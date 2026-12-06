@@ -1,0 +1,31 @@
+{
+  "id": "preterm-school-difficulties-after-follow-up",
+  "sets": [
+    "assessment",
+    "development"
+  ],
+  "question": "Could a new difficulty matter after reassuring early follow-up?",
+  "followup": {
+    "prompt": "A seven-year-old born extremely preterm did well at his early developmental checks. During a school physiotherapy review, his teacher says he now repeatedly loses track of multistep playground games and classroom activities. His walking and strength are unchanged. How should the team use that information?",
+    "options": [
+      "Treat the old developmental checks as evidence that no further educational assessment is needed.",
+      "Explain that preterm birth establishes the cause and document an attention disorder.",
+      "Explore how the difficulties affect school participation and discuss further assessment or educational support with the family and school."
+    ],
+    "correct": 2,
+    "rationale": "Learning and attention demands change as children grow. Difficulties can emerge during school despite reassuring early visits. Preterm birth is relevant background, but does not by itself explain the child’s current experience.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Developmental follow-up of children and young people born preterm (NG72) · 1.3.16",
+      "url": "https://www.nice.org.uk/guidance/ng72/chapter/recommendations#ng72-1_3_16"
+    },
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Developmental follow-up of children and young people born preterm (NG72) · 1.2.9",
+      "url": "https://www.nice.org.uk/guidance/ng72/chapter/recommendations#ng72-1_2_9"
+    }
+  ]
+}
