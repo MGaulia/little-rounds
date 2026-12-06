@@ -1,0 +1,25 @@
+{
+  "id": "strength-for-bus-step",
+  "sets": [
+    "everyday"
+  ],
+  "question": "What would help him step up onto the bus?",
+  "followup": {
+    "prompt": "A ten-year-old with spastic cerebral palsy wants to step up onto his school bus more easily. His ankle and knee move through the range the step requires. On assessment he has trouble generating enough force to push himself up. What could you add to his therapy programme for this goal?",
+    "options": [
+      "Longer passive stretches for the knee, using range as the main outcome.",
+      "Repeated step-up practice with support and resistance adjusted as his strength improves.",
+      "Faster walking on level ground, tracking how far he walks each day."
+    ],
+    "correct": 1,
+    "rationale": "Consider strengthening when weakness is limiting a task. A supported step-up lets him practise producing force for this particular step. The therapist can progress the challenge and check whether boarding gets easier.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Spasticity in under 19s: management (CG145), recommendations 1.2.13, 1.2.14",
+      "url": "https://www.nice.org.uk/guidance/cg145/chapter/Recommendations#cg145-1_2_13"
+    }
+  ]
+}
