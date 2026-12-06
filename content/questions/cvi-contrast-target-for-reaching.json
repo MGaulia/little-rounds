@@ -1,0 +1,26 @@
+{
+  "id": "cvi-contrast-target-for-reaching",
+  "sets": [
+    "development",
+    "everyday"
+  ],
+  "question": "How could we help him see the target he wants to reach?",
+  "followup": {
+    "prompt": "A sixteen-month-old with cerebral palsy and diagnosed cerebral visual impairment reaches for a favourite ring when it stands out against a dark mat. In group play the same ring blends into the patterned rug. Which change is most likely to help him find it visually and take his turn?",
+    "options": [
+      "Leave the ring on the patterned rug and steady his arm until he reaches it.",
+      "Hand him the ring each time so he can take his turn without looking for it.",
+      "Present the ring against a plain contrasting surface and let him respond to it."
+    ],
+    "correct": 2,
+    "rationale": "Contrast can make the target easier for him to locate. Trying it during an interactive turn lets the team see how he responds to that particular adaptation.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "International early intervention guideline panel (Morgan et al.)",
+      "title": "Early Intervention for Children Aged 0 to 2 Years With or at High Risk of Cerebral Palsy: International Clinical Practice Guideline Based on Systematic Reviews · recommendation 13",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9677545/#T1"
+    }
+  ]
+}
