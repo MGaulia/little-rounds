@@ -1,0 +1,54 @@
+{
+  "id": "osteochondritis-dissecans-knee",
+  "answer": "Osteochondritis dissecans of the knee",
+  "aliases": [
+    "Juvenile osteochondritis dissecans",
+    "Osteochondritis dissecans",
+    "OCD of the knee",
+    "JOCD"
+  ],
+  "topic": "Orthopedics",
+  "category": "Condition",
+  "question": "Why does her knee swell after sport when she cannot remember twisting it?",
+  "clues": [
+    {
+      "label": "Setting",
+      "text": "A growing athlete notices recurrent pain and swelling in a knee after activity."
+    },
+    {
+      "label": "Symptoms",
+      "text": "A more advanced lesion can make the knee catch or lock."
+    },
+    {
+      "label": "Location",
+      "text": "An X-ray locates an abnormal area at the end of the thighbone within the knee."
+    },
+    {
+      "label": "Tissue",
+      "text": "The change starts in bone just beneath the smooth joint surface and involves the cartilage over it."
+    },
+    {
+      "label": "Behavior",
+      "text": "A small segment of bone and covering cartilage can loosen from the surrounding femur or detach into the joint."
+    }
+  ],
+  "explanation": "Osteochondritis dissecans affects the bone beneath a joint surface and its overlying cartilage. The status of that segment and how much growth remains influence management.",
+  "sources": [
+    {
+      "org": "American Academy of Orthopaedic Surgeons, OrthoInfo",
+      "title": "Osteochondritis Dissecans",
+      "url": "https://www.orthoinfo.org/diseases--conditions/childrens-conditions/osteochondritis-dissecans/"
+    }
+  ],
+  "followup": {
+    "prompt": "Her X-ray has shown the size and location of the lesion. What further question can MRI help the orthopaedic team answer?",
+    "options": [
+      "How far her quadriceps can move the joint against resistance.",
+      "How much the cartilage over and around the bone lesion is involved.",
+      "How much pain she feels after a full training session."
+    ],
+    "correct": 1,
+    "rationale": "MRI shows cartilage and other soft tissues more clearly than plain X-ray. The team uses that information alongside symptoms, examination and skeletal maturity.",
+    "source": 0
+  }
+}
