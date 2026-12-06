@@ -1,0 +1,35 @@
+{
+  "id": "dmd-back-pain-vertebral-fracture",
+  "sets": [
+    "referrals"
+  ],
+  "question": "Could this new back pain be more than a seating problem?",
+  "followup": {
+    "prompt": "A boy with Duchenne muscular dystrophy who takes long-term glucocorticoids reports new mid-back pain at physiotherapy. He has had no recent fall. The family wonders if his chair is to blame. What should the physio do with this finding?",
+    "options": [
+      "Arrange assessment for a possible vertebral fracture through his medical team.",
+      "Adjust his back support and wait for a fall before considering a fracture.",
+      "Use his recent bone density result alone to decide whether a fracture is possible."
+    ],
+    "correct": 0,
+    "rationale": "A vertebral fracture can occur without a fall in Duchenne muscular dystrophy. New back pain, especially with glucocorticoid treatment, warrants assessment. Seating comfort is worth reviewing too, but cannot exclude a fracture.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "DMD Care Considerations Working Group",
+      "title": "Diagnosis and management of Duchenne muscular dystrophy, part 1: diagnosis, and neuromuscular, rehabilitation, endocrine, and gastrointestinal and nutritional management (2018) — Rehabilitation management, Interventions, last paragraph",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5869704/#S12"
+    },
+    {
+      "org": "DMD Care Considerations Working Group",
+      "title": "Diagnosis and management of Duchenne muscular dystrophy, part 2: respiratory, cardiac, bone health, and orthopaedic management (2018) — Bone health and osteoporosis management",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5889091/#S10"
+    },
+    {
+      "org": "H Martin and colleagues",
+      "title": "Reporting of paediatric osteoporotic vertebral fractures in Duchenne muscular dystrophy and potential impact on clinical management: the need for standardised and structured reporting (2023) — Results, parts 1–3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10776500/#Sec3"
+    }
+  ]
+}
