@@ -1,0 +1,25 @@
+{
+  "id": "sci-report-limb-motor-scores",
+  "sets": [
+    "assessment"
+  ],
+  "question": "How should we show which limbs gained strength?",
+  "followup": {
+    "prompt": "A 15-year-old with a cervical spinal cord injury has completed all key muscle tests at two rehabilitation visits. Their hand and arm scores improved while their leg scores stayed the same. How should the team summarise the ISNCSCI motor scores to show this pattern?",
+    "options": [
+      "Report the upper-limb and lower-limb motor totals separately at both visits.",
+      "Combine the arm and leg scores into one overall total at each visit.",
+      "Report only the most improved muscle grade at the second visit."
+    ],
+    "correct": 0,
+    "rationale": "ISNCSCI uses separate upper- and lower-extremity motor scores. Comparing each across visits shows where measured strength changed. A single total would hide the distribution of the change.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "American Spinal Injury Association",
+      "title": "ISNCSCI, Revised 2019 · Motor scores",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8152171/#sec18"
+    }
+  ]
+}
