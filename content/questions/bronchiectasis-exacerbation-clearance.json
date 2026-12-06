@@ -1,0 +1,25 @@
+{
+  "id": "bronchiectasis-exacerbation-clearance",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Should the usual clearance routine change during a bronchiectasis flare?",
+  "followup": {
+    "prompt": "A nine-year-old with non-CF bronchiectasis is in hospital with an exacerbation. He has started antibiotics and is bringing up much more sputum than usual. He can take part in airway clearance with the ward physiotherapist. How should his usual plan be reviewed?",
+    "options": [
+      "Arrange more frequent clearance during the flare, with the technique adapted to what he can manage.",
+      "Keep the usual frequency until the antibiotic course is finished, regardless of how much mucus he has.",
+      "Pause all clearance sessions on days when he is coughing up sputum himself."
+    ],
+    "correct": 0,
+    "rationale": "An exacerbation can increase the amount of mucus to clear. The ERS recommends regular, age-appropriate airway clearance and advises more frequent clearance during an exacerbation. His physiotherapist can adapt sessions to his symptoms and energy.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "European Respiratory Society",
+      "title": "Guidelines for the management of children and adolescents with bronchiectasis (2021), PICO 4: Airway clearance",
+      "url": "https://iris.uniroma1.it/bitstream/11573/1542556/1/Chang_ERS-guidelines_2021.pdf#page=11"
+    }
+  ]
+}
