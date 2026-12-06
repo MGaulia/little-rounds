@@ -1,0 +1,53 @@
+{
+  "id": "ankle-foot-orthosis",
+  "answer": "Ankle-foot orthosis",
+  "aliases": [
+    "AFO",
+    "Ankle foot brace",
+    "Ankle-foot orthoses"
+  ],
+  "topic": "Orthopedics",
+  "category": "Orthosis",
+  "question": "She keeps catching her toes on the floor. Which brace is the therapist discussing?",
+  "clues": [
+    {
+      "label": "Walking",
+      "text": "The child has difficulty lifting the front of her foot as the leg swings forward."
+    },
+    {
+      "label": "Purpose",
+      "text": "The team wants support that controls the position of the foot relative to the lower leg."
+    },
+    {
+      "label": "Shoes",
+      "text": "The device fits inside a shoe and continues upward beyond the ankle."
+    },
+    {
+      "label": "Top edge",
+      "text": "It comes up the lower leg to just below the knee."
+    },
+    {
+      "label": "Shape",
+      "text": "A footplate and an upright section form an L around the foot and ankle."
+    }
+  ],
+  "explanation": "An ankle-foot orthosis spans the ankle and supports the lower leg and foot. One reason to try it is to improve foot clearance in a child with foot drop.",
+  "sources": [
+    {
+      "org": "St. Jude Children’s Research Hospital",
+      "title": "Orthotics · Ankle foot orthosis; Foot drop; Choosing the right shoe for orthotics (May 2026)",
+      "url": "https://together.stjude.org/en-us/medical-care/rehabilitation/orthotics.html"
+    }
+  ],
+  "followup": {
+    "prompt": "The brace has already been fitted. The family is buying school shoes. Which approach best checks whether the shoe and brace work together?",
+    "options": [
+      "Choose the same size as the previous school shoe without the brace present",
+      "Choose an extra-long shoe and pack the toe with padding",
+      "Bring the brace and child to check space, fastening and fit together"
+    ],
+    "correct": 2,
+    "rationale": "A shoe must accommodate the brace without bending or squeezing it and still hold the foot securely. Trying them together addresses both needs.",
+    "source": 0
+  }
+}
