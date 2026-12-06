@@ -1,0 +1,25 @@
+{
+  "id": "gym-equipment-wheelchair-position",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Can I use this gym station from my chair?",
+  "followup": {
+    "prompt": "A teenager wants to use a cable station from her wheelchair at the community gym. She has used this type of station comfortably with her physio and wants to stay in her own seat. There is a wide aisle to the machine. What else should they check together?",
+    "options": [
+      "Can she position her chair at the attachment and work the handle from that position?",
+      "Is there enough floor space beside the fixed bench to transfer onto it?",
+      "Can her chair turn around in the aisle behind the machine?"
+    ],
+    "correct": 0,
+    "rationale": "The aisle gets her to the station. The working space has to let her line up with the handle and use it from her chair. Space beside a fixed seat may serve a different goal, such as transferring.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "U.S. Access Board",
+      "title": "Accessible Sports Facilities — Exercise Equipment and Machines, pp. 12–13",
+      "url": "https://www.access-board.gov/ada/guides/chapter-10-sports-facilities/#exercise-equipment-and-machines"
+    }
+  ]
+}
