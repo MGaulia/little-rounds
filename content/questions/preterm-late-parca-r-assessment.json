@@ -1,0 +1,31 @@
+{
+  "id": "preterm-late-parca-r-assessment",
+  "sets": [
+    "assessment",
+    "development"
+  ],
+  "question": "Can we score the two-year questionnaire at this late visit?",
+  "followup": {
+    "prompt": "A child in England returns late for the two-year developmental assessment after preterm birth. Even allowing for prematurity, the child is over thirty months old. The parents are here and happy to describe everyday abilities. What should the team use for the parent-questionnaire part of the assessment?",
+    "options": [
+      "A suitable alternative parent questionnaire for the child’s current age.",
+      "The PARCA-R scored against the oldest age band in its tables.",
+      "The PARCA-R scored using the age the child would have been at the missed visit."
+    ],
+    "correct": 0,
+    "rationale": "The child’s age today is outside the PARCA-R scoring range. NICE advises using a suitable alternative parent questionnaire if PARCA-R is unsuitable. The rest of the developmental assessment remains important.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Developmental follow-up of children and young people born preterm (NG72) · 1.3.11",
+      "url": "https://www.nice.org.uk/guidance/ng72/chapter/recommendations#ng72-1_3_11"
+    },
+    {
+      "org": "University of Leicester PARCA-R team",
+      "title": "Parent Report of Children’s Abilities–Revised: Technical and Interpretive Manual · age at assessment and Appendix B scoring tables",
+      "url": "https://le.ac.uk/-/media/uol/docs/microsites/parca-r/parcar-manual-final.pdf"
+    }
+  ]
+}
