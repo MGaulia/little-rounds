@@ -1,0 +1,25 @@
+{
+  "id": "pews-intercostal-recession",
+  "sets": [
+    "assessment"
+  ],
+  "question": "Why look at the ribs when the oxygen reading is normal?",
+  "followup": {
+    "prompt": "In an emergency department in England, you're assessing a seven-year-old breathing room air. Their oxygen saturation is in the usual range. The only sign of extra effort is that the skin between the ribs draws in with each breath. What goes in the respiratory distress box on the national paediatric early warning chart for ages 5 to 12?",
+    "options": [
+      "Mild respiratory distress",
+      "Moderate respiratory distress",
+      "Severe respiratory distress"
+    ],
+    "correct": 1,
+    "rationale": "Skin pulling in between the ribs is intercostal recession. This chart lists that sign under moderate respiratory distress. Oxygen saturation has its own box and does not tell you how hard the child is working to breathe.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "NHS England",
+      "title": "Emergency Department NPEWS chart with GCS, 5 to 12 years · page 1, Respiratory distress (November 2026)",
+      "url": "https://www.england.nhs.uk/wp-content/uploads/2026/11/emergency-department-npews-chart-5-12-years-GCS.pdf#page=1"
+    }
+  ]
+}
