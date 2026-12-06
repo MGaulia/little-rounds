@@ -1,0 +1,59 @@
+{
+  "id": "oxford-ankle-foot-child",
+  "answer": "Oxford Ankle Foot Questionnaire for Children",
+  "aliases": [
+    "OxAFQ-C",
+    "OxAFQ",
+    "Oxford Ankle Foot Questionnaire",
+    "Oxford Child Ankle Foot Questionnaire"
+  ],
+  "topic": "Orthopedics",
+  "category": "Assessment",
+  "question": "Since my ankle injury, it is hard to play at break and wear the shoes I like. Can I tell the clinic about both?",
+  "clues": [
+    {
+      "label": "Perspective",
+      "text": "A child can describe the effect of a foot or ankle problem on everyday well-being."
+    },
+    {
+      "label": "Other perspective",
+      "text": "There is a parent or caregiver proxy report as well."
+    },
+    {
+      "label": "Activities",
+      "text": "School and play have their own domain alongside physical and emotional effects."
+    },
+    {
+      "label": "Footwear",
+      "text": "A separate question captures whether the condition limits the child’s choice of shoes."
+    },
+    {
+      "label": "Format",
+      "text": "This Oxford-developed pediatric measure has 15 items, of which 14 contribute to the three domain scores."
+    }
+  ],
+  "explanation": "The Oxford Ankle Foot Questionnaire for Children captures physical effects, school and play, emotional effects and a separate footwear concern.",
+  "sources": [
+    {
+      "org": "Oxford University Innovation",
+      "title": "The Oxford Ankle Foot Questionnaire for Children (OxAFQ-C)",
+      "url": "https://innovation.ox.ac.uk/licence-details/oxford-ankle-foot-questionnaire-children-oxafq-c"
+    },
+    {
+      "org": "Morris and colleagues · The Journal of Bone and Joint Surgery",
+      "title": "The Oxford ankle foot questionnaire for children: scaling, reliability and validity (2008)",
+      "url": "https://boneandjoint.org.uk:443/Article/10.1302/0301-620X.90B11.21000"
+    }
+  ],
+  "followup": {
+    "prompt": "A child describes trouble wearing the shoes they want. How does that response fit the questionnaire’s scored profile?",
+    "options": [
+      "Record the footwear response separately from the three domain scores",
+      "Include the footwear response in the physical-domain calculation",
+      "Include the footwear response in the school-and-play calculation"
+    ],
+    "correct": 0,
+    "rationale": "Fourteen items form the physical, school-and-play and emotional domains. The additional footwear item captures a concern that children identified during development.",
+    "source": 0
+  }
+}
