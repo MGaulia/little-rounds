@@ -1,0 +1,64 @@
+{
+  "id": "hands-and-knees-crawling",
+  "answer": "Hands-and-knees crawling",
+  "aliases": [
+    "Reciprocal crawling",
+    "Hands and knees creeping",
+    "Four point crawling",
+    "Cross crawl"
+  ],
+  "topic": "Motor development",
+  "category": "Movement skill",
+  "question": "He used to slide along on his tummy. What is different about the way he is getting to his toys now?",
+  "clues": [
+    {
+      "label": "Setting",
+      "text": "On a clear floor, a baby moves towards a toy without standing up."
+    },
+    {
+      "label": "Base",
+      "text": "He supports his upper body on his palms and his lower body on bent knees."
+    },
+    {
+      "label": "Clearance",
+      "text": "His tummy stays clear of the floor as his body moves forwards."
+    },
+    {
+      "label": "Timing",
+      "text": "When one hand goes forwards, the opposite knee advances with it."
+    },
+    {
+      "label": "Pattern",
+      "text": "He repeats the diagonal movement on the other side rather than dragging himself along on his belly."
+    }
+  ],
+  "explanation": "Many families call this pattern crawling, and some therapists call it creeping. The observable features are weight through hands and knees, tummy clear, and alternating opposite arm and leg.",
+  "sources": [
+    {
+      "org": "Pathways.org",
+      "title": "Move and Crawl",
+      "url": "https://pathways.org/activities/move-and-crawl"
+    },
+    {
+      "org": "Pathways.org",
+      "title": "What Does Crawling Look Like? It Might Not Be What You Think!",
+      "url": "https://pathways.org/what-does-crawling-look-like"
+    },
+    {
+      "org": "Pathways.org",
+      "title": "Creeping and Crawling",
+      "url": "https://pathways.org/activities/creeping-and-crawling"
+    }
+  ],
+  "followup": {
+    "prompt": "He gets onto hands and knees and can move a short way. Which toy placement gives him a reason to try a little forward travel in that position?",
+    "options": [
+      "Put the toy straight into the hand that is supporting his weight.",
+      "Place it a short way in front of him on the clear floor.",
+      "Hold it up on the sofa where he would have to stand to reach it."
+    ],
+    "correct": 1,
+    "rationale": "A toy just ahead makes moving forwards useful to him. Keeping it on the floor matches the movement he is practicing.",
+    "source": 0
+  }
+}
