@@ -184,6 +184,7 @@
   }
   // Question practice and word puzzles keep independent progress on this device.
   const clinicKey = 'little-rounds-questions-v1';
+  const clinicIds = new Set([...rounds.byId.keys(), ...rounds.questions.map(item => item.id)]);
   const everydayIds = [
     'flexible-flatfoot', 'idiopathic-toe-walking', 'developmental-screening', 'positional-plagiocephaly',
     'patellofemoral-pain',
@@ -212,13 +213,13 @@
     } catch {
       raw = null;
     }
-    const answers = {};
+    const answers = Object.create(null);
     for (const [id, choice] of Object.entries(raw?.answers || {})) {
-      if (rounds.byId.has(id) && Number.isInteger(choice) && choice >= 0 && choice < 3) answers[id] = choice;
+      if (clinicIds.has(id) && Number.isInteger(choice) && choice >= 0 && choice < 3) answers[id] = choice;
     }
     return {
       set: Object.hasOwn(questionSets, raw?.set) ? raw.set : 'everyday',
-      id: rounds.byId.has(raw?.id) ? raw.id : null,
+      id: clinicIds.has(raw?.id) ? raw.id : null,
       answers
     };
   }
@@ -246,9 +247,7 @@
       everyday: everydayIds,
       referrals: referralIds
     } [clinic.set];
-    if (curated) return curated.map(id => rounds.byId.get(id)).filter(allowed);
-    return rounds.cases.filter(item => {
-      if (!allowed(item)) return false;
+    const cases = curated ? curated.map(id => rounds.byId.get(id)) : rounds.cases.filter(item => {
       if (clinic.set === 'gait') return item.topic === 'Orthopedics' && ![
         'congenital-muscular-torticollis', 'adolescent-idiopathic-scoliosis',
         'juvenile-idiopathic-arthritis'
@@ -258,6 +257,8 @@
         'congenital-muscular-torticollis';
       return true;
     });
+    const standalone = rounds.questions.filter(item => clinic.set === 'all' || item.sets.includes(clinic.set));
+    return cases.filter(allowed).concat(standalone);
   }
 
   function activeQuestion() {
@@ -294,7 +295,7 @@
       <div class="questions-grid">${choicesPanel(item)}
       <aside class="panel question-index"><h2>Question set</h2>
       <label for="clinic-set">Practice by topic</label><select id="clinic-set">${Object.entries(questionSets).map(([id,name])=>`<option value="${id}" ${clinic.set===id?'selected':''}>${esc(name)}</option>`).join('')}</select>
-      <label for="clinic-jump">Choose a case</label><select id="clinic-jump">${deck.map(c=>`<option value="${esc(c.id)}" ${c.id===item.id?'selected':''}>${esc(c.question)}</option>`).join('')}</select>
+      <label for="clinic-jump">Choose a question</label><select id="clinic-jump">${deck.map(c=>`<option value="${esc(c.id)}" ${c.id===item.id?'selected':''}>${esc(c.question)}</option>`).join('')}</select>
       <div class="clinic-progress"><div><b>${answered} of ${deck.length}</b> answered</div><progress aria-label="Questions answered in this set" value="${answered}" max="${deck.length}"></progress></div>
       ${Number.isInteger(clinic.answers[item.id])?'':'<button class="text-btn" data-action="next-clinic">Skip this question</button>'}
       </aside></div>`;

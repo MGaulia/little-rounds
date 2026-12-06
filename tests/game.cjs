@@ -14,7 +14,7 @@ test('the published page embeds its scripts, styles and images', () => {
   assert.match(html, /data:image\/svg\+xml;base64,/);
 });
 
-test('each case has five clues, unambiguous names and a cited follow-up answer', () => {
+test('each case has five clues and unambiguous names', () => {
   const { rounds } = openGame();
   const terms = new Map();
   assert.equal(rounds.byId.size, Object.values(catalog.banks).flat().length);
@@ -23,17 +23,32 @@ test('each case has five clues, unambiguous names and a cited follow-up answer',
     assert.equal(item.clues.length, 5, item.id);
     assert(item.question.endsWith('?') && item.explanation && item.category && item.topic, item.id);
     for (const clue of item.clues) assert(clue.label && clue.text.trim().length > 10, item.id);
-    assert(item.sources.length > 0, item.id);
-    for (const source of item.sources) {
-      assert.equal(new URL(source.url).protocol, 'https:', item.id);
-      assert(source.org && source.title, item.id);
-    }
     for (const term of [item.answer, ...item.aliases]) {
       const normalized = rounds.normalized(term);
       assert(normalized && (!terms.has(normalized) || terms.get(normalized) === item.id), term);
       terms.set(normalized, item.id);
       assert.equal(rounds.exact(term).id, item.id, term);
       assert.equal(rounds.matches(term)[0].id, item.id, term);
+    }
+  }
+});
+
+test('clinic questions have unique IDs, distinct choices and a cited answer', () => {
+  const cases = Object.values(catalog.banks).flat();
+  const all = cases.concat(catalog.questions);
+  assert.equal(new Set(all.map(item => item.id)).size, all.length);
+  for (const item of catalog.questions) {
+    assert.match(item.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert(item.question.trim(), item.id);
+    assert(Array.isArray(item.sets), item.id);
+    assert(item.sets.every(set => ['everyday', 'referrals', 'gait', 'development', 'assessment'].includes(set)), item.id);
+    assert.equal(new Set(item.sets).size, item.sets.length, item.id);
+  }
+  for (const item of all) {
+    assert(item.sources.length > 0, item.id);
+    for (const source of item.sources) {
+      assert.equal(new URL(source.url).protocol, 'https:', item.id);
+      assert(source.org && source.title, item.id);
     }
     const question = item.followup;
     assert(question.prompt && question.rationale.trim().length > 20, item.id);
@@ -142,7 +157,8 @@ test('clinic choices cite the rationale, support retries and keep an independent
   const dailyScore = game.saved().daily;
   game.navigate('questions');
   game.change('clinic-set', 'all');
-  for (const item of game.rounds.cases) {
+  const items = [...game.rounds.cases, ...catalog.questions];
+  for (const item of items) {
     const q = item.followup;
     game.change('clinic-jump', item.id);
     assert.match(game.page(), /id="clinic-prompt"/);
@@ -159,7 +175,7 @@ test('clinic choices cite the rationale, support retries and keep an independent
     assert.match(game.page(), /That’s right/);
     assert.equal(game.answers().answers[item.id], q.correct);
   }
-  assert.equal(Object.keys(game.answers().answers).length, game.rounds.cases.length);
+  assert.equal(Object.keys(game.answers().answers).length, items.length);
   game = game.reload();
   assert.match(game.page(), /That’s right/);
   const previous = game.answers().id;
@@ -175,6 +191,47 @@ test('clinic choices cite the rationale, support retries and keep an independent
   game.action('retry-clinic', daily.id);
   game.pick(daily.id, daily.followup.correct);
   assert.deepEqual(game.saved().daily, dailyScore);
+});
+
+test('standalone questions join their sets, retain mixed progress and stay out of word puzzles', () => {
+  const baseline = openGame();
+  const today = baseline.rounds.dayKey();
+  const daily = baseline.rounds.dailyCase(today);
+  const legacy = baseline.rounds.cases.find(item => item.id !== daily.id);
+  const item = {
+    id: 'fixture-extra-question',
+    sets: ['referrals', 'assessment'],
+    question: 'Fixture question',
+    sources: legacy.sources,
+    followup: legacy.followup
+  };
+  const data = JSON.stringify({ ...catalog, questions: [...catalog.questions, item] });
+  // A device with an in-progress word puzzle and an answer from the original clinic deck.
+  baseline.action('skip');
+  const wordSave = baseline.storage.get('little-rounds-v1');
+  const oldAnswers = { [legacy.id]: legacy.followup.correct };
+  baseline.storage.set('little-rounds-questions-v1', JSON.stringify({ set: 'all', id: legacy.id, answers: oldAnswers }));
+  let game = openGame(baseline.storage, '#questions', data);
+  assert.match(game.page(), /That’s right/);
+  assert(game.page().includes(`value="${legacy.id}" selected`));
+  assert(!game.page().includes(`value="${daily.id}"`));
+
+  for (const set of ['everyday', 'gait', 'development', 'assessment', 'referrals', 'all']) {
+    game.change('clinic-set', set);
+    assert.equal(game.page().includes(`value="${item.id}"`), set === 'all' || item.sets.includes(set), set);
+  }
+  game.change('clinic-jump', item.id);
+  game.pick(item.id, item.followup.correct);
+  game = game.reload();
+  assert(game.page().includes(`value="${item.id}" selected`));
+  assert.match(game.page(), /That’s right/);
+  assert.deepEqual(game.answers().answers, { ...oldAnswers, [item.id]: item.followup.correct });
+  game.action('retry-clinic', item.id);
+  assert.deepEqual(game.answers().answers, oldAnswers);
+  assert.equal(game.storage.get('little-rounds-v1'), wordSave);
+  assert.equal(game.rounds.dailyCase(today).id, daily.id);
+  assert.deepEqual(Array.from(game.rounds.cases, c => c.id), Array.from(baseline.rounds.cases, c => c.id));
+  assert.equal(game.rounds.byId.has(item.id), false);
 });
 
 test('a completed round from the original daily rotation survives a save', () => {

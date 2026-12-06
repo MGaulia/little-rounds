@@ -6,6 +6,19 @@ If a clue could reasonably fit two answers, tell us which clue and which alterna
 
 [Report a clinical correction](https://github.com/MGaulia/little-rounds/issues/new?template=clinical-correction.md)
 
+## Add one Clinic Q&A question
+
+Add `content/questions/<id>.json` on its own branch. Use a stable, unique lowercase ID with words separated by hyphens. The file holds one object with these fields.
+
+| Field | What to put there |
+| --- | --- |
+| `id`, `question` | The filename stem and a short question for the picker. |
+| `sets` | Topic sets for this question. Choose from `everyday`, `referrals`, `gait`, `development`, and `assessment`. Every question appears in All clinic questions. |
+| `followup` | The complete playable scenario in `prompt`, three distinct `options`, the zero-based `correct` index, the `rationale`, and the zero-based `source` index. |
+| `sources` | A list of references with `org`, `title`, and a direct HTTPS `url`. |
+
+Check the case follow-ups, standalone questions and open PRs for the learning objective. In the draft PR, give the guideline version, exact recommendation or locator, population and exceptions. Explain why the strongest competing answer is less appropriate and what a clinician should verify. Run the build and checks below. Standalone questions are available in Clinic Q&A without adding a word puzzle or scheduling a daily edition.
+
 ## Edit a case
 
 Find the case by its ID or the wording of its question in [content/cases/](content/cases/). Each JSON record contains the complete case.
@@ -32,4 +45,6 @@ node --test tests/game.cjs
 python3 scripts/build.py --check
 ```
 
-Include the rebuilt root `index.html` with the source changes. GitHub Pages serves that file from `main`. Pull requests run the same bundle and gameplay checks. For a clinical change, include the supporting reference in the pull request so a reviewer can check it alongside the wording.
+The build writes a local, self-contained `index.html`. Commit the sources. Pull requests build the page and run the gameplay checks. The Pages workflow builds the site from reviewed changes on `main`. For a clinical change, include the supporting reference in the pull request so a reviewer can check it alongside the wording.
+
+For the transition from branch publishing, a maintainer must select **Settings → Pages → Source → GitHub Actions** when adopting the Pages workflow. Its deployment job runs on `main`; draft question branches only build and test.

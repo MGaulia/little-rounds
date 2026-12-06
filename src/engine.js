@@ -1,6 +1,6 @@
 /* A round consists of up to five actions. A null action is a skipped clue. */
 (() => {
-  const { banks, rotation } = JSON.parse(document.querySelector('#case-data').textContent);
+  const { banks, rotation, questions = [] } = JSON.parse(document.querySelector('#case-data').textContent);
   const byId = new Map(Object.values(banks).flat().map(item => [item.id, item]));
   const assessmentIds = new Set(banks.assessments.map(item => item.id));
   const editions = rotation.editions;
@@ -99,6 +99,7 @@
   }
   window.Rounds = {
     cases,
+    questions,
     byId,
     assessmentIds,
     dayKey,
