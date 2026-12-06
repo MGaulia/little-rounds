@@ -1,0 +1,35 @@
+{
+  "id": "dmd-afo-wear-timing",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Would he wear these ankle splints to school or to bed?",
+  "followup": {
+    "prompt": "A boy with Duchenne muscular dystrophy still walks independently. His ankle dorsiflexion is decreasing. His UK neuromuscular team is considering ankle-foot orthoses for a sustained stretch. His dad asks when they would usually try wearing them. What would you discuss with the team?",
+    "options": [
+      "During school walking to stretch the ankle with each step.",
+      "At night, with fit and tolerance reviewed by the team.",
+      "Only after he starts using a wheelchair full-time."
+    ],
+    "correct": 1,
+    "rationale": "DMD Care UK says to consider night use when the child is still walking and ankle dorsiflexion has reduced. The purpose here is a sustained stretch. Daytime positioning can serve a different purpose once a child no longer walks.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "DMD Care UK Orthopaedic Working Group",
+      "title": "Development of a guideline for orthopaedic management in the care of children and young people with Duchenne muscular dystrophy in the UK National Health Service (2025) — Elective orthopaedic management",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12187703/#section4-18632521251348972"
+    },
+    {
+      "org": "Brazilian Duchenne muscular dystrophy consensus panel",
+      "title": "Update of the Brazilian consensus recommendations on Duchenne muscular dystrophy (2023) — What therapy is recommended in each stage of DMD?",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10014210/#sec14"
+    },
+    {
+      "org": "DMD Care Considerations Working Group",
+      "title": "Diagnosis and management of Duchenne muscular dystrophy, part 1: diagnosis, and neuromuscular, rehabilitation, endocrine, and gastrointestinal and nutritional management (2018) — Panel 2, Prevention of contracture and deformity",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5869704/#S25"
+    }
+  ]
+}
