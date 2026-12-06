@@ -1,0 +1,31 @@
+{
+  "id": "preterm-infant-ready-to-interact",
+  "sets": [
+    "development",
+    "everyday"
+  ],
+  "question": "When might a premature baby be most ready to watch a parent’s face?",
+  "followup": {
+    "prompt": "A parent in the neonatal unit asks when to try a little face-to-face time. The team says their medically stable preterm baby is ready to try it when receptive. Sometimes he is drowsy after care; at other times he lies quietly awake with relaxed breathing. Which moment would you suggest?",
+    "options": [
+      "As soon as his eyes open briefly during care, before he wakes fully.",
+      "At the same time each afternoon so the interaction is predictable, even if he is drowsy.",
+      "When he is quietly awake, relaxed and alert to his parent."
+    ],
+    "correct": 2,
+    "rationale": "An awake, calm, alert period is a good time to invite interaction. A brief eye opening or a set clock time tells the parent less about whether he is available to look and engage.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "UNICEF · Bebbo Pacific",
+      "title": "Your premature baby’s body language · About premature baby body language",
+      "url": "https://bebbopacific.app/share/fj-en/article/1046"
+    },
+    {
+      "org": "UNICEF · Bebbo Pacific",
+      "title": "Playing with premature babies in the Neonatal Intensive Care Unit · Playing with premature babies",
+      "url": "https://bebbopacific.app/share/fj-en/article/2031"
+    }
+  ]
+}
