@@ -1,0 +1,52 @@
+{
+  "id": "prosthetic-socket",
+  "answer": "Prosthetic socket",
+  "aliases": [
+    "Socket of a prosthesis",
+    "Limb socket"
+  ],
+  "topic": "Orthopedics",
+  "category": "Prosthetic component",
+  "question": "My child is being measured for a new part of their prosthetic leg. Which part needs to match the shape of their residual limb?",
+  "clues": [
+    {
+      "label": "Rehab visit",
+      "text": "The child already uses an artificial lower limb and returns for a fit review."
+    },
+    {
+      "label": "Changing fit",
+      "text": "As swelling changes after surgery, a previously well-fitting component can become loose."
+    },
+    {
+      "label": "Location",
+      "text": "This part sits at the interface between the child and the rest of the prosthesis."
+    },
+    {
+      "label": "Job",
+      "text": "It receives the residual limb and helps hold the prosthetic leg in place."
+    },
+    {
+      "label": "Making it fit",
+      "text": "The prosthetist measures the residual limb to make this shaped receptacle."
+    }
+  ],
+  "explanation": "The socket is fitted to the residual limb. St. Jude explains that a child may need several sockets while postoperative swelling changes.",
+  "sources": [
+    {
+      "org": "St. Jude Children’s Research Hospital",
+      "title": "Your Child’s Prosthetic Leg · Healing and getting ready for a prosthesis, Swelling; Caring for the prosthetic leg (May 2026)",
+      "url": "https://together.stjude.org/en-us/medical-care/rehabilitation/your-childs-prosthetic-leg.html"
+    }
+  ],
+  "followup": {
+    "prompt": "The prosthetic foot is undamaged. In the first months after surgery the limb has changed shape and the child feels movement inside the socket. What should the family arrange?",
+    "options": [
+      "A socket-fit review with the prosthetist",
+      "A different prosthetic foot of the same size",
+      "A heavier shoe on the prosthetic side"
+    ],
+    "correct": 0,
+    "rationale": "The change is at the interface between the body and prosthesis. The prosthetist can assess whether an adjustment or another socket is needed.",
+    "source": 0
+  }
+}
