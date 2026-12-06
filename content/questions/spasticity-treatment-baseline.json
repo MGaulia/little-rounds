@@ -1,0 +1,25 @@
+{
+  "id": "spasticity-treatment-baseline",
+  "sets": [
+    "assessment"
+  ],
+  "question": "How will the team know whether dressing gets easier?",
+  "followup": {
+    "prompt": "An eleven-year-old with cerebral palsy struggles to get her arm into a sleeve. Her specialist team is considering botulinum toxin treatment for focal spasticity. Before treatment, what should the PT or OT record so the team can later judge the response?",
+    "options": [
+      "Muscle tone alone, using the same scale each time.",
+      "Muscle tone, available movement and motor function, including how she gets into the sleeve.",
+      "Her age and GMFCS level, then wait until after treatment to observe dressing."
+    ],
+    "correct": 1,
+    "rationale": "Record tone, range and what she can do before treatment. Repeating the assessment afterward can show whether a change in tone is accompanied by a change in the dressing task that matters to her.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Spasticity in under 19s: management (CG145), recommendations 1.5.7, 1.1.8",
+      "url": "https://www.nice.org.uk/guidance/cg145/chapter/Recommendations#cg145-1_5_7"
+    }
+  ]
+}
