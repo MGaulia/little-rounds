@@ -1,0 +1,30 @@
+{
+  "id": "cp-pain-assessment-communication",
+  "sets": [
+    "assessment"
+  ],
+  "question": "How can we tell how much pain she might be in?",
+  "followup": {
+    "prompt": "An eight-year-old with cerebral palsy and severe learning and physical disabilities is uncomfortable during transfers. She cannot reliably rate her pain with numbers, faces or her communication board. Her father recognises changes from her usual behaviour. Which tool could the team use with him to help assess her pain?",
+    "options": [
+      "A numerical scale, with her father guessing the number she would give",
+      "The Paediatric Pain Profile, using observations of her behaviour",
+      "A muscle tone scale, using the amount of stiffness during transfer"
+    ],
+    "correct": 1,
+    "rationale": "The Paediatric Pain Profile helps record pain-related behaviours in children who cannot describe their pain. Someone who knows her well can help interpret changes from her usual behaviour while the team investigates the discomfort.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "NICE",
+      "title": "Cerebral palsy in under 25s: assessment and management (NG62), 1.13.4–1.13.7",
+      "url": "https://www.nice.org.uk/guidance/ng62/chapter/recommendations#pain-discomfort-and-distress"
+    },
+    {
+      "org": "Paediatric Pain Profile development team",
+      "title": "The Paediatric Pain Profile — intended population",
+      "url": "https://ppprofile.org.uk/"
+    }
+  ]
+}
