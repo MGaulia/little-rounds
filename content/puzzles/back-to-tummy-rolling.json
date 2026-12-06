@@ -1,0 +1,54 @@
+{
+  "id": "back-to-tummy-rolling",
+  "answer": "Rolling from back to tummy",
+  "aliases": [
+    "Back-to-tummy roll",
+    "Supine to prone rolling",
+    "Back to belly rolling",
+    "Rolling over from back to front"
+  ],
+  "topic": "Motor development",
+  "category": "Movement skill",
+  "question": "She starts on her back facing me, then ends up looking down at the mat. How did she change position?",
+  "clues": [
+    {
+      "label": "Interest",
+      "text": "During awake floor play, the baby follows a familiar face towards one side."
+    },
+    {
+      "label": "Movement",
+      "text": "Her head turns and one arm reaches in the same direction."
+    },
+    {
+      "label": "Weight shift",
+      "text": "Her weight moves off the middle of her back and onto one side."
+    },
+    {
+      "label": "Transition",
+      "text": "Her trunk and hips continue turning instead of stopping in side-lying."
+    },
+    {
+      "label": "Finish",
+      "text": "She ends facing the mat on her belly without using sitting or standing to get there."
+    }
+  ],
+  "explanation": "This change of position takes the baby from lying face-up through her side to lying face-down. A visual target and a small shift of weight can help her initiate the turn.",
+  "sources": [
+    {
+      "org": "Pathways.org",
+      "title": "When Can Baby Roll Over? Tips to Help Baby Roll",
+      "url": "https://pathways.org/baby-roll-over-guide"
+    }
+  ],
+  "followup": {
+    "prompt": "During supervised play she follows a toy and gets onto her side, then pauses. How could the parent encourage her to finish the turn herself?",
+    "options": [
+      "Place the toy back in the center above her chest.",
+      "Complete the turn for her each time she pauses.",
+      "Move the toy a little farther in the direction she is turning and give her time to follow."
+    ],
+    "correct": 2,
+    "rationale": "Moving an interesting target in the direction of the turn encourages her head and body to follow. Pausing gives her a chance to do the part she can manage.",
+    "source": 0
+  }
+}
