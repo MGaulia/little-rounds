@@ -17,6 +17,11 @@
   },
   "sources": [
     {
+      "org": "Healthy Active Living and Obesity Research Group",
+      "title": "CAPL-2 Manual for Test Administration · Calculating the Overall CAMSA Score, p. 55",
+      "url": "https://www.activehealthykids.org/wp-content/uploads/2022/04/capl-2-manual-en.pdf#page=57"
+    },
+    {
       "org": "Joel D. Barnes and Michelle D. Guerrero",
       "title": "CAPL-2 scoring guide · CAMSA skill + time score and CAMSA score",
       "url": "https://github.com/barnzilla/capl/blob/26111b01dd5be9df316beb4b87a8454984355c6d/vignettes/introduction-to-the-capl-r-package.Rmd#L481-L512"
