@@ -1,0 +1,61 @@
+{
+  "id": "achondroplasia",
+  "answer": "Achondroplasia",
+  "aliases": [
+    "FGFR3-related achondroplasia"
+  ],
+  "topic": "Orthopedics",
+  "category": "Condition",
+  "question": "My baby’s arms and legs are short compared with their trunk. What pattern is the specialist looking for?",
+  "clues": [
+    {
+      "label": "Proportions",
+      "text": "The trunk is close to average length for age while the limbs are shorter."
+    },
+    {
+      "label": "Segments",
+      "text": "The upper arms and thighs are shorter relative to the forearms and shins."
+    },
+    {
+      "label": "Face",
+      "text": "The infant has a prominent forehead and a low nasal bridge."
+    },
+    {
+      "label": "Hands",
+      "text": "The fingers are short, with a space between the middle and ring fingers on each hand."
+    },
+    {
+      "label": "Genetics",
+      "text": "Testing identifies the p.Gly380Arg change in FGFR3, which affects the way cartilage becomes bone during growth."
+    }
+  ],
+  "explanation": "Achondroplasia is a skeletal dysplasia associated with FGFR3 variants. Proximal limb shortening, craniofacial features and a trident hand shape support the diagnosis. Gross motor development can follow a different sequence and timing.",
+  "sources": [
+    {
+      "org": "American Academy of Orthopaedic Surgeons, OrthoInfo",
+      "title": "Achondroplasia",
+      "url": "https://www.orthoinfo.org/diseases--conditions/childrens-conditions/achondroplasia/"
+    },
+    {
+      "org": "International Achondroplasia Consensus Statement Group",
+      "title": "International Consensus Statement on the diagnosis, multidisciplinary management and lifelong care of individuals with achondroplasia",
+      "url": "https://www.nature.com/articles/s41574-021-00595-x"
+    },
+    {
+      "org": "U.S. National Library of Medicine, MedlinePlus Genetics",
+      "title": "Achondroplasia",
+      "url": "https://medlineplus.gov/genetics/condition/achondroplasia/"
+    }
+  ],
+  "followup": {
+    "prompt": "At a routine visit, this infant is gaining skills but sits later than peers of average stature. Which approach should guide developmental review?",
+    "options": [
+      "Use achondroplasia-specific developmental expectations and investigate delays relative to that pattern",
+      "Use the general-population sitting age alone to decide whether the infant is delayed",
+      "Wait until independent walking before assessing motor or early communication skills"
+    ],
+    "correct": 0,
+    "rationale": "International consensus recommends achondroplasia-specific screening of gross motor, fine motor and early communication skills. Monitoring against the appropriate pattern can identify a delay that merits further assessment.",
+    "source": 1
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "anterior-shoulder-dislocation",
+  "answer": "Anterior shoulder dislocation",
+  "aliases": [
+    "Anterior glenohumeral dislocation",
+    "Anterior dislocation of the shoulder"
+  ],
+  "topic": "Orthopedics",
+  "category": "Injury",
+  "question": "His shoulder lost its rounded shape after a tackle. Which part has moved?",
+  "clues": [
+    {
+      "label": "Setting",
+      "text": "A teen athlete is tackled with the upper arm stretched away from the body."
+    },
+    {
+      "label": "Mechanism",
+      "text": "The arm is forced outwards while it is raised and he immediately stops using it."
+    },
+    {
+      "label": "Contour",
+      "text": "The shoulder looks less full under the outer edge of the shoulder blade."
+    },
+    {
+      "label": "Palpation",
+      "text": "Instead there is a new rounded fullness towards the front of the shoulder."
+    },
+    {
+      "label": "Radiograph",
+      "text": "The ball at the top of the humerus lies in front of its socket."
+    }
+  ],
+  "explanation": "The humeral head can leave the glenoid anteriorly during a traumatic sporting injury. The first episode also calls for assessment of associated structural and nerve injuries.",
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Shoulder Dislocations - Emergency Department",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Shoulder_Dislocations_-_Emergency_Department/"
+    },
+    {
+      "org": "American Academy of Orthopaedic Surgeons, OrthoInfo",
+      "title": "Shoulder Dislocation",
+      "url": "https://www.orthoinfo.org/bodypart/shoulder/dislocated-shoulder/"
+    }
+  ],
+  "followup": {
+    "prompt": "A teen has been assessed after his first traumatic shoulder dislocation. He mentions a numb patch over the outer shoulder. Which nerve’s sensory area should be documented?",
+    "options": [
+      "Median nerve at the index fingertip.",
+      "Axillary nerve over the deltoid.",
+      "Ulnar nerve at the little fingertip."
+    ],
+    "correct": 1,
+    "rationale": "Altered sensation over the deltoid can signal axillary nerve involvement. It is one part of the full neurovascular examination around a shoulder dislocation.",
+    "source": 0
+  }
+}

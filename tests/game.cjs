@@ -1,4 +1,6 @@
 const assert = require('node:assert/strict');
+const { existsSync, readdirSync, readFileSync } = require('node:fs');
+const path = require('node:path');
 const test = require('node:test');
 const { html, catalog, openGame } = require('./browser.cjs');
 
@@ -17,7 +19,7 @@ test('the published page embeds its scripts, styles and images', () => {
 test('each case has five clues and unambiguous names', () => {
   const { rounds } = openGame();
   const terms = new Map();
-  assert.equal(rounds.byId.size, Object.values(catalog.banks).flat().length);
+  assert.equal(rounds.byId.size, Object.values(catalog.banks).flat().length + catalog.puzzles.length);
   for (const item of rounds.cases) {
     assert.match(item.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     assert.equal(item.clues.length, 5, item.id);
@@ -33,8 +35,22 @@ test('each case has five clues and unambiguous names', () => {
   }
 });
 
+test('the published catalog includes every puzzle file and each dated edition in order', () => {
+  const content = path.join(__dirname, '..', 'content');
+  function records(folder) {
+    const dir = path.join(content, folder);
+    if (!existsSync(dir)) return [];
+    return readdirSync(dir).filter(name => name.endsWith('.json')).sort()
+      .map(name => JSON.parse(readFileSync(path.join(dir, name), 'utf8')));
+  }
+  const rotation = JSON.parse(readFileSync(path.join(content, 'rotation.json'), 'utf8'));
+  assert.deepEqual(catalog.puzzles, records('puzzles'));
+  assert.deepEqual(catalog.rotation.legacy, rotation.legacy);
+  assert.deepEqual(catalog.rotation.editions, [...rotation.editions, ...records('editions')]);
+});
+
 test('clinic questions have unique IDs, distinct choices and a cited answer', () => {
-  const cases = Object.values(catalog.banks).flat();
+  const cases = Object.values(catalog.banks).flat().concat(catalog.puzzles);
   const all = cases.concat(catalog.questions);
   assert.equal(new Set(all.map(item => item.id)).size, all.length);
   for (const item of catalog.questions) {
@@ -90,6 +106,52 @@ test('each daily rotation follows its published order and wraps at the end', () 
       assert.equal(rounds.dailyCase(day).id, edition.caseIds[offset % edition.caseIds.length], day);
     }
   }
+});
+
+test('new case files appear in practice and guesses independently of the daily edition', () => {
+  const item = {
+    ...catalog.banks.assessments[0],
+    id: 'fixture-new-assessment', answer: 'Fixture assessment', aliases: ['FXTEST'],
+    topic: 'Cardiorespiratory', category: 'Assessment', question: 'Which fixture assessment fits?'
+  };
+  const previous = openGame();
+  const data = JSON.stringify({ ...catalog, puzzles: [...catalog.puzzles, item] });
+  // Keep the practice draw deterministic if the topic already contains other cases.
+  const storage = new Map([['little-rounds-v1', JSON.stringify({ seen: Array.from(previous.rounds.byId.keys()) })]]);
+  const game = openGame(storage, '#practice', data);
+  assert.deepEqual(Array.from(game.rounds.cases, c => c.id), [...Array.from(previous.rounds.cases, c => c.id), item.id]);
+  assert.equal(game.rounds.dailyCase(game.rounds.dayKey()).id, previous.rounds.dailyCase(previous.rounds.dayKey()).id);
+  assert.equal(game.rounds.matches('FXTEST')[0].id, item.id);
+  assert(game.page().includes('data-topic="Cardiorespiratory"'));
+  game.practice(item.topic);
+  assert.equal(game.saved().practice.id, item.id);
+  submitGuess(game, 'FXTEST');
+  assert.match(game.page(), /Solved in 1 of 5/);
+  game.navigate('questions');
+  game.change('clinic-set', 'assessment');
+  game.change('clinic-jump', item.id);
+  game.pick(item.id, item.followup.correct);
+  assert.match(game.reload().page(), /That’s right/);
+});
+
+test('a future daily edition starts on its date and preserves a round started on an older schedule', () => {
+  const start = '2099-04-21';
+  const old = openGame(new Map(), '', JSON.stringify(catalog), start);
+  const priorCase = old.rounds.dailyCase(start);
+  const newCase = old.rounds.cases.find(c => c.id !== priorCase.id && c.id !== old.rounds.originalDailyCase(start).id);
+  const edition = { from: start, caseIds: [newCase.id, priorCase.id] };
+  const data = JSON.stringify({ ...catalog, rotation: { ...catalog.rotation, editions: [...catalog.rotation.editions, edition] } });
+  const fresh = openGame(new Map(), '', data, start);
+  assert.equal(fresh.rounds.dailyCase('2099-04-20').id, old.rounds.dailyCase('2099-04-20').id);
+  assert.equal(fresh.rounds.dailyCase(start).id, newCase.id);
+  assert.equal(fresh.rounds.dailyCase('2099-04-22').id, priorCase.id);
+  assert.deepEqual(Array.from(fresh.rounds.cases, c => c.id), Array.from(old.rounds.cases, c => c.id));
+  old.action('skip');
+  const upgraded = openGame(old.storage, '', data, start);
+  assert.match(upgraded.page(), /2 of 5 revealed/);
+  submitGuess(upgraded, priorCase.answer);
+  assert.match(upgraded.page(), /Solved in 2 of 5/);
+  assert.deepEqual(upgraded.saved().daily[start], { id: priorCase.id, actions: [null, priorCase.id] });
 });
 
 test('the daily puzzle checks guesses, accepts keyboard selection and resumes after reload', () => {

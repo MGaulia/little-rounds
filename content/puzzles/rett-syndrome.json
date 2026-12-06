@@ -1,0 +1,57 @@
+{
+  "id": "rett-syndrome",
+  "answer": "Rett syndrome",
+  "aliases": [
+    "Classic Rett syndrome",
+    "Rett disorder"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Neurodevelopmental condition",
+  "question": "She had started to use her hands to play. Why did those purposeful movements fade and a repeated movement take their place?",
+  "clues": [
+    {
+      "label": "Earlier development",
+      "text": "A girl acquired early skills before a period when some previously learned communication and hand skills were lost."
+    },
+    {
+      "label": "Movement",
+      "text": "Her steps became difficult to plan and her walking was unsteady."
+    },
+    {
+      "label": "Hands",
+      "text": "Repeated wringing and washing-like hand movements replaced many purposeful hand actions."
+    },
+    {
+      "label": "Communication",
+      "text": "Her team notices strong interest in people even though she has little spoken language."
+    },
+    {
+      "label": "Genetics",
+      "text": "Testing found a pathogenic MECP2 variant in the setting of characteristic regression and hand stereotypies."
+    }
+  ],
+  "explanation": "Classic Rett syndrome combines regression, loss of purposeful hand use, characteristic stereotyped hand movements and gait abnormalities. Communication ability can be underestimated when speech and purposeful movement are limited.",
+  "sources": [
+    {
+      "org": "U.S. National Library of Medicine",
+      "title": "Rett syndrome · MedlinePlus Genetics · Description and Causes",
+      "url": "https://medlineplus.gov/genetics/condition/rett-syndrome/"
+    },
+    {
+      "org": "Rett syndrome consensus panel",
+      "title": "Consensus guidelines on managing Rett syndrome across the lifespan · Tables on education and therapies, IEP and therapy challenges",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7488790/"
+    }
+  ],
+  "followup": {
+    "prompt": "Her school team wants to stop mobility practice because her walking level has stayed the same this term. Which therapy goal is consistent with the Rett consensus guidance?",
+    "options": [
+      "Continue an individualized mobility goal if maintaining that skill supports her participation.",
+      "Keep therapy only for skills that improve on every termly test.",
+      "Replace mobility work with seated activities solely because she has Rett syndrome."
+    ],
+    "correct": 0,
+    "rationale": "The Rett consensus guidance includes maintaining skills as well as recovering them. The team should consider whether a meaningful ability, such as getting around at school, is being sustained.",
+    "source": 1
+  }
+}

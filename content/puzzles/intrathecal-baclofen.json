@@ -1,0 +1,54 @@
+{
+  "id": "intrathecal-baclofen",
+  "answer": "Intrathecal baclofen",
+  "aliases": [
+    "ITB",
+    "Intrathecal baclofen therapy",
+    "Intrathecal baclofen pump",
+    "Baclofen pump"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Intervention",
+  "question": "Tablets and positioning have not met her comfort goals. Which proposed treatment is checked with a test dose before a long-term pump is considered?",
+  "clues": [
+    {
+      "label": "Reason for discussion",
+      "text": "Despite non-invasive management, a child with bilateral spasticity has painful spasms and difficulty being comfortably positioned."
+    },
+    {
+      "label": "Assessment",
+      "text": "Before committing to the implanted device, the team compares her response with agreed goals."
+    },
+    {
+      "label": "Delivery system",
+      "text": "An implanted pump can provide a continuous supply of a muscle-relaxing medicine."
+    },
+    {
+      "label": "Follow-up",
+      "text": "The pump requires ongoing checks and refilling by the treating service."
+    },
+    {
+      "label": "Route",
+      "text": "A catheter carries the medicine from the implanted pump into the fluid surrounding the spinal cord."
+    }
+  ],
+  "explanation": "Intrathecal baclofen can be considered for selected children whose spasticity or dystonia continues to interfere with comfort, function or care despite non-invasive treatment. The test is judged against the individual’s goals.",
+  "sources": [
+    {
+      "org": "NICE",
+      "title": "Spasticity in under 19s: management · Recommendations 1.6.1, 1.6.10–19 and 1.6.24–34; intrathecal baclofen testing and maintenance",
+      "url": "https://www.nice.org.uk/guidance/cg145/chapter/recommendations"
+    }
+  ],
+  "followup": {
+    "prompt": "Her main goal is to sit without painful spasms during meals. Which result most directly informs the decision after a pump test?",
+    "options": [
+      "A lower tone score without any information about comfort or sitting.",
+      "A different child at the service reached a similar goal.",
+      "Her pain and sitting during the test, alongside the changes in tone and any adverse effects."
+    ],
+    "correct": 2,
+    "rationale": "The team assesses the response in relation to the individual treatment goals, including pain, posture and function, and reviews possible adverse effects with the family.",
+    "source": 0
+  }
+}

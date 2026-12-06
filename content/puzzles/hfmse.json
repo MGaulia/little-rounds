@@ -1,0 +1,58 @@
+{
+  "id": "hfmse",
+  "answer": "Hammersmith Functional Motor Scale Expanded",
+  "aliases": [
+    "HFMSE",
+    "Expanded Hammersmith Functional Motor Scale",
+    "Hammersmith Functional Motor Scale Expanded for SMA"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Assessment",
+  "question": "My child with spinal muscular atrophy can sit and is working on transfers. Which scale covers those skills and includes harder tasks for children who can walk?",
+  "clues": [
+    {
+      "label": "Population",
+      "text": "The scale was developed for gross motor function in spinal muscular atrophy types 2 and 3."
+    },
+    {
+      "label": "Range",
+      "text": "It includes tasks relevant to children who sit and to children who walk."
+    },
+    {
+      "label": "Scoring",
+      "text": "Items use three possible scores to reflect how a task is achieved."
+    },
+    {
+      "label": "Extension",
+      "text": "Thirteen gross motor items were added to an earlier 20-item scale."
+    },
+    {
+      "label": "Format",
+      "text": "The expanded version contains 33 items and has a possible total of 66."
+    }
+  ],
+  "explanation": "The HFMSE expanded the original Hammersmith scale to include a wider range of gross motor abilities in SMA, including ambulatory skills.",
+  "sources": [
+    {
+      "org": "Coratti and colleagues · European Journal of Neurology",
+      "title": "Long-term natural history in type II and III spinal muscular atrophy: a 4-year international study on the HFMSE (2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11555017/"
+    },
+    {
+      "org": "Ramsey and colleagues · PLOS ONE",
+      "title": "Revised Hammersmith Scale for spinal muscular atrophy: a SMA specific clinical outcome assessment tool (2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5319655/"
+    }
+  ],
+  "followup": {
+    "prompt": "A child with SMA has lost independent sitting and scores near the bottom of the HFMSE. The therapist wants to document remaining changes in arm function. What would best complement the HFMSE?",
+    "options": [
+      "A measure of walking endurance",
+      "Additional interpretation of the HFMSE total alone",
+      "An upper-limb measure suitable for SMA, such as the Revised Upper Limb Module"
+    ],
+    "correct": 2,
+    "rationale": "Near the lower end of the HFMSE, changes in arm function can be easier to capture with an additional upper-limb measure.",
+    "source": 0
+  }
+}

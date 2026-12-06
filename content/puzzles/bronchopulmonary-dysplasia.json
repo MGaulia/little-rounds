@@ -1,0 +1,58 @@
+{
+  "id": "bronchopulmonary-dysplasia",
+  "answer": "Bronchopulmonary dysplasia",
+  "aliases": [
+    "BPD",
+    "chronic lung disease of prematurity",
+    "broncho-pulmonary dysplasia"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Condition",
+  "question": "Our baby was born very early and still needed breathing support near her due date. What long-term lung condition did the neonatal team describe?",
+  "clues": [
+    {
+      "label": "Beginning",
+      "text": "Her lungs were still developing when she was born very prematurely."
+    },
+    {
+      "label": "Hospital course",
+      "text": "She needed a prolonged period of respiratory support in the neonatal unit."
+    },
+    {
+      "label": "Growth",
+      "text": "Breathing can consume extra energy and make feeding and weight gain harder."
+    },
+    {
+      "label": "Persistence",
+      "text": "Some affected babies continue to need supplemental oxygen after discharge."
+    },
+    {
+      "label": "Mechanism",
+      "text": "Poor growth of the immature lungs together with lung injury leads to this chronic complication of prematurity."
+    }
+  ],
+  "explanation": "Bronchopulmonary dysplasia is a chronic lung condition after preterm birth. The developmental stage of the lungs and neonatal respiratory course matter when interpreting later symptoms.",
+  "sources": [
+    {
+      "org": "Children’s Hospital of Philadelphia",
+      "title": "Bronchopulmonary dysplasia (BPD)",
+      "url": "https://www.chop.edu/conditions-diseases/bronchopulmonary-dysplasia-bpd"
+    },
+    {
+      "org": "American Thoracic Society",
+      "title": "Outpatient Respiratory Management of Infants, Children, and Adolescents with Post-Prematurity Respiratory Disease",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8865713/"
+    }
+  ],
+  "followup": {
+    "prompt": "At outpatient review, an infant with this history coughs repeatedly and has persistent oxygen desaturation during oral feeds. Which investigation does the ATS suggest discussing?",
+    "options": [
+      "A routine exercise challenge to identify airway narrowing",
+      "An overnight sleep study as the only evaluation of the feed-related events",
+      "A swallow evaluation using a videofluoroscopic swallow study"
+    ],
+    "correct": 2,
+    "rationale": "The ATS conditionally suggests a swallow evaluation in orally feeding children with post-prematurity respiratory disease who cough or have persistent desaturation during feeds.",
+    "source": 1
+  }
+}

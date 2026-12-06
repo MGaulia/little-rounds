@@ -1,0 +1,56 @@
+{
+  "id": "goalball",
+  "answer": "Goalball",
+  "aliases": [
+    "Goal ball"
+  ],
+  "topic": "Motor development",
+  "category": "Adapted sport",
+  "question": "Our pupil wants to play a team ball game at the after-school club. Which game uses sound and touch to orient the players?",
+  "clues": [
+    {
+      "label": "Playing area",
+      "text": "The teams stay at opposite ends of an indoor court."
+    },
+    {
+      "label": "Attack",
+      "text": "A player sends the ball along the floor toward the other team’s goal."
+    },
+    {
+      "label": "Defence",
+      "text": "Players use their bodies to stop the ball crossing the goal line."
+    },
+    {
+      "label": "Orientation",
+      "text": "The players wear blackout eyeshades and can feel raised court markings with their hands."
+    },
+    {
+      "label": "Tracking",
+      "text": "Bells inside the ball let the players hear its movement during quiet play."
+    }
+  ],
+  "explanation": "Goalball combines tactile court markings and an audible ball. Players locate themselves by touch and track the ball by sound as the teams attack and defend.",
+  "sources": [
+    {
+      "org": "Goalball UK",
+      "title": "Play Goalball · What makes Goalball unique?; What is goalball? (undated, accessed December 2026)",
+      "url": "https://goalballuk.com/the-sport/"
+    },
+    {
+      "org": "International Paralympic Committee",
+      "title": "Goalball · About Goalball (undated, accessed December 2026)",
+      "url": "https://www.paralympic.org/goalball"
+    }
+  ],
+  "followup": {
+    "prompt": "A pupil can track the approaching ball by ear but loses their starting position during a drill. Which change addresses that specific difficulty?",
+    "options": [
+      "Use a louder ball",
+      "Provide a tactile court line the pupil can find between turns",
+      "Give a louder countdown before each throw"
+    ],
+    "correct": 1,
+    "rationale": "The ball sound tells the pupil where the moving ball is. A raised line gives them a fixed reference for their own position.",
+    "source": 0
+  }
+}

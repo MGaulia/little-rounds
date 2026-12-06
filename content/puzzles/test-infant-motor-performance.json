@@ -1,0 +1,51 @@
+{
+  "id": "test-infant-motor-performance",
+  "answer": "Test of Infant Motor Performance",
+  "aliases": [
+    "TIMP"
+  ],
+  "topic": "Motor development",
+  "category": "Assessment",
+  "question": "Our baby was born early and is now home. Which assessment can show how they organize movement on their own and when someone changes their position?",
+  "clues": [
+    {
+      "label": "Age",
+      "text": "This assessment follows early motor function in the first months after birth, including infants born preterm."
+    },
+    {
+      "label": "Daily movement",
+      "text": "Its developers studied the postural demands babies experience during caregiving."
+    },
+    {
+      "label": "Assessment",
+      "text": "Some movements occur spontaneously. Others are elicited during standardized handling or positioning."
+    },
+    {
+      "label": "Comparison",
+      "text": "The full test has age-referenced scores and a separate, shorter screening version."
+    },
+    {
+      "label": "Format",
+      "text": "The full measure has 42 items divided into observed and elicited sets. Its screening companion is called the TIMPSI."
+    }
+  ],
+  "explanation": "The TIMP assesses early postural and selective motor control through both observation and elicited responses.",
+  "sources": [
+    {
+      "org": "Campbell and colleagues · Pediatric Physical Therapy",
+      "title": "Validity of the TIMPSI for estimating concurrent performance on the Test of Infant Motor Performance (2008)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3582330/"
+    }
+  ],
+  "followup": {
+    "prompt": "The clinician has watched the baby’s spontaneous movements and wants a score on the full TIMP. What else is needed?",
+    "options": [
+      "A parent’s estimate of the infant’s movement in positions not observed",
+      "The infant’s responses to the standardized elicited items",
+      "A video of quiet spontaneous movements scored by another rater"
+    ],
+    "correct": 1,
+    "rationale": "The full TIMP includes observed and elicited items. Standardized handling and positioning provide information beyond spontaneous observation.",
+    "source": 0
+  }
+}

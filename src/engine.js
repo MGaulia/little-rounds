@@ -1,11 +1,14 @@
 /* A round consists of up to five actions. A null action is a skipped clue. */
 (() => {
-  const { banks, rotation, questions = [] } = JSON.parse(document.querySelector('#case-data').textContent);
-  const byId = new Map(Object.values(banks).flat().map(item => [item.id, item]));
+  const { banks, rotation, puzzles = [], questions = [] } = JSON.parse(document.querySelector('#case-data').textContent);
+  const byId = new Map([...Object.values(banks).flat(), ...puzzles].map(item => [item.id, item]));
   const assessmentIds = new Set(banks.assessments.map(item => item.id));
+  for (const puzzle of puzzles) {
+    if (['Assessment', 'Classification'].includes(puzzle.category)) assessmentIds.add(puzzle.id);
+  }
   const editions = rotation.editions;
-  const currentEdition = editions[editions.length - 1];
-  const cases = currentEdition.caseIds.map(id => byId.get(id));
+  // Keep the original picker order even when a new daily edition takes effect.
+  const cases = [...new Set([...editions[0].caseIds, ...byId.keys()])].map(id => byId.get(id));
   const millisecondsPerDay = 86400000;
   const ordinal = date => Date.parse(date + 'T00:00:00Z') / millisecondsPerDay;
   const firstDay = ordinal(editions[0].from);
@@ -22,17 +25,24 @@
     return byId.get(caseIds[index]);
   }
 
+  const editionCase = (edition, date) => scheduled(edition.caseIds, ordinal(date) - ordinal(edition.from));
+
   function dailyCase(date) {
     let edition = editions[0];
     for (const candidate of editions) {
       if (candidate.from > date) break;
       edition = candidate;
     }
-    return scheduled(edition.caseIds, ordinal(date) - ordinal(edition.from));
+    return editionCase(edition, date);
   }
 
   // Older devices may have a saved round from the original 24-case rotation.
   const originalDailyCase = date => scheduled(rotation.legacy, ordinal(date) - firstDay);
+  function validSavedDaily(date, id) {
+    // An offline copy can start a round before it learns about a newer edition.
+    return originalDailyCase(date)?.id === id || editions.some((edition, i) =>
+      (i === 0 || edition.from <= date) && editionCase(edition, date)?.id === id);
+  }
   const normalized = value => String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/[^a-z0-9]/g, '');
   const names = new Map(cases.map(item => [item.id, [item.answer, ...item.aliases].map(normalized)]));
@@ -105,6 +115,7 @@
     dayKey,
     dailyCase,
     originalDailyCase,
+    validSavedDaily,
     dailyNumber,
     normalized,
     matches,

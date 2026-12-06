@@ -1,0 +1,57 @@
+{
+  "id": "clavicle-fracture",
+  "answer": "Clavicle fracture",
+  "aliases": [
+    "Broken collarbone",
+    "Clavicular fracture"
+  ],
+  "topic": "Orthopedics",
+  "category": "Injury",
+  "question": "Why does the top of his chest hurt when he tries to use his arm after that fall?",
+  "clues": [
+    {
+      "label": "Mechanism",
+      "text": "A schoolchild lands on an outstretched hand and then avoids moving the shoulder."
+    },
+    {
+      "label": "Location",
+      "text": "The swelling sits above the chest, between the base of the neck and the shoulder tip."
+    },
+    {
+      "label": "Examination",
+      "text": "One spot along the narrow bony ridge is tender and has a change in contour."
+    },
+    {
+      "label": "Imaging",
+      "text": "The shoulder joint is in place, but a radiograph shows a break roughly halfway along that ridge."
+    },
+    {
+      "label": "Landmarks",
+      "text": "The injured bone runs from the breastbone to the shoulder blade."
+    }
+  ],
+  "explanation": "The middle of the clavicle is a common fracture site in children. As it heals, new bone around the break can leave a noticeable bump.",
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Fracture care: clavicle (collar bone)",
+      "url": "https://www.rch.org.au/kidsinfo/fact_sheets/Fracture_care_clavicle_collar_bone/"
+    },
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Clavicle fractures - Emergency Department",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Clavicle_fractures_Emergency_Department/"
+    }
+  ],
+  "followup": {
+    "prompt": "His confirmed uncomplicated collarbone fracture is healing, his arm use is improving and the lump at the break is painless. How would you explain that lump?",
+    "options": [
+      "It is the shoulder joint moving out of position.",
+      "Healing bone can leave a bump that often becomes less prominent as he grows.",
+      "A palpable lump means the ends have failed to unite."
+    ],
+    "correct": 1,
+    "rationale": "A callus forms around the healing fracture. A painless bump with steadily improving function is common, and its shape may change with remodeling.",
+    "source": 0
+  }
+}

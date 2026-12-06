@@ -1,0 +1,61 @@
+{
+  "id": "dcdq",
+  "answer": "Developmental Coordination Disorder Questionnaire",
+  "aliases": [
+    "DCDQ",
+    "DCDQ-R",
+    "DCDQ-07",
+    "DCDQ 07",
+    "DCDQ-FE",
+    "Revised Developmental Coordination Disorder Questionnaire"
+  ],
+  "topic": "Motor development",
+  "category": "Assessment",
+  "question": "Our nine-year-old struggles to catch a ball and write at school. At the clinic in French-speaking Switzerland, which parent questionnaire can help us describe how he manages compared with other children his age?",
+  "clues": [
+    {
+      "label": "Source",
+      "text": "A parent reports everyday motor performance."
+    },
+    {
+      "label": "Comparison",
+      "text": "The parent considers how the child performs relative to typically developing peers."
+    },
+    {
+      "label": "Setting",
+      "text": "The information can supplement the clinical evaluation of suspected motor coordination difficulties."
+    },
+    {
+      "label": "Topics",
+      "text": "The questions cover control during movement, fine motor skills and handwriting, and general coordination."
+    },
+    {
+      "label": "Version",
+      "text": "The revised Canadian questionnaire has 15 items. A French European adaptation was studied in Switzerland and France."
+    }
+  ],
+  "explanation": "The DCDQ is a parent questionnaire about motor coordination in everyday life. Its French European adaptation provides a locally studied option for this family.",
+  "sources": [
+    {
+      "org": "European Academy of Childhood Disability",
+      "title": "International clinical practice recommendations on developmental coordination disorder (2019) · Recommendation 10",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6850610/"
+    },
+    {
+      "org": "Ray-Kaeser and colleagues · PLOS ONE",
+      "title": "Psychometric assessment of the French European Developmental Coordination Disorder Questionnaire (2019)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6532915/"
+    }
+  ],
+  "followup": {
+    "prompt": "A school proposes giving the DCDQ to every pupil and ruling out a coordination disorder in everyone who screens negative. How does the international guideline describe its role?",
+    "options": [
+      "Use it as supplementary information in a clinical evaluation where concerns have arisen",
+      "Use a negative score to rule out DCD across the general school population",
+      "Use the questionnaire score alone to confirm or exclude a diagnosis in clinic"
+    ],
+    "correct": 0,
+    "rationale": "The guideline suggests the DCDQ-R as an adjunct in clinical assessment. Its sensitivity in the general population is insufficient for the proposed population-wide screening use.",
+    "source": 0
+  }
+}

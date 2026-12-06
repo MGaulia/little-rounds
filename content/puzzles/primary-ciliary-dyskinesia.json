@@ -1,0 +1,57 @@
+{
+  "id": "primary-ciliary-dyskinesia",
+  "answer": "Primary ciliary dyskinesia",
+  "aliases": [
+    "PCD",
+    "primary ciliary dysmotility"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Condition",
+  "question": "Our son has always had a stuffy nose and a wet cough. Could his ear trouble be related?",
+  "clues": [
+    {
+      "label": "Timing",
+      "text": "His nose and chest symptoms began in infancy and continue all year."
+    },
+    {
+      "label": "Birth",
+      "text": "Although born at term, he needed breathing support for unexplained respiratory distress as a newborn."
+    },
+    {
+      "label": "Ears",
+      "text": "Persistent middle-ear fluid can interfere with hearing."
+    },
+    {
+      "label": "Laterality",
+      "text": "Some children with this disorder have their internal organs arranged as a mirror image."
+    },
+    {
+      "label": "Mechanism",
+      "text": "Inherited defects affect the tiny beating structures that normally carry mucus along airway surfaces."
+    }
+  ],
+  "explanation": "Primary ciliary dyskinesia affects motile cilia. The history across the nose, ears, lungs and newborn period helps distinguish it from recurrent childhood colds.",
+  "sources": [
+    {
+      "org": "PCD Foundation",
+      "title": "Diagnosis, monitoring, and treatment of primary ciliary dyskinesia: PCD Foundation consensus recommendations",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4912005/"
+    },
+    {
+      "org": "PCD Foundation",
+      "title": "What Is PCD?",
+      "url": "https://pcdfoundation.org/what-is-pcd/"
+    }
+  ],
+  "followup": {
+    "prompt": "A school-age child has just been diagnosed, has persistent ear effusions and misses parts of the exercise instructions. Which assessment belongs in the care plan?",
+    "options": [
+      "A vision assessment as the first investigation for the ear symptoms",
+      "An automatic referral for ventilation tubes without checking hearing",
+      "An audiology assessment coordinated with the ear, nose and throat team"
+    ],
+    "correct": 2,
+    "rationale": "The consensus recommends audiology at diagnosis and subsequent assessment as indicated by otolaryngology. Hearing difficulty can affect how the child participates in therapy.",
+    "source": 0
+  }
+}

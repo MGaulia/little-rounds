@@ -1,0 +1,51 @@
+{
+  "id": "osteoid-osteoma",
+  "answer": "Osteoid osteoma",
+  "aliases": [
+    "osteoid osteoma of bone"
+  ],
+  "topic": "Orthopedics",
+  "category": "Condition",
+  "question": "Why does the same spot on my teenager’s shin ache most when they are in bed?",
+  "clues": [
+    {
+      "label": "History",
+      "text": "The ache has persisted in the same shin for months without an injury."
+    },
+    {
+      "label": "Loading",
+      "text": "It comes on even on days when the teenager does very little walking."
+    },
+    {
+      "label": "Timing",
+      "text": "The local ache becomes much more intense at night."
+    },
+    {
+      "label": "Response",
+      "text": "The family noticed that a dose of ibuprofen taken for the pain usually helped considerably."
+    },
+    {
+      "label": "Scan",
+      "text": "Imaging shows thickened bone around a tiny central focus in the tibia. The radiologist calls that focus a nidus."
+    }
+  ],
+  "explanation": "An osteoid osteoma is a small benign bone tumor. The nidus and surrounding reactive bone help explain a pattern of focal pain that is often worse at night and responds to an anti-inflammatory medicine.",
+  "sources": [
+    {
+      "org": "American Academy of Orthopaedic Surgeons, OrthoInfo",
+      "title": "Osteoid Osteoma",
+      "url": "https://www.orthoinfo.org/diseases--conditions/tumors/osteoid-osteoma/"
+    }
+  ],
+  "followup": {
+    "prompt": "MRI shows extensive reactive change but leaves the suspected nidus indistinct. What question might a focused CT help the specialist answer?",
+    "options": [
+      "How well can the teen bear weight through the whole leg?",
+      "Where is the small central focus within the reactive bone?",
+      "What is the intensity of the inflammation in the surrounding soft tissues?"
+    ],
+    "correct": 1,
+    "rationale": "CT can delineate the nidus within the surrounding bone. MRI can be helpful for surrounding inflammation but may leave the central focus difficult to identify.",
+    "source": 0
+  }
+}

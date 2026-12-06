@@ -1,0 +1,63 @@
+{
+  "id": "koos-child",
+  "answer": "Knee injury and Osteoarthritis Outcome Score for Children",
+  "aliases": [
+    "KOOS-Child",
+    "KOOS Child",
+    "Knee Injury and Osteoarthritis Outcome Score for Children"
+  ],
+  "topic": "Orthopedics",
+  "category": "Assessment",
+  "question": "My knee feels fine walking to class, but football still feels difficult. Is there a questionnaire where those experiences show up separately?",
+  "clues": [
+    {
+      "label": "Reporter",
+      "text": "The child describes symptoms and function after a knee problem."
+    },
+    {
+      "label": "Development",
+      "text": "Researchers asked children to explain how they understood an adult knee questionnaire, then revised the wording."
+    },
+    {
+      "label": "Activity",
+      "text": "Daily activities and sport or play have separate scores."
+    },
+    {
+      "label": "Beyond activity",
+      "text": "Knee-related quality of life has a place alongside pain and other symptoms."
+    },
+    {
+      "label": "Profile",
+      "text": "The final child version has 39 items organized into five separately interpreted subscales."
+    }
+  ],
+  "explanation": "KOOS-Child provides a profile of symptoms, pain, daily activities, sport or play and knee-related quality of life.",
+  "sources": [
+    {
+      "org": "van der Velden and colleagues · BMC Musculoskeletal Disorders",
+      "title": "Pedi-IKDC or KOOS-child: which questionnaire should be used in children with knee disorders? (2019)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6530098/"
+    },
+    {
+      "org": "Örtqvist and colleagues · Acta Orthopaedica",
+      "title": "Development of the Knee Injury and Osteoarthritis Outcome Score for children (2012)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3555443/"
+    },
+    {
+      "org": "Örtqvist and colleagues · British Journal of Sports Medicine",
+      "title": "Psychometric properties of KOOS-Child in children with knee disorders (2014)",
+      "url": "https://bjsm.bmj.com/content/48/19/1437"
+    }
+  ],
+  "followup": {
+    "prompt": "A thirteen-year-old reports few problems with daily activities but considerable difficulty with sport. How should the KOOS-Child result be presented?",
+    "options": [
+      "Substitute the daily-activities score for the sport score because it is more typical",
+      "Average the five subscales into a single overall knee score",
+      "Report the individual subscales so the sport limitation remains visible"
+    ],
+    "correct": 2,
+    "rationale": "KOOS-Child uses separate subscales and does not recommend an aggregate score. The profile preserves a difference that matters to the young person.",
+    "source": 0
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "fibular-hemimelia",
+  "answer": "Fibular hemimelia",
+  "aliases": [
+    "congenital fibular deficiency",
+    "congenital absence of the fibula",
+    "fibular aplasia",
+    "longitudinal fibular deficiency"
+  ],
+  "topic": "Orthopedics",
+  "category": "Condition",
+  "question": "Our child was born with a shorter lower leg and fewer toes on that foot. Why is the team also checking the knee?",
+  "clues": [
+    {
+      "label": "History",
+      "text": "The right lower limb was already shorter at birth."
+    },
+    {
+      "label": "Lower leg",
+      "text": "The right shin bows forward, and there is a small skin dimple at the bend."
+    },
+    {
+      "label": "Foot",
+      "text": "The right ankle angles outward and the outermost toe ray is missing."
+    },
+    {
+      "label": "Knee",
+      "text": "The specialist explains that the knee on the same side can also have differences in its ligaments."
+    },
+    {
+      "label": "Imaging",
+      "text": "The smaller, outer bone of the lower leg is almost entirely absent, while the tibia is present but shortened."
+    }
+  ],
+  "explanation": "Fibular hemimelia is a congenital deficiency of the fibula that can occur with tibial shortening and differences in the lateral foot rays, ankle and knee. The degree of functional knee instability varies.",
+  "sources": [
+    {
+      "org": "Pediatric Orthopaedic Society of North America (POSNA)",
+      "title": "Fibular Hemimelia",
+      "url": "https://posna.org/physician-education/study-guide/fibular-hemimelia"
+    }
+  ],
+  "followup": {
+    "prompt": "Imaging shows that the ACL did not form, yet the child reports no giving way and manages everyday tasks. What should guide discussion of the knee with the team?",
+    "options": [
+      "Assume that the absent ligament requires reconstruction before ordinary walking",
+      "Infer knee stability from the number of toe rays on the affected side",
+      "Assess symptoms and functional stability because an absent ACL can be clinically well tolerated"
+    ],
+    "correct": 2,
+    "rationale": "POSNA describes frequent cruciate absence but relatively uncommon instability requiring intervention. The child’s symptoms, examination and planned treatment matter alongside the scan.",
+    "source": 0
+  }
+}

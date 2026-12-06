@@ -1,0 +1,54 @@
+{
+  "id": "skipping-step-hop",
+  "answer": "Skipping",
+  "aliases": [
+    "Alternating step-hop",
+    "Step-hop skipping",
+    "Locomotor skipping",
+    "Traveling skip"
+  ],
+  "topic": "Motor development",
+  "category": "Movement skill",
+  "question": "What is the traveling step her classmates use when they dance across the hall?",
+  "clues": [
+    {
+      "label": "Setting",
+      "text": "During a movement game the group travels forwards to a lilting beat. There is no rope."
+    },
+    {
+      "label": "Weight transfer",
+      "text": "She moves her weight to one foot, lifts briefly into the air and lands."
+    },
+    {
+      "label": "Side change",
+      "text": "The next part begins on the opposite foot."
+    },
+    {
+      "label": "Timing",
+      "text": "Each longer step has a smaller spring on the foot that just stepped."
+    },
+    {
+      "label": "Sequence",
+      "text": "Her feet make a repeating pattern of step right, spring on right, step left, spring on left."
+    }
+  ],
+  "explanation": "In a skip, one foot steps and hops before the other foot takes its turn. A gallop keeps the same leading foot; successive skips alternate sides.",
+  "sources": [
+    {
+      "org": "Sport New Zealand (SPARC)",
+      "title": "Developing Fundamental Movement Skills: Skipping",
+      "url": "https://sportnz.org.nz/media/2046/fundamental-movement-skipping.pdf"
+    }
+  ],
+  "followup": {
+    "prompt": "She can perform the sequence when she concentrates on her feet. Her goal is to keep its rhythm during the class dance. Which activity best practices that goal?",
+    "options": [
+      "Practice the alternating step–hop to a drumbeat she can comfortably follow.",
+      "See how far she can travel in a single hop on each foot.",
+      "Travel sideways keeping the same foot in front throughout."
+    ],
+    "correct": 0,
+    "rationale": "A predictable beat lets her link the step–hop sequence to the timing of the dance. Measuring a single hop leaves out the repeated changes of side and rhythm.",
+    "source": 0
+  }
+}

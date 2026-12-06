@@ -13,7 +13,7 @@ The first clue is open. Type a name or abbreviation and choose a matching term. 
 | Mode | What to expect |
 | --- | --- |
 | Daily round | Everyone gets the same case for the same local date. The puzzle changes at midnight. |
-| Practice | Play another case in orthopedics, motor development or neurorehabilitation. |
+| Practice | Play another case from the available topics, or choose mixed practice. |
 | Clinic Q&A | Choose a next step, then read the rationale and its source. You can practice these questions independently of the daily puzzle. |
 
 The first collection has **40 cases, 200 clues and 40 clinical questions**. Progress stays in the browser you use to play. The game runs without an account or backend.
@@ -45,8 +45,9 @@ python3 scripts/build.py --check  # Verify the local page matches its sources
 | Path | Contents |
 | --- | --- |
 | [content/cases/](content/cases/) | Topic banks. Each case includes its clues, accepted names, follow-up question and references. |
+| `content/puzzles/<id>.json` | New five-clue cases, one per file. Each is playable in Practice. |
 | `content/questions/<id>.json` | Standalone Clinic Q&A decisions, one per file. |
-| [content/rotation.json](content/rotation.json) | Published daily puzzle orders and the dates they take effect. |
+| [content/rotation.json](content/rotation.json), `content/editions/YYYY-MM-DD.json` | Original daily orders and subsequent dated editions. Each lists the puzzle IDs in play order. |
 | [src/](src/) | Page template, game rules, interface, styles and artwork. |
 | [scripts/build.py](scripts/build.py) | Builds the self-contained HTML page for local play and GitHub Pages. |
 | [tests/](tests/) | Checks for case structure, scoring, keyboard selection, saved games and clinical Q&A. |

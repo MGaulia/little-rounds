@@ -22,6 +22,17 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def read_records(folder, known):
+    records = []
+    for path in sorted((CONTENT / folder).glob("*.json")):
+        item = read_json(path)
+        if item["id"] != path.stem or item["id"] in known:
+            raise ValueError(f"{path.name} needs a unique ID matching its filename.")
+        known.add(item["id"])
+        records.append(item)
+    return records
+
+
 def load_catalog():
     banks = {path.stem: read_json(path) for path in sorted((CONTENT / "cases").glob("*.json"))}
     ids = [case["id"] for bank in banks.values() for case in bank]
@@ -31,21 +42,24 @@ def load_catalog():
 
     rotation = read_json(CONTENT / "rotation.json")
     editions = rotation["editions"]
-    dates = [date.fromisoformat(edition["from"]) for edition in editions]
-    if not dates or dates != sorted(set(dates)):
-        raise ValueError("Rotation start dates must be unique and ordered.")
+    if not editions or set(editions[-1]["caseIds"]) != known:
+        raise ValueError("The last edition in rotation.json must cover the original case banks.")
+    puzzles = read_records("puzzles", known)
+    for path in sorted((CONTENT / "editions").glob("*.json")):
+        edition = read_json(path)
+        if path.stem != edition["from"]:
+            raise ValueError(f"{path.name} must match its edition's start date.")
+        editions.append(edition)
+
+    dates = [edition["from"] for edition in editions]
+    if (dates != sorted(set(dates))
+            or any(date.fromisoformat(start).isoformat() != start for start in dates)):
+        raise ValueError("Rotation start dates must be unique, ordered YYYY-MM-DD dates.")
     for deck in [rotation["legacy"], *(edition["caseIds"] for edition in editions)]:
         if not deck or len(deck) != len(set(deck)) or not set(deck) <= known:
             raise ValueError("A rotation is empty or contains a duplicate or unknown case.")
-    if set(editions[-1]["caseIds"]) != known:
-        raise ValueError("Every case must appear in the latest daily rotation.")
-    questions = []
-    for path in sorted((CONTENT / "questions").glob("*.json")):
-        item = read_json(path)
-        if item["id"] != path.stem or item["id"] in known:
-            raise ValueError(f"{path.name} needs a unique ID matching its filename.")
-        questions.append(item)
-    return {"banks": banks, "rotation": rotation, "questions": questions}
+    questions = read_records("questions", known)
+    return {"banks": banks, "rotation": rotation, "puzzles": puzzles, "questions": questions}
 
 
 def build():

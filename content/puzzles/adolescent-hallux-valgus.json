@@ -1,0 +1,56 @@
+{
+  "id": "adolescent-hallux-valgus",
+  "answer": "Adolescent hallux valgus",
+  "aliases": [
+    "juvenile hallux valgus",
+    "pediatric hallux valgus",
+    "hallux valgus",
+    "juvenile bunion",
+    "adolescent bunion",
+    "bunion"
+  ],
+  "topic": "Orthopedics",
+  "category": "Condition",
+  "question": "My teenager has a sore bump beside each big toe where the school shoes rub. What is changing?",
+  "clues": [
+    {
+      "label": "Footwear",
+      "text": "The discomfort is mainly in closed shoes with a narrow forefoot."
+    },
+    {
+      "label": "Family",
+      "text": "A parent remembers having a similar foot shape as a teenager."
+    },
+    {
+      "label": "Joint motion",
+      "text": "The big-toe joints can still be moved comfortably when the shoes are off."
+    },
+    {
+      "label": "Prominence",
+      "text": "There is a bump over the inside of each first metatarsal head."
+    },
+    {
+      "label": "Alignment",
+      "text": "Each great toe angles toward the second toe at its base, making the inner prominence stand out."
+    }
+  ],
+  "explanation": "In adolescent hallux valgus the great toe deviates toward the lesser toes, with a prominence on the medial side of the first metatarsophalangeal joint. Pressure over the prominence can be the main source of symptoms.",
+  "sources": [
+    {
+      "org": "Pediatric Orthopaedic Society of North America (POSNA)",
+      "title": "Adolescent Hallux Valgus",
+      "url": "https://posna.org/physician-education/study-guide/adolescent-hallux-valgus"
+    }
+  ],
+  "followup": {
+    "prompt": "Pain occurs only where narrow shoes press on the prominences. What is the most directly targeted first step?",
+    "options": [
+      "Check the fit and trial shoes with adequate room across the forefoot",
+      "Choose a shoe one size longer without checking its width at the metatarsal heads",
+      "Use a rigid sole to limit big-toe motion while keeping the same narrow toe box"
+    ],
+    "correct": 0,
+    "rationale": "Assessing shoe fit and reducing pressure at the medial prominence directly address the reported symptoms. Comfortable joint motion makes a stiff sole aimed at painful joint movement a less relevant first change.",
+    "source": 0
+  }
+}

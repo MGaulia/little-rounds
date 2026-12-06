@@ -1,0 +1,56 @@
+{
+  "id": "angelman-syndrome",
+  "answer": "Angelman syndrome",
+  "aliases": [
+    "Angelman disorder"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Neurodevelopmental condition",
+  "question": "A child is learning to walk with an unsteady, wide-based pattern and very little speech. Which syndrome fits the whole history?",
+  "clues": [
+    {
+      "label": "Early development",
+      "text": "Global developmental delay was noticed in infancy. The family describes progress, though motor and communication skills have taken longer to emerge."
+    },
+    {
+      "label": "Communication",
+      "text": "Spoken language is markedly limited, and the child relies on other ways to interact."
+    },
+    {
+      "label": "Balance",
+      "text": "The team observes an unsteady gait with poorly coordinated movements. Seizures are also part of the history."
+    },
+    {
+      "label": "Behaviour",
+      "text": "Frequent smiling and excitable hand-flapping occur alongside the movement and communication difficulties."
+    },
+    {
+      "label": "Genetics",
+      "text": "Testing shows loss of expression of the maternally inherited UBE3A copy in the brain."
+    }
+  ],
+  "explanation": "Angelman syndrome is associated with developmental delay, severe speech impairment, ataxia and seizures. Its characteristic behaviour is one part of a broader clinical and molecular diagnosis.",
+  "sources": [
+    {
+      "org": "U.S. National Library of Medicine",
+      "title": "Angelman syndrome · MedlinePlus Genetics · Description and Causes",
+      "url": "https://medlineplus.gov/genetics/condition/angelman-syndrome/"
+    },
+    {
+      "org": "Angelman syndrome multidisciplinary consensus group",
+      "title": "A multidisciplinary approach and consensus statement to establish standards of care for Angelman syndrome · Age 4–12 management algorithm and musculoskeletal/orthopaedics discussion: change in gait and pain",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8922964/"
+    }
+  ],
+  "followup": {
+    "prompt": "A previously comfortable walker suddenly avoids one leg and sits down during play. The family wonders whether this is just the usual unsteady gait. What should the therapist consider first?",
+    "options": [
+      "Assume this is the usual lifelong gait pattern and use the previous plan unchanged.",
+      "Increase walking practice to find out how long the limp lasts.",
+      "Look for pain or another new problem and coordinate an assessment of the change."
+    ],
+    "correct": 2,
+    "rationale": "A change from the child’s usual gait deserves assessment, including for pain. Limited speech can make a change in movement an important clue to discomfort.",
+    "source": 1
+  }
+}

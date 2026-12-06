@@ -1,0 +1,52 @@
+{
+  "id": "congenital-radial-head-dislocation",
+  "answer": "Congenital radial head dislocation",
+  "aliases": [
+    "congenital dislocation of the radial head",
+    "congenitally dislocated radial head"
+  ],
+  "topic": "Orthopedics",
+  "category": "Condition",
+  "question": "My child has trouble turning both palms up, even though neither elbow has ever been injured. What might explain that?",
+  "clues": [
+    {
+      "label": "Course",
+      "text": "The restriction became noticeable in late childhood during everyday tasks."
+    },
+    {
+      "label": "Distribution",
+      "text": "Both forearms have limited rotation, and elbow motion is also restricted."
+    },
+    {
+      "label": "Contour",
+      "text": "A longstanding prominence is palpable on the outside of each elbow."
+    },
+    {
+      "label": "Radiographs",
+      "text": "Both proximal radii have an elongated head, and the upper ulnae have increased convexity."
+    },
+    {
+      "label": "Alignment",
+      "text": "The heads of both radii lie behind the capitella instead of meeting their joint surfaces."
+    }
+  ],
+  "explanation": "Congenital radial head dislocation can be bilateral and remain unnoticed until later childhood. Developmental changes in the radial head and ulna help distinguish it from an acute traumatic dislocation.",
+  "sources": [
+    {
+      "org": "Pediatric Orthopaedic Society of North America (POSNA)",
+      "title": "Congenital Radial Head Dislocation",
+      "url": "https://posna.org/physician-education/study-guide/congenital-radial-head-dislocation"
+    }
+  ],
+  "followup": {
+    "prompt": "A teenager with persistent elbow pain asks whether an operation is likely to restore forearm rotation. Which expectation matches the available guidance?",
+    "options": [
+      "Pain may improve, but a large increase in range of motion is unlikely",
+      "Forearm rotation usually normalizes even when the pain persists",
+      "Pain relief and restoration of rotation are equally predictable"
+    ],
+    "correct": 0,
+    "rationale": "POSNA describes surgery as potentially helpful for pain. It has not shown a significant improvement in motion, so the two goals should be discussed separately.",
+    "source": 0
+  }
+}

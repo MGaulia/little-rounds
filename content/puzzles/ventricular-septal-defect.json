@@ -1,0 +1,62 @@
+{
+  "id": "ventricular-septal-defect",
+  "answer": "Ventricular septal defect",
+  "aliases": [
+    "VSD",
+    "interventricular septal defect"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Condition",
+  "question": "The doctor found a murmur and said its cause might close on its own. What did the ultrasound show?",
+  "clues": [
+    {
+      "label": "Discovery",
+      "text": "A small opening can be found because of the murmur while the child is growing well."
+    },
+    {
+      "label": "Size",
+      "text": "With a larger opening, babies may sweat and tire during feeds as extra blood reaches the lungs."
+    },
+    {
+      "label": "Flow",
+      "text": "In the usual uncomplicated form, blood crosses from a higher-pressure chamber to a lower-pressure chamber."
+    },
+    {
+      "label": "Level",
+      "text": "The opening is inside the heart, below the atria."
+    },
+    {
+      "label": "Site",
+      "text": "The ultrasound shows blood crossing the wall that separates the two pumping chambers."
+    }
+  ],
+  "explanation": "A ventricular septal defect is an opening between the ventricles. Its size and effect on pulmonary blood flow are more informative than the presence of a murmur alone.",
+  "sources": [
+    {
+      "org": "Children’s Hospital of Philadelphia",
+      "title": "Ventricular Septal Defect (VSD)",
+      "url": "https://www.chop.edu/conditions-diseases/ventricular-septal-defect-vsd"
+    },
+    {
+      "org": "American Heart Association and American College of Cardiology",
+      "title": "Clinical Considerations for Competitive Sports Participation for Athletes With Cardiovascular Abnormalities",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12145891/"
+    },
+    {
+      "org": "Pediatric Cardiac Society of India",
+      "title": "Guidelines for physical activity in children with heart disease",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10158469/"
+    }
+  ],
+  "followup": {
+    "prompt": "A cardiologist finds only a small restrictive defect, normal chamber size and pulmonary pressure, normal oxygen saturation, and no arrhythmia or symptoms. What school sports advice fits?",
+    "options": [
+      "Limit the student to stretching until the defect closes",
+      "Support participation in school sports after the reassuring clinical evaluation",
+      "Exclude sports that involve running until surgical closure"
+    ],
+    "correct": 1,
+    "rationale": "A small, hemodynamically insignificant shunt without concerning findings permits sports participation after appropriate assessment.",
+    "source": 1
+  }
+}

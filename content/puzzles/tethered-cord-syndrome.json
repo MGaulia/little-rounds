@@ -1,0 +1,59 @@
+{
+  "id": "tethered-cord-syndrome",
+  "answer": "Tethered cord syndrome",
+  "aliases": [
+    "Tethered spinal cord syndrome",
+    "Symptomatic tethered cord",
+    "Symptomatic spinal cord tethering",
+    "Tethered cord"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Spinal cord disorder",
+  "question": "A 9-year-old with a repaired spinal defect has begun tripping and losing leg strength. Which complication is her spina bifida team investigating?",
+  "clues": [
+    {
+      "label": "Change from baseline",
+      "text": "The child’s usual walking pattern and leg strength had been stable for years."
+    },
+    {
+      "label": "History",
+      "text": "She had surgery to close a myelomeningocele as a newborn."
+    },
+    {
+      "label": "Recent symptoms",
+      "text": "During a period of growth she has also developed lower back pain."
+    },
+    {
+      "label": "Neurologic change",
+      "text": "The PT confirms new weakness and reduced feeling in a leg compared with the child’s previous examination."
+    },
+    {
+      "label": "Mechanism",
+      "text": "The neurosurgical team is investigating whether fixed tissue attachments are stretching the lower spinal cord as she grows."
+    }
+  ],
+  "explanation": "Tethered cord syndrome occurs when restricted cord movement produces neurologic symptoms. A change from the child’s own baseline, including worsening leg function or back pain, matters after myelomeningocele closure.",
+  "sources": [
+    {
+      "org": "Spina Bifida Association",
+      "title": "Neurosurgery Guidelines · Outcomes: Primary; ages 6–12 years 11 months, Providers/Neurosurgeons/Spina Bifida Clinic, signs of TSC",
+      "url": "https://www.spinabifidaassociation.org/resource/neurosurgery/"
+    },
+    {
+      "org": "American Association of Neurological Surgeons",
+      "title": "Tethered Spinal Cord Syndrome · Overview; Myelomeningocele/Lipomyelomeningocele; Symptoms in Children",
+      "url": "https://www.aans.org/patients/conditions-treatments/tethered-spinal-cord-syndrome/"
+    }
+  ],
+  "followup": {
+    "prompt": "When documenting the change for the neurosurgical team, which additional question is most relevant to possible deterioration in spinal cord function?",
+    "options": [
+      "How comfortable was her orthosis before the growth spurt?",
+      "Has her usual bladder or bowel control changed along with her walking?",
+      "How far did she walk when she first started primary school?"
+    ],
+    "correct": 1,
+    "rationale": "Declining bladder or bowel control can accompany a change in leg strength, sensation or walking. Clarify how these functions compare with the child’s established baseline.",
+    "source": 0
+  }
+}

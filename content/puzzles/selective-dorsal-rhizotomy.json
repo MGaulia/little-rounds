@@ -1,0 +1,57 @@
+{
+  "id": "selective-dorsal-rhizotomy",
+  "answer": "Selective dorsal rhizotomy",
+  "aliases": [
+    "SDR",
+    "Selective posterior rhizotomy"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Intervention",
+  "question": "The team describes an operation intended to ease leg stiffness. Why would this choice require such careful discussion?",
+  "clues": [
+    {
+      "label": "Goal",
+      "text": "A child with spastic cerebral palsy is being assessed by a specialist team to improve walking ability."
+    },
+    {
+      "label": "Choice",
+      "text": "The team discusses whether the pattern of tone and the child’s mobility fit the intended benefits."
+    },
+    {
+      "label": "Rehabilitation",
+      "text": "An adapted physical therapy programme follows the operation."
+    },
+    {
+      "label": "Permanence",
+      "text": "The change made during the operation cannot be reversed."
+    },
+    {
+      "label": "Anatomy",
+      "text": "The surgeon divides selected sensory rootlets carrying signals into the lower spinal cord."
+    }
+  ],
+  "explanation": "Selective dorsal rhizotomy divides selected sensory rootlets to reduce spasticity. The procedure requires specialist selection, shared decision-making and postoperative rehabilitation.",
+  "sources": [
+    {
+      "org": "NICE",
+      "title": "Spasticity in under 19s: management · Recommendations 1.8.1 and 1.2.15–16",
+      "url": "https://www.nice.org.uk/guidance/cg145/chapter/recommendations"
+    },
+    {
+      "org": "NICE",
+      "title": "Selective dorsal rhizotomy for spasticity in cerebral palsy · Section 2.2, Outline of the procedure",
+      "url": "https://www.nice.org.uk/guidance/htg245/chapter/2-The-procedure"
+    }
+  ],
+  "followup": {
+    "prompt": "A family considering this operation asks whether its effects can be tried temporarily and reversed if walking does not improve. Which explanation fits NICE guidance?",
+    "options": [
+      "The surgeon can reconnect the selected rootlets after the rehabilitation period.",
+      "The procedure is irreversible, and the team should discuss known complications and uncertainty about long-term outcomes.",
+      "A reduction in leg tone guarantees lasting improvement in independent walking."
+    ],
+    "correct": 1,
+    "rationale": "NICE asks teams to discuss irreversibility, known complications and uncertain long-term outcomes. A change in spasticity and the family’s walking goals are related but distinct outcomes.",
+    "source": 0
+  }
+}

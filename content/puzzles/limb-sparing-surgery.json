@@ -1,0 +1,53 @@
+{
+  "id": "limb-sparing-surgery",
+  "answer": "Limb-sparing surgery",
+  "aliases": [
+    "Limb salvage surgery",
+    "Limb preservation surgery",
+    "Limb salvage"
+  ],
+  "topic": "Orthopedics",
+  "category": "Surgical approach",
+  "question": "After removal of a bone tumor near her knee, how could my teenager keep her own lower leg and foot?",
+  "clues": [
+    {
+      "label": "Treatment plan",
+      "text": "Rehabilitation is planned with the surgical team as part of local cancer treatment."
+    },
+    {
+      "label": "Operation",
+      "text": "The surgeon removes the tumor along with a margin of surrounding tissue."
+    },
+    {
+      "label": "Reconstruction",
+      "text": "In this case an internal prosthesis replaces the segment of bone that was removed."
+    },
+    {
+      "label": "Recovery",
+      "text": "The rehab plan addresses how to move and use the reconstructed limb again."
+    },
+    {
+      "label": "Distinguishing feature",
+      "text": "The original lower leg and foot stay in place rather than being replaced with an external limb."
+    }
+  ],
+  "explanation": "Limb-sparing surgery removes the tumor and reconstructs the affected part of the limb. A bone graft or internal prosthesis may be used, depending on the operation.",
+  "sources": [
+    {
+      "org": "St. Jude Children’s Research Hospital",
+      "title": "Limb-Sparing Surgery (Limb-Salvage) · What is limb-sparing surgery?; Rehabilitation; Tips for daily life after limb-sparing surgery (August 2026)",
+      "url": "https://together.stjude.org/en-us/treatment-tests-procedures/treatments/surgery/limb-sparing-surgery.html"
+    }
+  ],
+  "followup": {
+    "prompt": "The teenager is cleared to return to class and can walk with the prescribed aid. She cannot yet cover the distance between lessons during the usual passing time. Which adjustment addresses that specific barrier?",
+    "options": [
+      "Request additional travel time between classes",
+      "Arrange extra time for written assignments",
+      "Use digital textbooks to reduce the weight in her bag"
+    ],
+    "correct": 0,
+    "rationale": "Extra travel time addresses walking distance and pace. Changing writing time or book weight may help other students, but neither addresses the stated timing problem directly.",
+    "source": 0
+  }
+}

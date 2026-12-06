@@ -1,0 +1,53 @@
+{
+  "id": "self-propelled-manual-wheelchair",
+  "answer": "Self-propelled manual wheelchair",
+  "aliases": [
+    "Self-propelled wheelchair",
+    "Manual wheelchair",
+    "Handrim wheelchair"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Mobility aid",
+  "question": "He wants to move himself between classrooms while his walking stamina recovers. Which chair is he learning to steer?",
+  "clues": [
+    {
+      "label": "School day",
+      "text": "He can use his arms to travel independently when walking the full distance is tiring."
+    },
+    {
+      "label": "Two ways to move",
+      "text": "An adult can push him from behind, but on level ground he usually moves himself."
+    },
+    {
+      "label": "Power source",
+      "text": "There is no motor, battery or joystick."
+    },
+    {
+      "label": "Steering",
+      "text": "He can turn by moving the two large rear wheels at different speeds."
+    },
+    {
+      "label": "Propulsion",
+      "text": "His hands grip a separate rim attached to each rear wheel."
+    }
+  ],
+  "explanation": "The large rear wheels and handrims allow the rider to propel and steer a manual wheelchair. A transport chair with four small wheels relies on someone to push it.",
+  "sources": [
+    {
+      "org": "St. Jude Children’s Research Hospital",
+      "title": "How to Use a Wheelchair · Standard or basic wheelchairs; How to use a manual wheelchair, Turning a wheelchair (February 2020)",
+      "url": "https://together.stjude.org/en-us/medical-care/rehabilitation/how-to-use-a-wheelchair.html"
+    }
+  ],
+  "followup": {
+    "prompt": "During a supervised trial on a dry, level floor, the child wants to steer right while moving forward. Which movement turns the chair that way?",
+    "options": [
+      "Push the left rim forward while slowing the right wheel",
+      "Push both rims forward at the same speed",
+      "Push the right rim forward while slowing the left wheel"
+    ],
+    "correct": 0,
+    "rationale": "Moving the left wheel farther forward takes it around the slower right wheel and turns the chair to the right.",
+    "source": 0
+  }
+}

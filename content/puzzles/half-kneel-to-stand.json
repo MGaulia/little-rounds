@@ -1,0 +1,53 @@
+{
+  "id": "half-kneel-to-stand",
+  "answer": "Standing up through half-kneeling",
+  "aliases": [
+    "Half-kneel to stand",
+    "Pull to stand through half kneeling",
+    "Half-kneeling pull to stand"
+  ],
+  "topic": "Motor development",
+  "category": "Movement skill",
+  "question": "She has one foot up by the sofa and one knee still on the rug. How is she trying to get up?",
+  "clues": [
+    {
+      "label": "Setting",
+      "text": "A baby kneels at a stable sofa and reaches up towards a toy on the cushion."
+    },
+    {
+      "label": "Base of support",
+      "text": "She brings one foot forwards until its sole rests on the floor."
+    },
+    {
+      "label": "Position",
+      "text": "Her other knee stays down for a moment, so her legs are in different positions."
+    },
+    {
+      "label": "Weight shift",
+      "text": "Her hips move towards the foot in front as she steadies herself with her hands."
+    },
+    {
+      "label": "Transition",
+      "text": "She pushes through that front foot until the back knee lifts and she is standing."
+    }
+  ],
+  "explanation": "Half-kneeling gives the child a way to move from support on the floor to standing. Weight shifts onto the foot in front so that leg can push the body up.",
+  "sources": [
+    {
+      "org": "University Hospitals Dorset NHS Foundation Trust, Children’s Physiotherapy",
+      "title": "Promoting Physical Development: Sitting to Walking",
+      "url": "https://www.uhd.nhs.uk/uploads/about/docs/our_publications/patient_information_leaflets/Childrens_therapy/Childrens_physiotherapy/Sitting-to-walking-advice.pdf"
+    }
+  ],
+  "followup": {
+    "prompt": "She can bring one foot forward at the sofa but stays back over the kneeling leg. How can the parent help her practice the next part?",
+    "options": [
+      "Support her hips and help her shift forwards over the planted foot, then let her push.",
+      "Bring the front foot back beside the other knee before each attempt.",
+      "Lift her to standing as soon as she places the front foot."
+    ],
+    "correct": 0,
+    "rationale": "Moving her weight over the foot in front gives that leg the chance to push. Support just the part she needs and leave the effort of rising to her.",
+    "source": 0
+  }
+}

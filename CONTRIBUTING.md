@@ -19,21 +19,27 @@ Add `content/questions/<id>.json` on its own branch. Use a stable, unique lowerc
 
 Check the case follow-ups, standalone questions and open PRs for the learning objective. In the draft PR, give the guideline version, exact recommendation or locator, population and exceptions. Explain why the strongest competing answer is less appropriate and what a clinician should verify. Run the build and checks below. Standalone questions are available in Clinic Q&A without adding a word puzzle or scheduling a daily edition.
 
-## Edit a case
+## Add or edit a five-clue puzzle
 
-Find the case by its ID or the wording of its question in [content/cases/](content/cases/). Each JSON record contains the complete case.
+For a new puzzle, add one JSON object at `content/puzzles/<id>.json` on its own branch. Use a stable lowercase, hyphenated ID that matches the filename and is unique across puzzles and standalone Clinic Q&A questions. Search the original [case banks](content/cases/), new puzzle files and open PRs for overlapping answers, abbreviations and learning objectives. To edit an existing case, keep its ID and update the file that already contains it.
 
 | Field | What to put there |
 | --- | --- |
 | `id`, `answer`, `aliases` | A stable case ID, the displayed answer, and accepted spellings or abbreviations. Saved games refer to the ID. |
-| `topic`, `category` | The practice topic and the type of answer, such as a condition or an assessment. Follow the conventions of nearby cases. |
+| `topic`, `category` | The practice topic and the type of answer. The established topics are `Orthopedics`, `Motor development`, `Neurorehabilitation` and `Cardiorespiratory`. New cases with category `Assessment` or `Classification` also appear in the assessment Clinic Q&A set. |
 | `question`, `clues` | A family or clinician’s opening question and five labeled clues. Start with context and make later clues more specific. |
 | `explanation`, `sources` | Why the answer fits, plus the organization, title, and direct HTTPS link for each reference. |
 | `followup` | A clinical decision with three distinct options, one correct answer, and a rationale. `correct` indexes the options and `source` indexes the case references. Both start at zero. |
 
 Prefer the organization that issued the guideline or developed the assessment. If a referral pathway is local, name the service or jurisdiction in the case. Check that the cited passage supports the specific decision in the rationale.
 
-For a new case, use a unique ID and place the record in the relevant topic bank. Add a future-dated edition to [the rotation](content/rotation.json), listing all case IDs once in the order they should appear. Its first ID plays on its start date. Leave published editions and the legacy list intact so that previous dates and saved rounds keep their meaning. Editing the wording of an existing case does not require a new edition.
+A merged puzzle is available in Practice, answer suggestions, Sources and Clinic Q&A. A puzzle PR can be built and played on its own.
+
+## Schedule a daily edition
+
+After the chosen puzzle files land, open a separate PR adding `content/editions/YYYY-MM-DD.json`. Set `from` to that same future local date. Set `caseIds` to the complete ordered list of IDs for this edition, including any existing puzzles that should continue to recur. The first ID plays on the start date and the list repeats in order. Review the date before merging so the release reaches players ahead of their local midnight.
+
+The build checks dates, duplicate IDs and references to missing puzzles. Leave [the original rotation](content/rotation.json) and published edition files intact. Subsequent case submissions leave the daily schedule in place. Players returning from an older offline copy can finish a daily round they already started under its schedule.
 
 ## Build and check
 

@@ -1,0 +1,58 @@
+{
+  "id": "duchenne-muscular-dystrophy",
+  "answer": "Duchenne muscular dystrophy",
+  "aliases": [
+    "DMD",
+    "Duchenne dystrophy",
+    "Duchenne"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Inherited muscle disorder",
+  "question": "A preschooler takes the stairs one step at a time and pushes on his thighs to stand. Which condition brings these observations and the muscle findings together?",
+  "clues": [
+    {
+      "label": "Early course",
+      "text": "Falls became more frequent in the preschool years, and running with other children became difficult."
+    },
+    {
+      "label": "Distribution",
+      "text": "Weakness around the hips and thighs is more marked than in the hands."
+    },
+    {
+      "label": "Floor transfer",
+      "text": "Rising from the floor, he uses his hands to push his trunk upright by pressing on his legs."
+    },
+    {
+      "label": "Calves",
+      "text": "His calves look enlarged despite the progressive weakness."
+    },
+    {
+      "label": "Protein",
+      "text": "His neuromuscular team identifies a gene change that prevents production of functional dystrophin, the protein that helps protect muscle fibres."
+    }
+  ],
+  "explanation": "Duchenne muscular dystrophy causes progressive proximal weakness beginning in early childhood. Calf enlargement and a Gowers manoeuvre are clinical clues. Loss of functional dystrophin distinguishes this severe dystrophinopathy.",
+  "sources": [
+    {
+      "org": "U.S. National Library of Medicine",
+      "title": "Duchenne and Becker muscular dystrophy · MedlinePlus Genetics · Description and Causes",
+      "url": "https://medlineplus.gov/genetics/condition/duchenne-and-becker-muscular-dystrophy/"
+    },
+    {
+      "org": "Muscular Dystrophy Association",
+      "title": "Signs and Symptoms of Duchenne Muscular Dystrophy · Progressive muscle weakness; Learning, paragraphs 1–2",
+      "url": "https://www.mda.org/disease/duchenne-muscular-dystrophy/signs-and-symptoms"
+    }
+  ],
+  "followup": {
+    "prompt": "At school he struggles to remember spoken instructions even when he is rested and seated. His family and teacher have noticed the same difficulty. What should the PT suggest?",
+    "options": [
+      "Use his walking ability to decide whether he needs any learning support.",
+      "Allow extra physical rest and defer discussion until his walking worsens.",
+      "Share the learning concerns with his family and team and discuss developmental or pediatric neuropsychological assessment."
+    ],
+    "correct": 2,
+    "rationale": "Learning and verbal memory difficulties can accompany Duchenne. Identifying his own learning profile can guide support at school and in therapy.",
+    "source": 1
+  }
+}

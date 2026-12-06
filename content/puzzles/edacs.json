@@ -1,0 +1,56 @@
+{
+  "id": "edacs",
+  "answer": "Eating and Drinking Ability Classification System",
+  "aliases": [
+    "EDACS"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Assessment",
+  "question": "My seven-year-old with cerebral palsy needs me to bring food to his mouth. Can the team describe separately how he manages food once it gets there?",
+  "clues": [
+    {
+      "label": "Mealtimes",
+      "text": "The classification describes usual performance for people with cerebral palsy."
+    },
+    {
+      "label": "Two features",
+      "text": "One feature concerns safety. Another concerns how efficiently the person eats and drinks."
+    },
+    {
+      "label": "Efficiency",
+      "text": "How long a meal takes and whether food or drink is lost from the mouth can matter."
+    },
+    {
+      "label": "Support",
+      "text": "How much help a person needs to get food or drink to their mouth is recorded separately."
+    },
+    {
+      "label": "Structure",
+      "text": "Five ability levels are paired with a separate three-category description of assistance."
+    }
+  ],
+  "explanation": "EDACS describes safety and efficiency in everyday eating and drinking. A separate description records the assistance needed to bring food or drink to the mouth.",
+  "sources": [
+    {
+      "org": "Sellers and colleagues · Developmental Medicine & Child Neurology",
+      "title": "Development and reliability of a system to classify the eating and drinking ability of people with cerebral palsy (2014)",
+      "url": "https://ndownloader.figshare.com/files/69775968#page=11"
+    },
+    {
+      "org": "Bykova and colleagues · European Journal of Pediatrics",
+      "title": "Eating and Drinking Ability Classification System to detect aspiration risk in children with cerebral palsy (2023)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10183305/"
+    }
+  ],
+  "followup": {
+    "prompt": "A child needs total physical help bringing food to their mouth. What can the team conclude from that observation alone?",
+    "options": [
+      "The child is in the most limited eating-and-drinking ability level",
+      "The child’s assistance can be described, while safety and efficiency need their own information",
+      "The child must have inefficient swallowing even if meals are short"
+    ],
+    "correct": 1,
+    "rationale": "Assistance with getting food to the mouth is separate from management of food and drink. The assistance rating alone cannot determine the five-level ability classification.",
+    "source": 0
+  }
+}

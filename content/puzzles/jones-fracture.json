@@ -1,0 +1,57 @@
+{
+  "id": "jones-fracture",
+  "answer": "Jones fracture",
+  "aliases": [
+    "Jones fracture of the fifth metatarsal",
+    "Proximal fifth metatarsal Jones fracture"
+  ],
+  "topic": "Orthopedics",
+  "category": "Injury",
+  "question": "Why does he need fracture follow-up for a break on the outside of his foot when his teammate did not?",
+  "clues": [
+    {
+      "label": "Setting",
+      "text": "A teen athlete develops lateral foot pain after twisting his foot at sport."
+    },
+    {
+      "label": "Examination",
+      "text": "Tenderness and swelling center on the outer forefoot rather than over the ankle ligaments."
+    },
+    {
+      "label": "Bone",
+      "text": "Radiographs show a break near the base of the long bone leading to the little toe."
+    },
+    {
+      "label": "Pattern",
+      "text": "The break crosses the bone just beyond the prominent tuberosity, rather than pulling off its tip."
+    },
+    {
+      "label": "Healing",
+      "text": "This proximal shaft region has a relatively limited blood supply, making delayed union a particular concern."
+    }
+  ],
+  "explanation": "A Jones fracture occurs near the proximal fifth metatarsal shaft. It is distinct from an avulsion at the tuberosity and deserves attention to healing.",
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Metatarsal Foot Fractures - Emergency Department",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Metatarsal_Foot_Fractures_-_Emergency_Department/"
+    },
+    {
+      "org": "American Academy of Orthopaedic Surgeons, OrthoInfo",
+      "title": "Toe and Forefoot Fractures",
+      "url": "https://www.orthoinfo.org/bodypart/foot-ankle/toe-and-forefoot-fractures/"
+    }
+  ],
+  "followup": {
+    "prompt": "He asks why the team is checking healing more closely than it did for his teammate’s small tuberosity avulsion. What explanation fits?",
+    "options": [
+      "The break lies in a region where limited blood supply can make union less reliable.",
+      "Every fracture near the little toe crosses an open joint surface.",
+      "Any fracture at the base of the fifth metatarsal interrupts the blood supply to the whole foot."
+    ],
+    "correct": 0,
+    "rationale": "The exact location matters. A Jones fracture has a higher risk of delayed union or nonunion than a simple tuberosity avulsion. His treating team can monitor healing and guide loading.",
+    "source": 0
+  }
+}

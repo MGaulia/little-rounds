@@ -1,0 +1,62 @@
+{
+  "id": "myocarditis",
+  "answer": "Myocarditis",
+  "aliases": [
+    "acute myocarditis",
+    "myocardial inflammation"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Condition",
+  "question": "After a viral illness my teenager had chest pain and lost stamina. Why did the heart team order a cardiac MRI?",
+  "clues": [
+    {
+      "label": "Course",
+      "text": "The teenager had felt well enough for team sport before the illness."
+    },
+    {
+      "label": "Symptoms",
+      "text": "Unusual fatigue and palpitations accompanied the chest discomfort."
+    },
+    {
+      "label": "Tests",
+      "text": "A blood test shows a marker of heart muscle injury."
+    },
+    {
+      "label": "Imaging",
+      "text": "Cardiac MRI detects edema in the muscle of the heart."
+    },
+    {
+      "label": "Tissue",
+      "text": "The inflamed tissue is the pumping muscle itself, rather than only the sac around the heart."
+    }
+  ],
+  "explanation": "Myocarditis is inflammation of heart muscle. Recognition combines the clinical story with tests for myocardial injury, inflammation, function and rhythm.",
+  "sources": [
+    {
+      "org": "Children’s Hospital of Philadelphia",
+      "title": "Myocarditis",
+      "url": "https://www.chop.edu/conditions-diseases/myocarditis-in-children"
+    },
+    {
+      "org": "American Heart Association and American College of Cardiology",
+      "title": "Clinical Considerations for Competitive Sports Participation for Athletes With Cardiovascular Abnormalities",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12145891/"
+    },
+    {
+      "org": "Pediatric Cardiac Society of India",
+      "title": "Guidelines for physical activity in children with heart disease",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10158469/"
+    }
+  ],
+  "followup": {
+    "prompt": "A competitive player recovering from confirmed myocarditis feels well and wants to return this week. Which information does the team need beyond symptom improvement?",
+    "options": [
+      "A symptom-free school day and the athlete’s previous training volume",
+      "A normal resting pulse and a pain-free walk around the gym",
+      "Cardiology evidence of resolved active inflammation, appropriate ventricular function and rhythm assessment"
+    ],
+    "correct": 2,
+    "rationale": "Sports guidance considers recovery of inflammation, cardiac function and clinically relevant arrhythmias. Feeling well alone cannot establish readiness for competition.",
+    "source": 1
+  }
+}

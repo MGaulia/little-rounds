@@ -1,0 +1,54 @@
+{
+  "id": "overarm-throw",
+  "answer": "Overarm throw",
+  "aliases": [
+    "Overhand throw",
+    "One-handed overarm throw",
+    "Throwing overarm",
+    "Overhand throwing"
+  ],
+  "topic": "Motor development",
+  "category": "Movement skill",
+  "question": "Which way of sending the ball to the wall target is the therapist watching?",
+  "clues": [
+    {
+      "label": "Game",
+      "text": "A child takes a small, soft ball in one hand and aims at a mark on the wall."
+    },
+    {
+      "label": "Stance",
+      "text": "He stands with his side towards the mark and his throwing hand farther from it."
+    },
+    {
+      "label": "Preparation",
+      "text": "He takes the ball back behind his shoulder while his weight is on the back foot."
+    },
+    {
+      "label": "Release",
+      "text": "His arm comes forwards above shoulder level as his weight moves towards the target."
+    },
+    {
+      "label": "Finish",
+      "text": "His empty throwing hand continues forwards after the ball has left it."
+    }
+  ],
+  "explanation": "An overarm throw takes the ball back and brings it forward over the shoulder with one hand. The weight shift and follow-through link the movement of the arm to the rest of the body.",
+  "sources": [
+    {
+      "org": "Sport New Zealand (SPARC)",
+      "title": "Developing Fundamental Movement Skills: Throwing and Catching",
+      "url": "https://sportnz.org.nz/media/2040/fundamental-movement-throwing-1-of-2.pdf"
+    }
+  ],
+  "followup": {
+    "prompt": "On the next turn he throws right-handed but keeps his feet side by side. Which step would help him transfer his weight towards the target?",
+    "options": [
+      "Step forwards with his right foot as he brings his right hand forwards.",
+      "Step forwards with his left foot as he brings his right hand forwards.",
+      "Step back with his left foot as he brings his right hand forwards."
+    ],
+    "correct": 1,
+    "rationale": "Stepping towards the target with the foot opposite the throwing hand supports the back-to-front weight transfer. For this right-handed throw, that is his left foot.",
+    "source": 0
+  }
+}

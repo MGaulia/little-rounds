@@ -1,0 +1,59 @@
+{
+  "id": "myotonic-dystrophy-type-one",
+  "answer": "Myotonic dystrophy type 1",
+  "aliases": [
+    "DM1",
+    "Steinert disease",
+    "Steinert’s disease",
+    "Dystrophia myotonica type 1"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Neuromuscular condition",
+  "question": "He can squeeze the handle, but why do his fingers stay closed for a moment when he tries to let go?",
+  "clues": [
+    {
+      "label": "Everyday task",
+      "text": "An adolescent has progressive weakness affecting hand use, and several family members have a similar condition."
+    },
+    {
+      "label": "Face and ankles",
+      "text": "Distal leg weakness occurs along with weakness of the facial muscles."
+    },
+    {
+      "label": "Relaxation",
+      "text": "After a firm grip, the muscles take longer than expected to relax."
+    },
+    {
+      "label": "Beyond muscle",
+      "text": "The clinic also monitors cardiac conduction; members of this family have developed early cataracts."
+    },
+    {
+      "label": "Genetics",
+      "text": "The molecular report identifies an expanded CTG repeat in DMPK."
+    }
+  ],
+  "explanation": "Myotonic dystrophy type 1 is a multisystem disorder associated with a CTG repeat expansion in DMPK. Myotonia can delay release of a grip. Childhood presentations vary and may include learning and sleep difficulties.",
+  "sources": [
+    {
+      "org": "U.S. National Library of Medicine",
+      "title": "Myotonic dystrophy · MedlinePlus Genetics · Description and Causes",
+      "url": "https://medlineplus.gov/genetics/condition/myotonic-dystrophy/"
+    },
+    {
+      "org": "Myotonic Dystrophy Foundation international consensus group",
+      "title": "Consensus-based care recommendations for congenital and childhood-onset myotonic dystrophy type 1 · Excessive daytime sleepiness section and school examples",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6814415/"
+    }
+  ],
+  "followup": {
+    "prompt": "His teacher says he repeatedly falls asleep in morning lessons and takes long naps. Which question best guides the next team discussion?",
+    "options": [
+      "Does a firmer pencil grip keep him alert through class?",
+      "Could this be excessive daytime sleepiness that needs assessment in its own right?",
+      "Does sleepiness prove that his hand muscles have become weaker?"
+    ],
+    "correct": 1,
+    "rationale": "The pediatric DM1 consensus recommends screening for excessive daytime sleepiness, including falling asleep at school and prolonged naps. The team can assess sleep and possible causes rather than assuming a lack of effort.",
+    "source": 1
+  }
+}
