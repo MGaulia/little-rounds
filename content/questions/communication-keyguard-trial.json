@@ -1,0 +1,25 @@
+{
+  "id": "communication-keyguard-trial",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Can I rest my hand on the tablet while I choose?",
+  "followup": {
+    "prompt": "During a movement game, a child can reach every symbol on her communication tablet. She taps the one she wants when her hand is steady, but her palm often lands on another symbol while she aims. The tablet is already fixed securely in reach. Which change would give her a place to rest her hand while she chooses?",
+    "options": [
+      "Place a non-slip mat underneath the tablet.",
+      "Use pictures with stronger contrast in the same layout.",
+      "Try a keyguard with openings over the existing symbols."
+    ],
+    "correct": 2,
+    "rationale": "A keyguard supports the hand on a cover while a finger reaches through an opening. Trial it with the child to see whether it reduces unintended selections without making her chosen words harder to reach.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Ace Centre",
+      "title": "Getting Started with AAC: Access to low tech symbol based resources when pointing is difficult · Chapter 2, Direct Touch, Tools and Strategies to Support Direct Touch — Keyguard",
+      "url": "https://github.com/AceCentre/GettingStartedwithAAC/blob/2def78bfaf4e3b978e30908f5a01294264daea9b/AdaptingLowTech/Main.adoc?plain=1#L160-L174"
+    }
+  ]
+}
