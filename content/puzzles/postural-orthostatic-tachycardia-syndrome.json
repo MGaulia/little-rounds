@@ -1,0 +1,58 @@
+{
+  "id": "postural-orthostatic-tachycardia-syndrome",
+  "answer": "Postural orthostatic tachycardia syndrome",
+  "aliases": [
+    "POTS",
+    "postural tachycardia syndrome",
+    "postural orthostatic tachycardia"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Condition",
+  "question": "Standing through school assembly makes me lightheaded and my heart race. Why did the clinic check my pulse lying down and standing up?",
+  "clues": [
+    {
+      "label": "Pattern",
+      "text": "Symptoms have recurred over several months and improve when the teen lies down."
+    },
+    {
+      "label": "Activity",
+      "text": "Standing in one place brings on palpitations and lightheadedness."
+    },
+    {
+      "label": "Evaluation",
+      "text": "Testing finds no dehydration, anemia or other explanation for the rapid pulse."
+    },
+    {
+      "label": "Pressure",
+      "text": "Blood pressure does not show a sustained fall on standing."
+    },
+    {
+      "label": "Pulse",
+      "text": "An active stand test reproduces symptoms and shows a sustained heart rate increase meeting the adolescent diagnostic criterion."
+    }
+  ],
+  "explanation": "Postural orthostatic tachycardia syndrome involves chronic orthostatic symptoms with excessive heart rate increase on standing after other causes have been considered.",
+  "sources": [
+    {
+      "org": "Heart Rhythm Society and partner societies",
+      "title": "2015 Heart Rhythm Society Expert Consensus Statement on the Diagnosis and Treatment of Postural Tachycardia Syndrome, Inappropriate Sinus Tachycardia, and Vasovagal Syncope",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5267948/"
+    },
+    {
+      "org": "Johns Hopkins Medicine",
+      "title": "Postural Orthostatic Tachycardia Syndrome (POTS)",
+      "url": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/postural-orthostatic-tachycardia-syndrome-pots"
+    }
+  ],
+  "followup": {
+    "prompt": "A medically assessed teen is ready to try conditioning but becomes lightheaded with standing exercise. Reclined activity is tolerated and there is no delayed symptom flare. Where can the therapist begin?",
+    "options": [
+      "With a tolerable recumbent cycling session, adjusting activity to the teen’s response",
+      "With upright stationary running until the dizziness subsides",
+      "With a fixed standing schedule that advances regardless of symptoms"
+    ],
+    "correct": 0,
+    "rationale": "Starting in a recumbent position can reduce orthostatic stress. Build a personalized program around the child’s actual response.",
+    "source": 0
+  }
+}
