@@ -1,0 +1,52 @@
+{
+  "id": "gait-trainer",
+  "answer": "Gait trainer",
+  "aliases": [
+    "Gait training walker",
+    "Supported stepping device"
+  ],
+  "topic": "Motor development",
+  "category": "Mobility aid",
+  "question": "She can make stepping movements if we support her body. Which device could let her practise moving across the room?",
+  "clues": [
+    {
+      "label": "Goal",
+      "text": "The child wants to take steps towards a friend during indoor play."
+    },
+    {
+      "label": "Trial",
+      "text": "Her feet remain on the ground and her stepping moves the device across the room."
+    },
+    {
+      "label": "Problem to solve",
+      "text": "Holding two handles alone gives her too little support to stay upright."
+    },
+    {
+      "label": "Fitting",
+      "text": "The therapist adjusts body supports to match the help she needs while stepping."
+    },
+    {
+      "label": "Design",
+      "text": "A wheeled frame carries adjustable straps and positioners for supported walking."
+    }
+  ],
+  "explanation": "A gait trainer combines a moving frame with supports for a child who needs help maintaining posture or bearing weight as they practise stepping.",
+  "sources": [
+    {
+      "org": "St. Jude Children’s Research Hospital",
+      "title": "Types of Walkers · Rolling walkers, Gait trainers (September 2019)",
+      "url": "https://together.stjude.org/en-us/medical-care/rehabilitation/types-of-walkers.html"
+    }
+  ],
+  "followup": {
+    "prompt": "Two devices both roll easily. The child steps successfully when her trunk is supported, but loses her position when she has only handgrips. What should guide the next trial?",
+    "options": [
+      "Choose the frame with the largest wheels",
+      "Choose the lightest frame to carry into class",
+      "Trial individually fitted body supports while she takes steps"
+    ],
+    "correct": 2,
+    "rationale": "The limiting issue in this trial is maintaining her position during stepping. Adjustable supports let the team find out what assistance works for this child.",
+    "source": 0
+  }
+}
