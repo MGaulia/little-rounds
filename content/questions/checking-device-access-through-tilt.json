@@ -1,0 +1,25 @@
+{
+  "id": "checking-device-access-through-tilt",
+  "sets": [
+    "assessment"
+  ],
+  "question": "Why can I reach my screen upright but lose it when I tilt?",
+  "followup": {
+    "prompt": "At a seating review, a child reaches her mounted communication screen easily when her wheelchair is upright. At her usual tilted position the screen is out of reach. What would you assess with her and the seating team before changing the words on her screen?",
+    "options": [
+      "Whether the screen stays in a usable position relative to her as the seat tilts.",
+      "Whether moving her favourite words to the top row helps in the upright position.",
+      "Whether her pointing accuracy is the same on a tablet placed on a desk."
+    ],
+    "correct": 0,
+    "rationale": "Tilt changes the child's position. Watch her use the screen in the positions she actually uses and check whether the mounting arrangement keeps it within reach.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "MAT-DOC working party (Ace Centre and partner services)",
+      "title": "Mounting Assistive Technology Documentation: Usage Notes · Best Practice Guidelines, Provide equipment that gives flexibility",
+      "url": "https://github.com/AceCentre/MAT-doc/blob/97675aa7c1d898a579a9e6a41ff2fbc065e76fb2/MAT-DOC%20Usage%20Notes.doc"
+    }
+  ]
+}
