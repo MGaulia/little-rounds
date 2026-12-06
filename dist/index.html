@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2e2c6a">
+  <meta name="description" content="Play a daily pediatric physiotherapy puzzle. Uncover five clinical clues, practice by topic, and explore the original sources.">
+  <title>Little Rounds · Pediatric physiotherapy puzzles</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="orthopedics.js" defer></script>
+  <script src="assessments.js" defer></script>
+  <script src="neuro.js" defer></script>
+  <script src="gait.js" defer></script>
+  <script src="development.js" defer></script>
+  <script src="clinic-cases.js" defer></script>
+  <script src="consultations.js" defer></script>
+  <script src="engine.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to puzzle</a>
+  <header class="masthead">
+    <div class="bar wrap">
+      <a class="brand" href="#daily" aria-label="Little Rounds home"><img src="mark.svg" alt="" width="38" height="38"><span>Little Rounds</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#daily" data-nav="daily"><span data-icon="sun"></span>Daily round</a>
+        <a href="#practice" data-nav="practice"><span data-icon="stack"></span>Practice</a>
+        <a href="#questions" data-nav="questions"><span data-icon="clipboard"></span>Clinic Q&amp;A</a>
+        <a href="#sources" data-nav="sources"><span data-icon="book"></span>Sources</a>
+      </nav>
+      <div class="top-actions">
+        <button class="plain how" data-action="help"><span data-icon="help"></span><span>How to play</span></button>
+        <button class="stats-btn" aria-label="Your statistics" title="Your statistics" data-action="stats"><span data-icon="chart"></span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1"></main>
+  <noscript><p>This puzzle needs JavaScript to track your clues and guesses. Enable JavaScript to play Little Rounds.</p></noscript>
+  <footer class="wrap foot"><div><img src="mark.svg" width="23" height="23" alt=""><b>Little Rounds</b><span class="foot-rule"></span><span>Pediatric physiotherapy</span></div><button class="plain" data-action="about">About the evidence</button></footer>
+  <dialog id="overlay" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+  <div class="sr" role="status" aria-live="polite" aria-atomic="true" id="announcer"></div>
+</body></html>
