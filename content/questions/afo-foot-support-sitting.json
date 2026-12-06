@@ -1,0 +1,25 @@
+{
+  "id": "afo-foot-support-sitting",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Could ankle–foot orthoses help a child who travels by wheelchair?",
+  "followup": {
+    "prompt": "A seven-year-old with spastic cerebral palsy at GMFCS level V uses a wheelchair. His seating has been reviewed, but his feet still slip out of position on the foot supports. His ankles can be comfortably positioned by hand. His dad asks what ankle–foot orthoses could realistically help him do. Which goal would you discuss?",
+    "options": [
+      "Progress from supported standing to independent walking with the braces.",
+      "Keep his feet better positioned on the supports while he sits.",
+      "Change his GMFCS level as the main measure of brace success."
+    ],
+    "correct": 1,
+    "rationale": "NICE says ankle–foot orthoses can be considered to improve foot position for sitting in children with substantial motor limitations. The team can trial them and check his actual position and comfort in his chair.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Spasticity in under 19s: management (CG145), recommendations 1.3.10, 1.3.1, 1.3.18",
+      "url": "https://www.nice.org.uk/guidance/cg145/chapter/Recommendations#cg145-1_3_10"
+    }
+  ]
+}
