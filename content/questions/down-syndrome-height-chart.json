@@ -1,0 +1,23 @@
+{
+  "id": "down-syndrome-height-chart",
+  "sets": ["assessment"],
+  "question": "Why is her height centile lower in the school report?",
+  "followup": {
+    "prompt": "At a UK physiotherapy visit, a dad shows you two records for his six-year-old daughter, who has Down syndrome. Last year’s clinic used a Down syndrome growth chart. This year’s school report gives a lower height centile on the general UK chart. You have both measured heights and dates. How would you check whether her growth pattern has changed?",
+    "options": [
+      "Count the centile spaces between the two reported results.",
+      "Plot both heights at their measured ages on the UK Down syndrome girls’ height chart.",
+      "Wait for another height on the school chart before comparing any measurements."
+    ],
+    "correct": 1,
+    "rationale": "Each centile compares her with the children used to make that chart. Plotting both heights on the same Down syndrome chart lets you see her growth over time. A lower centile on a different chart alone cannot tell her dad that her growth has slowed.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Down Syndrome Medical Interest Group and Royal College of Paediatrics and Child Health",
+      "title": "The 2011 DSMIG/RCPCH growth charts for children with Down syndrome, fact sheet (May 2012), p. 1",
+      "url": "https://github.com/rcpch/digital-growth-charts-documentation/blob/0fa0b11d73d5ca44b884813ef16d195dda494352/docs/_assets/_pdfs/2012-instructions-for-downs-syndrome-charts.pdf"
+    }
+  ]
+}
