@@ -1,0 +1,55 @@
+{
+  "id": "performance-upper-limb",
+  "answer": "Performance of Upper Limb 2.0",
+  "aliases": [
+    "PUL",
+    "PUL 2.0",
+    "Performance of the Upper Limb",
+    "Performance of Upper Limb",
+    "Performance of Upper Limb Module"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Assessment",
+  "question": "My teenager with Duchenne muscular dystrophy can still use a game controller but finds overhead reach difficult. Which assessment can show that pattern?",
+  "clues": [
+    {
+      "label": "Condition",
+      "text": "The measure was developed to follow arm function in Duchenne muscular dystrophy."
+    },
+    {
+      "label": "Position",
+      "text": "The examiner observes the young person performing tasks in sitting."
+    },
+    {
+      "label": "Coverage",
+      "text": "The tasks span the shoulder, middle and distal parts of the upper limb."
+    },
+    {
+      "label": "Access",
+      "text": "An entry item guides which more demanding tasks are relevant."
+    },
+    {
+      "label": "Version",
+      "text": "Version 2.0 uses an entry item followed by 22 scored items across three domains."
+    }
+  ],
+  "explanation": "The PUL 2.0 follows upper-limb function in Duchenne muscular dystrophy across a range of abilities. The entry item establishes the level at which testing proceeds.",
+  "sources": [
+    {
+      "org": "Cardoso and colleagues · Brazilian Journal of Physical Therapy",
+      "title": "Development of the Brazilian version of the Performance of Upper Limb scale for children and adolescents with Duchenne muscular dystrophy (2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11459645/"
+    }
+  ],
+  "followup": {
+    "prompt": "During PUL 2.0 testing, a young person’s entry item indicates that the highest shoulder tasks do not apply. What should guide the remaining assessment?",
+    "options": [
+      "End the whole assessment and assign no arm function",
+      "Follow the entry-item rules and assess the applicable middle and distal tasks",
+      "Use an ambulatory scale in place of assessing the remaining arm function"
+    ],
+    "correct": 1,
+    "rationale": "The entry item sets the starting level for this upper-limb assessment. Loss of higher shoulder function can coexist with measurable function farther down the limb.",
+    "source": 0
+  }
+}
