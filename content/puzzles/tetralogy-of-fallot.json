@@ -1,0 +1,63 @@
+{
+  "id": "tetralogy-of-fallot",
+  "answer": "Tetralogy of Fallot",
+  "aliases": [
+    "TOF",
+    "Fallot tetralogy",
+    "Fallot’s tetralogy"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Condition",
+  "question": "An operation repaired four related differences in my baby’s heart. What is the name of the condition?",
+  "clues": [
+    {
+      "label": "Presentation",
+      "text": "Before repair, the baby sometimes had a bluish tint to the lips and a heart murmur."
+    },
+    {
+      "label": "Outflow",
+      "text": "There was narrowing along the route from the right ventricle to the lungs."
+    },
+    {
+      "label": "Muscle",
+      "text": "The wall of the right ventricle had thickened."
+    },
+    {
+      "label": "Septum",
+      "text": "Ultrasound showed an opening between the two pumping chambers."
+    },
+    {
+      "label": "Aorta",
+      "text": "The large artery supplying the body sat over this opening and received blood from both ventricles."
+    }
+  ],
+  "explanation": "Tetralogy of Fallot combines right ventricular outflow obstruction, right ventricular hypertrophy, a ventricular septal defect and an overriding aorta.",
+  "sources": [
+    {
+      "org": "Children’s Hospital of Philadelphia",
+      "title": "Tetralogy of Fallot (TOF)",
+      "url": "https://www.chop.edu/conditions-diseases/tetralogy-fallot"
+    },
+    {
+      "org": "Pediatric Cardiac Society of India",
+      "title": "Guidelines for physical activity in children with heart disease",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10158469/"
+    },
+    {
+      "org": "American Heart Association and American College of Cardiology",
+      "title": "Clinical Considerations for Competitive Sports Participation for Athletes With Cardiovascular Abnormalities",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12145891/"
+    }
+  ],
+  "followup": {
+    "prompt": "A school-age child had a repair that opened the pulmonary outflow tract. Imaging now shows substantial backward flow through the pulmonary valve. What does the cardiac team need to follow as activity demands increase?",
+    "options": [
+      "Whether the right ventricle enlarges or loses function under the extra volume load",
+      "Whether the left atrium becomes enlarged by leakage through the mitral valve",
+      "Whether forward blood flow through the aortic arch has become obstructed"
+    ],
+    "correct": 0,
+    "rationale": "Pulmonary regurgitation after repair returns blood to the right ventricle. Its size and function are important when evaluating the child and discussing exercise.",
+    "source": 1
+  }
+}
