@@ -1,0 +1,31 @@
+{
+  "id": "birth-plexus-home-passive-motion-purpose",
+  "sets": [
+    "everyday",
+    "development"
+  ],
+  "question": "Why practise movements her arm cannot make yet?",
+  "followup": {
+    "prompt": "A baby with a brachial plexus birth injury is already under specialist care. Her therapist has shown the family a gentle range-of-motion programme for the affected arm. Her father asks what these movements do while she cannot lift the arm herself. How should you explain their purpose?",
+    "options": [
+      "They test how much force she can generate without help.",
+      "They help keep the joints mobile while the affected muscles are weak.",
+      "They replace the need to follow her active movements over time."
+    ],
+    "correct": 1,
+    "rationale": "Moving the joints through the range taught by the treating team helps prevent stiffness and contracture. The team follows the baby’s own active movement separately to assess recovery.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "American Academy of Orthopaedic Surgeons",
+      "title": "Erb’s Palsy (Brachial Plexus Birth Palsy) · Nonsurgical Treatment, range-of-motion exercises",
+      "url": "https://orthoinfo.aaos.org/en/diseases--conditions/erbs-palsy-brachial-plexus-birth-palsy/"
+    },
+    {
+      "org": "Canadian Paediatric Society, Fetus and Newborn Committee",
+      "title": "The evaluation and management of neonatal brachial plexus palsy · Clinical presentation; recommendation 1",
+      "url": "https://cps.ca/en/documents/position/neonatal-brachial-plexus-palsy"
+    }
+  ]
+}
