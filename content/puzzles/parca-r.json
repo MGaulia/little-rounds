@@ -1,0 +1,53 @@
+{
+  "id": "parca-r",
+  "answer": "Parent Report of Children’s Abilities–Revised",
+  "aliases": [
+    "PARCA-R",
+    "PARCA R",
+    "Parent Report of Children's Abilities Revised"
+  ],
+  "topic": "Motor development",
+  "category": "Assessment",
+  "question": "At our two-year follow-up, can we tell the team what our toddler understands and says at home?",
+  "clues": [
+    {
+      "label": "Timing",
+      "text": "This standardized questionnaire was developed for use around the second birthday."
+    },
+    {
+      "label": "Reporter",
+      "text": "A parent or caregiver describes abilities they have seen in daily life."
+    },
+    {
+      "label": "Scope",
+      "text": "It addresses language and non-verbal thinking. Walking and balance need a different assessment."
+    },
+    {
+      "label": "Language detail",
+      "text": "Vocabulary and combining words both contribute to the language part."
+    },
+    {
+      "label": "Profile",
+      "text": "The University of Leicester manual provides separate standard scores for non-verbal cognition and language."
+    }
+  ],
+  "explanation": "The PARCA-R is a parent-completed assessment of non-verbal cognition and language around age two. The two domain scores can show different developmental profiles.",
+  "sources": [
+    {
+      "org": "University of Leicester",
+      "title": "Johnson et al. · PARCA-R Technical and Interpretive Manual (2019)",
+      "url": "https://le.ac.uk/-/media/uol/docs/microsites/parca-r/parcar-manual-final.pdf"
+    }
+  ],
+  "followup": {
+    "prompt": "A toddler has an age-appropriate non-verbal cognition score and a substantially lower language score. How does the manual recommend describing the result?",
+    "options": [
+      "Average the two standard scores to classify both domains",
+      "Use the stronger domain as the overall developmental classification",
+      "Interpret and report the two domains separately"
+    ],
+    "correct": 2,
+    "rationale": "Separate domain scores can identify an area of concern that an average would conceal. The broader assessment guides any decision about referral.",
+    "source": 0
+  }
+}
