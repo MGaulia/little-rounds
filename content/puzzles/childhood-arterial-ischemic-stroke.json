@@ -1,0 +1,62 @@
+{
+  "id": "childhood-arterial-ischemic-stroke",
+  "answer": "Childhood arterial ischemic stroke",
+  "aliases": [
+    "Childhood arterial ischaemic stroke",
+    "Arterial ischemic stroke",
+    "Arterial ischaemic stroke",
+    "Pediatric arterial ischemic stroke",
+    "Paediatric arterial ischaemic stroke",
+    "Ischemic stroke",
+    "Ischaemic stroke"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Acquired brain injury",
+  "question": "A 10-year-old is beginning rehabilitation after suddenly losing movement on one side at school. What type of brain injury does the hospital record describe?",
+  "clues": [
+    {
+      "label": "Onset",
+      "text": "The child’s face and arm weakened on one side during class, after a normal morning."
+    },
+    {
+      "label": "Communication",
+      "text": "At the same time the child had new difficulty speaking."
+    },
+    {
+      "label": "Initial assessment",
+      "text": "The emergency team found focal neurologic signs and arranged urgent brain and vessel imaging."
+    },
+    {
+      "label": "Imaging",
+      "text": "MRI showed a new area of brain infarction in one vascular territory, without an acute bleed."
+    },
+    {
+      "label": "Blood supply",
+      "text": "The affected tissue was in the territory of an obstructed cerebral artery."
+    }
+  ],
+  "explanation": "In an arterial ischemic stroke, interruption of arterial blood supply causes brain infarction. The sudden focal changes in this school-aged child led to emergency assessment and imaging before rehabilitation.",
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Clinical Practice Guidelines: Stroke · Background; Assessment: Red flag features; Management: Brain imaging",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Stroke/"
+    },
+    {
+      "org": "Victorian Subacute Childhood Stroke Advisory Committee",
+      "title": "The Subacute Rehabilitation of Childhood Stroke: Clinical Guideline · Section 4, Framework for providing rehabilitation; individualised and group therapy recommendations, printed pp. 11–12",
+      "url": "https://www.mcri.edu.au/images/documents/subacute_rehabilitation_of_childhood_stroke_clinical_guidelines.pdf"
+    }
+  ],
+  "followup": {
+    "prompt": "The child is medically stable, enjoys practising with peers and wants to run during playground games. Several children in the service share this goal. What format should the team consider?",
+    "options": [
+      "Replace all individual rehabilitation with the peer group because the children share a goal.",
+      "Use individual sessions exclusively until the child can run without other children present.",
+      "Consider a group for shared running skills alongside individual rehabilitation."
+    ],
+    "correct": 2,
+    "rationale": "The childhood stroke guideline supports considering a group alongside individual therapy when several children are working on a common physical skill such as running.",
+    "source": 1
+  }
+}
