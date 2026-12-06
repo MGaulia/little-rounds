@@ -1,0 +1,25 @@
+{
+  "id": "dmd-raised-tray-schoolwork",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Could a different work surface help him use his hands?",
+  "followup": {
+    "prompt": "A teenager with Duchenne muscular dystrophy can still write when his forearm is supported, but lifting it from his lap to the classroom desk exhausts him. His chair is comfortable and supports his trunk. Which equipment trial most directly uses the hand function he still has?",
+    "options": [
+      "A sloping stand for the textbook at the very back of the desk.",
+      "An adjustable raised lap tray that supports his forearm and puts the paper within reach.",
+      "A thicker pencil grip on the same distant writing surface."
+    ],
+    "correct": 1,
+    "rationale": "His assessment points to the effort of lifting and positioning the arm. A tray set to his reach can bring the work and support to him so he can use the hand movements he already has.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "DMD Care Considerations Working Group",
+      "title": "Diagnosis and management of Duchenne muscular dystrophy, part 1: diagnosis, and neuromuscular, rehabilitation, endocrine, and gastrointestinal and nutritional management (2018) — Rehabilitation management, Interventions",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5869704/#S12"
+    }
+  ]
+}
