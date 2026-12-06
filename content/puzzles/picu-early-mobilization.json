@@ -1,0 +1,55 @@
+{
+  "id": "picu-early-mobilization",
+  "answer": "Early mobilization in pediatric intensive care",
+  "aliases": [
+    "PICU early mobility",
+    "Early mobility",
+    "PICU early mobilisation",
+    "Early mobilization",
+    "Early mobilisation"
+  ],
+  "topic": "Motor development",
+  "category": "Rehabilitation approach",
+  "question": "My child is still in intensive care. What is the plan that starts with movement in bed?",
+  "clues": [
+    {
+      "label": "Team",
+      "text": "The bedside team and rehabilitation therapists agree on a movement goal together."
+    },
+    {
+      "label": "Starting point",
+      "text": "For this child it starts with reaching and turning in bed."
+    },
+    {
+      "label": "Progression",
+      "text": "Sitting at the edge of the bed or transferring to a chair may come later."
+    },
+    {
+      "label": "Play",
+      "text": "For a younger child, supported floor play near the bed can serve the same purpose."
+    },
+    {
+      "label": "Timing",
+      "text": "The team begins graded activity during intensive care once they judge it appropriate."
+    }
+  ],
+  "explanation": "Early mobilization in the PICU starts with activities matched to the child’s condition, age and ability. It can begin well before a child is able to walk.",
+  "sources": [
+    {
+      "org": "St. Jude Children’s Research Hospital",
+      "title": "Early Mobility in the ICU · What is early mobility?; What to expect from early mobility; Early mobility goals (May 2026)",
+      "url": "https://together.stjude.org/en-us/medical-care/rehabilitation/early-mobility-in-the-icu.html"
+    }
+  ],
+  "followup": {
+    "prompt": "A medically stable child has been cleared by the PICU team for supported play in bed. The family wonders why the first session is reaching for a toy. Which goal fits that session?",
+    "options": [
+      "Practise an achievable active movement at the level the team has assessed",
+      "Prove that the child can walk before beginning rehabilitation",
+      "Measure the furthest distance the child can walk after discharge"
+    ],
+    "correct": 0,
+    "rationale": "Play can support active movement at the child’s present level. The team reviews goals as abilities and medical needs change.",
+    "source": 0
+  }
+}
