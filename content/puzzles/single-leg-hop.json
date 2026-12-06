@@ -1,0 +1,55 @@
+{
+  "id": "single-leg-hop",
+  "answer": "Hopping on one foot",
+  "aliases": [
+    "Single-leg hop",
+    "Single leg hopping",
+    "One-foot hopping",
+    "Hop on one foot",
+    "Hopping"
+  ],
+  "topic": "Motor development",
+  "category": "Movement skill",
+  "question": "What movement lets him travel along the single squares on the playground?",
+  "clues": [
+    {
+      "label": "Game",
+      "text": "A child follows a chalk path through a row of single squares."
+    },
+    {
+      "label": "Preparation",
+      "text": "He lifts his left foot and bends his right knee before leaving the ground."
+    },
+    {
+      "label": "Flight",
+      "text": "There is a short moment with both shoes clear of the surface."
+    },
+    {
+      "label": "Landing",
+      "text": "His right foot comes down again while his left stays in the air."
+    },
+    {
+      "label": "Repetition",
+      "text": "The same foot springs and lands again in the next square without an intervening step."
+    }
+  ],
+  "explanation": "Hopping means taking off and landing on the same foot. When hops repeat, the free leg and arms can contribute to balance and momentum.",
+  "sources": [
+    {
+      "org": "Sport New Zealand (SPARC)",
+      "title": "Developing Fundamental Movement Skills: Hopping",
+      "url": "https://sportnz.org.nz/media/2047/fundamental-movement-hopping.pdf"
+    }
+  ],
+  "followup": {
+    "prompt": "He can balance on his right foot and manage one hop, but holds his free leg rigid when he tries several in a row. Which cue keeps the game on one foot?",
+    "options": [
+      "Put the left foot down between each square.",
+      "Hold the arms against the body and keep the left leg still.",
+      "Let the free leg and arms move to help him balance as he springs."
+    ],
+    "correct": 2,
+    "rationale": "The non-hopping side can act as a counterbalance and help a series of hops flow. Putting the free foot down changes the one-foot sequence.",
+    "source": 0
+  }
+}
