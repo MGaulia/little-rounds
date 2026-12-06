@@ -1,0 +1,25 @@
+{
+  "id": "stridor-quiet-observation",
+  "sets": [
+    "assessment"
+  ],
+  "question": "What detail distinguishes noisy breathing at rest from noise when upset?",
+  "followup": {
+    "prompt": "A three-year-old is being assessed for croup. You hear a harsh sound on breathing in while the child cries during an examination. The parent settles the child comfortably on their lap. What should you listen for and tell the team?",
+    "options": [
+      "How loudly the child can reproduce the noise when asked to cough.",
+      "Whether the inspiratory noise is also present during quiet breathing on the parent’s lap.",
+      "Whether the noise is audible over the room at the peak of the next crying spell."
+    ],
+    "correct": 1,
+    "rationale": "Stridor can be heard only when a child is upset or can persist when the child is calm. Recording the circumstances helps the team interpret the finding in a child being assessed for croup.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "World Health Organization",
+      "title": "Pocket book of hospital care for children, 2nd ed. (2013), §4.6.1, Viral croup, Diagnosis, p. 102",
+      "url": "https://iris.who.int/server/api/core/bitstreams/8f110da0-22e6-4ef1-90e4-c9f1b7daa363/content#page=126"
+    }
+  ]
+}
