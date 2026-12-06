@@ -1,0 +1,51 @@
+{
+  "id": "boccia",
+  "answer": "Boccia",
+  "aliases": [
+    "Paralympic boccia"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Adapted sport",
+  "question": "My teenager wants a precision ball game they can play from their wheelchair. Which sport are we trying at the club?",
+  "clues": [
+    {
+      "label": "Objective",
+      "text": "The player chooses direction and force, rather than aiming for a goal or a basket."
+    },
+    {
+      "label": "Play",
+      "text": "The athletes play from a seated position and can compete individually or in pairs."
+    },
+    {
+      "label": "Equipment",
+      "text": "One side uses red balls and the other uses blue balls."
+    },
+    {
+      "label": "Access",
+      "text": "A player who cannot propel a ball by hand or foot can trial delivery down a ramp."
+    },
+    {
+      "label": "Target",
+      "text": "Points depend on how close the coloured balls finish to a white ball called the jack."
+    }
+  ],
+  "explanation": "Boccia is a seated precision sport. The white jack is its target, and a ramp is an established means of delivering a ball for players who need that access.",
+  "sources": [
+    {
+      "org": "World Boccia",
+      "title": "About Boccia · Boccia is a Precision Ball Game; BC3 (undated, accessed December 2026)",
+      "url": "https://www.worldboccia.com/about-boccia/"
+    }
+  ],
+  "followup": {
+    "prompt": "At a supervised recreational session the teenager can choose a target and indicate when to release but cannot propel a ball onto the court by hand or foot. Which trial best preserves their role in the shot?",
+    "options": [
+      "Move the jack farther away to give the ball more room to roll",
+      "Ask a partner to choose the direction and throw all the balls",
+      "Set up a delivery ramp so the teenager can direct and initiate the shot"
+    ],
+    "correct": 2,
+    "rationale": "A ramp supplies the means of delivering the ball. The player can still choose where to aim and when to release.",
+    "source": 0
+  }
+}
