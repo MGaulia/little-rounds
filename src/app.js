@@ -4,32 +4,22 @@
   const $ = sel => document.querySelector(sel);
   const main = $('#main');
   const overlay = $('#overlay');
+  const siteMenu = $('#site-menu');
   const key = 'little-rounds-v1';
   const topics = [...new Set(rounds.cases.map(c => c.topic))];
   const paths = {
-    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/>',
-    stack: '<path d="m12 3 9 5-9 5-9-5 9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
     book: '<path d="M3 4.5c3-1 6-.4 9 1.5 3-1.9 6-2.5 9-1.5v14.3c-3-1-6-.4-9 1.5-3-1.9-6-2.5-9-1.5zM12 6v14"/>',
-    help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 0 1 4.9.6c0 1.6-2.5 2-2.5 4M12 17h.01"/>',
-    chart: '<path d="M4 20h16M6 16v-5m6 5V4m6 12V8"/>',
     search: '<circle cx="10.5" cy="10.5" r="6.7"/><path d="m15.5 15.5 4.8 4.8"/>',
-    lock: '<rect x="5.5" y="10" width="13" height="11" rx="2.5"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3M12 14.4v2"/>',
-    skip: '<path d="m5 6 8.5 6L5 18zM18 6v12"/>',
     check: '<path d="m4 12 5 5L20 6"/>',
-    submit: '<path d="M20 5v7a3 3 0 0 1-3 3H4m5-5-5 5 5 5"/>',
-    target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>',
-    clipboard: '<path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="8" y="2" width="8" height="5" rx="1.5"/><path d="M8 12h8m-8 4h6"/>',
     x: '<path d="m6 6 12 12M18 6 6 18"/>',
     flag: '<path d="M5 21V4c5-3 9 3 15 0v10c-6 3-10-3-15 0"/>',
     down: '<path d="m6 9 6 6 6-6"/>',
     copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h4"/>',
-    layers: '<rect x="4" y="5" width="12" height="15" rx="2"/><path d="M9 2h8a3 3 0 0 1 3 3v11M7.5 10h5m-5 4h4"/>'
   };
 
   function icon(name, size = 18) {
     return `<svg class="icon" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths[name] || ''}</svg>`;
   }
-  document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
   const entities = {
     '&': '&amp;',
     '<': '&lt;',
@@ -38,7 +28,6 @@
     "'": '&#39;'
   };
   const esc = text => String(text).replace(/[&<>"']/g, char => entities[char]);
-  const pad = n => String(n).padStart(2, '0');
   const say = txt => {
     $('#announcer').textContent = txt;
   };
@@ -96,91 +85,63 @@
     else location.hash = '#' + to;
   }
 
-  function shellHero({
-    title,
-    text,
-    label,
-    date,
-    tags,
-    small = false
-  }) {
-    return `<section class="hero ${small?'small-hero':'case-hero'}" aria-labelledby="hero-title">
-      <div class="hero-copy"><div class="hero-meta"><span>${esc(label)}</span>${date?`<span class="hero-date">${esc(date)}</span>`:''}</div>
-      <h1 id="hero-title">${esc(title)}</h1>${text?`<p>${esc(text)}</p>`:''}
-      ${tags?`<div class="case-byline">${tags.map(t=>esc(t)).join(' <span aria-hidden="true">/</span> ')}</div>`:''}</div>
-      <div class="hero-art" aria-hidden="true"><img alt="" src="__HERO_IMAGE__" width="1000" height="511"></div></section>`;
-  }
-
-  function gameHero(practice) {
-    return shellHero({
-      title: puzzle.question,
-      label: practice ? 'Practice case' : `Daily case ${rounds.dailyNumber(today)}`,
-      date: practice ? '' : new Date(today + 'T12:00:00').toLocaleDateString('en-US', {
-        weekday: 'long',
-        month: 'short',
-        day: 'numeric'
-      }),
-      tags: [puzzle.topic, puzzle.category]
-    });
+  function gameHeading(practice) {
+    const edition = practice ? `Practice · ${esc(puzzle.topic)}` : `Daily round #${rounds.dailyNumber(today)}`;
+    return `<header class="case-heading">
+      <div class="case-copy"><p class="edition-line">${edition}</p><h1 id="case-title">${esc(puzzle.question)}</h1></div>
+      <img class="case-art" alt="" src="__HERO_IMAGE__">
+    </header>`;
   }
 
   function clueBoard() {
-    const finished = rounds.done(current),
-      n = rounds.revealed(current);
-    const clue = (c, i) => {
-      const visible = i < n || finished,
-        active = visible && i === n - 1 && !finished;
-      if (!visible) {
-        return `<li class="locked"><span class="lock-tile">${icon('lock',15)}</span><span>Clue ${pad(i+1)}</span><span class="lock-line"></span><span class="lock-label">Locked</span></li>`;
-      }
-      return `<li class="clue ${active?'active-clue':'open-clue'}"><div class="clue-meta"><span class="clue-number">${icon('search',14)}Clue ${pad(i+1)}</span><span class="clue-label">${esc(c.label)}</span></div><p>${esc(c.text)}</p></li>`;
-    };
-    return `<section class="panel clue-panel" aria-labelledby="clues-title"><div class="panel-heading"><div class="title-line"><span class="icon-tile lavender">${icon('layers',21)}</span><h2 id="clues-title">Case notes</h2></div><span class="count-tag">${finished?5:n} of 5 revealed</span></div>
-      <ol class="clue-list">${puzzle.clues.map(clue).join('')}</ol>
-      ${finished?'':`<div class="board-bottom"><button class="text-btn" data-action="skip">${icon('skip',15)}${n===5?'Reveal answer':'Skip to next clue'}</button><span>Uses one attempt</span></div>`}</section>`;
+    const count = rounds.revealed(current);
+    const clue = puzzle.clues[count - 1];
+    return `<section class="clue-sheet" aria-labelledby="clues-title">
+      <div class="clue-header"><h2 id="clues-title" tabindex="-1">Clue ${count} of ${puzzle.clues.length}</h2>
+        <span class="clue-label">${esc(clue.label)}</span></div>
+      <p class="clue-text">${esc(clue.text)}</p>
+    </section>`;
   }
 
   function history() {
-    const attempts = current.actions;
-    const rows = attempts.map((id, index) => {
-      const skipped = id === null;
-      const correct = id === puzzle.id;
-      const answer = skipped ? 'Clue skipped' : esc(rounds.byId.get(id).answer);
-      const status = skipped ? 'Skipped' : correct ? 'Correct' : 'Incorrect';
-      const mark = skipped ? icon('skip', 14) : icon(correct ? 'check' : 'x', 15);
-      return `<li>
-        <span class="attempt-index">${pad(index + 1)}</span>
-        <span>${answer}</span>
-        <span class="guess-status ${correct ? 'right' : ''}">${mark}<span class="sr">${status}</span></span>
-      </li>`;
-    });
-    const empty = `<div class="empty-history">
-      <span class="history-marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-      Your first guess goes here.
-    </div>`;
-    return `<div class="history">
-      <div class="history-head"><h3>Your attempts</h3><span class="count-small">${attempts.length} / 5</span></div>
-      ${rows.length ? `<ol class="history-items">${rows.join('')}</ol>` : empty}
-    </div>`;
+    if (!current.actions.length) return '';
+    const finished = rounds.done(current);
+    const clues = finished ? puzzle.clues : puzzle.clues.slice(0, current.actions.length);
+    const rows = clues.map((clue, index) => {
+      const guess = current.actions[index];
+      let outcome = '';
+      if (guess === null) outcome = 'Skipped';
+      else if (guess !== undefined) {
+        const status = guess === puzzle.id ? 'Correct' : 'Incorrect';
+        outcome = `${esc(rounds.byId.get(guess).answer)} · ${status}`;
+      }
+      return `<li><strong>${esc(clue.label)}</strong><p>${esc(clue.text)}</p>${outcome ? `<small class="attempt-status">${outcome}</small>` : ''}</li>`;
+    }).join('');
+    return `<details class="recap round-recap"><summary>${finished ? 'Review the round' : 'Round so far'}</summary><ol class="clue-recap">${rows}</ol></details>`;
   }
 
   function answerPanel() {
-    return `<section class="panel answer-panel" aria-labelledby="answer-title"><div class="panel-heading"><div class="title-line"><span class="icon-tile peach">${icon('target',22)}</span><h2 id="answer-title">Your guess</h2></div></div>
-      <form id="guess-form" autocomplete="off"><label for="answer-field">Which ${esc(puzzle.category.toLowerCase()==='surveillance'?'surveillance concept':puzzle.category.toLowerCase())} fits the clues?</label>
-      <div class="combo"><span class="search-symbol">${icon('search',19)}</span><input id="answer-field" type="text" role="combobox" aria-autocomplete="list" aria-controls="answer-list" aria-expanded="false" placeholder="Type a name or abbreviation…" enterkeyhint="search" spellcheck="false" maxlength="140">
-      <ul id="answer-list" role="listbox" aria-label="Matching answers" hidden></ul></div>
-      <div id="form-error" class="form-error" role="status"></div>
-      <button class="primary" type="submit">Check guess ${icon('submit',16)}</button></form>
-      ${history()}</section>`;
+    const count = rounds.revealed(current);
+    const lastGuess = current.actions.at(-1);
+    const feedback = lastGuess ? `<p class="guess-feedback"><strong>${esc(rounds.byId.get(lastGuess).answer)}</strong> was incorrect.</p>` : '';
+    return `${feedback}${clueBoard()}
+      <section class="answer-panel" aria-label="Make a guess">
+        <form id="guess-form" autocomplete="off">
+          <label for="answer-field">Your guess <span class="answer-type">· ${esc(puzzle.category)}</span></label>
+          <div class="answer-line"><div class="combo"><input id="answer-field" type="text" role="combobox" aria-autocomplete="list" aria-controls="answer-list" aria-expanded="false" placeholder="Name or abbreviation" enterkeyhint="go" spellcheck="false" maxlength="140">
+            <ul id="answer-list" role="listbox" aria-label="Matching answers" hidden></ul></div>
+            <button class="primary" type="submit">Guess</button></div>
+          <div id="form-error" class="form-error" role="status"></div>
+        </form>
+        <div class="skip-line"><button type="button" class="text-btn" data-action="skip" aria-describedby="skip-cost">${count === puzzle.clues.length ? 'Reveal answer' : 'Skip this attempt'}</button><span class="sr" id="skip-cost">Uses one attempt.</span></div>
+      </section>
+      ${history()}`;
   }
 
   function sourceLinks(item) {
     return `<ul class="source-links">${item.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><span>${icon('book',17)}</span><div><strong>${esc(s.org)}</strong><span>${esc(s.title)}</span></div><span class="sr"> (opens in a new tab)</span></a></li>`).join('')}</ul>`;
   }
 
-  function evidenceNote() {
-    return `<aside class="evidence-note"><div><h3>Prefer a clinical question?</h3><p>Choose what you’d check, say or do next.</p><a class="qa-link" href="#questions">Play Clinic Q&amp;A</a></div></aside>`;
-  }
   // Question practice and word puzzles keep independent progress on this device.
   const clinicKey = 'little-rounds-questions-v1';
   const clinicIds = new Set([...rounds.byId.keys(), ...rounds.questions.map(item => item.id)]);
@@ -267,37 +228,48 @@
   }
 
   function choicesPanel(item, compact = false) {
-    const q = item.followup,
-      picked = clinic.answers[item.id],
-      answered = Number.isInteger(picked);
+    const q = item.followup;
+    const picked = clinic.answers[item.id];
+    const answered = Number.isInteger(picked);
     const source = item.sources[q.source];
-    const choices = q.options.map((option, i) => {
-      const correct = answered && i === q.correct,
-        selected = answered && i === picked;
-      const status = correct ? (selected ? 'Your answer · Correct' : 'Correct answer') : (selected ?
-        'Your answer' : '');
-      return `<button type="button" data-clinic-option="${i}" data-case="${esc(item.id)}" class="clinic-choice ${correct?'correct':selected?'incorrect':''}" ${answered?'disabled':''}><span class="choice-letter" aria-hidden="true">${String.fromCharCode(65+i)}</span><span class="choice-body">${esc(option)}${status?`<strong>${esc(status)}</strong>`:''}</span></button>`;
+    const choices = q.options.map((option, index) => {
+      const correct = answered && index === q.correct;
+      const selected = answered && index === picked;
+      const status = correct ? (selected ? 'Your answer · Correct' : 'Correct answer') : (selected ? 'Your answer' : '');
+      const stateClass = correct ? ' correct' : selected ? ' incorrect' : '';
+      return `<button type="button" data-clinic-option="${index}" data-case="${esc(item.id)}" class="clinic-choice${stateClass}" ${answered ? 'disabled' : ''}>
+        <span class="choice-letter" aria-hidden="true">${String.fromCharCode(65 + index)}</span>
+        <span class="choice-body">${esc(option)}${status ? `<strong>${status}</strong>` : ''}</span></button>`;
     }).join('');
-    return `<section class="clinic-card ${compact?'embedded':'panel'}" aria-labelledby="clinic-prompt">${compact?'<h3 class="clinic-subtitle">One more question</h3>':''}
-      <h${compact?'4':'2'} id="clinic-prompt" tabindex="-1">${esc(q.prompt)}</h${compact?'4':'2'}>
+    const heading = compact ? 'h4' : 'h2';
+    const feedback = answered ? `<div class="clinic-feedback" tabindex="-1" id="clinic-feedback">
+      <strong>${picked === q.correct ? 'That’s right.' : 'Why this answer?'}</strong><p>${esc(q.rationale)}</p>
+      <a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.org)} · ${esc(source.title)}<span class="sr"> (opens in a new tab)</span></a></div>` : '';
+    const retry = answered ? `<button type="button" class="text-btn" data-action="retry-clinic" data-case="${esc(item.id)}">Try again</button>` : '';
+    const advance = compact ? '' : `<button type="button" class="${answered ? 'primary' : 'text-btn'}" data-action="next-clinic">${answered ? 'Next question' : 'Skip this question'}</button>`;
+    return `<section class="clinic-card ${compact ? 'embedded' : 'panel'}" aria-labelledby="clinic-prompt">
+      ${compact ? '<h3 class="clinic-subtitle">One more question</h3>' : ''}
+      <${heading} id="clinic-prompt" tabindex="-1">${esc(q.prompt)}</${heading}>
       <div class="clinic-choices" role="group" aria-labelledby="clinic-prompt">${choices}</div>
-      ${answered?`<div class="clinic-feedback" tabindex="-1" id="clinic-feedback"><b>${picked===q.correct?'That’s right.':'Why this answer?'}</b><p>${esc(q.rationale)}</p><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.org)} · ${esc(source.title)}<span class="sr"> (opens in a new tab)</span></a></div>`:''}
-      ${answered?`<div class="clinic-bottom"><button class="text-btn" data-action="retry-clinic" data-case="${esc(item.id)}">Try again</button>${compact?'':'<button class="primary" data-action="next-clinic">Next question</button>'}</div>`:''}
-      ${clinicStored?'':'<p class="source-count">Answers are saved for this visit only.</p>'}</section>`;
+      ${feedback}${retry || advance ? `<div class="clinic-bottom">${retry}${advance}</div>` : ''}
+      ${clinicStored ? '' : '<p class="source-count">Answers are saved for this visit only.</p>'}</section>`;
   }
 
   function questionsHome() {
-    const deck = questionPool(),
-      item = activeQuestion();
+    const deck = questionPool();
+    const item = activeQuestion();
     const answered = deck.filter(c => Number.isInteger(clinic.answers[c.id])).length;
-    return `<div class="page-intro"><p class="section-eyebrow">Little Rounds / Practice</p><h1>Clinic Q&amp;A</h1><p>Pick the next step you’d take in clinic, then check it against the guidance.</p></div>
-      <div class="questions-grid">${choicesPanel(item)}
-      <aside class="panel question-index"><h2>Question set</h2>
-      <label for="clinic-set">Practice by topic</label><select id="clinic-set">${Object.entries(questionSets).map(([id,name])=>`<option value="${id}" ${clinic.set===id?'selected':''}>${esc(name)}</option>`).join('')}</select>
-      <label for="clinic-jump">Choose a question</label><select id="clinic-jump">${deck.map(c=>`<option value="${esc(c.id)}" ${c.id===item.id?'selected':''}>${esc(c.question)}</option>`).join('')}</select>
-      <div class="clinic-progress"><div><b>${answered} of ${deck.length}</b> answered</div><progress aria-label="Questions answered in this set" value="${answered}" max="${deck.length}"></progress></div>
-      ${Number.isInteger(clinic.answers[item.id])?'':'<button class="text-btn" data-action="next-clinic">Skip this question</button>'}
-      </aside></div>`;
+    const sets = Object.entries(questionSets).map(([id, name]) =>
+      `<option value="${esc(id)}" ${clinic.set === id ? 'selected' : ''}>${esc(name)}</option>`).join('');
+    const questions = deck.map(c =>
+      `<option value="${esc(c.id)}" ${c.id === item.id ? 'selected' : ''}>${esc(c.question)}</option>`).join('');
+    return `<header class="page-heading"><h1>Clinic Q&amp;A</h1>
+      <p>${esc(questionSets[clinic.set])} · ${answered} of ${deck.length} answered</p></header>
+      ${choicesPanel(item)}
+      <details class="picker"><summary>Choose a question</summary><div class="picker-fields">
+        <label for="clinic-set">Question set<select id="clinic-set">${sets}</select></label>
+        <label for="clinic-jump">Question<select id="clinic-jump">${questions}</select></label>
+      </div></details>`;
   }
 
   function drawQuestion(focusTarget) {
@@ -311,7 +283,9 @@
     clinic.id = null;
     clinic.id = activeQuestion().id;
     saveClinic();
-    drawQuestion('#clinic-prompt');
+    render();
+    $('.picker').open = true;
+    $('#clinic-set').focus();
   }
 
   function jumpClinic(id) {
@@ -358,12 +332,16 @@
   }
 
   function resultPanel() {
-    const won = rounds.won(current),
-      count = current.actions.length;
-    return `<section class="panel result-panel"><div class="result-kicker">${icon(won?'check':'flag',16)}${won?`Solved in ${count} of 5`:'Round complete'}</div><h2 tabindex="-1" id="result-heading">${esc(puzzle.answer)}</h2>
-      <p>${esc(puzzle.explanation)}</p>${choicesPanel(puzzle,true)}<details class="round-sources"><summary>References for the case</summary>${sourceLinks(puzzle)}</details>
-      <div class="result-actions"><button class="primary" data-action="${page==='play'?'next-practice':'open-practice'}">${page==='play'?'Play another round':'Play a practice round'}</button>
-      <button class="secondary" data-action="share">${icon('copy',16)} Copy result</button></div><div id="share-state" role="status"></div>${history()}${compareGuesses()}</section>`;
+    const won = rounds.won(current);
+    const count = current.actions.length;
+    const nextAction = page === 'play' ? 'next-practice' : 'open-practice';
+    return `<section class="result-panel"><div class="result-kicker">${icon(won ? 'check' : 'flag', 16)}${won ? `Solved in ${count} of 5` : 'Round complete'}</div>
+      <h2 tabindex="-1" id="result-heading">${esc(puzzle.answer)}</h2><p class="explanation">${esc(puzzle.explanation)}</p>
+      <div class="result-actions"><button class="primary" data-action="${nextAction}">${page === 'play' ? 'Next puzzle' : 'Play a practice round'}</button>
+      <button class="secondary" data-action="share">${icon('copy',16)} Copy result</button></div><div id="share-state" role="status"></div>
+      <details class="recap round-sources"><summary>References for the case</summary>${sourceLinks(puzzle)}</details>
+      ${history()}${compareGuesses()}
+      ${choicesPanel(puzzle,true)}</section>`;
   }
 
   function game() {
@@ -373,42 +351,34 @@
       actions: []
     };
     puzzle = rounds.byId.get(current.id);
-    return `${gameHero(practice)}<div class="play-grid ${rounds.done(current)?'finished':''}">${clueBoard()}<div class="side">${rounds.done(current)?resultPanel():answerPanel()+evidenceNote()}</div></div>`;
+    return gameHeading(practice) + (rounds.done(current) ? resultPanel() : answerPanel());
   }
-  const topicDescriptions = {
-    'Mixed practice': 'A round from any topic in the collection.',
-    Orthopedics: 'Growth, gait, and musculoskeletal conditions.',
-    'Motor development': 'Infant movement, assessment, and early development.',
-    Neurorehabilitation: 'Function, rehabilitation, and neurological findings.',
-    Cardiorespiratory: 'Breathing, airway clearance and exercise tolerance.'
-  };
-
   function pool(topic) {
     return rounds.cases.filter(c => (topic === 'Mixed practice' || c.topic === topic) && c.id !== (state.daily[
       today]?.id || rounds.dailyCase(today).id));
   }
 
   function practiceHome() {
-    const cards = ['Mixed practice', ...topics].map((topic, index) => {
+    const cards = ['Mixed practice', ...topics].map(topic => {
       const count = pool(topic).length;
-      return `<button class="topic-card tone-${index}" data-topic="${esc(topic)}" ${count ? '' : 'disabled'}>
-        <span class="topic-art" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="topic-name">${esc(topic)}</span>
-        <span class="topic-desc">${esc(topicDescriptions[topic] || 'Practice concepts from this topic.')}</span>
+      const mixed = topic === 'Mixed practice';
+      return `<button type="button" class="topic-card${mixed ? ' mixed' : ''}" data-topic="${esc(topic)}" ${count ? '' : 'disabled'}>
+        <span class="topic-name">${mixed ? 'Mixed practice' : esc(topic)}</span>
         <span class="topic-count">${count} ${count === 1 ? 'puzzle' : 'puzzles'}</span></button>`;
     });
-    return `${shellHero({title:'Pick a case',text:'Choose a topic for a five-clue puzzle, or go straight to a question about what happens next.',label:'Practice',small:true})}
-      ${state.practice&&!rounds.done(state.practice)?`<section class="resume"><div><b>Your round is in progress</b><span>${esc(state.topic)} · ${rounds.revealed(state.practice)} of 5 clues revealed</span></div><button class="secondary" data-action="resume">Resume round</button></section>`:''}
-      <div class="section-title"><h2>Word puzzles</h2><a class="qa-link" href="#questions">Go to Clinic Q&amp;A</a></div>
-      <div class="topic-grid">${cards.join('')}</div>`;
+    const resume = state.practice && !rounds.done(state.practice) ? `<div class="resume">
+      <div><strong>Round in progress</strong><span>${esc(state.topic)} · ${rounds.revealed(state.practice)} of 5 clues revealed</span></div>
+      <button type="button" class="secondary" data-action="resume">Resume round</button></div>` : '';
+    return `<header class="page-heading"><h1>Practice</h1><p>Identify a clinical concept in up to five clues.</p></header>
+      ${resume}<div class="topic-list">${cards.join('')}</div>`;
   }
 
   function library() {
-    return `${shellHero({title:'Sources',text:'Look up a guideline, assessment manual or parent leaflet. The titles give away some answers.',label:'Reading room',small:true})}
-      <section class="panel library"><div class="panel-heading"><div class="title-line"><span class="icon-tile mint">${icon('book',20)}</span><h2>Puzzle references</h2></div><span class="count-tag">${rounds.cases.length} concepts</span></div>
-      <div class="library-controls"><label class="library-search">${icon('search',18)}<span class="sr">Search concepts and sources</span><input type="search" id="source-q" placeholder="Search concepts or organizations…"></label>
-      <label class="filter-label"><span class="sr">Filter by topic</span><select id="source-filter"><option>All topics</option>${topics.map(t=>`<option>${esc(t)}</option>`).join('')}</select>${icon('down',15)}</label></div>
-      <div id="source-results"></div></section>`;
+    return `<header class="page-heading"><h1>Sources</h1><p>Browse the references behind the five-clue puzzles. Titles can reveal answers.</p></header>
+      <div class="panel library"><div class="library-controls">
+        <label class="library-search">${icon('search',18)}<span class="sr">Search puzzle sources by concept or organization</span><input type="search" id="source-q" placeholder="Search puzzle sources…"></label>
+        <label class="filter-label"><span class="sr">Filter by topic</span><select id="source-filter"><option>All topics</option>${topics.map(t => `<option>${esc(t)}</option>`).join('')}</select>${icon('down',15)}</label>
+      </div><div id="source-results"></div></div>`;
   }
 
   function showSources() {
@@ -525,14 +495,8 @@
     } else {
       const msg = id === null ? 'Clue skipped.' : 'That guess is incorrect.';
       const i = rounds.revealed(current);
-      say(`${msg} Clue ${i}. ${puzzle.clues[i-1].text}`);
-      $('#answer-field').focus({
-        preventScroll: true
-      });
-      if (window.matchMedia?.('(max-width: 760px)').matches) document.querySelector('.active-clue')
-        ?.scrollIntoView({
-          block: 'center'
-        });
+      say(`${msg} ${puzzle.clues[i-1].text}`);
+      $('#clues-title').focus();
     }
   }
 
@@ -565,10 +529,10 @@
   }
 
   function help() {
-    dialog('How to play',
-      `<p>In the daily puzzle, name the condition, finding, assessment or treatment behind the case.</p><ol class="rules"><li><b>Read the first clue.</b><span>Type a name or abbreviation and choose your guess.</span></li><li><b>Stuck?</b><span>Skip a clue or try an answer. Either uses one of your five attempts.</span></li><li><b>Make the clinical call.</b><span>After the answer, try a question about that case. You can also play these on their own in Clinic Q&amp;A.</span></li></ol><p class="modal-note">The daily puzzle changes at local midnight. Clinic Q&amp;A is separate from your daily score.</p><button class="primary" data-action="close">Got it</button>`
-      );
-
+    dialog('How to play', `<ol class="rules"><li>Read the case and its first clue.</li>
+      <li>Enter a name or abbreviation and submit your guess. A wrong guess or a skip uses one attempt. You have five attempts in all.</li>
+      <li>After the reveal, read the explanation and try the clinical follow-up.</li></ol>
+      <p class="modal-note">A new Daily round starts at local midnight. Practice uses the same rules. In Clinic Q&amp;A, choose an answer to a clinical scenario.</p>`);
   }
 
   function statistics() {
@@ -625,6 +589,12 @@
     if (e.target.id === 'clinic-jump') jumpClinic(e.target.value);
   });
   document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && siteMenu.open) {
+      e.preventDefault();
+      siteMenu.open = false;
+      $('#menu-toggle').focus();
+      return;
+    }
     if (e.target.id !== 'answer-field') return;
     const list = $('#answer-list');
     if (e.key === 'Escape') {
@@ -655,6 +625,9 @@
       choose(optionIndex);
     }
   });
+  document.addEventListener('focusin', e => {
+    if (siteMenu.open && !e.target.closest('#site-menu')) siteMenu.open = false;
+  });
   document.addEventListener('focusout', e => {
     if (e.target.id === 'answer-field' && !e.relatedTarget?.closest('.combo')) closeOptions();
   });
@@ -663,6 +636,18 @@
   });
   let pendingTopic = '';
   document.addEventListener('click', e => {
+    if (siteMenu.open) {
+      const link = e.target.closest('[data-nav]');
+      if (link) {
+        siteMenu.open = false;
+        main.focus({ preventScroll: true });
+      } else if (e.target.closest('#site-menu button')) {
+        siteMenu.open = false;
+        $('#menu-toggle').focus();
+      } else if (!e.target.closest('#site-menu')) {
+        siteMenu.open = false;
+      }
+    }
     if (e.target.closest('.skip-link')) {
       e.preventDefault();
       main.focus();
@@ -722,7 +707,10 @@
         .close();
     }
   });
-  window.addEventListener('hashchange', render);
+  window.addEventListener('hashchange', () => {
+    siteMenu.open = false;
+    render();
+  });
   window.addEventListener('storage', e => {
     if (e.key === key) {
       state = read();

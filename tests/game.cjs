@@ -148,7 +148,7 @@ test('a future daily edition starts on its date and preserves a round started on
   assert.deepEqual(Array.from(fresh.rounds.cases, c => c.id), Array.from(old.rounds.cases, c => c.id));
   old.action('skip');
   const upgraded = openGame(old.storage, '', data, start);
-  assert.match(upgraded.page(), /2 of 5 revealed/);
+  assert.match(upgraded.page(), /Clue 2 of 5/);
   submitGuess(upgraded, priorCase.answer);
   assert.match(upgraded.page(), /Solved in 2 of 5/);
   assert.deepEqual(upgraded.saved().daily[start], { id: priorCase.id, actions: [null, priorCase.id] });
@@ -182,6 +182,63 @@ test('the daily puzzle checks guesses, accepts keyboard selection and resumes af
   assert.match(game.element('#dialog-content').innerHTML, /Day streak/);
   game.action('close');
   assert(!game.element('#overlay').open);
+});
+
+function recapSteps(page, summary) {
+  const disclosures = [...page.matchAll(/<details\b([^>]*)>\s*<summary>([^<]+)<\/summary>([\s\S]*?)<\/details>/g)];
+  const matches = disclosures.filter(([, , title]) => title === summary);
+  assert.equal(matches.length, 1, summary);
+  const [, attributes, , body] = matches[0];
+  assert.doesNotMatch(attributes, /\bopen\b/);
+  return [...body.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, row]) => row);
+}
+
+test('a live round shows one current clue and pairs each previous clue with its attempt', () => {
+  const game = openGame();
+  const target = game.rounds.dailyCase(game.rounds.dayKey());
+  const wrong = game.rounds.cases.find(item => item.id !== target.id);
+  for (let i = 0; i < target.clues.length; i++) {
+    const page = game.page();
+    const current = page.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, '');
+    assert(current.includes(`Clue ${i + 1} of 5`));
+    assert(current.includes(target.clues[i].label));
+    assert(current.includes(target.clues[i].text));
+    assert(!page.includes(target.answer));
+    for (const clue of target.clues.slice(i + 1)) assert(!page.includes(clue.text));
+    assert.equal((page.match(/<details\b/g) || []).length, i === 0 ? 0 : 1);
+    if (i === 0) {
+      submitGuess(game, wrong.answer);
+      continue;
+    }
+    const rows = recapSteps(page, 'Round so far');
+    assert.equal(rows.length, i);
+    for (const [index, row] of rows.entries()) {
+      const clue = target.clues[index];
+      assert(!current.includes(clue.text));
+      assert(row.includes(clue.text) && row.includes(clue.label));
+      assert(row.includes(index === 0 ? `${wrong.answer} · Incorrect` : 'Skipped'));
+    }
+    if (i < target.clues.length - 1) game.action('skip');
+  }
+});
+
+test('the finished recap includes all five clues and only the attempts actually made', () => {
+  for (const skips of [0, 4]) {
+    const game = openGame();
+    const target = game.rounds.dailyCase(game.rounds.dayKey());
+    for (let i = 0; i < skips; i++) game.action('skip');
+    submitGuess(game, target.answer);
+    const page = game.reload().page();
+    assert(page.includes(`Solved in ${skips + 1} of 5`));
+    const rows = recapSteps(page, 'Review the round');
+    assert.equal(rows.length, target.clues.length);
+    for (const [index, row] of rows.entries()) {
+      assert(row.includes(target.clues[index].text));
+      if (index < skips) assert(row.includes('Skipped'));
+      else if (index === skips) assert(row.includes(`${target.answer} · Correct`));
+      else assert(!row.includes('attempt-status'));
+    }
+  }
 });
 
 test('practice excludes the daily answer and asks before revealing the final clue', () => {
