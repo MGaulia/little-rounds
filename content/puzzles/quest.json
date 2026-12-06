@@ -1,0 +1,51 @@
+{
+  "id": "quest",
+  "answer": "Quality of Upper Extremity Skills Test",
+  "aliases": [
+    "QUEST"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Assessment",
+  "question": "Our four-year-old with cerebral palsy reaches for toys, but her arm moves differently on each side. Which play-based test looks at how she moves?",
+  "clues": [
+    {
+      "label": "Purpose",
+      "text": "The examiner observes upper-limb movement patterns in a young child with cerebral palsy."
+    },
+    {
+      "label": "Context",
+      "text": "Play gives the child opportunities to show these movements."
+    },
+    {
+      "label": "What it adds",
+      "text": "Picking up an object is only one part of the assessment."
+    },
+    {
+      "label": "Support",
+      "text": "The examiner also looks at how the child takes weight through the arms and uses them to protect themselves."
+    },
+    {
+      "label": "Four domains",
+      "text": "Dissociated movement, grasp, weight bearing and protective extension each have a place in this test."
+    }
+  ],
+  "explanation": "QUEST evaluates the quality of upper-extremity function in four domains during play. It was validated in young children with cerebral palsy.",
+  "sources": [
+    {
+      "org": "CanChild, McMaster University",
+      "title": "Quality of Upper Extremity Skills Test (QUEST)",
+      "url": "https://canchild.ca/resources/49-quality-of-upper-extremity-skills-test-quest/"
+    }
+  ],
+  "followup": {
+    "prompt": "A family asks what developmental age corresponds to their four-year-old’s QUEST score. How should the team explain the result?",
+    "options": [
+      "Convert the percentage to the corresponding fine-motor developmental age",
+      "Describe the quality of the upper-limb movements assessed",
+      "Use the percentage to assign a level of independence in daily self-care"
+    ],
+    "correct": 1,
+    "rationale": "QUEST items describe quality of movement. The developers explicitly distinguish the items from chronological-age milestones.",
+    "source": 0
+  }
+}
