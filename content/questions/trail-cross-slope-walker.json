@@ -1,0 +1,25 @@
+{
+  "id": "trail-cross-slope-walker",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Which trail will work with my walker?",
+  "followup": {
+    "prompt": "A teen uses a walker and wants to hike with her family at a U.S. national park. Two trails are equally long, firm and wide enough. She manages gentle climbs but finds it hard to steer when one side of the path is lower than the other. Which trail detail should she compare?",
+    "options": [
+      "The average time visitors spend on each trail.",
+      "The total height gained between the start and finish.",
+      "The usual and steepest sideways tilt of each path."
+    ],
+    "correct": 2,
+    "rationale": "Cross slope is the tilt across a path. A path can be nearly level in the direction of travel and still tilt sharply to one side. Information about that tilt lets her compare the trails with terrain she already knows.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "U.S. Access Board",
+      "title": "Outdoor Developed Areas: A Summary of Accessibility Standards for Federal Outdoor Developed Areas — Trailhead Information Signs, F216.13 and 1017.10",
+      "url": "https://www.access-board.gov/aba/guides/chapter-10-outdoor/#trailhead-information-signs-f21613-and-101710"
+    }
+  ]
+}
