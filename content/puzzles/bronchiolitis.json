@@ -1,0 +1,52 @@
+{
+  "id": "bronchiolitis",
+  "answer": "Bronchiolitis",
+  "aliases": [
+    "acute bronchiolitis",
+    "viral bronchiolitis"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Condition",
+  "question": "My six-month-old started with a runny nose. Why is breathing noisier a couple of days later?",
+  "clues": [
+    {
+      "label": "Onset",
+      "text": "A cold-like illness preceded the cough."
+    },
+    {
+      "label": "Effort",
+      "text": "The baby now breathes faster and the chest draws in."
+    },
+    {
+      "label": "Feeding",
+      "text": "Long feeds have become harder while the baby is breathing quickly."
+    },
+    {
+      "label": "Sounds",
+      "text": "The clinician hears widespread wheeze and fine crackles in both lungs."
+    },
+    {
+      "label": "Setting",
+      "text": "This is the baby’s first episode, with a pattern typical of a viral illness affecting the smallest airways in infancy."
+    }
+  ],
+  "explanation": "Bronchiolitis commonly follows an upper respiratory prodrome in infancy. Persistent cough, increased work of breathing and wheeze or crackles support a clinical diagnosis.",
+  "sources": [
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Bronchiolitis in children: diagnosis and management (NG9)",
+      "url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations"
+    }
+  ],
+  "followup": {
+    "prompt": "A baby has typical findings and a stable ward course. Intensive care is not being considered. How should the team use a chest X-ray?",
+    "options": [
+      "Obtain a baseline film for every first episode of wheeze",
+      "Use the clinical assessment without a routine chest film",
+      "Use a chest film to decide whether antibiotic treatment is necessary"
+    ],
+    "correct": 1,
+    "rationale": "NICE advises against routine chest X-ray. Changes can resemble pneumonia and should not determine whether antibiotics are needed.",
+    "source": 0
+  }
+}
