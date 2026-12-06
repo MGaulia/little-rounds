@@ -1,0 +1,58 @@
+{
+  "id": "high-ankle-sprain",
+  "answer": "High ankle sprain",
+  "aliases": [
+    "Syndesmotic ankle sprain",
+    "Distal tibiofibular syndesmosis injury",
+    "Syndesmosis sprain"
+  ],
+  "topic": "Orthopedics",
+  "category": "Injury",
+  "question": "Why does he hurt above the ankle after someone turned his foot outwards?",
+  "clues": [
+    {
+      "label": "Mechanism",
+      "text": "In a tackle, a teenager’s ankle bends up while the foot is forced outwards."
+    },
+    {
+      "label": "Location",
+      "text": "The soreness is at the front of the lower leg, just above the ankle joint."
+    },
+    {
+      "label": "Function",
+      "text": "Walking and rising onto the toes are painful, although there is little swelling."
+    },
+    {
+      "label": "Examination",
+      "text": "A clinician compresses the two lower-leg bones higher up and reproduces pain down at the ankle."
+    },
+    {
+      "label": "Anatomy",
+      "text": "The injured ligaments bind the lower ends of the tibia and fibula together."
+    }
+  ],
+  "explanation": "A syndesmotic sprain affects the ligaments between the tibia and fibula above the ankle. It can have a different pattern and course from a typical lateral ankle ligament injury.",
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Ankle Sprains - Emergency Department",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Ankle_Sprains_-_Emergency_Department/"
+    },
+    {
+      "org": "Nationwide Children’s Hospital",
+      "title": "Sports Medicine: High Ankle Sprain | Nationwide Children's Hospital",
+      "url": "https://www.nationwidechildrens.org/conditions/sports-medicine-high-ankle-sprain"
+    }
+  ],
+  "followup": {
+    "prompt": "When the clinician performs a squeeze test above the ankle, which pain response supports injury to the distal syndesmosis?",
+    "options": [
+      "Tenderness only under the examiner’s fingers on the calf.",
+      "Pain confined to the base of the fifth metatarsal.",
+      "Pain between the tibia and fibula down near the ankle, away from the squeeze."
+    ],
+    "correct": 2,
+    "rationale": "Distal pain produced by compression farther up the leg is the relevant response. A positive test adds to the history and examination and is not a diagnosis on its own.",
+    "source": 0
+  }
+}
