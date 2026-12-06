@@ -1,0 +1,53 @@
+{
+  "id": "continuous-passive-motion",
+  "answer": "Continuous passive motion machine",
+  "aliases": [
+    "CPM machine",
+    "Continuous passive motion",
+    "CPM"
+  ],
+  "topic": "Orthopedics",
+  "category": "Rehabilitation equipment",
+  "question": "After knee surgery, what is moving my child’s leg when their muscles are relaxed?",
+  "clues": [
+    {
+      "label": "Care plan",
+      "text": "The surgical and therapy team have prescribed this device for this child."
+    },
+    {
+      "label": "Position",
+      "text": "The child rests with the leg supported in a cradle."
+    },
+    {
+      "label": "Movement",
+      "text": "The knee repeatedly bends and straightens within a range set by the team."
+    },
+    {
+      "label": "Controls",
+      "text": "The therapist sets the speed and the limits of the movement."
+    },
+    {
+      "label": "Power",
+      "text": "A motor moves the joint through the cycle while the child relaxes."
+    }
+  ],
+  "explanation": "A continuous passive motion machine moves a supported joint through a prescribed range using a motor. The child does not generate the movement.",
+  "sources": [
+    {
+      "org": "St. Jude Children’s Research Hospital",
+      "title": "Continuous Passive Motion (CPM) Machines · How a CPM machine works; What to expect during use (May 2026)",
+      "url": "https://together.stjude.org/en-us/medical-care/rehabilitation/continuous-passive-motion-cpm.html"
+    }
+  ],
+  "followup": {
+    "prompt": "The child’s knee reaches the prescribed angle in the machine. The therapist now wants to know how far the child can move the knee using their own muscles. What should be assessed?",
+    "options": [
+      "The motor’s maximum setting",
+      "The number of cycles completed",
+      "Active movement with the machine no longer moving the joint"
+    ],
+    "correct": 2,
+    "rationale": "The device records or delivers a passively imposed range. An active movement assessment answers a different question about the child’s own control.",
+    "source": 0
+  }
+}
