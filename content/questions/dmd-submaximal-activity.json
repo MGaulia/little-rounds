@@ -1,0 +1,30 @@
+{
+  "id": "dmd-submaximal-activity",
+  "sets": [
+    "everyday"
+  ],
+  "question": "How should the after-school fitness club adapt his exercise?",
+  "followup": {
+    "prompt": "A boy with Duchenne muscular dystrophy walks independently. His neuromuscular team has cleared him for comfortable aerobic activity and he likes cycling. The school asks which option fits that plan.",
+    "options": [
+      "A low-resistance cycle ride at his own pace, with breaks when he needs them.",
+      "Repeated slow step-downs to build strength by braking on each descent.",
+      "A short high-resistance cycle race to finish before he gets tired."
+    ],
+    "correct": 0,
+    "rationale": "Comfortable cycling with rest lets him take part below maximal effort. Repeated step-down drills load the muscles as they lengthen. Duchenne guidance advises avoiding deliberate eccentric training and high-resistance exercise.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "DMD Care Considerations Working Group",
+      "title": "Diagnosis and management of Duchenne muscular dystrophy, part 1: diagnosis, and neuromuscular, rehabilitation, endocrine, and gastrointestinal and nutritional management (2018) — Panel 2, Exercise and activity",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5869704/#S25"
+    },
+    {
+      "org": "Brazilian Duchenne muscular dystrophy consensus panel",
+      "title": "Update of the Brazilian consensus recommendations on Duchenne muscular dystrophy (2023) — What therapy is recommended in each stage of DMD?",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10014210/#sec14"
+    }
+  ]
+}
