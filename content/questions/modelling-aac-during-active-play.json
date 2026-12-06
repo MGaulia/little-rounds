@@ -1,0 +1,25 @@
+{
+  "id": "modelling-aac-during-active-play",
+  "sets": [
+    "everyday"
+  ],
+  "question": "How do I show him that he can lead the game?",
+  "followup": {
+    "prompt": "A preschooler is learning to use a picture board in physiotherapy. He enjoys rolling a ball with his brother. His parent wants to show him how the board can start another turn. What could the parent do on their own turn?",
+    "options": [
+      "Ask him to find the ‘again’ picture before rolling the ball.",
+      "Point to ‘again’ while saying it, roll the ball, then pause to let him join in.",
+      "Say ‘again’ as they roll, then show him the picture after the game."
+    ],
+    "correct": 1,
+    "rationale": "Using the picture while the action happens shows what the word can do. Pausing gives him a chance to take a turn with a picture, a gesture or his voice.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Ace Centre",
+      "title": "Getting Started with AAC: Using Low Tech Symbol Based Systems with Children · Chapters 5 and 8, Active Play and Point Talking (Modelling)",
+      "url": "https://github.com/AceCentre/GettingStartedwithAAC/blob/2def78bfaf4e3b978e30908f5a01294264daea9b/UsingLowTechSymbolSystemsChildren/Main.adoc?plain=1#L1008-L1037"
+    }
+  ]
+}
