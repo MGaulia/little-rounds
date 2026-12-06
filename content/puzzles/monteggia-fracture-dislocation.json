@@ -1,0 +1,52 @@
+{
+  "id": "monteggia-fracture-dislocation",
+  "answer": "Monteggia fracture-dislocation",
+  "aliases": [
+    "Monteggia injury",
+    "Monteggia fracture"
+  ],
+  "topic": "Orthopedics",
+  "category": "Injury",
+  "question": "His forearm looks only slightly bent. Why are the doctors looking closely at his elbow too?",
+  "clues": [
+    {
+      "label": "History",
+      "text": "A schoolchild lands on an outstretched hand and finds it painful to move the elbow."
+    },
+    {
+      "label": "Appearance",
+      "text": "The forearm can look only mildly deformed when a growing bone bends without breaking all the way through."
+    },
+    {
+      "label": "Forearm",
+      "text": "The back edge of the ulna bows on the side-view film where it should run straight."
+    },
+    {
+      "label": "Elbow",
+      "text": "The axis of the radius no longer points towards the center of the capitellum."
+    },
+    {
+      "label": "Pattern",
+      "text": "The upper end of the radius has left its joint at the elbow in association with injury to the ulna."
+    }
+  ],
+  "explanation": "A Monteggia injury pairs an ulnar fracture or plastic deformation with radial head dislocation. A subtle bend of the ulna can hide a significant elbow injury.",
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Monteggia fracture-dislocations - Emergency Department",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Monteggia_fracturedislocations_Emergency_Department_setting/"
+    }
+  ],
+  "followup": {
+    "prompt": "A child has a bowed ulna after a fall. The first image shows only the mid-forearm. Which additional view of the injury is most important for detecting an associated dislocation?",
+    "options": [
+      "Views including the elbow to check the radial head against the capitellum.",
+      "A magnified view confined to the point of greatest ulnar bowing.",
+      "A thumb view to inspect the first carpometacarpal joint."
+    ],
+    "correct": 0,
+    "rationale": "The elbow must be visible to check radiocapitellar alignment. A closer view of the ulnar bend alone cannot show what happened to the radial head.",
+    "source": 0
+  }
+}
