@@ -1,0 +1,60 @@
+{
+  "id": "fontan-circulation",
+  "answer": "Fontan circulation",
+  "aliases": [
+    "Fontan",
+    "Fontan procedure",
+    "Fontan operation",
+    "total cavopulmonary connection",
+    "TCPC"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Cardiac circulation",
+  "question": "My teenager has one working pumping chamber. How did the last of her staged operations change the route blood takes?",
+  "clues": [
+    {
+      "label": "History",
+      "text": "She was born with a complex heart defect that left only one effective pumping chamber."
+    },
+    {
+      "label": "Staging",
+      "text": "As an infant she had an operation connecting blood returning from her upper body to the pulmonary arteries."
+    },
+    {
+      "label": "Completion",
+      "text": "A later operation routed venous return from the lower body to the pulmonary arteries as well."
+    },
+    {
+      "label": "Pump",
+      "text": "The functional ventricle sends oxygenated blood out to the body."
+    },
+    {
+      "label": "Flow",
+      "text": "Systemic venous blood reaches the lungs without a ventricle pumping it into the pulmonary arteries."
+    }
+  ],
+  "explanation": "Fontan circulation directs systemic venous blood into the pulmonary arteries without a dedicated subpulmonary ventricle. It palliates several different single-ventricle defects.",
+  "sources": [
+    {
+      "org": "Children’s Hospital of Philadelphia",
+      "title": "Single Ventricle Heart Defects",
+      "url": "https://www.chop.edu/conditions-diseases/single-ventricle-heart-defects"
+    },
+    {
+      "org": "University of Texas Southwestern and collaborators",
+      "title": "The Importance of the Muscle and Ventilatory Blood Pumps During Exercise in Patients Without a Subpulmonary Ventricle (Fontan Operation)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3636995/"
+    }
+  ],
+  "followup": {
+    "prompt": "During an individually prescribed cycling session, a teen asks how contracting the leg muscles can help circulation. Which explanation fits?",
+    "options": [
+      "The calf muscles push oxygenated blood straight from the lungs to the legs",
+      "Muscle contractions help venous blood return toward the chest and support flow through the lungs",
+      "Stronger legs make the missing subpulmonary ventricle begin pumping again"
+    ],
+    "correct": 1,
+    "rationale": "The skeletal muscle pump helps return venous blood. This matters especially when there is no ventricle pumping systemic venous blood into the lungs.",
+    "source": 1
+  }
+}
