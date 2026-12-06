@@ -1,0 +1,61 @@
+{
+  "id": "tracheostomy-speaking-valve",
+  "answer": "Tracheostomy speaking valve",
+  "aliases": [
+    "speaking valve",
+    "one-way speaking valve",
+    "one way speaking valve",
+    "Passy-Muir valve",
+    "Passy Muir valve",
+    "tracheostomy speech valve"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Device",
+  "question": "My child has a tracheostomy. What attachment is the speech therapist assessing to help her use her voice?",
+  "clues": [
+    {
+      "label": "Goal",
+      "text": "The team wants more of the child’s outgoing breath to reach the voice box."
+    },
+    {
+      "label": "Position",
+      "text": "The small attachment fits on the outside opening of the child’s tracheostomy tube."
+    },
+    {
+      "label": "Inspiration",
+      "text": "It opens when the child breathes in through the tube."
+    },
+    {
+      "label": "Expiration",
+      "text": "It closes when they breathe out, directing air around the tube and up toward the nose and mouth."
+    },
+    {
+      "label": "Voice",
+      "text": "Air moving past the vocal folds can produce sound while the tracheostomy stays in place."
+    }
+  ],
+  "explanation": "A one-way speaking valve redirects expired air through the upper airway. Children need an appropriate tracheostomy and an adequately patent route for exhalation.",
+  "sources": [
+    {
+      "org": "American Thoracic Society",
+      "title": "Care of Infants and Children with Tracheostomies: An Official American Thoracic Society Clinical Practice Guideline",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12618984/"
+    },
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Tracheostomy management",
+      "url": "https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Tracheostomy_management/"
+    }
+  ],
+  "followup": {
+    "prompt": "A supervised first trial has been stopped because the child struggled to breathe out. Before considering another trial, what should the tracheostomy team investigate?",
+    "options": [
+      "Whether a louder voice can be produced by taking a larger breath",
+      "Whether a longer trial would give the child time to adjust",
+      "Whether air can pass adequately around the tube and through the upper airway"
+    ],
+    "correct": 2,
+    "rationale": "Valve intolerance may indicate obstruction to expiration. The team assesses airway patency, tube fit and other factors before proceeding.",
+    "source": 0
+  }
+}
