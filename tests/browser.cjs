@@ -7,7 +7,7 @@ const html = readFileSync(process.env.LITTLE_ROUNDS_HTML || path.join(__dirname,
 const catalog = html.match(/<script id="case-data" type="application\/json">([\s\S]+?)<\/script>/)[1];
 const scripts = [...html.matchAll(/<script>([\s\S]+?)<\/script>/g)].map(match => match[1]);
 
-function openGame(storage = new Map(), hash = '', catalogText = catalog) {
+function openGame(storage = new Map(), hash = '', catalogText = catalog, today = '2026-12-06') {
   const elements = new Map();
   const handlers = {};
   const windowHandlers = {};
@@ -65,7 +65,7 @@ function openGame(storage = new Map(), hash = '', catalogText = catalog) {
   };
   // A fixed local noon keeps the scenarios reproducible in every time zone.
   class GameDate extends Date {
-    constructor(...args) { super(...(args.length ? args : [2026, 11, 6, 12])); }
+    constructor(...args) { super(...(args.length ? args : [today + 'T12:00:00'])); }
   }
   const context = vm.createContext({
     window, document, location, Date: GameDate, setInterval() {},
@@ -90,7 +90,7 @@ function openGame(storage = new Map(), hash = '', catalogText = catalog) {
   }
   return {
     rounds: window.Rounds, storage, element, navigate,
-    reload: () => openGame(storage, location.hash, catalogText),
+    reload: () => openGame(storage, location.hash, catalogText, today),
     page: () => element('#main').innerHTML,
     saved: () => JSON.parse(storage.get('little-rounds-v1')),
     answers: () => JSON.parse(storage.get('little-rounds-questions-v1')),
@@ -100,8 +100,8 @@ function openGame(storage = new Map(), hash = '', catalogText = catalog) {
     key: key => handlers.keydown({ target: element('#answer-field'), key, preventDefault() {} }),
     action: (action, id) => click({ '[data-action]': { dataset: { action } }, '[data-case]': { dataset: { case: id } } }),
     pick: (id, index) => click({ '[data-clinic-option]': { dataset: { case: id, clinicOption: String(index) } } }),
-    practice: () => {
-      click({ '[data-topic]': { dataset: { topic: 'Mixed practice' } } });
+    practice: (topic = 'Mixed practice') => {
+      click({ '[data-topic]': { dataset: { topic } } });
       windowHandlers.hashchange();
     }
   };

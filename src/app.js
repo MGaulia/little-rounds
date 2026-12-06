@@ -63,8 +63,7 @@
     for (const [date, data] of Object.entries(raw.daily || {})) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
       const round = rounds.cleanRound(data);
-      if (round && [rounds.dailyCase(date)?.id, rounds.originalDailyCase(date)?.id].includes(round.id)) next.daily[
-        date] = round;
+      if (round && rounds.validSavedDaily(date, round.id)) next.daily[date] = round;
     }
     next.practice = rounds.cleanRound(raw.practice);
     if (topics.includes(raw.topic)) next.topic = raw.topic;
@@ -380,7 +379,8 @@
     'Mixed practice': 'A round from any topic in the collection.',
     Orthopedics: 'Growth, gait, and musculoskeletal conditions.',
     'Motor development': 'Infant movement, assessment, and early development.',
-    Neurorehabilitation: 'Function, rehabilitation, and neurological findings.'
+    Neurorehabilitation: 'Function, rehabilitation, and neurological findings.',
+    Cardiorespiratory: 'Breathing, airway clearance and exercise tolerance.'
   };
 
   function pool(topic) {
@@ -389,11 +389,18 @@
   }
 
   function practiceHome() {
-    const topicList = ['Mixed practice', ...topics];
+    const cards = ['Mixed practice', ...topics].map((topic, index) => {
+      const count = pool(topic).length;
+      return `<button class="topic-card tone-${index}" data-topic="${esc(topic)}" ${count ? '' : 'disabled'}>
+        <span class="topic-art" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="topic-name">${esc(topic)}</span>
+        <span class="topic-desc">${esc(topicDescriptions[topic] || 'Practice concepts from this topic.')}</span>
+        <span class="topic-count">${count} ${count === 1 ? 'puzzle' : 'puzzles'}</span></button>`;
+    });
     return `${shellHero({title:'Pick a case',text:'Choose a topic for a five-clue puzzle, or go straight to a question about what happens next.',label:'Practice',small:true})}
       ${state.practice&&!rounds.done(state.practice)?`<section class="resume"><div><b>Your round is in progress</b><span>${esc(state.topic)} · ${rounds.revealed(state.practice)} of 5 clues revealed</span></div><button class="secondary" data-action="resume">Resume round</button></section>`:''}
       <div class="section-title"><h2>Word puzzles</h2><a class="qa-link" href="#questions">Go to Clinic Q&amp;A</a></div>
-      <div class="topic-grid">${topicList.map((t,i)=>`<button class="topic-card tone-${i}" data-topic="${esc(t)}"><span class="topic-art" aria-hidden="true"><i></i><i></i><i></i></span><span class="topic-name">${esc(t)}</span><span class="topic-desc">${esc(topicDescriptions[t]||'Practice concepts from this topic.')}</span><span class="topic-count">${pool(t).length} puzzles</span></button>`).join('')}</div>`;
+      <div class="topic-grid">${cards.join('')}</div>`;
   }
 
   function library() {
