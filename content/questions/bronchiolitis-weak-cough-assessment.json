@@ -1,0 +1,25 @@
+{
+  "id": "bronchiolitis-weak-cough-assessment",
+  "sets": [
+    "assessment"
+  ],
+  "question": "Does bronchiolitis change the plan for a baby who already has a weak cough?",
+  "followup": {
+    "prompt": "An eight-month-old with spinal muscular atrophy is in hospital with bronchiolitis. His parents say his cough is weaker than usual and he is struggling to clear secretions. The team asks whether he should have chest physiotherapy. What does NICE advise for this situation?",
+    "options": [
+      "Arrange a fixed course of chest percussion for every day of the illness.",
+      "Consider requesting a chest physiotherapy assessment of the additional clearance difficulty.",
+      "Apply the usual advice against chest physiotherapy and leave his cough strength out of the decision."
+    ],
+    "correct": 1,
+    "rationale": "Spinal muscular atrophy can make it harder to clear secretions. NICE advises considering an assessment when there may be extra difficulty. The physiotherapist can then decide with the team whether any technique is appropriate.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Bronchiolitis in children: diagnosis and management (NG9), recommendations 1.4.1–1.4.2",
+      "url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations#management-of-bronchiolitis"
+    }
+  ]
+}
