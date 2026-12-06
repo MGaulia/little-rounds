@@ -1,0 +1,30 @@
+{
+  "id": "concussion-classroom-notes",
+  "sets": [
+    "everyday"
+  ],
+  "question": "How can a student keep up with class after concussion?",
+  "followup": {
+    "prompt": "A 14-year-old is returning to school after a medically assessed sports concussion. She follows a short spoken lesson comfortably, but copying notes from the board brings on a headache and she loses the thread. What temporary adjustment could the school trial first?",
+    "options": [
+      "Provide the teacher’s notes and let her listen, with breaks as needed",
+      "Allow more time after class to finish copying all the notes",
+      "Send her the same lesson as an evening video with notes to transcribe at home"
+    ],
+    "correct": 0,
+    "rationale": "Providing notes removes the task that triggers symptoms while keeping her in the lesson. The student, school and care team can review how she manages and gradually bring back note-taking as she tolerates it.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Concussion in Sport Group",
+      "title": "Amsterdam consensus on concussion in sport · Return-to-learn, p. 703",
+      "url": "https://bjsm.bmj.com/content/57/11/695"
+    },
+    {
+      "org": "U.S. Centers for Disease Control and Prevention",
+      "title": "Returning to School After a Concussion · Examples of support and accommodations",
+      "url": "https://www.cdc.gov/heads-up/guidelines/returning-to-school.html"
+    }
+  ]
+}
