@@ -1,0 +1,58 @@
+{
+  "id": "facioscapulohumeral-dystrophy",
+  "answer": "Facioscapulohumeral muscular dystrophy",
+  "aliases": [
+    "FSHD",
+    "Facioscapulohumeral dystrophy",
+    "Facioscapulohumeral MD"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Neuromuscular condition",
+  "question": "Why does raising one arm to a shelf look so much harder than carrying the same object at waist height?",
+  "clues": [
+    {
+      "label": "Timing",
+      "text": "An adolescent reports gradual loss of strength around the shoulders rather than a painful shoulder injury."
+    },
+    {
+      "label": "Shoulder blades",
+      "text": "When she reaches forward, one shoulder blade sticks out more than the other."
+    },
+    {
+      "label": "Overhead reach",
+      "text": "The muscles that hold the shoulder blade against the chest wall are weak, limiting how far she can lift the arm."
+    },
+    {
+      "label": "Face",
+      "text": "Her family has also noticed that she cannot whistle and her smile looks uneven."
+    },
+    {
+      "label": "Pattern",
+      "text": "Weakness involving the face, shoulder-blade muscles and upper arms is the characteristic distribution of this inherited muscular dystrophy."
+    }
+  ],
+  "explanation": "Facioscapulohumeral muscular dystrophy commonly affects facial and scapular muscles and can be asymmetric. Poor stabilization of the scapula can limit shoulder elevation even when the hand can still grip well.",
+  "sources": [
+    {
+      "org": "U.S. National Library of Medicine",
+      "title": "Facioscapulohumeral muscular dystrophy · MedlinePlus Genetics · Description and Causes",
+      "url": "https://medlineplus.gov/genetics/condition/facioscapulohumeral-muscular-dystrophy/"
+    },
+    {
+      "org": "Muscular Dystrophy Association",
+      "title": "Facioscapulohumeral muscular dystrophy — Medical Management · Medical Management",
+      "url": "https://www.mda.org/disease/facioscapulohumeral-muscular-dystrophy/medical-management"
+    }
+  ],
+  "followup": {
+    "prompt": "The specialist discusses scapular fixation for a selected adolescent with troublesome scapular winging. What is its intended functional effect?",
+    "options": [
+      "Strengthen the fingers so they can hold objects for longer.",
+      "Stabilize the shoulder blade so remaining shoulder muscles may lift the arm more effectively.",
+      "Correct weak facial muscles by changing the resting posture of the shoulder."
+    ],
+    "correct": 1,
+    "rationale": "Scapular fixation can improve arm function in selected people by stabilizing the shoulder blade. Selection and the individual trade-offs require assessment by an experienced team.",
+    "source": 1
+  }
+}
