@@ -1,0 +1,58 @@
+{
+  "id": "chemotherapy-induced-peripheral-neuropathy",
+  "answer": "Chemotherapy-induced peripheral neuropathy",
+  "aliases": [
+    "CIPN",
+    "Chemotherapy related peripheral neuropathy",
+    "Vincristine-induced peripheral neuropathy"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Treatment complication",
+  "question": "During leukemia treatment, a child develops tingling toes and starts catching both feet when walking. Which treatment complication would the team consider?",
+  "clues": [
+    {
+      "label": "Change over time",
+      "text": "Walking and sensation were typical before the current course of treatment."
+    },
+    {
+      "label": "Pattern",
+      "text": "The symptoms began in the toes and later affected the fingertips."
+    },
+    {
+      "label": "Everyday tasks",
+      "text": "The child now finds fastening small buttons harder and trips when lifting the front of the feet."
+    },
+    {
+      "label": "Examination",
+      "text": "The therapist finds both distal weakness and reduced perception of vibration at the toes."
+    },
+    {
+      "label": "Medication review",
+      "text": "The oncology record includes vincristine, a medicine associated with injury to peripheral nerves."
+    }
+  ],
+  "explanation": "Chemotherapy-induced peripheral neuropathy can affect sensation and movement together. The distal pattern, timing and vincristine exposure support considering it and sharing the findings with oncology.",
+  "sources": [
+    {
+      "org": "St. Jude Children’s Research Hospital",
+      "title": "Nerve Damage after Chemotherapy (Peripheral Neuropathy) · Symptoms; Causes; Diagnosis of peripheral neuropathy (October 2023)",
+      "url": "https://together.stjude.org/en-us/treatment-tests-procedures/symptoms-side-effects/peripheral-neuropathy.html"
+    },
+    {
+      "org": "US National Cancer Institute",
+      "title": "Nerve Problems (Peripheral Neuropathy) and Cancer Treatment · What are nerve changes?; Ways to prevent or manage problems related to nerve changes (web version accessed December 2026)",
+      "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/nerve-problems"
+    }
+  ],
+  "followup": {
+    "prompt": "The child’s ankles are weak and their toes feel numb. Which addition to the strength examination helps characterize the sensory part of the change?",
+    "options": [
+      "Measure ankle range with a goniometer",
+      "Test perception of light touch and vibration in the feet",
+      "Count repeated heel raises"
+    ],
+    "correct": 1,
+    "rationale": "Touch and vibration testing directly assess sensation. Range of movement and repeated muscle actions address different findings.",
+    "source": 0
+  }
+}
