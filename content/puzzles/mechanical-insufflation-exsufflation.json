@@ -1,0 +1,60 @@
+{
+  "id": "mechanical-insufflation-exsufflation",
+  "answer": "Mechanical insufflation-exsufflation",
+  "aliases": [
+    "MI-E",
+    "MIE",
+    "cough assist",
+    "mechanical cough assist",
+    "mechanical insufflation exsufflation"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Intervention",
+  "question": "My son with Duchenne muscular dystrophy can feel mucus but cannot cough it out. What machine is his respiratory therapist demonstrating?",
+  "clues": [
+    {
+      "label": "Problem",
+      "text": "Weak breathing muscles can leave a cough too quiet to clear secretions."
+    },
+    {
+      "label": "Interface",
+      "text": "The therapist fits a mask that connects to a machine through tubing."
+    },
+    {
+      "label": "First phase",
+      "text": "The machine delivers positive pressure to help the child take a larger breath in."
+    },
+    {
+      "label": "Switch",
+      "text": "It rapidly changes to negative pressure to draw the air back out."
+    },
+    {
+      "label": "Purpose",
+      "text": "The rapid change produces an expiratory flow like the one a stronger cough would generate."
+    }
+  ],
+  "explanation": "Mechanical insufflation-exsufflation augments cough by first supporting inspiration and then producing rapid expiratory flow. The cough-support goal differs from sustaining ventilation overnight.",
+  "sources": [
+    {
+      "org": "DMD Care UK Respiratory Working Group",
+      "title": "Development of respiratory care guidelines for Duchenne muscular dystrophy in the UK: key recommendations for clinical practice",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11041593/"
+    },
+    {
+      "org": "Parent Project Muscular Dystrophy",
+      "title": "Care for Lung Muscles",
+      "url": "https://www.parentprojectmd.org/care/care-guidelines/by-area/care-for-lung-muscles/"
+    }
+  ],
+  "followup": {
+    "prompt": "Two brothers with Duchenne receive the same model of cough machine. How should the new user’s program be set up?",
+    "options": [
+      "Copy the other brother’s settings because the diagnosis and model match",
+      "Have an experienced team individually assess settings, interface fit and a plan for review",
+      "Use the machine’s highest pressures as the usual starting program for a weak cough"
+    ],
+    "correct": 1,
+    "rationale": "The UK respiratory guidance specifies individual settings, a suitable interface, expert setup and review. Matching diagnoses and devices do not establish identical needs.",
+    "source": 0
+  }
+}
