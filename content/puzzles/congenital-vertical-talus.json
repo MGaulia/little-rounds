@@ -1,0 +1,52 @@
+{
+  "id": "congenital-vertical-talus",
+  "answer": "Congenital vertical talus",
+  "aliases": [
+    "vertical talus",
+    "CVT"
+  ],
+  "topic": "Orthopedics",
+  "category": "Condition",
+  "question": "Our baby’s foot points up and the sole bows outward. What could give it that shape?",
+  "clues": [
+    {
+      "label": "Onset",
+      "text": "The foot looked this way at birth. Handling it does not seem painful."
+    },
+    {
+      "label": "Forefoot",
+      "text": "The front of the foot points upward toward the shin."
+    },
+    {
+      "label": "Sole",
+      "text": "With the foot off the examination table, the sole is still convex from heel toward toes."
+    },
+    {
+      "label": "Flexibility",
+      "text": "The clinician cannot gently bring the stiff foot into normal alignment."
+    },
+    {
+      "label": "Side view",
+      "text": "On the side-view radiograph, the talus points down toward the sole instead of forward toward the toes."
+    }
+  ],
+  "explanation": "In congenital vertical talus, the abnormal position of the talus disrupts alignment of the bones in the foot. The rigid, convex sole helps distinguish it from a flexible positional foot deformity.",
+  "sources": [
+    {
+      "org": "American Academy of Orthopaedic Surgeons, OrthoInfo",
+      "title": "Vertical Talus",
+      "url": "https://www.orthoinfo.org/bodypart/foot-ankle/vertical-talus/"
+    }
+  ],
+  "followup": {
+    "prompt": "The orthopaedic team proposes a series of casts before deciding what correction is still needed. What is the main purpose of these initial casts?",
+    "options": [
+      "Maintain an already corrected foot while the joint capsule heals",
+      "Build up the muscles that lift the front of the foot",
+      "Stretch tight tissues and bring the forefoot into better alignment with the hindfoot"
+    ],
+    "correct": 2,
+    "rationale": "The initial casts progressively improve alignment. A cast used after an operation has a different purpose, which is to hold the corrected foot while it heals.",
+    "source": 0
+  }
+}
