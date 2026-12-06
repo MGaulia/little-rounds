@@ -2,3 +2,4 @@
 .openai/hosting.json
 /dist/
 __pycache__/
+/index.html

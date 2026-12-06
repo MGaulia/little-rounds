@@ -26,7 +26,7 @@ Independent review by a pediatric physiotherapist is pending. The cases are for 
 
 ## Run locally
 
-After cloning the repository, open the root `index.html` in a browser to play offline. To serve the game over local HTTP, run the following from the repository root and visit [127.0.0.1:8000](http://127.0.0.1:8000/).
+After cloning the repository, run `python3 scripts/build.py`, then open the root `index.html` in a browser to play offline. To serve the game over local HTTP, run the following from the repository root and visit [127.0.0.1:8000](http://127.0.0.1:8000/).
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
@@ -37,7 +37,7 @@ For development, use Python 3.9+ and Node.js 18+. Both the build and tests use t
 ```sh
 python3 scripts/build.py          # Rebuild index.html after editing
 node --test tests/game.cjs        # Exercise the published game
-python3 scripts/build.py --check  # Verify the committed page matches its sources
+python3 scripts/build.py --check  # Verify the local page matches its sources
 ```
 
 ## Repository guide
@@ -45,9 +45,10 @@ python3 scripts/build.py --check  # Verify the committed page matches its source
 | Path | Contents |
 | --- | --- |
 | [content/cases/](content/cases/) | Topic banks. Each case includes its clues, accepted names, follow-up question and references. |
+| `content/questions/<id>.json` | Standalone Clinic Q&A decisions, one per file. |
 | [content/rotation.json](content/rotation.json) | Published daily puzzle orders and the dates they take effect. |
 | [src/](src/) | Page template, game rules, interface, styles and artwork. |
-| [scripts/build.py](scripts/build.py) | Builds the self-contained HTML page that GitHub Pages serves. |
+| [scripts/build.py](scripts/build.py) | Builds the self-contained HTML page for local play and GitHub Pages. |
 | [tests/](tests/) | Checks for case structure, scoring, keyboard selection, saved games and clinical Q&A. |
 
 For a content change, start with the [contributor guide](CONTRIBUTING.md).

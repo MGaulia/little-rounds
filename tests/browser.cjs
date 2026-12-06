@@ -3,11 +3,11 @@ const { readFileSync } = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const html = readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const html = readFileSync(process.env.LITTLE_ROUNDS_HTML || path.join(__dirname, '..', 'index.html'), 'utf8');
 const catalog = html.match(/<script id="case-data" type="application\/json">([\s\S]+?)<\/script>/)[1];
 const scripts = [...html.matchAll(/<script>([\s\S]+?)<\/script>/g)].map(match => match[1]);
 
-function openGame(storage = new Map(), hash = '') {
+function openGame(storage = new Map(), hash = '', catalogText = catalog) {
   const elements = new Map();
   const handlers = {};
   const windowHandlers = {};
@@ -47,7 +47,7 @@ function openGame(storage = new Map(), hash = '') {
     return elements.get(selector);
   }
 
-  element('#case-data').textContent = catalog;
+  element('#case-data').textContent = catalogText;
   const navs = ['daily', 'practice', 'questions', 'sources'].map(nav => {
     const link = new Element(nav);
     link.dataset.nav = nav;
@@ -90,7 +90,7 @@ function openGame(storage = new Map(), hash = '') {
   }
   return {
     rounds: window.Rounds, storage, element, navigate,
-    reload: () => openGame(storage, location.hash),
+    reload: () => openGame(storage, location.hash, catalogText),
     page: () => element('#main').innerHTML,
     saved: () => JSON.parse(storage.get('little-rounds-v1')),
     answers: () => JSON.parse(storage.get('little-rounds-questions-v1')),

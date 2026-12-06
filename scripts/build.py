@@ -39,7 +39,13 @@ def load_catalog():
             raise ValueError("A rotation is empty or contains a duplicate or unknown case.")
     if set(editions[-1]["caseIds"]) != known:
         raise ValueError("Every case must appear in the latest daily rotation.")
-    return {"banks": banks, "rotation": rotation}
+    questions = []
+    for path in sorted((CONTENT / "questions").glob("*.json")):
+        item = read_json(path)
+        if item["id"] != path.stem or item["id"] in known:
+            raise ValueError(f"{path.name} needs a unique ID matching its filename.")
+        questions.append(item)
+    return {"banks": banks, "rotation": rotation, "questions": questions}
 
 
 def build():
