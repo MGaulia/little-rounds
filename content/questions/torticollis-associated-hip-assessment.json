@@ -1,0 +1,26 @@
+{
+  "id": "torticollis-associated-hip-assessment",
+  "sets": [
+    "assessment",
+    "development"
+  ],
+  "question": "Why check her hips when the referral is for her neck?",
+  "followup": {
+    "prompt": "A six-week-old with congenital muscular torticollis is having her first physiotherapy examination. The therapist assesses her neck, then includes her hips in the physical examination. Her parents say her legs seem comfortable. Which explanation would you give them?",
+    "options": [
+      "A shortened neck muscle usually makes one hip joint painful.",
+      "Hip dysplasia can occur alongside congenital muscular torticollis, so her hips deserve a check too.",
+      "The hip examination tells us how much her neck rotation will improve."
+    ],
+    "correct": 1,
+    "rationale": "Developmental dysplasia of the hip is associated with congenital muscular torticollis. The neck referral is an opportunity to check the hips even when the family has noticed no hip symptoms.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Clinical Practice Guidelines: Congenital Torticollis · Assessment, Examination",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Congenital_Torticollis/"
+    }
+  ]
+}
