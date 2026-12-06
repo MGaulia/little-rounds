@@ -1,0 +1,54 @@
+{
+  "id": "two-foot-jump",
+  "answer": "Standing two-foot jump",
+  "aliases": [
+    "Two-foot jump",
+    "Standing long jump",
+    "Two-footed forward jump",
+    "Standing broad jump"
+  ],
+  "topic": "Motor development",
+  "category": "Movement skill",
+  "question": "How does she cross the pretend puddle without a run-up?",
+  "clues": [
+    {
+      "label": "Game",
+      "text": "A child and her classmates draw a puddle on the playground and take turns crossing it."
+    },
+    {
+      "label": "Start",
+      "text": "She stands just behind the chalk edge with her feet side by side."
+    },
+    {
+      "label": "Preparation",
+      "text": "She bends both knees, then straightens her legs to send herself forwards."
+    },
+    {
+      "label": "Flight",
+      "text": "Both feet leave the ground together. For a moment neither is touching the chalk."
+    },
+    {
+      "label": "Landing",
+      "text": "She lands beyond the far edge on both feet and bends her knees."
+    }
+  ],
+  "explanation": "This is a standing jump for distance. The simultaneous two-foot take-off and landing distinguish this version from springing from one foot to the other in a leap.",
+  "sources": [
+    {
+      "org": "Sport New Zealand (SPARC)",
+      "title": "Developing Fundamental Movement Skills: Jumping",
+      "url": "https://sportnz.org.nz/media/2048/fundamental-movement-jumping.pdf"
+    }
+  ],
+  "followup": {
+    "prompt": "She wants to clear a slightly wider puddle from the same standing start. She already bends her knees but holds both arms still. What could she try?",
+    "options": [
+      "Lift her arms and hold them overhead throughout.",
+      "Swing her arms back as she bends, then forwards as she pushes off.",
+      "Swing her arms forwards only after she has landed."
+    ],
+    "correct": 1,
+    "rationale": "A forward arm swing coordinated with the push from her legs helps propel her across the gap. Swinging after touchdown misses the take-off.",
+    "source": 0
+  }
+}
