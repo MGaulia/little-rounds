@@ -1,0 +1,30 @@
+{
+  "id": "elbow-motion-after-cast",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Does a stiff elbow after cast removal need formal therapy?",
+  "followup": {
+    "prompt": "An eight-year-old has just had the cast removed after an uncomplicated, undisplaced supracondylar humerus fracture. The fracture clinic is happy with healing and has allowed elbow movement. She bends her elbow to eat, but cannot quite straighten it. What would you suggest to her parent?",
+    "options": [
+      "Keep her elbow still in the sling until it straightens fully",
+      "Encourage comfortable movement in everyday tasks, following the clinic’s activity restrictions",
+      "Book a course of supervised stretching straight away to restore the final degrees of extension"
+    ],
+    "correct": 1,
+    "rationale": "Stiffness is common after the cast comes off. For most children with this injury, motion improves as they start using the elbow again. Following an uncomplicated recovery, routine formal therapy adds little.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "The Royal Children’s Hospital Melbourne",
+      "title": "Fracture care: supracondylar elbow · After the cast is removed",
+      "url": "https://www.rch.org.au/kidsinfo/fact_sheets/Fracture_care_supracondylar_elbow/"
+    },
+    {
+      "org": "Schmale and colleagues, Journal of Bone and Joint Surgery",
+      "title": "Lack of Benefit of Physical Therapy on Function Following Supracondylar Humeral Fracture · randomized trial",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4049240/"
+    }
+  ]
+}
