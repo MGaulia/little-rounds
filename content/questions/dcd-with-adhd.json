@@ -1,0 +1,31 @@
+{
+  "id": "dcd-with-adhd",
+  "sets": [
+    "assessment",
+    "everyday"
+  ],
+  "question": "Does an ADHD diagnosis explain all of these motor difficulties?",
+  "followup": {
+    "prompt": "An eight-year-old with ADHD has long struggled to use cutlery and learn to ride a bike despite plenty of practice. At assessment he understands the tasks, remains engaged and still has marked motor difficulty. His parents ask whether having ADHD means DCD cannot be considered. How would you answer?",
+    "options": [
+      "DCD can only be considered if the ADHD diagnosis is later withdrawn.",
+      "The conditions can coexist. Assess the motor difficulties, their impact and whether another condition better explains them.",
+      "Persistent problems while he is paying attention are enough on their own to diagnose DCD."
+    ],
+    "correct": 1,
+    "rationale": "ADHD commonly co-occurs with developmental coordination disorder. Attention can affect test performance, but a child can also have persistent motor difficulties that warrant assessment in their own right.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Canadian Paediatric Society, Developmental Paediatrics Section",
+      "title": "Assessment, diagnosis, and management of developmental coordination disorder · Risk factors and associated co-occurring conditions; the paediatrician’s role in diagnosis",
+      "url": "https://cps.ca/en/documents/position/developmental-coordination-disorder"
+    },
+    {
+      "org": "APTA Academy of Pediatric Physical Therapy",
+      "title": "Developmental Coordination Disorder (DCD): Assessment: What Physical Therapists Should Know · Screen for other medical conditions",
+      "url": "https://pediatricapta.org/sl_files/145BF3A7-FBF7-4457-A0884E354351E1C5.pdf#page=3"
+    }
+  ]
+}
