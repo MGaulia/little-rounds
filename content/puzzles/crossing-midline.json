@@ -1,0 +1,58 @@
+{
+  "id": "crossing-midline",
+  "answer": "Crossing the midline",
+  "aliases": [
+    "Crossing midline",
+    "Cross-body reach",
+    "Reaching across midline"
+  ],
+  "topic": "Motor development",
+  "category": "Movement skill",
+  "question": "Why did the therapist watch which hand he used to reach across his body for the block?",
+  "clues": [
+    {
+      "label": "Setting",
+      "text": "A baby who sits steadily plays with a block at the center of a low surface."
+    },
+    {
+      "label": "Change",
+      "text": "The block moves a little towards his left side while he is looking at it."
+    },
+    {
+      "label": "Choice",
+      "text": "He keeps using his right hand instead of switching to his left."
+    },
+    {
+      "label": "Path",
+      "text": "That hand travels past the middle of his chest towards the toy."
+    },
+    {
+      "label": "Observation",
+      "text": "The hand controlling the reach ends up on the opposite side of the imaginary line dividing the body into left and right."
+    }
+  ],
+  "explanation": "Crossing the midline means moving a limb into the opposite half of the body’s space. In this example it describes the path of one reach; it does not establish hand preference.",
+  "sources": [
+    {
+      "org": "Pathways.org",
+      "title": "Cross Body Reaches",
+      "url": "https://pathways.org/activities/cross-body-reaches"
+    },
+    {
+      "org": "Pathways.org",
+      "title": "What is “Midline” and Why Does it Matter for Baby?",
+      "url": "https://pathways.org/what-is-midline-and-why-does-it-matter-for-baby"
+    }
+  ],
+  "followup": {
+    "prompt": "He sits comfortably and reaches with either hand. Which setup most clearly gives him a chance to practice a cross-body reach?",
+    "options": [
+      "Let him start reaching towards a toy at center, then move it slightly towards the opposite side.",
+      "Offer a separate toy beside each hand and keep both toys there.",
+      "Put a toy between his palms and have him hold it still at his chest."
+    ],
+    "correct": 0,
+    "rationale": "The moving target invites the reaching hand to travel into the opposite side of space. Holding an object at center brings the hands together but does not require either hand to cross.",
+    "source": 0
+  }
+}
