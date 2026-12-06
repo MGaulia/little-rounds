@@ -1,0 +1,30 @@
+{
+  "id": "suspected-scaphoid-negative-xray",
+  "sets": [
+    "referrals"
+  ],
+  "question": "Can a teenager with snuffbox tenderness stop wearing a splint after a normal X-ray?",
+  "followup": {
+    "prompt": "A 15-year-old fell onto an outstretched hand. Initial wrist X-rays showed no fracture, but the emergency clinician found focal tenderness in the anatomical snuffbox and supplied a splint. Advanced imaging is unavailable today. The family asks whether to start wrist exercises. What should happen next?",
+    "options": [
+      "Keep the wrist immobilized and attend early reassessment for a possible scaphoid fracture",
+      "Start wrist strengthening now and arrange review if grip strength stays reduced",
+      "Remove the splint for practice and judge readiness by pain during gripping"
+    ],
+    "correct": 0,
+    "rationale": "A scaphoid fracture can be invisible on the first X-rays. Focal tenderness after this mechanism keeps the suspicion high. The splint protects the wrist while follow-up examination and imaging clarify the diagnosis.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "The Royal Children’s Hospital Melbourne",
+      "title": "Scaphoid fractures · sections 5 and 9, normal X-ray with clinical suspicion",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Scaphoid_Fractures_%E2%80%93_Emergency_Management/"
+    },
+    {
+      "org": "American Academy of Orthopaedic Surgeons",
+      "title": "Scaphoid Fracture of the Wrist · X-rays and MRI",
+      "url": "https://www.orthoinfo.org/bodypart/hand-wrist/scaphoid-fracture-of-the-wrist/"
+    }
+  ]
+}
