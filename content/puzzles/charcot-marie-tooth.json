@@ -1,0 +1,59 @@
+{
+  "id": "charcot-marie-tooth",
+  "answer": "Charcot–Marie–Tooth disease",
+  "aliases": [
+    "Charcot Marie Tooth",
+    "Charcot Marie Tooth neuropathy",
+    "Hereditary motor and sensory neuropathy",
+    "HMSN"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Neuromuscular condition",
+  "question": "Why does a teenager who keeps catching his toes also find it harder to feel where his feet are?",
+  "clues": [
+    {
+      "label": "Course",
+      "text": "He was able to walk as a young child. His difficulties with trips and balance have increased gradually."
+    },
+    {
+      "label": "Foot shape",
+      "text": "Both feet have high arches. His lower legs look thinner than his thighs."
+    },
+    {
+      "label": "Distribution",
+      "text": "Lifting the front of the foot is difficult, and fine finger tasks are starting to take longer too."
+    },
+    {
+      "label": "Sensation",
+      "text": "Examination finds reduced sensation in the feet as well as distal weakness."
+    },
+    {
+      "label": "Family history",
+      "text": "A parent has the same pattern; the neurology team describes an inherited peripheral neuropathy involving motor and sensory nerves."
+    }
+  ],
+  "explanation": "Charcot–Marie–Tooth disease is a group of inherited motor and sensory neuropathies. Distal weakness and sensory loss often affect walking before loss of hand strength and dexterity affects daily activities.",
+  "sources": [
+    {
+      "org": "U.S. National Library of Medicine",
+      "title": "Charcot-Marie-Tooth disease · MedlinePlus Genetics · Description and Causes",
+      "url": "https://medlineplus.gov/genetics/condition/charcot-marie-tooth-disease/"
+    },
+    {
+      "org": "Muscular Dystrophy Association",
+      "title": "Charcot-Marie-Tooth disease — Medical Management · Medical Management",
+      "url": "https://www.mda.org/disease/charcot-marie-tooth/medical-management"
+    }
+  ],
+  "followup": {
+    "prompt": "He wants to dress himself before school, but his fingers cannot manage the small buttons on his shirt. Which option directly addresses his goal?",
+    "options": [
+      "Increase the distance he walks while wearing his usual footwear.",
+      "Measure lower-leg strength again before changing his morning routine.",
+      "Try easier fastenings with occupational therapy and see whether he can use them himself."
+    ],
+    "correct": 2,
+    "rationale": "Loss of hand strength and fine movement can limit dressing. MDA gives easier fastenings as an example of how occupational therapy can preserve independence.",
+    "source": 1
+  }
+}

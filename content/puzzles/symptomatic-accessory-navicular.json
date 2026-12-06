@@ -1,0 +1,54 @@
+{
+  "id": "symptomatic-accessory-navicular",
+  "answer": "Symptomatic accessory navicular",
+  "aliases": [
+    "accessory navicular",
+    "accessory navicular syndrome",
+    "symptomatic accessory navicular bone",
+    "os naviculare syndrome"
+  ],
+  "topic": "Orthopedics",
+  "category": "Condition",
+  "question": "Why does a bump on the inside of my teenager’s foot hurt in snug shoes?",
+  "clues": [
+    {
+      "label": "Timing",
+      "text": "An adolescent first notices the pain after spending longer days on their feet."
+    },
+    {
+      "label": "Site",
+      "text": "Pressure over a small prominence on the inside of the midfoot reproduces the pain."
+    },
+    {
+      "label": "Shoes",
+      "text": "A narrow shoe rubs this spot and sometimes leaves a blister."
+    },
+    {
+      "label": "Tendon",
+      "text": "With the foot pointed downward, resisting an inward turn reproduces the same pain near the posterior tibial tendon attachment."
+    },
+    {
+      "label": "Radiograph",
+      "text": "Beside the navicular tuberosity there is a separate ossification center joined to it by cartilage, directly under the tender prominence."
+    }
+  ],
+  "explanation": "An accessory navicular is often an incidental finding. Concordant focal tenderness, shoe pressure and pain on loading the posterior tibial tendon can identify it as a source of medial midfoot symptoms.",
+  "sources": [
+    {
+      "org": "Pediatric Orthopaedic Society of North America (POSNA)",
+      "title": "Accessory Navicular",
+      "url": "https://posna.org/physician-education/study-guide/accessory-navicular"
+    }
+  ],
+  "followup": {
+    "prompt": "The same ossicle is visible on both feet, but only the left foot hurts. Which bedside finding most directly links the left-sided symptoms to the ossicle?",
+    "options": [
+      "The feet have similarly low arches in standing",
+      "Both ossicles look similar in size on the films",
+      "Palpation of the left prominence and resisted inversion reproduce the familiar focal pain"
+    ],
+    "correct": 2,
+    "rationale": "The examination links symptoms to the site and tendon attachment. Accessory naviculars can be bilateral and painless, and flexible flatfoot is an inconsistent association.",
+    "source": 0
+  }
+}

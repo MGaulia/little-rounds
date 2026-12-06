@@ -1,0 +1,57 @@
+{
+  "id": "cystic-fibrosis",
+  "answer": "Cystic fibrosis",
+  "aliases": [
+    "CF",
+    "mucoviscidosis"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Condition",
+  "question": "Why does my child see a lung specialist and take enzymes with meals?",
+  "clues": [
+    {
+      "label": "Chest",
+      "text": "Thick mucus can be hard to clear, and lung infections may keep coming back."
+    },
+    {
+      "label": "Digestion",
+      "text": "Some children have greasy, bulky stools and gain weight slowly despite a good appetite."
+    },
+    {
+      "label": "Family history",
+      "text": "A child can inherit this condition from two parents who have no symptoms."
+    },
+    {
+      "label": "Transport",
+      "text": "Variants in a gene for a salt channel change the movement of chloride and water across cell surfaces."
+    },
+    {
+      "label": "Confirmation",
+      "text": "After a positive newborn screen, the specialist center measures chloride in sweat."
+    }
+  ],
+  "explanation": "Cystic fibrosis affects the movement of salt and water. Thick secretions can obstruct airways and pancreatic ducts, linking the respiratory and digestive findings.",
+  "sources": [
+    {
+      "org": "Cystic Fibrosis Foundation",
+      "title": "About Cystic Fibrosis",
+      "url": "https://www.cff.org/intro-cf/about-cystic-fibrosis"
+    },
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Cystic fibrosis: diagnosis and management (NG78)",
+      "url": "https://www.nice.org.uk/guidance/ng78/chapter/recommendations#pulmonary-monitoring-assessment-and-management"
+    }
+  ],
+  "followup": {
+    "prompt": "A preschooler with established CF is well at a routine lung review and cannot produce sputum. How can the team obtain a sample for microbiology?",
+    "options": [
+      "Wait for a productive infection before collecting any sample",
+      "Collect a cough swab according to local protocol",
+      "Arrange routine bronchoscopy solely because the child cannot spit sputum"
+    ],
+    "correct": 1,
+    "rationale": "NICE includes respiratory secretion sampling at routine reviews. It lists a cough swab or nasopharyngeal aspirate when sputum is unavailable.",
+    "source": 1
+  }
+}

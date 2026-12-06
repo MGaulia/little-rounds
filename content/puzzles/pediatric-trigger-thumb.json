@@ -1,0 +1,53 @@
+{
+  "id": "pediatric-trigger-thumb",
+  "answer": "Pediatric trigger thumb",
+  "aliases": [
+    "trigger thumb",
+    "paediatric trigger thumb",
+    "pediatric stenosing tenosynovitis of the thumb"
+  ],
+  "topic": "Orthopedics",
+  "category": "Condition",
+  "question": "Why does my toddler’s thumb sometimes catch when they try to open their hand?",
+  "clues": [
+    {
+      "label": "Course",
+      "text": "The family notices the problem in early childhood without a preceding injury."
+    },
+    {
+      "label": "Pattern",
+      "text": "The thumb is stiffer first thing in the morning."
+    },
+    {
+      "label": "Movement",
+      "text": "The end joint sometimes stays bent when the child opens the hand."
+    },
+    {
+      "label": "Release",
+      "text": "When it does straighten, there can be a noticeable pop."
+    },
+    {
+      "label": "Gliding",
+      "text": "On examination the catching occurs as an enlarged thumb flexor tendon tries to glide through its narrow sheath."
+    }
+  ],
+  "explanation": "In pediatric trigger thumb the flexor tendon catches in its sheath, producing intermittent clicking or a thumb fixed in flexion. A history and careful examination usually identify the problem.",
+  "sources": [
+    {
+      "org": "Children’s Hospital of Philadelphia",
+      "title": "Trigger Finger and Trigger Thumb",
+      "url": "https://www.chop.edu/conditions-diseases/trigger-finger-and-trigger-thumb"
+    }
+  ],
+  "followup": {
+    "prompt": "In a toddler with this typical catching pattern, no injury and an otherwise normal examination, how is the diagnosis usually made?",
+    "options": [
+      "Routine MRI is needed to decide whether the tendon moves through the sheath",
+      "Radiographs of both hands are needed to compare the thumb joints",
+      "A careful physical examination is usually sufficient, and X-rays are rarely necessary"
+    ],
+    "correct": 2,
+    "rationale": "CHOP bases assessment of a typical pediatric trigger thumb on the physical examination. Imaging is rarely needed in that setting.",
+    "source": 0
+  }
+}

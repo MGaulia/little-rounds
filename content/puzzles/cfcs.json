@@ -1,0 +1,51 @@
+{
+  "id": "cfcs",
+  "answer": "Communication Function Classification System",
+  "aliases": [
+    "CFCS"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Assessment",
+  "question": "My daughter with cerebral palsy chats with me using her device, but a new therapist often misses her message. How can we describe that difference?",
+  "clues": [
+    {
+      "label": "Everyday use",
+      "text": "The team wants a broad description of how conversations usually go."
+    },
+    {
+      "label": "Partners",
+      "text": "An exchange may go differently with a familiar person and with someone new."
+    },
+    {
+      "label": "Direction",
+      "text": "Getting a message across and understanding the reply both matter."
+    },
+    {
+      "label": "Methods",
+      "text": "Speech, signs, gestures and communication devices can all contribute."
+    },
+    {
+      "label": "Levels",
+      "text": "Five levels distinguish everyday effectiveness with familiar and unfamiliar partners, including the pace of the exchange."
+    }
+  ],
+  "explanation": "The CFCS classifies everyday communication in cerebral palsy. It considers sending and receiving messages across partners using the child’s usual methods.",
+  "sources": [
+    {
+      "org": "Hidecker and colleagues · Developmental Medicine & Child Neurology",
+      "title": "Developing and validating the Communication Function Classification System for individuals with cerebral palsy (2011)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3130799/"
+    }
+  ],
+  "followup": {
+    "prompt": "A child uses speech with siblings and an electronic device with other people. Which exchanges should inform the CFCS classification?",
+    "options": [
+      "Usual exchanges using either method with familiar and unfamiliar partners",
+      "Only spoken exchanges, because a device changes speech intelligibility",
+      "Only exchanges with the examiner, to standardize the partner"
+    ],
+    "correct": 0,
+    "rationale": "The CFCS includes all communication methods. Effectiveness with both familiar and unfamiliar partners contributes to the classification.",
+    "source": 0
+  }
+}

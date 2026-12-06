@@ -1,0 +1,62 @@
+{
+  "id": "pulled-elbow",
+  "answer": "Pulled elbow",
+  "aliases": [
+    "Nursemaid’s elbow",
+    "Radial head subluxation"
+  ],
+  "topic": "Orthopedics",
+  "category": "Injury",
+  "question": "She stumbled while holding my hand. Why has she stopped using that arm?",
+  "clues": [
+    {
+      "label": "History",
+      "text": "A toddler suddenly starts crying during a stumble and holds one arm by her side."
+    },
+    {
+      "label": "Appearance",
+      "text": "There is no visible swelling, bruising or change in the shape of the elbow."
+    },
+    {
+      "label": "Position",
+      "text": "She keeps the elbow fairly straight with her palm turned down."
+    },
+    {
+      "label": "Movement",
+      "text": "Turning the palm upwards causes much more distress than gently touching the elbow."
+    },
+    {
+      "label": "Anatomy",
+      "text": "A sudden pull at the wrist can let the top of the radius slip partly out of its usual position."
+    }
+  ],
+  "explanation": "A sudden loss of arm use after traction in a toddler can be a pulled elbow. A clinician checks the whole limb for signs of fracture or another cause before treating it.",
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Pulled elbow",
+      "url": "https://www.rch.org.au/kidsinfo/fact_sheets/Pulled_elbow/"
+    },
+    {
+      "org": "American Academy of Orthopaedic Surgeons, OrthoInfo",
+      "title": "Nursemaid's Elbow",
+      "url": "https://www.orthoinfo.org/bodypart/elbow/nursemaids-elbow/"
+    },
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Pulled elbow",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Pulled_elbow/"
+    }
+  ],
+  "followup": {
+    "prompt": "After her toddler is comfortable and using the arm again, a parent asks how grandparents should pick her up. What would you show them?",
+    "options": [
+      "Lift her under the arms, supporting her body.",
+      "Lift by both wrists so the load is shared.",
+      "Lift by one forearm with the elbow bent."
+    ],
+    "correct": 0,
+    "rationale": "Supporting her body avoids putting a pulling force through the wrist and elbow. Sharing that pull between both wrists still places traction on the arms.",
+    "source": 0
+  }
+}

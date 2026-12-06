@@ -1,0 +1,52 @@
+{
+  "id": "supracondylar-humerus-fracture",
+  "answer": "Supracondylar humerus fracture",
+  "aliases": [
+    "Supracondylar fracture of the humerus",
+    "Supracondylar elbow fracture"
+  ],
+  "topic": "Orthopedics",
+  "category": "Injury",
+  "question": "She landed on her hand, but it is her elbow that swelled. What broke?",
+  "clues": [
+    {
+      "label": "Mechanism",
+      "text": "A schoolchild falls from playground equipment onto an outstretched hand with her elbow driven backwards."
+    },
+    {
+      "label": "Appearance",
+      "text": "The elbow swells quickly and she holds it still because bending it hurts."
+    },
+    {
+      "label": "Location",
+      "text": "The break is in the upper-arm bone just above the elbow joint."
+    },
+    {
+      "label": "Alignment",
+      "text": "On the side-view X-ray the lower fragment has moved backwards."
+    },
+    {
+      "label": "Radiograph",
+      "text": "A line traced down the front of the upper-arm bone now passes in front of the expected middle of the capitellum."
+    }
+  ],
+  "explanation": "In the common extension injury, the distal humerus breaks just above its condyles. Displacement can affect the nerves and blood supply to the hand.",
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Supracondylar fracture of the humerus - Emergency Department",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Supracondylar_fracture_of_the_humerus_Emergency_Department/"
+    }
+  ],
+  "followup": {
+    "prompt": "A child arrives with a displaced fracture just above the elbow. Alongside examining the skin, which findings should the assessing team document in the hand?",
+    "options": [
+      "Grip strength against maximum resistance and hand dominance.",
+      "Finger flexibility and the distance she can reach overhead.",
+      "Pulses and perfusion together with median, radial and ulnar nerve function."
+    ],
+    "correct": 2,
+    "rationale": "The blood vessels and nearby nerves can be affected even though the break is at the elbow. Recording both circulation and nerve function establishes a baseline.",
+    "source": 0
+  }
+}

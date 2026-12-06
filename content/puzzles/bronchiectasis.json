@@ -1,0 +1,58 @@
+{
+  "id": "bronchiectasis",
+  "answer": "Bronchiectasis",
+  "aliases": [
+    "pediatric bronchiectasis",
+    "paediatric bronchiectasis",
+    "non-CF bronchiectasis"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Condition",
+  "question": "My daughter’s chesty cough keeps coming back. What change did the chest scan show?",
+  "clues": [
+    {
+      "label": "History",
+      "text": "She has a wet cough on most days, even between pronounced flare-ups."
+    },
+    {
+      "label": "Flare-ups",
+      "text": "When she is unwell, her cough becomes wetter and more frequent."
+    },
+    {
+      "label": "Examination",
+      "text": "Her team sometimes hears crackles when she breathes in."
+    },
+    {
+      "label": "Imaging",
+      "text": "On CT, affected airways are wider than expected compared with their accompanying arteries."
+    },
+    {
+      "label": "Anatomy",
+      "text": "The widened bronchi have lost some of their normal tapering as they branch outward."
+    }
+  ],
+  "explanation": "Bronchiectasis in children combines a compatible clinical syndrome with abnormal bronchial dilatation on chest CT. The team also investigates the underlying cause.",
+  "sources": [
+    {
+      "org": "European Respiratory Society",
+      "title": "European Respiratory Society guidelines for the management of children and adolescents with bronchiectasis",
+      "url": "https://iris.uniroma1.it/bitstream/11573/1542556/1/Chang_ERS-guidelines_2021.pdf"
+    },
+    {
+      "org": "European Respiratory Society guideline task force",
+      "title": "Management of children and adolescents with bronchiectasis: summary of the ERS clinical practice guideline",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8753694/"
+    }
+  ],
+  "followup": {
+    "prompt": "A family has been told that their child’s newly diagnosed airway changes can never improve. What can the therapist say?",
+    "options": [
+      "The CT changes can improve in some children given early, effective care",
+      "Every child’s CT returns to normal once the first infection is treated",
+      "A clearer-sounding cough proves that airway dimensions have returned to normal"
+    ],
+    "correct": 0,
+    "rationale": "Pediatric bronchial dilatation can improve and occasionally resolve. Symptom improvement alone cannot establish that the structural changes have reversed.",
+    "source": 0
+  }
+}

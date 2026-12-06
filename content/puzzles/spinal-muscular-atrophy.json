@@ -1,0 +1,59 @@
+{
+  "id": "spinal-muscular-atrophy",
+  "answer": "Spinal muscular atrophy",
+  "aliases": [
+    "SMA",
+    "5q spinal muscular atrophy",
+    "5q SMA",
+    "SMN1-related spinal muscular atrophy"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Inherited motor neuron disorder",
+  "question": "She can turn the pages of her book while seated, but has always needed help getting into sitting. Which condition explains the pattern in her neuromuscular record?",
+  "clues": [
+    {
+      "label": "History",
+      "text": "Her family first noticed weakness in infancy. Her legs and trunk were especially affected."
+    },
+    {
+      "label": "Distribution",
+      "text": "The muscles nearer her hips and shoulders are weaker than those in her hands."
+    },
+    {
+      "label": "Hands",
+      "text": "When she holds her hands out, a fine finger tremor is visible."
+    },
+    {
+      "label": "Localization",
+      "text": "Her team explains that the weakness reflects loss of the nerve cells that send movement signals to skeletal muscle."
+    },
+    {
+      "label": "Genetics",
+      "text": "Testing showed disease-causing changes affecting both copies of SMN1."
+    }
+  ],
+  "explanation": "SMN1-related spinal muscular atrophy is a motor neuron disorder with predominantly proximal weakness. Motor abilities vary and should be described for the individual child.",
+  "sources": [
+    {
+      "org": "U.S. National Library of Medicine",
+      "title": "Spinal muscular atrophy · MedlinePlus Genetics · Description and Causes",
+      "url": "https://medlineplus.gov/genetics/condition/spinal-muscular-atrophy/"
+    },
+    {
+      "org": "Muscular Dystrophy Association",
+      "title": "Spinal Muscular Atrophy: Medical Management · Back muscle weakness with progressive spinal curvature",
+      "url": "https://www.mda.org/disease/spinal-muscular-atrophy/medical-management"
+    }
+  ],
+  "followup": {
+    "prompt": "At follow-up her trunk now leans to one side in several seats, even when her pelvis is repositioned. Which issue should the PT specifically assess with her neuromuscular team?",
+    "options": [
+      "A change in finger strength that has reduced her ability to grip the chair.",
+      "An emerging spinal curve affecting her sitting alignment and comfort.",
+      "A fault in her classroom chair as the sole explanation for the change."
+    ],
+    "correct": 1,
+    "rationale": "Children with trunk weakness can develop scoliosis as they grow. A persistent change across seating arrangements warrants assessment of spinal alignment alongside seating and function.",
+    "source": 1
+  }
+}

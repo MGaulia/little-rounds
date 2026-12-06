@@ -1,0 +1,53 @@
+{
+  "id": "tibial-spine-avulsion",
+  "answer": "Tibial spine avulsion",
+  "aliases": [
+    "Tibial eminence fracture",
+    "Intercondylar eminence avulsion",
+    "Tibial spine fracture"
+  ],
+  "topic": "Orthopedics",
+  "category": "Injury",
+  "question": "He twisted his knee at soccer. How can a ligament pull off a piece of bone without tearing?",
+  "clues": [
+    {
+      "label": "Mechanism",
+      "text": "A school-age player’s planted knee twists suddenly, followed by swelling."
+    },
+    {
+      "label": "Posture",
+      "text": "He holds the knee bent and cannot regain full extension."
+    },
+    {
+      "label": "Comparison",
+      "text": "The injury produces instability that can resemble a tear of the ligament controlling forward motion of the shin."
+    },
+    {
+      "label": "Film",
+      "text": "A side view shows a fragment projecting up from the middle of the tibial plateau into the femoral notch."
+    },
+    {
+      "label": "Attachment",
+      "text": "The anterior cruciate ligament remains attached to the lifted bony eminence at its insertion."
+    }
+  ],
+  "explanation": "In a growing knee the ACL can pull a fragment off its tibial attachment. A displaced fragment can physically obstruct extension.",
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Acute knee injuries - emergency department",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Acute_knee_injuries_-_emergency_department/"
+    }
+  ],
+  "followup": {
+    "prompt": "The knee is held bent after injury. A front-view X-ray does not clearly show the suspected fragment at the ACL attachment. What is the value of reviewing a lateral view?",
+    "options": [
+      "It measures the strength of the quadriceps contraction.",
+      "It excludes all meniscal injuries if the joint space looks normal.",
+      "It may reveal the lifted tibial fragment that was hidden on the front view."
+    ],
+    "correct": 2,
+    "rationale": "The fragment can be missed on the front view. The lateral projection can show the raised eminence and its relation to the femoral notch.",
+    "source": 0
+  }
+}

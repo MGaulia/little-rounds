@@ -1,0 +1,53 @@
+{
+  "id": "posteromedial-tibial-bowing",
+  "answer": "Congenital posteromedial bowing of the tibia",
+  "aliases": [
+    "posteromedial tibial bowing",
+    "posteromedial bowing of the tibia",
+    "congenital posteromedial tibial bowing"
+  ],
+  "topic": "Orthopedics",
+  "category": "Condition",
+  "question": "Our baby’s foot rests against the shin, and the lower leg itself looks curved. What connects those findings?",
+  "clues": [
+    {
+      "label": "Onset",
+      "text": "One lower leg looked different from the other on the day of birth."
+    },
+    {
+      "label": "Foot",
+      "text": "The foot lies in marked dorsiflexion, with the toes up against the shin."
+    },
+    {
+      "label": "Ankle",
+      "text": "During examination the ankle does not point downward as far as the other side."
+    },
+    {
+      "label": "Skin",
+      "text": "A small dimple lies over the bend in the lower leg."
+    },
+    {
+      "label": "Direction",
+      "text": "Front and side radiographs show that both shin bones bow backward and toward the midline."
+    }
+  ],
+  "explanation": "Congenital posteromedial tibial bowing combines a characteristic direction of lower-leg curvature with a dorsiflexed foot. The bend often improves substantially with growth, while the tibia can continue to grow more slowly than the opposite side.",
+  "sources": [
+    {
+      "org": "Pediatric Orthopaedic Society of North America (POSNA)",
+      "title": "Posteromedial Bowing of the Tibia",
+      "url": "https://posna.org/physician-education/study-guide/posteromedial-bowing-of-the-tibia"
+    }
+  ],
+  "followup": {
+    "prompt": "At follow-up the leg looks much straighter. What still warrants monitoring during growth?",
+    "options": [
+      "The original skin dimple as a measure of growth remaining",
+      "The difference in limb lengths as the affected tibia grows",
+      "Whether the improving bow is now bending in the opposite direction in every child"
+    ],
+    "correct": 1,
+    "rationale": "Improvement in angulation does not guarantee equal tibial growth. Periodic length assessment can track a discrepancy even when the leg looks straighter.",
+    "source": 0
+  }
+}

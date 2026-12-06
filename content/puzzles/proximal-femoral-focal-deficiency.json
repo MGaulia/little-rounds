@@ -1,0 +1,53 @@
+{
+  "id": "proximal-femoral-focal-deficiency",
+  "answer": "Proximal femoral focal deficiency",
+  "aliases": [
+    "PFFD",
+    "congenital femoral deficiency",
+    "proximal focal femoral deficiency"
+  ],
+  "topic": "Orthopedics",
+  "category": "Condition",
+  "question": "Our baby was born with one thigh much shorter than the other. What difference did the team find near the hip?",
+  "clues": [
+    {
+      "label": "Onset",
+      "text": "The difference was already visible at birth."
+    },
+    {
+      "label": "Segment",
+      "text": "Most of the difference in length is above the knee."
+    },
+    {
+      "label": "Position",
+      "text": "The shorter thigh rests flexed at the hip, turned outward and away from the other leg."
+    },
+    {
+      "label": "Joint",
+      "text": "The hip on that side is poorly formed, and the team also examines the knee for instability."
+    },
+    {
+      "label": "Anatomy",
+      "text": "Imaging shows that much of the upper femur, including the femoral head, did not form."
+    }
+  ],
+  "explanation": "Proximal femoral focal deficiency describes congenital underdevelopment of the upper femur. The amount of femur present and the stability of the joints vary between children.",
+  "sources": [
+    {
+      "org": "Children’s Hospital of Philadelphia",
+      "title": "Proximal Femoral Focal Deficiency",
+      "url": "https://www.chop.edu/conditions-diseases/proximal-femoral-focal-deficiency"
+    }
+  ],
+  "followup": {
+    "prompt": "Another child with a milder form is being assessed for possible limb lengthening. In addition to predicted leg length, what should the PT help document?",
+    "options": [
+      "How well the hip, knee, ankle and foot function and how stable they are",
+      "Only the femoral shaft length on today’s film, regardless of joint function",
+      "The child’s current shoe size as a substitute for examining the ankle and foot"
+    ],
+    "correct": 0,
+    "rationale": "CHOP includes hip stability and usable, stable joints farther down the limb when evaluating possible lengthening. The current or predicted difference in length is only one part of that decision.",
+    "source": 0
+  }
+}

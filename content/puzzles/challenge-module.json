@@ -1,0 +1,59 @@
+{
+  "id": "challenge-module",
+  "answer": "The Challenge",
+  "aliases": [
+    "Challenge",
+    "Challenge Module",
+    "Challenge Assessment",
+    "Challenge advanced motor skills assessment"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Assessment",
+  "question": "My ten-year-old with cerebral palsy walks independently and scores near the top of the GMFM. Can we see why playground games are still difficult?",
+  "clues": [
+    {
+      "label": "Setting",
+      "text": "The tasks reflect the more demanding movements children meet at school and in recreation."
+    },
+    {
+      "label": "Starting point",
+      "text": "It extends assessment beyond the foundational skills of the GMFM."
+    },
+    {
+      "label": "Skills",
+      "text": "The examiner looks at agility, balance and coordination during whole-body tasks."
+    },
+    {
+      "label": "Layout",
+      "text": "Children complete advanced tasks on and around a marked track with simple gym equipment."
+    },
+    {
+      "label": "Origin",
+      "text": "Holland Bloorview developed this 20-skill assessment for ambulatory children with cerebral palsy, including children at GMFCS level I."
+    }
+  ],
+  "explanation": "The Challenge assesses advanced motor skills in ambulatory school-age children with cerebral palsy whose everyday goals may extend beyond foundational gross motor abilities.",
+  "sources": [
+    {
+      "org": "Holland Bloorview Kids Rehabilitation Hospital",
+      "title": "What is the Challenge?",
+      "url": "https://research.hollandbloorview.ca/research-education/bloorview-research-institute/outcome-measures/challenge/what-challenge"
+    },
+    {
+      "org": "CanChild, McMaster University",
+      "title": "GMFM Other · The Challenge",
+      "url": "https://canchild.ca/resources/322-gmfm-other/"
+    }
+  ],
+  "followup": {
+    "prompt": "The family asks which playground skills might make good therapy goals. Which part of the Challenge report best supports that discussion?",
+    "options": [
+      "The individual task results, discussed in relation to the child’s playground priorities",
+      "The overall percentage alone, used to select the same goal for children with similar totals",
+      "The GMFCS level alone, used to identify the most difficult skill"
+    ],
+    "correct": 0,
+    "rationale": "The developers recommend focusing on individual item results with families. They show particular strengths and difficulties that a total score cannot identify.",
+    "source": 0
+  }
+}

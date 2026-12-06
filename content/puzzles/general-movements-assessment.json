@@ -1,0 +1,65 @@
+{
+  "id": "general-movements-assessment",
+  "answer": "Prechtl’s General Movements Assessment",
+  "aliases": [
+    "GMA",
+    "General Movements Assessment",
+    "General Movement Assessment",
+    "Prechtl General Movement Assessment",
+    "Prechtl Assessment"
+  ],
+  "topic": "Motor development",
+  "category": "Assessment",
+  "question": "The follow-up clinic asked for a video of my three-month-old moving. Which assessment lets the specialist learn from the movements our baby makes without prompting?",
+  "clues": [
+    {
+      "label": "Early infancy",
+      "text": "The clinician looks at spontaneous movement during the first months after birth."
+    },
+    {
+      "label": "Whole body",
+      "text": "The changing sequence of arms, legs, neck and trunk matters."
+    },
+    {
+      "label": "Observation",
+      "text": "A trained observer can review a video without handling the infant."
+    },
+    {
+      "label": "Age-specific patterns",
+      "text": "The movements seen around term give way to a later pattern called fidgety movements."
+    },
+    {
+      "label": "Origin",
+      "text": "Heinz Prechtl and colleagues developed this qualitative assessment of early spontaneous movement."
+    }
+  ],
+  "explanation": "Prechtl’s General Movements Assessment examines the quality of spontaneous, age-specific movement. A trained observer can assess it from a suitable whole-body recording.",
+  "sources": [
+    {
+      "org": "Adde and colleagues · BMJ Open",
+      "title": "In-Motion-App for remote General Movement Assessment: a multi-site observational study (2021)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7934716/"
+    },
+    {
+      "org": "General Movements Trust",
+      "title": "Prechtl General Movement Assessment · Basic course",
+      "url": "https://general-movements-trust.info/46/invitation"
+    },
+    {
+      "org": "Spittle and colleagues · BMJ Open",
+      "title": "Baby Moves prospective cohort study protocol (2016)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5073614/"
+    }
+  ],
+  "followup": {
+    "prompt": "The clinic requests a fidgety-period video. Which recording best shows the movement the assessor needs to see?",
+    "options": [
+      "The awake, content baby moving on their back, whole body visible, without prompting",
+      "The baby reaching for a toy while a parent repeatedly moves it across their view",
+      "The baby turning toward a parent who alternates calling from each side"
+    ],
+    "correct": 0,
+    "rationale": "A suitable recording shows active spontaneous movement in supine without disturbance. Prompted reaching and turning capture responses to an external cue.",
+    "source": 0
+  }
+}

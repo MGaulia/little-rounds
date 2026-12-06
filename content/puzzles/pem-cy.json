@@ -1,0 +1,52 @@
+{
+  "id": "pem-cy",
+  "answer": "Participation and Environment Measure for Children and Youth",
+  "aliases": [
+    "PEM-CY",
+    "PEM CY"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Assessment",
+  "question": "Our daughter goes to school every day, but the noisy lunchroom keeps her on the sidelines. Which questionnaire would let us describe both parts of that?",
+  "clues": [
+    {
+      "label": "Perspective",
+      "text": "A parent describes a school-age child’s everyday activities."
+    },
+    {
+      "label": "Settings",
+      "text": "The same questionnaire covers life at home, at school and in the community."
+    },
+    {
+      "label": "Two questions",
+      "text": "Taking part often and being involved while there can yield quite different responses."
+    },
+    {
+      "label": "Priorities",
+      "text": "The parent can indicate where they would like participation to change."
+    },
+    {
+      "label": "Surroundings",
+      "text": "Within each setting, families describe which demands help or hinder participation and which resources they can use."
+    }
+  ],
+  "explanation": "The PEM-CY brings a parent’s account of participation together with the supports and barriers in each setting.",
+  "sources": [
+    {
+      "org": "CanChild, McMaster University",
+      "title": "The PEM-CY: An innovative measure for home, school and community",
+      "url": "https://canchild.ca/resources/228-the-participation-and-environment-measure-for-children-and-youth-pem-cy-an-innovative-measure-for-home-school-and-community/"
+    }
+  ],
+  "followup": {
+    "prompt": "A parent reports daily attendance at lunch and would like their child to be more involved there. Which next discussion follows from this profile?",
+    "options": [
+      "Choose a goal of increasing the number of lunch periods attended",
+      "Treat daily attendance as evidence that the lunch goal is met",
+      "Explore what helps or hinders involvement during lunch"
+    ],
+    "correct": 2,
+    "rationale": "Frequency and involvement are separate parts of the profile. The parent has identified a desired change in involvement, so the team can explore the setting with the family.",
+    "source": 0
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "exercise-induced-bronchoconstriction",
+  "answer": "Exercise-induced bronchoconstriction",
+  "aliases": [
+    "EIB",
+    "exercise induced bronchoconstriction",
+    "exercise-induced bronchospasm"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Condition",
+  "question": "I get through the run, then my chest feels tight and I start coughing. What is the lung test checking for?",
+  "clues": [
+    {
+      "label": "History",
+      "text": "This can happen in an athlete with or without a diagnosis of asthma."
+    },
+    {
+      "label": "Trigger",
+      "text": "Sustained heavy breathing in cold, dry air can bring it on."
+    },
+    {
+      "label": "Pattern",
+      "text": "Cough, wheeze and chest tightness can be most apparent after the exercise stops."
+    },
+    {
+      "label": "Measurement",
+      "text": "The team compares forced expiratory volume before exertion and at intervals afterward."
+    },
+    {
+      "label": "Result",
+      "text": "The exercise challenge shows a reproducible fall in airflow as the lower airways temporarily narrow."
+    }
+  ],
+  "explanation": "Exercise-induced bronchoconstriction is identified by a change in lung function during a standardized challenge. Symptoms alone are unreliable.",
+  "sources": [
+    {
+      "org": "American Thoracic Society",
+      "title": "An Official American Thoracic Society Clinical Practice Guideline: Exercise-induced Bronchoconstriction",
+      "url": "https://www.thoracic.org/statements/resources/allergy-asthma/exercise-induced-bronchoconstriction.pdf"
+    }
+  ],
+  "followup": {
+    "prompt": "A teen with confirmed EIB has a medication plan in place. Which addition to a practice warm-up does the ATS specifically recommend?",
+    "options": [
+      "Use flexibility exercises alone before the conditioning set",
+      "Start the full conditioning set without a warm-up on symptom-free days",
+      "Include intervals or a combination warm-up before planned exercise"
+    ],
+    "correct": 2,
+    "rationale": "The ATS recommends interval or combination warm-up exercise for people with EIB. This complements the individual medication and activity plan.",
+    "source": 0
+  }
+}

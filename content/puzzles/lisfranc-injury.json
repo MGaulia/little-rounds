@@ -1,0 +1,57 @@
+{
+  "id": "lisfranc-injury",
+  "answer": "Lisfranc injury",
+  "aliases": [
+    "Lisfranc fracture-dislocation",
+    "Tarsometatarsal joint injury"
+  ],
+  "topic": "Orthopedics",
+  "category": "Injury",
+  "question": "Someone landed on the back of his foot at football. Why is pushing off so painful?",
+  "clues": [
+    {
+      "label": "Mechanism",
+      "text": "A teenage player has his foot pointing down when another player lands on it."
+    },
+    {
+      "label": "Function",
+      "text": "Pain through the middle of the foot makes pushing off to take a step particularly difficult."
+    },
+    {
+      "label": "Bruising",
+      "text": "Bruising appears on the sole as well as over the swollen midfoot."
+    },
+    {
+      "label": "Imaging",
+      "text": "The image shows widening between the bases of the first and second metatarsals."
+    },
+    {
+      "label": "Joint",
+      "text": "The injury disrupts the joints linking the metatarsal bases to the tarsal bones and the ligaments that stabilize that area."
+    }
+  ],
+  "explanation": "A Lisfranc injury disrupts the tarsometatarsal joint complex. The midfoot can be significantly unstable even when the changes on a plain X-ray are subtle.",
+  "sources": [
+    {
+      "org": "American Academy of Orthopaedic Surgeons, OrthoInfo",
+      "title": "Lisfranc (Midfoot) Injury",
+      "url": "https://www.orthoinfo.org/bodypart/foot-ankle/lisfranc-midfoot-injury/"
+    },
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Metatarsal Foot Fractures - Emergency Department",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Metatarsal_Foot_Fractures_-_Emergency_Department/"
+    }
+  ],
+  "followup": {
+    "prompt": "His first images show little change, but the team remains concerned about his midfoot. Which examination finding especially adds weight to that concern?",
+    "options": [
+      "Tenderness confined to the Achilles tendon insertion.",
+      "Bruising only around the outer ankle ligament.",
+      "Bruising on the sole beneath the painful midfoot."
+    ],
+    "correct": 2,
+    "rationale": "Plantar midfoot bruising after this mechanism is a clue to substantial injury at the tarsometatarsal complex. It supports further assessment and does not grade the injury by itself.",
+    "source": 0
+  }
+}

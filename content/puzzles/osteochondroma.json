@@ -1,0 +1,52 @@
+{
+  "id": "osteochondroma",
+  "answer": "Osteochondroma",
+  "aliases": [
+    "solitary osteochondroma",
+    "osteocartilaginous exostosis"
+  ],
+  "topic": "Orthopedics",
+  "category": "Condition",
+  "question": "My child found a hard bump near the knee. It doesn’t hurt when they run. What could it be?",
+  "clues": [
+    {
+      "label": "Location",
+      "text": "The bump is on the side of the thighbone just above the knee."
+    },
+    {
+      "label": "Activity",
+      "text": "The child walks and plays comfortably, and bends and straightens the knee fully."
+    },
+    {
+      "label": "Growth",
+      "text": "The bump has gradually become more noticeable as the child has grown."
+    },
+    {
+      "label": "Origin",
+      "text": "The radiograph shows a bony outgrowth on the outer surface of the femur close to a growth plate."
+    },
+    {
+      "label": "Contour",
+      "text": "The outgrowth projects away from the bone on a narrow stalk, like a small mushroom."
+    }
+  ],
+  "explanation": "A solitary osteochondroma is a benign bony projection near a growth plate. It may be found by touch in an otherwise comfortable child and generally stops growing when the skeleton matures.",
+  "sources": [
+    {
+      "org": "Children’s Hospital of Philadelphia",
+      "title": "Osteochondroma",
+      "url": "https://www.chop.edu/conditions-diseases/osteochondroma"
+    }
+  ],
+  "followup": {
+    "prompt": "The physician confirms a solitary osteochondroma. Which change would give the family a reason to discuss whether removal might now help?",
+    "options": [
+      "The bump starts limiting knee motion and is painful during everyday tasks",
+      "The bump remains visible but the child has full, painless knee motion",
+      "The bump stays the same size after the child finishes growing"
+    ],
+    "correct": 0,
+    "rationale": "Pain, restricted joint movement or effects on growth can justify discussing removal. Most confirmed solitary lesions without those problems need no intervention.",
+    "source": 0
+  }
+}

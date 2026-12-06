@@ -1,0 +1,54 @@
+{
+  "id": "kicking-a-stationary-ball",
+  "answer": "Kicking a stationary ball",
+  "aliases": [
+    "Stationary ball kick",
+    "Kicking a still ball",
+    "Kicking a ball",
+    "Kicking"
+  ],
+  "topic": "Motor development",
+  "category": "Movement skill",
+  "question": "How is she sending the ball to her partner in one movement?",
+  "clues": [
+    {
+      "label": "Setting",
+      "text": "The ball is resting on the ground between a child and a partner."
+    },
+    {
+      "label": "Approach",
+      "text": "She starts just behind it and a little to one side, watching the ball."
+    },
+    {
+      "label": "Support",
+      "text": "She steps alongside it with her left foot and puts her weight on that leg."
+    },
+    {
+      "label": "Contact",
+      "text": "Her right leg swings back and then forwards to strike the still ball."
+    },
+    {
+      "label": "Finish",
+      "text": "Her right foot keeps moving towards her partner after the ball rolls away."
+    }
+  ],
+  "explanation": "One leg supports the child beside the ball while the other swings through it. The ball starts on the ground, unlike a punt in which a dropped ball is struck before it touches down.",
+  "sources": [
+    {
+      "org": "Sport New Zealand (SPARC)",
+      "title": "Developing Fundamental Movement Skills: Striking with the Feet",
+      "url": "https://sportnz.org.nz/media/2037/manipulative-skills-striking-with-the-feet.pdf"
+    }
+  ],
+  "followup": {
+    "prompt": "She usually pokes the ball with the tip of her shoe and it pops up. Her partner wants a short pass along the ground. What contact could she try?",
+    "options": [
+      "Slide the tip of her shoe under the ball to lift it.",
+      "Drop the ball from her hands and strike it before it lands.",
+      "Turn her foot out and meet the ball with the inside of her shoe."
+    ],
+    "correct": 2,
+    "rationale": "Using the inside of the foot offers a broad contact surface for a ground pass. Getting the tip under the ball or striking it from the air does not match her partner’s request.",
+    "source": 0
+  }
+}

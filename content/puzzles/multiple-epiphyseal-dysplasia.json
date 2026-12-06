@@ -1,0 +1,54 @@
+{
+  "id": "multiple-epiphyseal-dysplasia",
+  "answer": "Multiple epiphyseal dysplasia",
+  "aliases": [
+    "MED",
+    "Fairbank disease",
+    "Fairbank dysplasia",
+    "Ribbing dysplasia"
+  ],
+  "topic": "Orthopedics",
+  "category": "Condition",
+  "question": "Both hips and knees ache after walking. Why is the specialist looking at bones in several joints?",
+  "clues": [
+    {
+      "label": "Timing",
+      "text": "A school-aged child develops a change in gait along with aching hips and knees."
+    },
+    {
+      "label": "Movement",
+      "text": "Several lower-limb joints have reduced range of motion."
+    },
+    {
+      "label": "Distribution",
+      "text": "Both femoral heads look abnormal at about the same stage, while the spinal vertebrae appear normally formed."
+    },
+    {
+      "label": "Other joints",
+      "text": "The ends of bones at the knees also have irregular centers of ossification."
+    },
+    {
+      "label": "Growth pattern",
+      "text": "Across several joints the epiphyses in this growing child are small and fragmented, while the neighboring shafts are relatively spared."
+    }
+  ],
+  "explanation": "Multiple epiphyseal dysplasia affects the developing ends of several bones. Lower-limb joint pain, synchronous bilateral hip abnormalities and irregular epiphyses beyond the hips point toward a skeletal dysplasia.",
+  "sources": [
+    {
+      "org": "Pediatric Orthopaedic Society of North America (POSNA)",
+      "title": "Multiple Epiphyseal Dysplasia",
+      "url": "https://posna.org/physician-education/study-guide/multiple-epiphyseal-dysplasia"
+    }
+  ],
+  "followup": {
+    "prompt": "The first hip films raised the possibility of bilateral Perthes disease. Which additional finding would most favor a generalized disorder of epiphyseal development?",
+    "options": [
+      "Pain felt in the knee when the hip is moved",
+      "Irregular ossification centers at knees and wrists as well as at both hips",
+      "A limp that becomes more obvious after a long walk"
+    ],
+    "correct": 1,
+    "rationale": "Abnormal epiphyses at anatomically separate joints support a generalized skeletal disorder. Referred knee pain and a limp can occur with disease confined to the hips.",
+    "source": 0
+  }
+}

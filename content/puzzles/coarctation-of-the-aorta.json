@@ -1,0 +1,63 @@
+{
+  "id": "coarctation-of-the-aorta",
+  "answer": "Coarctation of the aorta",
+  "aliases": [
+    "aortic coarctation",
+    "coarctation of aorta",
+    "CoA"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Condition",
+  "question": "My child’s arm blood pressure is high, but the pulses in her legs are weak. How could one heart condition explain both?",
+  "clues": [
+    {
+      "label": "Detection",
+      "text": "A less severe case may first come to light in an older child."
+    },
+    {
+      "label": "Distribution",
+      "text": "Blood reaches the arms more readily than the lower body."
+    },
+    {
+      "label": "Examination",
+      "text": "The clinician compares arm and leg pressures and checks the femoral pulses."
+    },
+    {
+      "label": "Anatomy",
+      "text": "Echocardiography shows a narrowed segment in the main artery carrying blood from the heart to the body."
+    },
+    {
+      "label": "Location",
+      "text": "In this child the narrowing lies in the arch just beyond the branches supplying the upper body."
+    }
+  ],
+  "explanation": "Coarctation is a localized narrowing of the aorta. Pressure can be high proximal to the obstruction while lower-body pulses are reduced.",
+  "sources": [
+    {
+      "org": "Children’s Hospital of Philadelphia",
+      "title": "Coarctation of the Aorta",
+      "url": "https://www.chop.edu/conditions-diseases/coarctation-aorta"
+    },
+    {
+      "org": "American Heart Association and American College of Cardiology",
+      "title": "Clinical Considerations for Competitive Sports Participation for Athletes With Cardiovascular Abnormalities",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12145891/"
+    },
+    {
+      "org": "Pediatric Cardiac Society of India",
+      "title": "Guidelines for physical activity in children with heart disease",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10158469/"
+    }
+  ],
+  "followup": {
+    "prompt": "Years after repair, a teenager has normal arm blood pressure at rest and wants to compete in rowing. Which additional response is particularly relevant to the sports assessment?",
+    "options": [
+      "Whether resting oxygen saturation changes when the arms are raised",
+      "Whether a deep breath temporarily lowers resting heart rate",
+      "Whether systolic pressure rises excessively during an exercise test"
+    ],
+    "correct": 2,
+    "rationale": "An exaggerated blood pressure response can persist after coarctation repair even when resting pressure is normal. Exercise testing can reveal it.",
+    "source": 1
+  }
+}

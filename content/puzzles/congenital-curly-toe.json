@@ -1,0 +1,54 @@
+{
+  "id": "congenital-curly-toe",
+  "answer": "Congenital curly toe",
+  "aliases": [
+    "curly toe",
+    "curly toes",
+    "congenital curly toes",
+    "underlapping curly toe"
+  ],
+  "topic": "Orthopedics",
+  "category": "Condition",
+  "question": "Two of my child’s smaller toes tuck under their neighbors. How can you tell whether the joints are fixed?",
+  "clues": [
+    {
+      "label": "Distribution",
+      "text": "The same smaller toes are affected on both feet. They usually do not hurt."
+    },
+    {
+      "label": "History",
+      "text": "A parent remembers having a similar toe shape as a child."
+    },
+    {
+      "label": "Position",
+      "text": "The third and fourth toes bend at their middle joints and turn toward the big-toe side."
+    },
+    {
+      "label": "Overlap",
+      "text": "The affected toes slip underneath their neighbors, which can rub in a close-fitting shoe."
+    },
+    {
+      "label": "Flexibility",
+      "text": "When the clinician holds the base of an affected toe flexed, its middle and end joints can be gently straightened fully."
+    }
+  ],
+  "explanation": "A curly toe combines flexion with inward deviation and can underride an adjacent toe. Examining passive correction with the base of the toe flexed helps assess whether there is a fixed joint contracture.",
+  "sources": [
+    {
+      "org": "Pediatric Orthopaedic Society of North America (POSNA)",
+      "title": "Curly Toe",
+      "url": "https://posna.org/physician-education/study-guide/curly-toe"
+    }
+  ],
+  "followup": {
+    "prompt": "The toes look straight while taped, then return to their previous position when the tape comes off. What can the PT tell the family about that response?",
+    "options": [
+      "Temporary straightening proves the joints have developed fixed capsular contractures",
+      "Taping can change posture while applied, but lasting correction after removal is uncertain",
+      "Return of the curl after taping means surgery is necessary even in a comfortable child"
+    ],
+    "correct": 1,
+    "rationale": "POSNA notes that the position may improve with taping and commonly recurs when taping stops. The child’s symptoms and examination inform further decisions.",
+    "source": 0
+  }
+}

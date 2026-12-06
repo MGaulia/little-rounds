@@ -1,0 +1,60 @@
+{
+  "id": "erbs-palsy",
+  "answer": "Erb palsy",
+  "aliases": [
+    "Erb’s palsy",
+    "Erbs palsy",
+    "Erb-Duchenne palsy",
+    "Upper trunk brachial plexus birth palsy",
+    "Upper trunk brachial plexus birth injury"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Birth-related nerve injury",
+  "question": "A newborn grips a parent’s finger but hardly lifts that arm. Which pattern of nerve injury fits the examination?",
+  "clues": [
+    {
+      "label": "First observation",
+      "text": "Since birth, the baby has moved the left arm much less than the right."
+    },
+    {
+      "label": "Distal movement",
+      "text": "The left wrist and fingers move spontaneously. The fingers curl around the examiner’s finger."
+    },
+    {
+      "label": "Shoulder",
+      "text": "The baby does not lift the upper arm out to the side or rotate it outward."
+    },
+    {
+      "label": "Elbow and forearm",
+      "text": "Active elbow bending and turning the palm upward are also absent."
+    },
+    {
+      "label": "Localization",
+      "text": "The team localizes the birth injury to the upper part of the nerve network supplying the arm, predominantly C5–C6."
+    }
+  ],
+  "explanation": "Classic Erb palsy affects the upper brachial plexus. Movement at the shoulder and elbow is impaired while wrist and finger movements can be preserved.",
+  "sources": [
+    {
+      "org": "Canadian Paediatric Society",
+      "title": "The evaluation and management of neonatal brachial plexus palsy · Risk factors for NBPP; Table 1, Narakas group I",
+      "url": "https://cps.ca/en/documents/position/neonatal-brachial-plexus-palsy"
+    },
+    {
+      "org": "American Academy of Orthopaedic Surgeons",
+      "title": "Erb’s Palsy (Brachial Plexus Birth Palsy) · Description, paragraph on upper-nerve injuries and finger movement",
+      "url": "https://orthoinfo.aaos.org/en/diseases--conditions/erbs-palsy-brachial-plexus-birth-palsy/"
+    }
+  ],
+  "followup": {
+    "prompt": "The delivery team confirms there was no shoulder dystocia. How should that history affect the interpretation of the examination?",
+    "options": [
+      "The pattern still fits a birth plexus injury; shoulder dystocia can be absent.",
+      "A shoulder joint problem now explains the absent elbow flexion better than a nerve injury.",
+      "The preserved grasp and birth history together establish that all the arm nerves are functioning normally."
+    ],
+    "correct": 0,
+    "rationale": "Shoulder dystocia is a risk factor, but a birth plexus injury can occur without it. The distribution of weakness still requires assessment and follow-up.",
+    "source": 0
+  }
+}

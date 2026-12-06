@@ -1,0 +1,52 @@
+{
+  "id": "phantom-limb-pain",
+  "answer": "Phantom limb pain",
+  "aliases": [
+    "Phantom pain",
+    "Painful phantom limb"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Pain phenomenon",
+  "question": "After a below-knee amputation, how can my teenager feel painful cramping in toes that are no longer there?",
+  "clues": [
+    {
+      "label": "Recovery",
+      "text": "The teenager distinguishes this pain from tenderness around the healing incision."
+    },
+    {
+      "label": "Timing",
+      "text": "An episode can happen while the prosthetic leg is off."
+    },
+    {
+      "label": "Quality",
+      "text": "The experience in this case is painful rather than a neutral sense of where the foot would be."
+    },
+    {
+      "label": "Location",
+      "text": "The teenager points beyond the end of the remaining leg when describing the pain."
+    },
+    {
+      "label": "Body map",
+      "text": "The pain seems to come from part of the limb that was removed."
+    }
+  ],
+  "explanation": "Pain perceived in the missing part of a limb is phantom limb pain. Pain located in the remaining tissues is described separately. A child may experience both.",
+  "sources": [
+    {
+      "org": "St. Jude Children’s Research Hospital",
+      "title": "Your Child’s Prosthetic Leg · Healing and getting ready for a prosthesis, Pain and Phantom limb pain; Caring for the prosthetic leg (May 2026)",
+      "url": "https://together.stjude.org/en-us/medical-care/rehabilitation/your-childs-prosthetic-leg.html"
+    }
+  ],
+  "followup": {
+    "prompt": "A young person says, “The absent toes feel painfully curled, and the skin on my remaining leg is sore too.” What is the most informative way to document the report?",
+    "options": [
+      "Record both as pain caused by socket friction",
+      "Document the pain in the absent toes and the residual-limb soreness separately",
+      "Document only pain that can be located on the remaining skin"
+    ],
+    "correct": 1,
+    "rationale": "Perceived location distinguishes the two reports. Recording both respects the experience of pain and allows the team to assess each on its own terms.",
+    "source": 0
+  }
+}

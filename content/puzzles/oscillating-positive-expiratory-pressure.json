@@ -1,0 +1,55 @@
+{
+  "id": "oscillating-positive-expiratory-pressure",
+  "answer": "Oscillating positive expiratory pressure",
+  "aliases": [
+    "OPEP",
+    "oscillatory positive expiratory pressure",
+    "oscillating PEP",
+    "oscillatory PEP",
+    "oscillating positive expiratory pressure therapy"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Intervention",
+  "question": "Why does my child’s handheld airway-clearance device flutter only when he blows out?",
+  "clues": [
+    {
+      "label": "Purpose",
+      "text": "The device helps loosen mucus when the child uses it as instructed."
+    },
+    {
+      "label": "Interface",
+      "text": "The child holds a small device at the mouth rather than wearing equipment around the chest."
+    },
+    {
+      "label": "Direction",
+      "text": "Breathing in is easy, while breathing out meets resistance."
+    },
+    {
+      "label": "Sensation",
+      "text": "The outgoing breath produces repeated vibrations inside the airways."
+    },
+    {
+      "label": "Distinction",
+      "text": "The device combines back pressure on expiration with a flutter that a simple resistance mouthpiece does not provide."
+    }
+  ],
+  "explanation": "Oscillating positive expiratory pressure uses resistance and oscillation during exhalation to help mobilize airway mucus.",
+  "sources": [
+    {
+      "org": "Cystic Fibrosis Foundation",
+      "title": "Positive Expiratory Pressure (PEP) Therapy",
+      "url": "https://www.cff.org/managing-cf/positive-expiratory-pressure-pep-therapy"
+    }
+  ],
+  "followup": {
+    "prompt": "After a prescribed set of device breaths, secretions have moved into the larger airways. What should the child do to clear them?",
+    "options": [
+      "Pause for the taught huff or cough before the next set",
+      "Continue device breaths without pausing until the mucus is gone",
+      "Switch to quiet nasal breathing alone for the rest of the session"
+    ],
+    "correct": 0,
+    "rationale": "The device mobilizes secretions. A huff or cough after the set helps move them out of the large airways.",
+    "source": 0
+  }
+}
