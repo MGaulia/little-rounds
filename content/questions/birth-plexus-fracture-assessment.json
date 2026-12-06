@@ -1,0 +1,26 @@
+{
+  "id": "birth-plexus-fracture-assessment",
+  "sets": [
+    "assessment",
+    "development"
+  ],
+  "question": "Could pain be why this newborn barely moves one arm?",
+  "followup": {
+    "prompt": "After a difficult birth, a newborn hardly moves one arm. The team is assessing for brachial plexus palsy. The baby cries when the upper arm is handled and there is local swelling. Before attributing all the loss of movement to nerve weakness, which explanation best accounts for the local swelling and pain?",
+    "options": [
+      "A shoulder contracture from weeks of limited use after the injury.",
+      "A clavicle or humerus fracture causing the baby to avoid movement.",
+      "An uncomplicated temporary nerve conduction block alone."
+    ],
+    "correct": 1,
+    "rationale": "A clavicle or humerus fracture can limit arm movement through pain and can also occur alongside a plexus injury. The team should assess for a bony injury as well as examining movement and reflexes.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Canadian Paediatric Society, Fetus and Newborn Committee",
+      "title": "The evaluation and management of neonatal brachial plexus palsy · Recommendation 1, focused history and physical examination",
+      "url": "https://cps.ca/en/documents/position/neonatal-brachial-plexus-palsy"
+    }
+  ]
+}
