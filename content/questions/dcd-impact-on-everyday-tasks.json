@@ -1,0 +1,31 @@
+{
+  "id": "dcd-impact-on-everyday-tasks",
+  "sets": [
+    "assessment",
+    "everyday"
+  ],
+  "question": "What does a low motor-test score leave unanswered?",
+  "followup": {
+    "prompt": "An eight-year-old referred for possible developmental coordination disorder scores well below expectations on a standardized motor test. Before sending her report, the physiotherapist wants to know whether the motor difficulties interfere with everyday life. What would give the team the most useful evidence?",
+    "options": [
+      "The time she took to finish the hardest item on the same test.",
+      "Examples from the child, family and teacher of tasks she misses or needs help with at home, school and play.",
+      "Her best score when she can repeat the balance section several times."
+    ],
+    "correct": 1,
+    "rationale": "The motor test describes performance on selected tasks. Examples from ordinary settings show whether the difficulties persist and affect what she needs or wants to do.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Canadian Paediatric Society, Developmental Paediatrics Section",
+      "title": "Assessment, diagnosis, and management of developmental coordination disorder · Table 1, criteria A and B",
+      "url": "https://cps.ca/en/documents/position/developmental-coordination-disorder"
+    },
+    {
+      "org": "APTA Academy of Pediatric Physical Therapy",
+      "title": "Developmental Coordination Disorder (DCD): Assessment: What Physical Therapists Should Know · Examination and recommended assessments",
+      "url": "https://pediatricapta.org/sl_files/145BF3A7-FBF7-4457-A0884E354351E1C5.pdf#page=2"
+    }
+  ]
+}
