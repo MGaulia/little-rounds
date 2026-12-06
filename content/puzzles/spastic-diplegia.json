@@ -1,0 +1,54 @@
+{
+  "id": "spastic-diplegia",
+  "answer": "Spastic diplegia",
+  "aliases": [
+    "Spastic diplegic cerebral palsy",
+    "Spastic diparesis",
+    "Diplegic cerebral palsy",
+    "Spastic diplegia cerebral palsy"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Motor distribution",
+  "question": "His knees draw together when he walks, yet he manages the pieces of a board game with both hands. How would you describe this distribution of stiffness?",
+  "clues": [
+    {
+      "label": "History",
+      "text": "A school-age child has a known non-progressive early brain injury underlying his cerebral palsy."
+    },
+    {
+      "label": "Arms",
+      "text": "Reaching, grasping and moving game pieces with either hand are much easier for him than moving around the room."
+    },
+    {
+      "label": "Legs",
+      "text": "Both legs are stiff and his hips tend to pull inward."
+    },
+    {
+      "label": "Walking",
+      "text": "At times one knee crosses in front of the other, producing a scissoring pattern."
+    },
+    {
+      "label": "Distribution",
+      "text": "The term describes spastic cerebral palsy predominantly affecting both legs, with the arms less involved."
+    }
+  ],
+  "explanation": "Spastic diplegia describes spastic cerebral palsy predominantly affecting both legs. It describes distribution, while the child’s everyday performance must be assessed separately.",
+  "sources": [
+    {
+      "org": "Centers for Disease Control and Prevention",
+      "title": "About Cerebral Palsy · Types of cerebral palsy, spastic CP and ataxic CP",
+      "url": "https://www.cdc.gov/cerebral-palsy/about/index.html"
+    }
+  ],
+  "followup": {
+    "prompt": "His report says “diplegia.” What can a new therapist infer about arm function from that description alone?",
+    "options": [
+      "The arms must be entirely unaffected.",
+      "There must be weakness of one arm and the leg on that side.",
+      "The arms are relatively less affected; assess his actual hand use for each task."
+    ],
+    "correct": 2,
+    "rationale": "Spastic diplegia can involve the arms to a lesser degree or spare them. The distribution label cannot tell the therapist how well he handles a particular activity.",
+    "source": 0
+  }
+}
