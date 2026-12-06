@@ -1,0 +1,25 @@
+{
+  "id": "stroke-reassess-at-school-transition",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Why review a child again when school changes?",
+  "followup": {
+    "prompt": "A pupil who had a stroke in early childhood managed familiar primary-school routines. At secondary school he gets lost organising his kit, route and timings between lessons, despite stable walking on examination. What should the rehabilitation team do with the school?",
+    "options": [
+      "Revisit his cognitive and functional needs in the more demanding setting.",
+      "Repeat a gait-speed test and use the result to decide whether classroom support is needed.",
+      "Keep the old support plan until a new physical impairment appears."
+    ],
+    "correct": 0,
+    "rationale": "Changing classes places demands on planning that a familiar primary-school routine may never have tested. A new need for support can emerge even when walking ability is stable.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Royal College of Paediatrics and Child Health",
+      "title": "Stroke in childhood (2017) · 9.3.5 Cognition, printed p. 124",
+      "url": "https://www.rcpch.ac.uk/sites/default/files/2025-08/Stroke%20guideline%202017.pdf#page=151"
+    }
+  ]
+}
