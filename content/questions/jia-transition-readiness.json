@@ -1,0 +1,25 @@
+{
+  "id": "jia-transition-readiness",
+  "sets": [
+    "everyday"
+  ],
+  "question": "My joints are doing well. How do I prepare for adult care?",
+  "followup": {
+    "prompt": "A sixteen-year-old with juvenile idiopathic arthritis is planning ahead for adult care. She manages her exercise programme but says her parent still calls the clinic and she does not know whom to contact about a flare. What should the physio bring to the team’s transition discussion?",
+    "options": [
+      "Use her independent exercise programme as sufficient evidence that she is ready to transfer.",
+      "Ask what she already manages and build a plan with her for the tasks and contacts she wants to learn.",
+      "Wait until the transfer appointment is booked before finding out what support she needs."
+    ],
+    "correct": 1,
+    "rationale": "Managing exercises is one part of managing care. A readiness assessment can identify practical gaps, such as contacting the team, so the young person and family can plan and practice before transfer.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "American College of Rheumatology",
+      "title": "2026 ACR Juvenile Idiopathic Arthritis Guidelines Summary — Non-pharmacologic therapies (p. 6)",
+      "url": "https://assets.contentstack.io/v3/assets/bltee37abb6b278ab2c/blt4e307b8933591fa5/jia-guidelines-summary-2026.pdf#page=6"
+    }
+  ]
+}
