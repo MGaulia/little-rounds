@@ -1,0 +1,30 @@
+{
+  "id": "dmd-upper-limb-follow-up",
+  "sets": [
+    "assessment"
+  ],
+  "question": "How can we track arm function now that walking tests no longer fit?",
+  "followup": {
+    "prompt": "A teenager with Duchenne muscular dystrophy now uses a power chair full-time. He wants to track how his arm function changes as reaching for his school materials becomes harder. Which standardized assessment would give the team the most relevant information?",
+    "options": [
+      "The North Star Ambulatory Assessment.",
+      "A timed rise from the floor.",
+      "The Performance of the Upper Limb assessment."
+    ],
+    "correct": 2,
+    "rationale": "The Performance of the Upper Limb assessment follows arm function in Duchenne muscular dystrophy. Walking and floor-rise measures are useful while those tasks remain possible, but they cannot track the reaching ability he wants to follow.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Brazilian Duchenne muscular dystrophy consensus panel",
+      "title": "Update of the Brazilian consensus recommendations on Duchenne muscular dystrophy (2023) — Motor assessments: When and how often are they performed?",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10014210/#sec13"
+    },
+    {
+      "org": "DMD Care Considerations Working Group",
+      "title": "Diagnosis and management of Duchenne muscular dystrophy, part 1: diagnosis, and neuromuscular, rehabilitation, endocrine, and gastrointestinal and nutritional management (2018) — Rehabilitation management, Assessments",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5869704/#S11"
+    }
+  ]
+}
