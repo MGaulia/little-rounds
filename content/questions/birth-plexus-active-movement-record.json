@@ -1,0 +1,30 @@
+{
+  "id": "birth-plexus-active-movement-record",
+  "sets": [
+    "assessment"
+  ],
+  "question": "His elbow bends when I move it. What shows his nerves are recovering?",
+  "followup": {
+    "prompt": "At follow-up after a diagnosed brachial plexus birth injury, a parent shows how easily the baby’s elbow bends when supported and moved by an adult. The team is documenting motor recovery. What should the physiotherapist compare with earlier visits?",
+    "options": [
+      "Which movements the baby produces actively at the shoulder, elbow, wrist and fingers.",
+      "Only how far the relaxed elbow bends when an adult moves it.",
+      "The size of the hand on each side as the main sign of return of movement."
+    ],
+    "correct": 0,
+    "rationale": "Passive range shows how far a joint can move with help. Tracking the baby’s own movements over time helps show which functions are returning and which deficits persist.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Canadian Paediatric Society, Fetus and Newborn Committee",
+      "title": "The evaluation and management of neonatal brachial plexus palsy · Classification and clinical presentation; referral information in recommendation 2",
+      "url": "https://cps.ca/en/documents/position/neonatal-brachial-plexus-palsy"
+    },
+    {
+      "org": "American Academy of Orthopaedic Surgeons",
+      "title": "Erb’s Palsy (Brachial Plexus Birth Palsy) · Nonsurgical Treatment",
+      "url": "https://orthoinfo.aaos.org/en/diseases--conditions/erbs-palsy-brachial-plexus-birth-palsy/"
+    }
+  ]
+}
