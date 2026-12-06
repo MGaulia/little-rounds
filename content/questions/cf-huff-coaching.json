@@ -1,0 +1,25 @@
+{
+  "id": "cf-huff-coaching",
+  "sets": [
+    "everyday"
+  ],
+  "question": "How would you cue a huff when a teenager keeps coughing?",
+  "followup": {
+    "prompt": "A thirteen-year-old with cystic fibrosis is learning the huff in her prescribed airway clearance routine. Each time she tries, she does a series of short, hard coughs. Which cue most closely describes a huff?",
+    "options": [
+      "“Breathe out through your open mouth as if you were steaming up a mirror.”",
+      "“Seal your lips and blow out slowly as if through a fine straw.”",
+      "“Draw the air in sharply through your open mouth as if gasping.”"
+    ],
+    "correct": 0,
+    "rationale": "A huff is a controlled, active breath out through an open mouth. It helps move mucus toward larger airways as part of the clearance routine. The mirror image distinguishes the action from a burst of coughs.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Cystic Fibrosis Foundation",
+      "title": "Coughing and Huffing, “Huffing” and “The huff coughing technique”",
+      "url": "https://www.cff.org/managing-cf/coughing-and-huffing"
+    }
+  ]
+}
