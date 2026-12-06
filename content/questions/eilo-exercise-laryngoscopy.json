@@ -1,0 +1,30 @@
+{
+  "id": "eilo-exercise-laryngoscopy",
+  "sets": [
+    "assessment"
+  ],
+  "question": "How can the team see what the voice box does during a sprint?",
+  "followup": {
+    "prompt": "A sixteen-year-old runner describes throat tightness and noisy breathing in at maximal effort. It settles quickly when she stops. As part of a wider assessment, her specialist wants to see whether her larynx narrows while the symptoms are happening. Which investigation answers that question most directly?",
+    "options": [
+      "Spirometry at rest before training.",
+      "Laryngoscopy at rest on a day when she has no symptoms.",
+      "Continuous laryngoscopy during supervised exercise that brings on her usual symptoms."
+    ],
+    "correct": 2,
+    "rationale": "Continuous laryngoscopy lets the specialist see the larynx while exercise reproduces the problem. The airway can look normal at rest or reopen soon after exercise stops. The symptom story alone cannot confirm the diagnosis.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "American Thoracic Society",
+      "title": "Patient Education Series: Exercise-induced laryngeal obstruction (2019), “How do I know if I have EILO?”",
+      "url": "https://www.thoracic.org/patients/patient-resources/resources/eilo.pdf"
+    },
+    {
+      "org": "IOC Consensus subgroup on acute respiratory illness in athletes",
+      "title": "Exercise-induced laryngeal obstruction in athletes (2022), Continuous laryngoscopy exercise testing",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9120388/"
+    }
+  ]
+}
