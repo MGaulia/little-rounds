@@ -1,0 +1,31 @@
+{
+  "id": "febrile-child-cannot-bear-weight",
+  "sets": [
+    "referrals",
+    "gait"
+  ],
+  "question": "When does a new limp need emergency reassessment?",
+  "followup": {
+    "prompt": "Yesterday a six-year-old had a slight limp after a recent cold. Initial blood tests were reassuring. Today he has a fever, refuses to stand and cries when his hip is moved. His family asks whether to keep tomorrow’s physiotherapy appointment. What should you advise?",
+    "options": [
+      "Keep him off the leg and bring him to tomorrow’s appointment for a hip examination",
+      "Seek emergency assessment now for a possible joint infection",
+      "Ask for repeat blood tests first and seek urgent assessment if the results are abnormal"
+    ],
+    "correct": 1,
+    "rationale": "Fever, new refusal to bear weight and a painful hip raise concern for septic arthritis. Early blood tests can be normal. A joint infection can damage the joint quickly, so this change needs emergency medical assessment.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "The Royal Children’s Hospital Melbourne",
+      "title": "The limping or non-weight bearing child · Key points, examination and investigations (October 2025)",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Child_with_limp/"
+    },
+    {
+      "org": "Journal of the American Academy of Orthopaedic Surgeons",
+      "title": "Current Concepts in Pediatric Septic Arthritis · presentation and differential diagnosis, pp. 196, 200–201",
+      "url": "https://doi.org/10.5435/JAAOS-D-20-00835"
+    }
+  ]
+}
