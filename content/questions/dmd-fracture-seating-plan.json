@@ -1,0 +1,25 @@
+{
+  "id": "dmd-fracture-seating-plan",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Who should check how I’ll sit and transfer after fracture surgery?",
+  "followup": {
+    "prompt": "A UK teen with Duchenne muscular dystrophy uses a power chair and is awaiting fixation of a leg fracture. His usual chair and transfer setup may not accommodate the postoperative limb position. The operation is scheduled, and there is time for the team to plan. When should his physio involve occupational therapy and wheelchair services?",
+    "options": [
+      "After discharge, once the family knows which home activities prove difficult.",
+      "At his first outpatient appointment, after the fracture has begun to heal.",
+      "Before surgery where possible, so the team can arrange seating and transfer equipment for recovery."
+    ],
+    "correct": 2,
+    "rationale": "The position his leg needs after surgery may change what equipment works. Planning before the operation gives the team time to arrange a setup he and his family can use during recovery.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "DMD Care UK Orthopaedic Working Group",
+      "title": "Development of a guideline for orthopaedic management in the care of children and young people with Duchenne muscular dystrophy in the UK National Health Service (2025) — Fracture management",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12187703/#section5-18632521251348972"
+    }
+  ]
+}
