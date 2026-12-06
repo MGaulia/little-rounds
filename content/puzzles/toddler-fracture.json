@@ -1,0 +1,53 @@
+{
+  "id": "toddler-fracture",
+  "answer": "Toddler’s fracture",
+  "aliases": [
+    "Toddler fracture of the tibia",
+    "Toddler tibial fracture",
+    "Childhood accidental spiral tibial fracture"
+  ],
+  "topic": "Orthopedics",
+  "category": "Injury",
+  "question": "He twisted his leg on a little step. Why has he stopped walking when the first X-ray looked normal?",
+  "clues": [
+    {
+      "label": "Setting",
+      "text": "A child who was already walking confidently catches his foot and twists as he steps down."
+    },
+    {
+      "label": "Function",
+      "text": "He now refuses to put weight through that leg, though there is little visible deformity."
+    },
+    {
+      "label": "Location",
+      "text": "The suspected injury is in the lower shaft of the shinbone, with the thinner bone beside it intact."
+    },
+    {
+      "label": "Imaging",
+      "text": "The initial views can look normal; a later film may show new bone forming along the shaft."
+    },
+    {
+      "label": "Pattern",
+      "text": "A fine spiral or oblique break runs through the distal tibial shaft without displacement."
+    }
+  ],
+  "explanation": "A toddler’s fracture is a stable, often initially occult tibial fracture in a young child who can walk. A twisting mechanism and local findings guide the clinician, who also considers other causes of a new limp.",
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Tibial shaft (diaphyseal) fracture - Emergency Department",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/tibial_shaft_emergency/"
+    }
+  ],
+  "followup": {
+    "prompt": "The family returns for planned follow-up after an initially normal film. What later X-ray finding could support the suspected tibial injury?",
+    "options": [
+      "New bone forming along the outer surface of the tibia at the tender site.",
+      "A newly widened space between the hip joint surfaces.",
+      "A loose fragment in the middle of the knee joint."
+    ],
+    "correct": 0,
+    "rationale": "As a subtle tibial fracture heals, new periosteal bone can appear where the break was initially hard to see.",
+    "source": 0
+  }
+}
