@@ -1,0 +1,54 @@
+{
+  "id": "segmental-assessment-trunk-control",
+  "answer": "Segmental Assessment of Trunk Control",
+  "aliases": [
+    "SATCo",
+    "SATCO",
+    "Segmental Assessment of Spinal Control",
+    "SASCo"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Assessment",
+  "question": "My son stays upright when I support his ribs, but supporting him at his hips is different. Can you assess where he needs that support?",
+  "clues": [
+    {
+      "label": "Position",
+      "text": "The team observes control of the head and trunk in sitting."
+    },
+    {
+      "label": "Starting point",
+      "text": "The child can take part even before sitting independently."
+    },
+    {
+      "label": "Support",
+      "text": "The therapist changes the height of external support and watches the unsupported region above it."
+    },
+    {
+      "label": "Different demands",
+      "text": "The assessment distinguishes quiet upright control, control during voluntary movement and recovery after a disturbance."
+    },
+    {
+      "label": "Sequence",
+      "text": "Support moves through thoracic and lumbar levels toward the pelvis and then unsupported sitting."
+    }
+  ],
+  "explanation": "SATCo identifies the trunk levels at which a child demonstrates static, active and reactive control in sitting.",
+  "sources": [
+    {
+      "org": "Butler and colleagues · Pediatric Physical Therapy",
+      "title": "Refinement, reliability and validity of the Segmental Assessment of Trunk Control (2010)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2927393/"
+    }
+  ],
+  "followup": {
+    "prompt": "With support at the same level, a child stays upright at rest and while turning their head, but loses alignment and does not recover after a brief standardized disturbance. Which component is affected?",
+    "options": [
+      "Static control",
+      "Active control",
+      "Reactive control"
+    ],
+    "correct": 2,
+    "rationale": "Reactive control concerns maintaining or regaining upright alignment after an external disturbance. Quiet sitting and voluntary head movement test the other two components.",
+    "source": 0
+  }
+}
