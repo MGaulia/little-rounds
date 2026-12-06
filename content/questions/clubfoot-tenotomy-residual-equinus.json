@@ -1,0 +1,31 @@
+{
+  "id": "clubfoot-tenotomy-residual-equinus",
+  "sets": [
+    "gait",
+    "everyday"
+  ],
+  "question": "The front of her foot looks straighter. Why discuss the heel cord?",
+  "followup": {
+    "prompt": "After serial Ponseti casts, a baby’s forefoot position has improved. At the next visit the orthopaedic team explains that a tight Achilles tendon still prevents the ankle from coming up adequately and proposes a tenotomy. The parents ask which part of the remaining problem this addresses. What would you tell them?",
+    "options": [
+      "It is primarily to turn the forefoot outward by lengthening the inside of the foot.",
+      "It strengthens the smaller calf as the baby works against the final cast.",
+      "It releases the tight heel cord so the ankle can come up into the corrected position."
+    ],
+    "correct": 2,
+    "rationale": "Forefoot correction and ankle dorsiflexion are different parts of the correction. A heel-cord tenotomy addresses residual tightness at the ankle; the treating team then holds the corrected position in a final cast.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "American Academy of Orthopaedic Surgeons",
+      "title": "Clubfoot · Nonsurgical Treatment, The Ponseti Method: Achilles tenotomy",
+      "url": "https://orthoinfo.aaos.org/en/diseases--conditions/clubfoot/"
+    },
+    {
+      "org": "Great Ormond Street Hospital for Children",
+      "title": "Using the Ponseti technique to correct talipes (clubfoot) · Using the Ponseti technique, tenotomy",
+      "url": "https://www.gosh.nhs.uk/conditions-and-treatments/procedures-and-treatments/using-ponseti-technique-correct-talipes-clubfoot/"
+    }
+  ]
+}
