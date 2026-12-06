@@ -1,0 +1,25 @@
+{
+  "id": "orthosis-for-one-task",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Does she need the hand splint between art lessons?",
+  "followup": {
+    "prompt": "A nine-year-old with spastic cerebral palsy has a hand orthosis fitted solely to help her hold a paintbrush. The team has confirmed that it has no stretching or positioning goal outside that activity. It fits well, and she prefers her hand free for other tasks. What wearing advice fits its purpose?",
+    "options": [
+      "Wear it when she needs its support for painting.",
+      "Build toward wearing it for most of the school day to maintain a stretch.",
+      "Move the wear time to the evening so less class time is affected."
+    ],
+    "correct": 0,
+    "rationale": "An orthosis for a particular function is used when that support is needed. A device intended to maintain a stretch may have a different wearing plan. Check how well she can paint with hers.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Spasticity in under 19s: management (CG145), recommendations 1.3.7, 1.3.1",
+      "url": "https://www.nice.org.uk/guidance/cg145/chapter/Recommendations#cg145-1_3_7"
+    }
+  ]
+}
