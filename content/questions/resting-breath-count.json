@@ -1,0 +1,26 @@
+{
+  "id": "resting-breath-count",
+  "sets": [
+    "assessment",
+    "everyday"
+  ],
+  "question": "How do we get a resting breathing rate when a toddler is crying?",
+  "followup": {
+    "prompt": "A physiotherapist needs a resting breathing rate for a two-year-old with a cough. The child is alert and comfortable on their dad’s lap, then cries and wriggles when you approach. Which observation would you record as the resting rate?",
+    "options": [
+      "Count chest or belly movements for a full minute once the child is calm and still.",
+      "Count for a full minute while the child cries so the observation takes place at the scheduled time.",
+      "Count for half a minute while crying and half a minute after settling to average out the variation."
+    ],
+    "correct": 0,
+    "rationale": "Watch the chest or abdomen for a full minute while the child is calm. Crying and movement change the breathing pattern and make individual breaths harder to count.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "World Health Organization",
+      "title": "Pocket book of hospital care for children, 2nd ed. (2013), §4.1, Child presenting with cough, Chest, p. 76",
+      "url": "https://iris.who.int/server/api/core/bitstreams/8f110da0-22e6-4ef1-90e4-c9f1b7daa363/content#page=100"
+    }
+  ]
+}
