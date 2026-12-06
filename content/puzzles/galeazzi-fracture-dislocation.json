@@ -1,0 +1,52 @@
+{
+  "id": "galeazzi-fracture-dislocation",
+  "answer": "Galeazzi fracture-dislocation",
+  "aliases": [
+    "Galeazzi injury",
+    "Galeazzi fracture"
+  ],
+  "topic": "Orthopedics",
+  "category": "Injury",
+  "question": "Why did his wrist joint shift when the X-ray shows a break farther up the forearm?",
+  "clues": [
+    {
+      "label": "Mechanism",
+      "text": "A teenager falls on an outstretched hand as the forearm rotates."
+    },
+    {
+      "label": "Symptoms",
+      "text": "The distal forearm swells and both wrist and forearm movement hurt."
+    },
+    {
+      "label": "Location",
+      "text": "The shaft of the radius has broken in its lower third."
+    },
+    {
+      "label": "Joint",
+      "text": "The alignment between the two forearm bones is disrupted at the wrist."
+    },
+    {
+      "label": "Imaging",
+      "text": "The distal ulna itself is intact but its head has shifted dorsally relative to the radius."
+    }
+  ],
+  "explanation": "A true Galeazzi fracture-dislocation combines a radial shaft fracture with disruption of the distal radioulnar joint. In a growing child the distal ulnar growth plate can break instead.",
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Galeazzi fracture-dislocation - Emergency Department",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Galeazzi_fracturedislocations_Emergency_Department_setting/"
+    }
+  ],
+  "followup": {
+    "prompt": "In another child, the lower radial shaft is broken and the distal radioulnar joint is still aligned. What accompanying finding would make this the pediatric equivalent of the paired injury?",
+    "options": [
+      "A radial head dislocation at the elbow.",
+      "A fracture through the distal ulnar growth plate.",
+      "An isolated fracture of the scaphoid waist."
+    ],
+    "correct": 1,
+    "rationale": "In the pediatric equivalent, the injury goes through the growth plate at the wrist end of the ulna while the distal radioulnar joint stays aligned.",
+    "source": 0
+  }
+}
