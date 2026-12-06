@@ -5,9 +5,9 @@
   ],
   "question": "Which ankle brace could the team trial for this walking pattern?",
   "followup": {
-    "prompt": "An eight-year-old with spastic cerebral palsy walks on his toes. His ankle can be brought to neutral, and examination shows good active control of hip and knee extension. The equinus is interfering with walking. Under NICE guidance, which ankle–foot orthosis could the PT and orthotist consider first for this pattern?",
+    "prompt": "An eight-year-old with spastic cerebral palsy walks on his toes. His ankle can be brought to neutral, and examination shows good active control of hip and knee extension. The equinus is interfering with walking. Which ankle–foot orthosis does NICE link to this degree of hip and knee control?",
     "options": [
-      "A solid ankle–foot orthosis to stabilise poorly controlled hip and knee extension.",
+      "A solid ankle–foot orthosis.",
       "A night stretching splint to use as his walking brace.",
       "A hinged ankle–foot orthosis."
     ],
