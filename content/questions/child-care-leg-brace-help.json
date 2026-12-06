@@ -1,0 +1,26 @@
+{
+  "id": "child-care-leg-brace-help",
+  "sets": [
+    "everyday",
+    "gait"
+  ],
+  "question": "Can preschool staff help put a brace back on?",
+  "followup": {
+    "prompt": "In a U.S. private, nonreligious preschool, a four-year-old needs help putting her prescribed ankle brace back on after changing clothes. Her PT and family have shown the staff the routine. It takes a moment, needs no licensed clinician, and another adult stays with the group. The director asks who should help during the day. What would you recommend?",
+    "options": [
+      "Have her parent come back whenever the brace needs to go on.",
+      "Arrange for a preschool staff member to help with the routine.",
+      "Bring the brace to appointments and leave it off throughout preschool."
+    ],
+    "correct": 1,
+    "rationale": "The Department of Justice specifically lists routine help taking leg or foot braces off and putting them on as a reasonable modification when it can be done without leaving other children unattended or needing a licensed professional.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "U.S. Department of Justice",
+      "title": "Commonly Asked Questions about Child Care Centers and the Americans with Disabilities Act · Q21, help with leg braces",
+      "url": "https://www.ada.gov/resources/child-care-centers/"
+    }
+  ]
+}
