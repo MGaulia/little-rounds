@@ -5,7 +5,7 @@
   ],
   "question": "How will the team know whether dressing gets easier?",
   "followup": {
-    "prompt": "An eleven-year-old with cerebral palsy struggles to get her arm into a sleeve. Her specialist team is considering botulinum toxin treatment for focal spasticity. Before treatment, what should the PT or OT record so the team can later judge the response?",
+    "prompt": "An eleven-year-old with cerebral palsy struggles to get her arm into a sleeve. Her specialist team is considering botulinum toxin type A treatment for focal spasticity. Before treatment, what should the PT or OT record so the team can later judge the response?",
     "options": [
       "Muscle tone alone, using the same scale each time.",
       "Muscle tone, available movement and motor function, including how she gets into the sleeve.",
