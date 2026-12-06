@@ -1,0 +1,25 @@
+{
+  "id": "sma-newborn-motor-baseline",
+  "sets": [
+    "assessment"
+  ],
+  "question": "Why test how my baby moves if the genetic report is already back?",
+  "followup": {
+    "prompt": "A newborn screen led to a confirmed diagnosis of 5q spinal muscular atrophy. The neuromuscular team is arranging treatment and knows the baby’s SMN2 copy number. The parents have not noticed weakness. What should the physiotherapist contribute at this first visit?",
+    "options": [
+      "Assign a motor level from the copy number without examining the baby.",
+      "Document current motor function with a standardized assessment appropriate for the infant.",
+      "Delay the baseline motor assessment until the family sees a missed milestone."
+    ],
+    "correct": 1,
+    "rationale": "The genetic information and the baby’s actual movement answer different questions. A qualified assessment records what the baby can do now and gives the team a starting point for following changes.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Cure SMA best-practices working group",
+      "title": "Spinal Muscular Atrophy Update in Best Practices: Recommendations for Diagnosis Considerations (2024) — Recommendation 1, Current Level of Motor Function",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11195435/#s3-3-1-2"
+    }
+  ]
+}
