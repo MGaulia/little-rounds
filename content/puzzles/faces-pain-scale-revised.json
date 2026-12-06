@@ -1,0 +1,54 @@
+{
+  "id": "faces-pain-scale-revised",
+  "answer": "Faces Pain Scale – Revised",
+  "aliases": [
+    "FPS-R",
+    "FPSR",
+    "Revised Faces Pain Scale",
+    "Faces Pain Scale Revised"
+  ],
+  "topic": "Orthopedics",
+  "category": "Assessment",
+  "question": "Our six-year-old can tell us her ankle hurts but finds number ratings confusing. Which set of faces could she point to herself?",
+  "clues": [
+    {
+      "label": "Reporter",
+      "text": "The child chooses the response."
+    },
+    {
+      "label": "Construct",
+      "text": "The aim is to measure current pain intensity."
+    },
+    {
+      "label": "Appearance",
+      "text": "Smiles and tears are deliberately absent from this scale."
+    },
+    {
+      "label": "Range",
+      "text": "Responses progress from no pain to very much pain and map onto a 0-to-10 scale."
+    },
+    {
+      "label": "Format",
+      "text": "The revised instrument uses six faces with scores two points apart."
+    }
+  ],
+  "explanation": "The Faces Pain Scale – Revised lets a child indicate their own pain intensity. The faces represent degrees of hurt that the child feels.",
+  "sources": [
+    {
+      "org": "International Association for the Study of Pain",
+      "title": "Faces Pain Scale – Revised · instructions and references",
+      "url": "https://www.iasp-pain.org/resources/faces-pain-scale-revised/"
+    }
+  ],
+  "followup": {
+    "prompt": "The child smiles while talking to the therapist, then points to a face indicating substantial pain. Which response should be recorded on the FPS-R?",
+    "options": [
+      "The face the child selected to describe how much they hurt",
+      "The face that looks most like the child’s current expression",
+      "A midpoint between the therapist’s observation and the child’s selection"
+    ],
+    "correct": 0,
+    "rationale": "This is the child’s self-report. The face illustrates felt pain intensity, so a smile during the conversation does not replace the response the child selected.",
+    "source": 0
+  }
+}
