@@ -1,0 +1,53 @@
+{
+  "id": "sprengel-deformity",
+  "answer": "Sprengel deformity",
+  "aliases": [
+    "Sprengel’s deformity",
+    "congenital elevation of the scapula",
+    "congenital high scapula"
+  ],
+  "topic": "Orthopedics",
+  "category": "Condition",
+  "question": "My child’s left shoulder has always looked higher. Why is reaching overhead harder on that side?",
+  "clues": [
+    {
+      "label": "History",
+      "text": "An old toddler photo shows the same shoulder asymmetry. There was no injury."
+    },
+    {
+      "label": "Function",
+      "text": "When reaching for objects on a high shelf, the left arm does not rise as far as the right."
+    },
+    {
+      "label": "Contour",
+      "text": "Viewed from behind, the upper inner corner of the left shoulder blade makes a visible bump."
+    },
+    {
+      "label": "Position",
+      "text": "Radiographs show that the left scapula is abnormally shaped and sits high on the chest wall."
+    },
+    {
+      "label": "Connection",
+      "text": "In this child a bony bar also connects the elevated shoulder blade to the cervical spine."
+    }
+  ],
+  "explanation": "Sprengel deformity results when the scapula does not descend normally before birth. An elevated, dysplastic scapula can limit shoulder movement, and some children have an additional connection to the cervical spine.",
+  "sources": [
+    {
+      "org": "Pediatric Orthopaedic Society of North America (POSNA)",
+      "title": "Sprengel's Deformity",
+      "url": "https://posna.org/physician-education/study-guide/sprengel-s-deformity"
+    }
+  ],
+  "followup": {
+    "prompt": "The orthopaedic team recommends nonsurgical care for a child with a mild deformity. What outcome can the family reasonably expect PT to work toward?",
+    "options": [
+      "Permanently lower the resting scapula into its usual bony position",
+      "Remove the connection between the scapula and spine through stretching",
+      "Improve useful shoulder motion, strength and reach within the child’s anatomy"
+    ],
+    "correct": 2,
+    "rationale": "PT can maximize shoulder strength, motion and function. Nonsurgical management does not correct the underlying bony deformity.",
+    "source": 0
+  }
+}
