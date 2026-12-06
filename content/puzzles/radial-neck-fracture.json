@@ -1,0 +1,52 @@
+{
+  "id": "radial-neck-fracture",
+  "answer": "Radial neck fracture",
+  "aliases": [
+    "Fracture of the radial neck",
+    "Proximal radial neck fracture"
+  ],
+  "topic": "Orthopedics",
+  "category": "Injury",
+  "question": "He fell on his hand. Why does turning a doorknob hurt near the outside of his elbow?",
+  "clues": [
+    {
+      "label": "Mechanism",
+      "text": "A child lands with his arm stretched out and a sideways load passes through the elbow."
+    },
+    {
+      "label": "Location",
+      "text": "Swelling and tenderness are greatest over the outer elbow, rather than the wrist."
+    },
+    {
+      "label": "Movement",
+      "text": "Turning the palm up or down is particularly restricted."
+    },
+    {
+      "label": "Imaging",
+      "text": "Two views show the top of the radius still aligned with the capitellum but tilted relative to its shaft."
+    },
+    {
+      "label": "Bone",
+      "text": "The break lies in the narrow part of the radius immediately below its head."
+    }
+  ],
+  "explanation": "A radial neck fracture can disturb forearm rotation because the proximal radius turns at the elbow. Associated elbow and forearm injuries should be considered.",
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Radial neck fractures - Emergency Department",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Radial_neck_fractures_Emergency_Department_setting/"
+    }
+  ],
+  "followup": {
+    "prompt": "At follow-up after a healed, uncomplicated fracture at the neck of the radius, he struggles to turn a key. Which movement pair would you measure?",
+    "options": [
+      "Forearm pronation and supination.",
+      "Wrist flexion and extension.",
+      "Shoulder abduction and adduction."
+    ],
+    "correct": 0,
+    "rationale": "Turning a key requires rotation of the forearm. Loss of pronation or supination is a common residual problem after this fracture.",
+    "source": 0
+  }
+}
