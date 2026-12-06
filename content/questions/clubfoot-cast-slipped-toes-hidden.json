@@ -1,0 +1,31 @@
+{
+  "id": "clubfoot-cast-slipped-toes-hidden",
+  "sets": [
+    "referrals",
+    "gait"
+  ],
+  "question": "His toes have disappeared inside the clubfoot cast. Can it wait?",
+  "followup": {
+    "prompt": "A family following the University of Iowa Ponseti casting instructions phones after a new long-leg cast for clubfoot. The baby’s toes were visible at fitting, but they have now disappeared inside the cast. The next routine cast change is several days away. What do the Iowa instructions say to do?",
+    "options": [
+      "Call the treating doctor immediately because the cast may have slipped.",
+      "Wait for the next cast change if the baby is calm.",
+      "Measure the leg above the cast each day to see whether the foot has moved."
+    ],
+    "correct": 0,
+    "rationale": "Toes that are no longer visible can mean the cast has slipped and is no longer holding the correction. The treating team needs to advise the family now.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Ponseti International Association, University of Iowa",
+      "title": "Casting Care Instructions · Casting Care Instructions, paragraph beginning “The top of the toes”",
+      "url": "https://ponseti.medicine.uiowa.edu/parent-information/casting-care-instructions"
+    },
+    {
+      "org": "Great Ormond Street Hospital for Children",
+      "title": "Using the Ponseti technique to correct talipes (clubfoot) · Looking after your child’s plaster cast",
+      "url": "https://www.gosh.nhs.uk/conditions-and-treatments/procedures-and-treatments/using-ponseti-technique-correct-talipes-clubfoot/"
+    }
+  ]
+}
