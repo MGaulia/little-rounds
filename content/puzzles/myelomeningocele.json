@@ -1,0 +1,57 @@
+{
+  "id": "myelomeningocele",
+  "answer": "Myelomeningocele",
+  "aliases": [
+    "Meningomyelocele",
+    "MMC"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Neural tube defect",
+  "question": "A child’s family brings the newborn surgical record to a mobility visit. Which specific form of spina bifida does it describe?",
+  "clues": [
+    {
+      "label": "Development",
+      "text": "A section of the neural tube did not close completely during early development."
+    },
+    {
+      "label": "Newborn examination",
+      "text": "There was a visible opening in the baby’s lower back."
+    },
+    {
+      "label": "Leg function",
+      "text": "Weakness and reduced sensation in the legs remained after the opening was closed."
+    },
+    {
+      "label": "Appearance",
+      "text": "A fluid-filled sac projected through the opening in the spine."
+    },
+    {
+      "label": "Surgical record",
+      "text": "The sac contained meninges along with part of the spinal cord and nerves themselves."
+    }
+  ],
+  "explanation": "Myelomeningocele is a form of spina bifida in which neural tissue as well as the meninges protrudes through the spinal defect. In a meningocele the sac does not contain the spinal cord.",
+  "sources": [
+    {
+      "org": "Centers for Disease Control and Prevention",
+      "title": "About Spina Bifida · What it is; Types: Myelomeningocele and Meningocele",
+      "url": "https://www.cdc.gov/spina-bifida/about/index.html"
+    },
+    {
+      "org": "Spina Bifida Association",
+      "title": "Mobility Guidelines · Introduction; Neurologic Level of Lesion and Anticipated Mobility; ages 6–12 years 11 months, recommendations 1 and 3",
+      "url": "https://www.spinabifidaassociation.org/resource/mobility/"
+    }
+  ],
+  "followup": {
+    "prompt": "Her parents know another 7-year-old with the same diagnosis who gets around differently. What information best helps the PT discuss mobility with this family?",
+    "options": [
+      "Her own neurologic level, leg strength and current ability to get around at home and school.",
+      "The size of the sac recorded before it was closed.",
+      "The other child’s walking distance, since both children are the same age."
+    ],
+    "correct": 0,
+    "rationale": "Neurologic level and motor impairment are major influences on mobility. Assessing what this child does in her own settings keeps expectations individual.",
+    "source": 1
+  }
+}
