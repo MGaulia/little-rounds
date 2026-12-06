@@ -1,0 +1,26 @@
+{
+  "id": "cp-infant-action-consequence",
+  "sets": [
+    "development",
+    "everyday"
+  ],
+  "question": "How can she discover that her own movement makes a toy respond?",
+  "followup": {
+    "prompt": "A fourteen-month-old with bilateral cerebral palsy enjoys a toy that plays a tune when a large pad is pressed. Seated in her usual supports, she can deliberately tap a pad placed near her left hand. Her family wants her to discover how to make the tune start. Which setup gives her that opportunity?",
+    "options": [
+      "Place the pad within her reliable reach, then wait for her tap to start the music.",
+      "Have an adult play the tune at regular intervals while she watches the pad.",
+      "Have an adult guide her hand through each press so the tune plays every time."
+    ],
+    "correct": 0,
+    "rationale": "The toy’s response follows a movement she starts and controls. That immediate connection lets her explore cause and effect even though her motor difficulties limit other ways of exploring.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "International early intervention guideline panel (Morgan et al.)",
+      "title": "Early Intervention for Children Aged 0 to 2 Years With or at High Risk of Cerebral Palsy: International Clinical Practice Guideline Based on Systematic Reviews · recommendation 5",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9677545/#T1"
+    }
+  ]
+}
