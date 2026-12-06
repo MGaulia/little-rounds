@@ -18,8 +18,18 @@
   },
   "sources": [
     {
+      "org": "Raising Children Network",
+      "title": "Getting dressed: helping children learn · Getting dressed: teaching the steps backwards",
+      "url": "https://raisingchildren.net.au/toddlers/health-daily-care/dressing/how-to-get-dressed"
+    },
+    {
       "org": "UNICEF · Bebbo Pacific",
       "title": "Teaching your child how to get dressed · Getting dressed: teaching the steps backwards",
+      "url": "https://raw.githubusercontent.com/UNICEFECAR/parenting-app-bebbo-mobile/f2e1bd4428ab2f37b0dc975dc6508a3a9c01d89f/app/instances/bebboPacific/assets/offlinecontent/article.ts#L16100-L16106:~:text=2026-06-21T04%3A20%3A58%2B02%3A00"
+    },
+    {
+      "org": "UNICEF · Bebbo Pacific",
+      "title": "Teaching your child how to get dressed · Getting dressed: teaching the steps backwards (in the mobile app)",
       "url": "https://bebbopacific.app/share/fj-en/article/2271"
     }
   ]
