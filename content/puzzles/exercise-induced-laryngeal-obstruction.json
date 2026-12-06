@@ -1,0 +1,57 @@
+{
+  "id": "exercise-induced-laryngeal-obstruction",
+  "answer": "Exercise-induced laryngeal obstruction",
+  "aliases": [
+    "EILO",
+    "exercise induced laryngeal obstruction"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Condition",
+  "question": "My throat feels tight only at the hardest part of a race. What could explain the sound when I breathe in?",
+  "clues": [
+    {
+      "label": "Pattern",
+      "text": "The athlete can usually breathe comfortably at rest."
+    },
+    {
+      "label": "Timing",
+      "text": "Symptoms are most intense near peak exercise and ease quickly after stopping."
+    },
+    {
+      "label": "Location",
+      "text": "The tightness feels high in the throat, with a harsh sound on inspiration."
+    },
+    {
+      "label": "Comparison",
+      "text": "Testing has reproduced the noise without showing a post-exercise fall in lung function."
+    },
+    {
+      "label": "View",
+      "text": "A flexible camera during running shows the entrance to the voice box narrowing as the athlete breathes in."
+    }
+  ],
+  "explanation": "Exercise-induced laryngeal obstruction is transient narrowing at the glottic or supraglottic level during exertion. It can coexist with exercise-induced bronchoconstriction.",
+  "sources": [
+    {
+      "org": "American Thoracic Society",
+      "title": "Exercise-induced Laryngeal Obstruction",
+      "url": "https://www.thoracic.org/patients/patient-resources/resources/eilo.pdf"
+    },
+    {
+      "org": "IOC consensus subgroup",
+      "title": "Exercise-induced laryngeal obstruction in athletes: a narrative review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9120388/"
+    }
+  ],
+  "followup": {
+    "prompt": "Testing confirms isolated EILO. An athlete wants to continue training. Which support directly addresses the mechanism of the episodes?",
+    "options": [
+      "Work with a clinician experienced in laryngeal breathing retraining during exercise",
+      "Increase asthma preventer medication despite normal lower-airway assessment",
+      "Start expiratory mucus-clearance exercises as the main treatment"
+    ],
+    "correct": 0,
+    "rationale": "Breathing retraining with an experienced clinician can help the athlete manage throat tension and airflow during exertion. Speech-language therapists may provide this care.",
+    "source": 0
+  }
+}
