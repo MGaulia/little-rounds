@@ -1,0 +1,56 @@
+{
+  "id": "ataxic-cerebral-palsy",
+  "answer": "Ataxic cerebral palsy",
+  "aliases": [
+    "Ataxic CP"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Cerebral palsy subtype",
+  "question": "Why does balance remain hard and a reaching hand miss its target even though stiffness is not his main difficulty?",
+  "clues": [
+    {
+      "label": "Course",
+      "text": "His coordination difficulties have been present since he was learning to sit and walk; he has not lost previously acquired skills."
+    },
+    {
+      "label": "Walking",
+      "text": "He is unsteady on his feet, especially when the activity demands careful balance."
+    },
+    {
+      "label": "Speed",
+      "text": "A classroom game requiring quick, controlled changes of movement is particularly difficult."
+    },
+    {
+      "label": "Reaching",
+      "text": "His hand does not reliably arrive where he intends when he reaches for a small object."
+    },
+    {
+      "label": "Pattern",
+      "text": "In this motor subtype of cerebral palsy, impaired balance and coordination predominate."
+    }
+  ],
+  "explanation": "Ataxic cerebral palsy principally affects balance and coordination. Difficulties may be apparent in walking and in movements requiring accurate control of an arm or hand.",
+  "sources": [
+    {
+      "org": "Centers for Disease Control and Prevention",
+      "title": "About Cerebral Palsy · Types of cerebral palsy, spastic CP and ataxic CP",
+      "url": "https://www.cdc.gov/cerebral-palsy/about/index.html"
+    },
+    {
+      "org": "NICE",
+      "title": "Cerebral palsy in under 25s: assessment and management · Assessment of communication and speech; motor difficulties",
+      "url": "https://www.nice.org.uk/guidance/ng62/chapter/recommendations"
+    }
+  ],
+  "followup": {
+    "prompt": "Her walking looks unsteady. Which additional classroom activity would best help the therapist observe the same coordination difficulty in an arm?",
+    "options": [
+      "Reach for small counters and place them on marked squares.",
+      "Hold her arm still while the therapist measures passive elbow extension.",
+      "Rest her forearm on the desk while someone else places the counters."
+    ],
+    "correct": 0,
+    "rationale": "Aiming the hand at a target requires the child to control the direction and extent of the movement. A passive joint measure answers a different question.",
+    "source": 0
+  }
+}
