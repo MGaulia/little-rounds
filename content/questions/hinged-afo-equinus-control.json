@@ -1,0 +1,25 @@
+{
+  "id": "hinged-afo-equinus-control",
+  "sets": [
+    "gait"
+  ],
+  "question": "Which ankle brace could the team trial for this walking pattern?",
+  "followup": {
+    "prompt": "An eight-year-old with spastic cerebral palsy walks on his toes. His ankle can be brought to neutral, and examination shows good active control of hip and knee extension. The equinus is interfering with walking. Under NICE guidance, which ankle–foot orthosis could the PT and orthotist consider first for this pattern?",
+    "options": [
+      "A solid ankle–foot orthosis to stabilise poorly controlled hip and knee extension.",
+      "A night stretching splint to use as his walking brace.",
+      "A hinged ankle–foot orthosis."
+    ],
+    "correct": 2,
+    "rationale": "NICE links the choice for gait-limiting equinus to control higher up the leg. Good hip or knee extension control supports considering a hinged ankle–foot orthosis. The team still needs to check his gait, comfort and function in it.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Spasticity in under 19s: management (CG145), recommendations 1.3.12, 1.3.4, 1.3.11",
+      "url": "https://www.nice.org.uk/guidance/cg145/chapter/Recommendations#cg145-1_3_12"
+    }
+  ]
+}
