@@ -1,0 +1,30 @@
+{
+  "id": "spondylolysis-start-rehabilitation",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Does starting therapy mean a gymnast can restart training?",
+  "followup": {
+    "prompt": "A 14-year-old gymnast has a new MRI-confirmed active lumbar pars stress injury. She has no leg numbness or tingling and her sports physician has paused gymnastics and referred her for rehabilitation. Her parent thinks that a break from sport means waiting for all back pain to stop before starting therapy. Which plan fits the pediatric trial evidence?",
+    "options": [
+      "Begin individualized supervised therapy now, guided by pain and function, while she remains out of gymnastics",
+      "Wait for all pain to resolve before beginning any exercises with the physiotherapist",
+      "Replace therapy with modified gymnastics practice as long as she leaves out her hardest skills"
+    ],
+    "correct": 0,
+    "rationale": "In a trial of adolescent athletes with active spondylolysis, those who started supervised rehabilitation early had better early pain and function outcomes. Both groups paused sport. Progressing a tailored exercise program and returning to gymnastics are separate decisions.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Selhorst and colleagues, British Journal of Sports Medicine",
+      "title": "Immediate physical therapy for adolescent athletes with active lumbar spondylolysis · Methods and Results",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12911598/"
+    },
+    {
+      "org": "American Academy of Orthopaedic Surgeons",
+      "title": "Spondylolysis and Spondylolisthesis · Nonsurgical Treatment",
+      "url": "https://www.orthoinfo.org/bodypart/back/spondylolysis-and-spondylolisthesis/"
+    }
+  ]
+}
