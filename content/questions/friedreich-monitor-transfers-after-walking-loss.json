@@ -1,0 +1,25 @@
+{
+  "id": "friedreich-monitor-transfers-after-walking-loss",
+  "sets": [
+    "assessment"
+  ],
+  "question": "What can we track now that I use a wheelchair full time?",
+  "followup": {
+    "prompt": "A 16-year-old with Friedreich ataxia no longer walks and uses a wheelchair throughout the day. Her goal is to keep getting between her wheelchair and bed with as much independence as possible. Which observation would be most useful to repeat at mobility reviews?",
+    "options": [
+      "How she transfers between the two surfaces, including the setup and help she needs.",
+      "How fast she used to walk before becoming a full-time wheelchair user.",
+      "Her lower-limb strength in isolation, without observing a transfer."
+    ],
+    "correct": 0,
+    "rationale": "Ongoing mobility assessment includes transfers. Observing the task in its usual setup captures changes in assistance, sitting balance and environment that a strength score alone might miss.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Friedreich Ataxia Guidelines Panel",
+      "title": "Clinical Management Guidelines for Friedreich Ataxia · 3.3.R1, Monitoring in non-ambulant individuals",
+      "url": "https://frdaguidelines.org/guidelines/chapter-3/3-3/"
+    }
+  ]
+}
