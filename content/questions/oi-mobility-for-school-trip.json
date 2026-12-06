@@ -1,0 +1,25 @@
+{
+  "id": "oi-mobility-for-school-trip",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Can she use her wheelchair on the trip and still walk at school?",
+  "followup": {
+    "prompt": "A nine-year-old with moderate osteogenesis imperfecta walks comfortably between classrooms. On a school museum visit, the long galleries would usually tire her before the group reaches the exhibits she wants to see. She has a well-fitting wheelchair that she can use for distance, and she wants to walk some of the route. What should the family, school and PT plan?",
+    "options": [
+      "Use her usual classroom walking plan for the entire outing, then leave if she tires.",
+      "Plan where she can walk, rest or use her chair so she can take part in the whole visit.",
+      "Use the chair for all school mobility from now on to conserve energy for trips."
+    ],
+    "correct": 1,
+    "rationale": "Distances, fatigue and the activities she wants to join all matter. Wheeled mobility for a long outing can complement the walking she enjoys on shorter routes. Plan the route and transport with her in advance.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Sheffield Children’s NHS Foundation Trust",
+      "title": "Osteogenesis imperfecta in primary school · School outings",
+      "url": "https://library.sheffieldchildrens.nhs.uk/osteogenesis-imperfecta-in-primary-school/"
+    }
+  ]
+}
