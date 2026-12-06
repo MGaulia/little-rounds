@@ -1,0 +1,57 @@
+{
+  "id": "mallet-finger",
+  "answer": "Mallet finger",
+  "aliases": [
+    "Baseball finger",
+    "Terminal extensor tendon injury"
+  ],
+  "topic": "Orthopedics",
+  "category": "Injury",
+  "question": "Why does just the tip of her finger droop after the ball hit it?",
+  "clues": [
+    {
+      "label": "History",
+      "text": "A ball strikes the end of a straight finger and suddenly forces the tip to bend."
+    },
+    {
+      "label": "Location",
+      "text": "Tenderness is on the back of the last joint rather than the middle knuckle."
+    },
+    {
+      "label": "Movement",
+      "text": "She can close her hand, but the last joint hangs down when she tries to straighten it."
+    },
+    {
+      "label": "Comparison",
+      "text": "The clinician can support the fingertip straight although she cannot hold it there herself."
+    },
+    {
+      "label": "Structure",
+      "text": "The tendon that straightens the end joint has pulled away from its attachment, sometimes taking a small piece of bone."
+    }
+  ],
+  "explanation": "Mallet finger results from a terminal extensor tendon injury at the distal interphalangeal joint. Some injuries are purely tendinous and some include a bony avulsion.",
+  "sources": [
+    {
+      "org": "American Academy of Orthopaedic Surgeons, OrthoInfo",
+      "title": "Mallet Finger",
+      "url": "https://www.orthoinfo.org/bodypart/hand-wrist/mallet-finger-baseball-finger/"
+    },
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Phalangeal Finger Fractures",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Phalangeal_Finger_Fractures/"
+    }
+  ],
+  "followup": {
+    "prompt": "A teen with a closed, aligned injury is following the hand team’s continuous splint plan. When the team demonstrates how to clean the skin, which detail protects the healing tendon?",
+    "options": [
+      "Bend the fingertip briefly to check that it has not stiffened.",
+      "Keep the middle joint straight and let the fingertip relax.",
+      "Keep the end joint supported straight even while the splint is off."
+    ],
+    "correct": 2,
+    "rationale": "Letting the fingertip sag pulls at the healing tendon attachment. The team can show how to support the tip while checking and cleaning the skin.",
+    "source": 0
+  }
+}
