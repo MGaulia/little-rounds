@@ -1,0 +1,26 @@
+{
+  "id": "child-led-movement-game",
+  "sets": [
+    "development",
+    "everyday"
+  ],
+  "question": "How can a parent join the game their child has actually chosen?",
+  "followup": {
+    "prompt": "During a home visit, a dad asks how to keep his two-year-old engaged in floor play. He has made a tunnel for toy cars, but she starts rolling a ball to him and waits. His goal today is to keep a game going together. What could he do next?",
+    "options": [
+      "Show her the cars going through the tunnel again so she sees the original idea.",
+      "Put the tunnel away and show her three different ball skills in succession.",
+      "Roll the ball back, pause for her next turn and follow what she does."
+    ],
+    "correct": 2,
+    "rationale": "She has already made an invitation. Returning the ball and leaving time for her next move builds the shared game around her interest.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "UNICEF · Bebbo Pacific",
+      "title": "Letting your child lead play: children 0-6 years · How to follow your child’s lead in play",
+      "url": "https://bebbopacific.app/share/fj-en/article/181"
+    }
+  ]
+}
