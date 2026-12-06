@@ -1,0 +1,52 @@
+{
+  "id": "congenital-scoliosis",
+  "answer": "Congenital scoliosis",
+  "aliases": [
+    "congenital structural scoliosis",
+    "congenital scoliosis due to a hemivertebra"
+  ],
+  "topic": "Orthopedics",
+  "category": "Condition",
+  "question": "Why does my preschooler lean to one side even when both feet are on level ground?",
+  "clues": [
+    {
+      "label": "History",
+      "text": "A parent first noticed that one side of their child’s waist had a deeper outline while changing clothes."
+    },
+    {
+      "label": "Symptoms",
+      "text": "The child has no back pain and keeps up at play."
+    },
+    {
+      "label": "Alignment",
+      "text": "In standing, one shoulder is higher. On bending forward, the ribs look fuller on one side."
+    },
+    {
+      "label": "Curve",
+      "text": "A spine radiograph shows a sideways curve with a sharp bend at one level."
+    },
+    {
+      "label": "Formation",
+      "text": "At the bend, one vertebra developed on only one side. The adjacent vertebrae are normally formed."
+    }
+  ],
+  "explanation": "A vertebra that forms incompletely before birth can produce congenital scoliosis. A milder curve may first be noticed years later, even when the child runs and plays comfortably.",
+  "sources": [
+    {
+      "org": "American Academy of Orthopaedic Surgeons, OrthoInfo",
+      "title": "Congenital Scoliosis",
+      "url": "https://www.orthoinfo.org/bodypart/back/congenital-scoliosis/"
+    }
+  ],
+  "followup": {
+    "prompt": "The specialist plans a kidney ultrasound even though this child has no urinary symptoms. What is the reason?",
+    "options": [
+      "Kidney ultrasound is used to measure the spinal curve during growth",
+      "A difference in kidney development can accompany the spinal malformation",
+      "The position of the kidney distinguishes a flexible rib prominence from a fixed one"
+    ],
+    "correct": 1,
+    "rationale": "Kidney abnormalities can occur alongside congenital vertebral abnormalities. Ultrasound evaluates the kidneys, while spinal radiographs show the curve and the vertebrae.",
+    "source": 0
+  }
+}
