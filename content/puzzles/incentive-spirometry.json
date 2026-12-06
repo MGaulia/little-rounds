@@ -1,0 +1,58 @@
+{
+  "id": "incentive-spirometry",
+  "answer": "Incentive spirometry",
+  "aliases": [
+    "incentive spirometer",
+    "inspiratory incentive spirometry",
+    "volume-oriented incentive spirometry"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Intervention",
+  "question": "My child is in hospital with sickle cell pain. What is the clear breathing device with the moving marker for?",
+  "clues": [
+    {
+      "label": "Context",
+      "text": "Pain and time in bed can make a child take smaller breaths."
+    },
+    {
+      "label": "Practice",
+      "text": "The therapist asks the child to sit comfortably and make a seal around the mouthpiece."
+    },
+    {
+      "label": "Direction",
+      "text": "The child draws air in through the device rather than blowing into it."
+    },
+    {
+      "label": "Feedback",
+      "text": "On this model, a piston rises as the inspired volume increases and a second indicator gives feedback about speed."
+    },
+    {
+      "label": "Goal",
+      "text": "A visible target helps the child practise slow, deep inspirations to expand the lungs."
+    }
+  ],
+  "explanation": "Incentive spirometry provides visual feedback while a child takes slow, deep breaths. For a child hospitalized with a sickle cell pain crisis, it is one component of preventing pulmonary complications.",
+  "sources": [
+    {
+      "org": "Nemours KidsHealth",
+      "title": "Incentive Spirometer",
+      "url": "https://kidshealth.org/en/parents/incentive-spirometer.html"
+    },
+    {
+      "org": "National Heart, Lung, and Blood Institute",
+      "title": "Evidence-Based Management of Sickle Cell Disease: Expert Panel Report, 2014",
+      "url": "https://www.nhlbi.nih.gov/sites/default/files/media/docs/sickle-cell-disease-report%20020816_0.pdf"
+    }
+  ],
+  "followup": {
+    "prompt": "A cooperative school-age child is admitted for a vaso-occlusive pain crisis, without respiratory symptoms or infiltrates. When does the NHLBI panel encourage use of the learned technique?",
+    "options": [
+      "During waking hours as part of prevention while the child is hospitalized",
+      "Only after a new pulmonary infiltrate is confirmed",
+      "Only as an admission lung-function measurement before analgesia starts"
+    ],
+    "correct": 0,
+    "rationale": "The panel encourages incentive spirometry while awake in children and adults hospitalized for a vaso-occlusive crisis to reduce the risk of acute chest syndrome.",
+    "source": 1
+  }
+}
