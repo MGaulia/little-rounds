@@ -1,0 +1,58 @@
+{
+  "id": "pedi-cat",
+  "answer": "Pediatric Evaluation of Disability Inventory Computer Adaptive Test",
+  "aliases": [
+    "PEDI-CAT",
+    "PEDI CAT",
+    "Pediatric Evaluation of Disability Inventory Computer Adaptive Testing"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Assessment",
+  "question": "My child can do parts of getting ready for school, but I still keep track of everything. Can one assessment capture both of those things?",
+  "clues": [
+    {
+      "label": "Informant",
+      "text": "A parent or professional familiar with the child can describe everyday function."
+    },
+    {
+      "label": "Adaptation",
+      "text": "The computer uses each answer to select a relevant next question."
+    },
+    {
+      "label": "Function",
+      "text": "The domains include daily activities, mobility and social or cognitive function."
+    },
+    {
+      "label": "Management",
+      "text": "Another domain asks who takes responsibility for complex tasks that have several steps."
+    },
+    {
+      "label": "Origin",
+      "text": "This is the computer-adaptive revision of a paper inventory of pediatric disability published in 1992."
+    }
+  ],
+  "explanation": "The PEDI-CAT profiles everyday function and includes a separate responsibility domain about managing complex life tasks.",
+  "sources": [
+    {
+      "org": "PEDI-CAT development team · CRE Care",
+      "title": "Pediatric Evaluation of Disability Inventory Computer Adaptive Test",
+      "url": "https://www.pedicat.com/"
+    },
+    {
+      "org": "Dumas and colleagues · Disability and Rehabilitation",
+      "title": "Computer adaptive test performance in children with and without disabilities: prospective field study of the PEDI-CAT",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3668545/"
+    }
+  ],
+  "followup": {
+    "prompt": "A teenager can physically complete the steps of a routine. The family wants to track who plans, organizes and takes charge of it. Which domain fits?",
+    "options": [
+      "Mobility",
+      "Daily Activities",
+      "Responsibility"
+    ],
+    "correct": 2,
+    "rationale": "The Responsibility domain captures how management of a complex task is shared between the child and caregiver. Being able to do its physical steps answers a different question.",
+    "source": 0
+  }
+}
