@@ -1,0 +1,31 @@
+{
+  "id": "pelvic-avulsion-after-sprint",
+  "sets": [
+    "referrals",
+    "gait"
+  ],
+  "question": "What changes the plan for a young sprinter with sitting-bone pain?",
+  "followup": {
+    "prompt": "A 15-year-old sprinter has had an occasional ache near the sitting bone after training. Today he felt a sudden crack and sharp pain there as he accelerated. He stopped immediately and now limps, with tenderness directly over the bone. Which next step best addresses the change?",
+    "options": [
+      "Restart his previous hamstring program at a lower load once he can walk to class",
+      "Arrange prompt medical assessment and pelvic radiographs for a possible apophyseal avulsion",
+      "Use a hamstring flexibility test to decide whether he can return to sprint drills"
+    ],
+    "correct": 1,
+    "rationale": "A growing athlete can pull a fragment from a pelvic muscle attachment during a forceful contraction. The abrupt crack and new focal pain during acceleration change the picture from an exercise-related ache. A pelvic X-ray can help identify an avulsion.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "The Royal Children’s Hospital Melbourne",
+      "title": "Pelvic Avulsion Injuries · sections 4–5, clinical presentation and radiographs",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Pelvic_Avulsion_Injuries_%E2%80%93_Emergency_Department/"
+    },
+    {
+      "org": "American Academy of Orthopaedic Surgeons",
+      "title": "Hip Strains · X-rays and avulsion fractures in young people",
+      "url": "https://www.orthoinfo.org/bodypart/hip-thigh/hip-strains/"
+    }
+  ]
+}
