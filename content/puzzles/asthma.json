@@ -1,0 +1,54 @@
+{
+  "id": "asthma",
+  "answer": "Asthma",
+  "aliases": [
+    "bronchial asthma",
+    "childhood asthma",
+    "pediatric asthma",
+    "paediatric asthma"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Condition",
+  "question": "Some nights my son coughs and wheezes, but he can sound fine the next day. What is the team testing for?",
+  "clues": [
+    {
+      "label": "Timing",
+      "text": "The nine-year-old has episodes of wheeze, cough and chest tightness that vary over time."
+    },
+    {
+      "label": "Pattern",
+      "text": "Symptoms sometimes wake him at night and also occur at other times of day."
+    },
+    {
+      "label": "Background",
+      "text": "Eczema and a family history of allergic disease add context to his history."
+    },
+    {
+      "label": "Between episodes",
+      "text": "A normal chest examination on a well day does not settle the diagnosis."
+    },
+    {
+      "label": "Testing",
+      "text": "With this suggestive history, spirometry shows airway obstruction that improves significantly after a bronchodilator."
+    }
+  ],
+  "explanation": "Asthma can cause variable respiratory symptoms and variable expiratory airflow limitation. A compatible history plus supporting objective testing helps distinguish it from other causes of recurrent cough or wheeze.",
+  "sources": [
+    {
+      "org": "British Thoracic Society, NICE and SIGN",
+      "title": "Asthma: diagnosis, monitoring and chronic asthma management (NG245)",
+      "url": "https://www.nice.org.uk/guidance/ng245/chapter/Recommendations"
+    }
+  ],
+  "followup": {
+    "prompt": "A child with confirmed asthma still has symptoms at night despite being prescribed preventer treatment. They are well at today’s review. Before changing the prescription, what should the team check?",
+    "options": [
+      "Use nighttime symptoms alone to choose the next higher dose",
+      "Ask how doses fit into daily life, check prescription use and watch the child use the inhaler",
+      "Use today’s normal chest examination to rule out a problem with asthma control"
+    ],
+    "correct": 1,
+    "rationale": "Medication may fail to reach the airways if doses are missed or the device is used ineffectively. The guideline advises addressing these factors before treatment changes and checking technique and adherence at reviews.",
+    "source": 0
+  }
+}
