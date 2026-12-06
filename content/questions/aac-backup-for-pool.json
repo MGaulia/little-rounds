@@ -1,0 +1,25 @@
+{
+  "id": "aac-backup-for-pool",
+  "sets": [
+    "everyday"
+  ],
+  "question": "How can I change my mind during the pool session?",
+  "followup": {
+    "prompt": "A child usually chats through a tablet. It must stay dry, so it can't come to the pool edge during aquatic physiotherapy. He also points accurately to a familiar paper board and wants to choose activities or say ‘stop’ as the session unfolds. What would you arrange with him?",
+    "options": [
+      "Agree the whole session on his tablet in the changing room.",
+      "Have a water-resistant copy of his familiar board where he can use it.",
+      "Ask his parent to call out which activity he usually wants next."
+    ],
+    "correct": 1,
+    "rationale": "A low-tech board he can reach lets him tell the team what he wants at the time, even when his tablet is elsewhere. Check with him that the words he wants are there and that he can use the board in the pool setup.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Ace Centre",
+      "title": "Getting Started with AAC: Using Low Tech Symbol Based Systems with Children · Chapter 2, Why can’t I just use a communication aid or a tablet?",
+      "url": "https://github.com/AceCentre/GettingStartedwithAAC/blob/2def78bfaf4e3b978e30908f5a01294264daea9b/UsingLowTechSymbolSystemsChildren/Main.adoc?plain=1#L183-L198"
+    }
+  ]
+}
