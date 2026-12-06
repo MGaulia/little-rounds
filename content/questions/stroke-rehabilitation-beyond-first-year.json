@@ -1,0 +1,25 @@
+{
+  "id": "stroke-rehabilitation-beyond-first-year",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Is it too late to work on a new goal after my stroke?",
+  "followup": {
+    "prompt": "Two years after childhood stroke, a 12-year-old wants to use her affected arm to steady a bowl in cookery class. She is keen to practise and can take part in the proposed training. Her family were told intensive training was only an option early after stroke. How would you respond?",
+    "options": [
+      "Limit therapy to equipment advice because the first year has passed.",
+      "Assess the goal with her and consider intensive, task-focused training now.",
+      "Wait for her arm strength to change on its own before discussing a training block."
+    ],
+    "correct": 1,
+    "rationale": "Time since a childhood stroke should not by itself rule out intensive training. Starting from the task she wants to do, assess her current skills, tolerance and circumstances to decide what she can usefully practise.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Royal College of Paediatrics and Child Health",
+      "title": "Stroke in childhood (2017) · 9.3.1 Motor functions, printed p. 114",
+      "url": "https://www.rcpch.ac.uk/sites/default/files/2025-08/Stroke%20guideline%202017.pdf#page=141"
+    }
+  ]
+}
