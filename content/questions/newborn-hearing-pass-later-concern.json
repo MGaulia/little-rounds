@@ -18,8 +18,18 @@
   },
   "sources": [
     {
+      "org": "NHS",
+      "title": "Newborn hearing screening - NHS · Results of newborn hearing screening",
+      "url": "https://www.nhs.uk/baby/newborn-screening/hearing-test/"
+    },
+    {
       "org": "UNICEF · Bebbo Pacific",
       "title": "Newborn hearing test · Newborn hearing test, discussion following the initial screen",
+      "url": "https://raw.githubusercontent.com/UNICEFECAR/parenting-app-bebbo-mobile/f2e1bd4428ab2f37b0dc975dc6508a3a9c01d89f/app/instances/bebboPacific/assets/offlinecontent/article.ts#L22203-L22209:~:text=%22title%22%3A%20%22Newborn%20hearing%20test%22"
+    },
+    {
+      "org": "UNICEF · Bebbo Pacific",
+      "title": "Newborn hearing test · Newborn hearing test, discussion following the initial screen (in the mobile app)",
       "url": "https://bebbopacific.app/share/fj-en/article/7886"
     }
   ]
