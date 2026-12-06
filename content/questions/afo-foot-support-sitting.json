@@ -5,9 +5,9 @@
   ],
   "question": "Could ankle–foot orthoses help a child who travels by wheelchair?",
   "followup": {
-    "prompt": "A seven-year-old with spastic cerebral palsy at GMFCS level V uses a wheelchair. His seating has been reviewed, but his feet still slip out of position on the foot supports. His ankles can be comfortably positioned by hand. His dad asks what ankle–foot orthoses could realistically help him do. Which goal would you discuss?",
+    "prompt": "A seven-year-old with spastic cerebral palsy at GMFCS level V uses a wheelchair. His seating has been reviewed, but his feet still slip out of position on the foot supports. His ankles can be comfortably positioned by hand. His dad would like his feet to stay comfortably supported during lessons. Which ankle–foot orthosis goal most directly addresses that concern?",
     "options": [
-      "Progress from supported standing to independent walking with the braces.",
+      "Improve his foot position during assisted standing.",
       "Keep his feet better positioned on the supports while he sits.",
       "Change his GMFCS level as the main measure of brace success."
     ],
