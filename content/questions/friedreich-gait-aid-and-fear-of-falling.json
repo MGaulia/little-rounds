@@ -1,0 +1,25 @@
+{
+  "id": "friedreich-gait-aid-and-fear-of-falling",
+  "sets": [
+    "gait"
+  ],
+  "question": "Do I have to fall before we can try a walking aid?",
+  "followup": {
+    "prompt": "A teenager with Friedreich ataxia walks indoors without an aid but now avoids the school hall because she fears losing her balance. She hasn't fallen. She asks about a walking aid. What is the most appropriate next step?",
+    "options": [
+      "Wait until she has a documented fall before considering an aid.",
+      "Assess her walking in that setting and trial the support she needs to join in.",
+      "Choose the most restrictive support available on the basis of her diagnosis."
+    ],
+    "correct": 1,
+    "rationale": "Fear of falling can limit participation before a fall occurs. Consider a gait aid and assess the fit with her needs, balancing support with the movement and balance she can still use.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Friedreich Ataxia Guidelines Panel",
+      "title": "Clinical Management Guidelines for Friedreich Ataxia · 3.2.BPS1, Strength, balance, mobility and reduction of falls in ambulant individuals",
+      "url": "https://frdaguidelines.org/guidelines/chapter-3/3-2/"
+    }
+  ]
+}
