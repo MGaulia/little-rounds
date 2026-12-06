@@ -1,0 +1,60 @@
+{
+  "id": "revised-flacc",
+  "answer": "Revised FLACC Scale",
+  "aliases": [
+    "r-FLACC",
+    "rFLACC",
+    "Revised Face Legs Activity Cry and Consolability",
+    "Revised Face Legs Activity Cry Consolability Scale",
+    "Revised FLACC Pain Scale"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Assessment",
+  "question": "My daughter cannot tell us her pain score after hip surgery. She gets very quiet when something hurts. Is there a scale where we can explain what to watch for?",
+  "clues": [
+    {
+      "label": "Setting",
+      "text": "A child with cognitive impairment is recovering from surgery and cannot give a reliable self-report."
+    },
+    {
+      "label": "Method",
+      "text": "The clinician observes behaviour to assess pain."
+    },
+    {
+      "label": "Personal cues",
+      "text": "A parent or caregiver can identify how this child acts when comfortable and when in pain."
+    },
+    {
+      "label": "Revision",
+      "text": "The revised form makes space for individual behaviours alongside the standard descriptions."
+    },
+    {
+      "label": "Categories",
+      "text": "Face, legs, activity, cry and consolability are the five areas observed."
+    }
+  ],
+  "explanation": "The revised FLACC is an observational pain measure that can incorporate the behaviours a family recognizes in their own child.",
+  "sources": [
+    {
+      "org": "University of Michigan · Department of Anesthesiology",
+      "title": "Malviya et al. · The revised FLACC observational pain tool (2006)",
+      "url": "https://backend.production.deepblue-documents.lib.umich.edu/server/api/core/bitstreams/4fe2145d-bcc2-4a1a-8a3c-590edcbeb927/content#page=3"
+    },
+    {
+      "org": "Messerer and colleagues · European Journal of Pediatrics",
+      "title": "Do we assess all relevant behaviours in children with cognitive impairments using the r-FLACC Scale? (2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12537588/"
+    }
+  ],
+  "followup": {
+    "prompt": "The parent identifies a behaviour that is unusual for their child when comfortable and that regularly appears with pain. What should the team do with that observation on the revised FLACC?",
+    "options": [
+      "Use only the preprinted descriptors to keep the scale identical for every child",
+      "Document the individual behaviour in the relevant category and use it during observation",
+      "Replace the observation with the parent’s single global pain rating"
+    ],
+    "correct": 1,
+    "rationale": "The revised scale allows child-specific, caregiver-identified behaviours within its categories. That information helps clinicians recognize a child’s usual expression of pain.",
+    "source": 0
+  }
+}
