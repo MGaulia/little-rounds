@@ -1,0 +1,25 @@
+{
+  "id": "ais-in-brace-image-purpose",
+  "sets": [
+    "assessment"
+  ],
+  "question": "Does a straighter spine in the new brace mean treatment is finished?",
+  "followup": {
+    "prompt": "A growing teenager with idiopathic scoliosis has an X-ray while wearing her new brace. Her curve measures smaller than on the X-ray taken without it. She asks if that means the curve will now stay smaller when she takes the brace off. How would you explain the result?",
+    "options": [
+      "It shows how much her curve has permanently changed since fitting.",
+      "It shows how many hours she wore the brace last week.",
+      "It helps the team judge the correction this brace provides while she wears it."
+    ],
+    "correct": 2,
+    "rationale": "The image shows the spine with the brace acting on it. That helps the team judge the brace at fitting. How the curve behaves without the brace is a different question that the team follows over time.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Society on Scoliosis Orthopaedic and Rehabilitation Treatment (SOSORT)",
+      "title": "2016 SOSORT guidelines: orthopaedic and rehabilitation treatment of idiopathic scoliosis during growth (2018) — Table 10, bracing recommendations 16 and 26; see also Brace Treatment",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5795289/#Tab10"
+    }
+  ]
+}
