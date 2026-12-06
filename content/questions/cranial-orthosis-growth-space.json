@@ -1,0 +1,36 @@
+{
+  "id": "cranial-orthosis-growth-space",
+  "sets": [
+    "everyday",
+    "development"
+  ],
+  "question": "How can a helmet help a flat area round out?",
+  "followup": {
+    "prompt": "A specialist has prescribed a custom cranial orthosis for a baby with persistent severe positional plagiocephaly. At the fitting, the family notices space inside the helmet over the flattened part. They ask why there is room there. What would you explain?",
+    "options": [
+      "That is where an extra pad will push the flat part farther inward.",
+      "The space is there to hold the neck in a turned position.",
+      "The space leaves room for the growing skull to fill out the flattened area."
+    ],
+    "correct": 2,
+    "rationale": "The orthosis guides growth. It leaves room over the flatter region as the skull grows. The orthotist checks the fit as the baby’s head changes.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Clinical Practice Guidelines: Positional plagiocephaly · Management, Use of helmets",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Positional_plagiocephaly/"
+    },
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Kids Health Info: Plagiocephaly and brachycephaly (misshapen head) · Helmet therapy",
+      "url": "https://www.rch.org.au/kidsinfo/fact_sheets/Plagiocephaly_Misshapen_head/"
+    },
+    {
+      "org": "American Academy of Pediatrics",
+      "title": "Baby Helmet Therapy: Parent FAQs · What is helmet therapy?",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/Cleft-Craniofacial/Pages/Baby-Helmet-Therapy-Parent-FAQs.aspx"
+    }
+  ]
+}
