@@ -1,0 +1,26 @@
+{
+  "id": "preschool-age-peer-group",
+  "sets": [
+    "development",
+    "everyday"
+  ],
+  "question": "Which group should a four-year-old join at preschool?",
+  "followup": {
+    "prompt": "A four-year-old with developmental disabilities is starting at a private, nonreligious U.S. child care center. He has friends in the four-year-olds’ class and can join its activities with support already available there. Because he moves and speaks more like some of the toddlers, staff suggest a permanent place in the toddler room. His parents want him with his age group. What should his PT support at the planning meeting?",
+    "options": [
+      "Use his motor test age to choose his room.",
+      "Start him in the toddler group until his speech catches up.",
+      "Place him with his age peers and plan how he can join their activities."
+    ],
+    "correct": 2,
+    "rationale": "U.S. Department of Justice guidance generally places children with disabilities in their age-appropriate classroom. Staff and family can work out the support the child needs for that classroom’s games and routines.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "U.S. Department of Justice",
+      "title": "Commonly Asked Questions about Child Care Centers and the Americans with Disabilities Act · Q12, age-appropriate classroom, and Q18, inclusion in activities",
+      "url": "https://www.ada.gov/resources/child-care-centers/"
+    }
+  ]
+}
