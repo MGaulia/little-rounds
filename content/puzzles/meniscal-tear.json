@@ -1,0 +1,57 @@
+{
+  "id": "meniscal-tear",
+  "answer": "Meniscal tear",
+  "aliases": [
+    "Torn meniscus",
+    "Meniscus tear"
+  ],
+  "topic": "Orthopedics",
+  "category": "Injury",
+  "question": "He twisted his knee and sometimes it sticks. What could be getting caught?",
+  "clues": [
+    {
+      "label": "Mechanism",
+      "text": "A teen changes direction on a planted foot with the knee partly bent."
+    },
+    {
+      "label": "Examination",
+      "text": "Tenderness follows the narrow joint line between the thighbone and shinbone."
+    },
+    {
+      "label": "Movement",
+      "text": "A click or catch occurs with knee movement, and at times the knee will not fully straighten."
+    },
+    {
+      "label": "Imaging",
+      "text": "MRI shows a tear through a wedge-shaped pad of fibrocartilage between the joint surfaces."
+    },
+    {
+      "label": "Pattern",
+      "text": "A lengthwise portion of that pad can flip towards the center of the knee like a bucket handle."
+    }
+  ],
+  "explanation": "The menisci are wedges of fibrocartilage between the femur and tibia. A displaced tear can catch or mechanically block motion, although not every tear does.",
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Acute knee injuries - emergency department",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Acute_knee_injuries_-_emergency_department/"
+    },
+    {
+      "org": "American Academy of Orthopaedic Surgeons, OrthoInfo",
+      "title": "Meniscus Tears",
+      "url": "https://www.orthoinfo.org/bodypart/kneelower-leg/meniscus-tears/"
+    }
+  ],
+  "followup": {
+    "prompt": "His coach says the knee sometimes “locks.” Which description is most useful to pass to the orthopaedic team when considering a displaced tear?",
+    "options": [
+      "The knee physically gets stuck before full extension, even after he stops moving.",
+      "It aches on the stairs but still reaches full extension.",
+      "The thigh feels tired near the end of practice."
+    ],
+    "correct": 0,
+    "rationale": "A true block to extension raises concern for a displaced piece of meniscus. Joint-line pain, weakness and pain-limited movement have different implications.",
+    "source": 0
+  }
+}
