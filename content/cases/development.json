@@ -1,0 +1,581 @@
+[
+  {
+    "id": "bottom-shuffling",
+    "answer": "Bottom shuffling",
+    "aliases": [
+      "Bottom scooting",
+      "Bum shuffling",
+      "Bum scooting",
+      "Seated scooting",
+      "Bottom shuffle"
+    ],
+    "topic": "Motor development",
+    "category": "Movement pattern",
+    "question": "My baby gets across the room sitting up. Does it matter if she skips crawling?",
+    "clues": [
+      {
+        "label": "On the mat",
+        "text": "She gets to a toy without dropping onto her tummy."
+      },
+      {
+        "label": "Favorite position",
+        "text": "She starts from sitting and keeps her trunk upright as she travels."
+      },
+      {
+        "label": "Hands",
+        "text": "She sometimes plants a hand beside her to push off."
+      },
+      {
+        "label": "Legs",
+        "text": "Both heels can pull her forward together. Some babies use one arm and one leg."
+      },
+      {
+        "label": "Watch the seat",
+        "text": "Her bottom slides or bounces across the floor between pushes."
+      }
+    ],
+    "explanation": "Some babies travel on their bottoms before they walk. Ask how the child uses each side during other activities, including reaching for toys and standing with support.",
+    "sources": [
+      {
+        "org": "Association of Paediatric Chartered Physiotherapists",
+        "title": "Babies Who Bottom Shuffle",
+        "url": "https://apcp.csp.org.uk/publications/apcp-babies-who-bottom-shuffle"
+      },
+      {
+        "org": "Association of Paediatric Chartered Physiotherapists",
+        "title": "Bottom Shuffling • When to seek further advice",
+        "url": "https://apcp.csp.org.uk/system/files/documents/2023-10/Bottom%20Shuffling%202023.pdf#page=3"
+      }
+    ],
+    "followup": {
+      "prompt": "A baby travels on her bottom and is otherwise well. Which observation calls for a closer developmental assessment?",
+      "options": [
+        "She uses both legs together to scoot.",
+        "She sometimes bounces to move faster.",
+        "She uses her left arm much less during play, too."
+      ],
+      "correct": 2,
+      "rationale": "A consistent difference between sides during other activities deserves assessment. The legs can work together or bounce during ordinary bottom shuffling.",
+      "source": 1
+    }
+  },
+  {
+    "id": "central-hypotonia",
+    "answer": "Central hypotonia",
+    "aliases": [
+      "Centrally mediated hypotonia",
+      "Central low muscle tone",
+      "Central hypotonicity"
+    ],
+    "topic": "Motor development",
+    "category": "Movement finding",
+    "question": "She topples over when she reaches for a toy. How much support should I give her so she can still do the reaching?",
+    "clues": [
+      {
+        "label": "Function",
+        "text": "An infant with this finding may have difficulty getting into sitting or maintaining a position to reach for a toy."
+      },
+      {
+        "label": "Distribution",
+        "text": "It may affect the neck, trunk and limbs together, or be more noticeable in particular body regions."
+      },
+      {
+        "label": "Associated findings",
+        "text": "Weakness and reduced joint stability may accompany this change in muscle tone."
+      },
+      {
+        "label": "Examination",
+        "text": "The examiner feels less resistance than expected when moving a relaxed limb passively."
+      },
+      {
+        "label": "Localization",
+        "text": "The full term specifies that the low tone arises from dysfunction within the central nervous system."
+      }
+    ],
+    "explanation": "Central hypotonia describes low muscle tone of central nervous system origin. Passive movement helps assess tone, while observing activities such as reaching or sitting shows how the child’s movement is affected.",
+    "sources": [
+      {
+        "org": "AACPDM",
+        "title": "Central Hypotonia",
+        "url": "https://www.aacpdm.org/publications/care-pathways/central-hypotonia"
+      }
+    ],
+    "followup": {
+      "prompt": "An infant with central hypotonia wants a toy but loses balance when reaching in sitting. Which setup best encourages active practice?",
+      "options": [
+        "Support the trunk enough for the infant to reach for the toy",
+        "Guide the infant’s hand through every reach",
+        "Delay reaching games until the infant sits independently"
+      ],
+      "correct": 0,
+      "rationale": "A stable base frees the infant to try the movement. The AACPDM pathway encourages child-initiated play with enough support for the child to take part.",
+      "source": 0
+    }
+  },
+  {
+    "id": "corrected-age",
+    "answer": "Corrected age",
+    "aliases": [
+      "Adjusted age",
+      "Age corrected for prematurity",
+      "Age adjusted for prematurity"
+    ],
+    "topic": "Motor development",
+    "category": "Developmental concept",
+    "question": "Our baby came eight weeks early. Which age should we use when we talk about new movement skills?",
+    "clues": [
+      {
+        "label": "Purpose",
+        "text": "A baby born early comes for follow-up. The date of birth tells only part of the story when you discuss new skills."
+      },
+      {
+        "label": "Population",
+        "text": "The American Academy of Pediatrics describes its use for developmental expectations during the first two years after a preterm birth."
+      },
+      {
+        "label": "Dates",
+        "text": "It takes account of both the infant’s actual birthday and the estimated due date."
+      },
+      {
+        "label": "Worked example",
+        "text": "For a baby born six weeks early and seen 20 weeks after birth, this value is 14 weeks."
+      },
+      {
+        "label": "Calculation",
+        "text": "Start with the time since birth and subtract the number of weeks the baby arrived before their due date."
+      }
+    ],
+    "explanation": "Corrected age uses the estimated due date as the starting point. It helps families and clinicians interpret early motor milestones in infants born prematurely.",
+    "sources": [
+      {
+        "org": "American Academy of Pediatrics",
+        "title": "Corrected Age for Preemies",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/preemie/pages/Corrected-Age-For-Preemies.aspx"
+      }
+    ],
+    "followup": {
+      "prompt": "An infant born at 32 weeks of gestation is now 24 weeks past birth. Which age gives the family a starting point for discussing motor milestones?",
+      "options": [
+        "16 weeks",
+        "24 weeks",
+        "32 weeks"
+      ],
+      "correct": 0,
+      "rationale": "The baby arrived eight weeks before the estimated due date. Subtracting those eight weeks from 24 gives a corrected age of 16 weeks.",
+      "source": 0
+    }
+  },
+  {
+    "id": "cruising",
+    "answer": "Cruising",
+    "aliases": [
+      "Furniture cruising",
+      "Cruising along furniture",
+      "Cruising furniture",
+      "Furniture walking"
+    ],
+    "topic": "Motor development",
+    "category": "Motor skill",
+    "question": "He can stand at the sofa. What movement might we see before his first solo steps?",
+    "clues": [
+      {
+        "label": "At the sofa",
+        "text": "A toy sits just beyond his reach on the cushion."
+      },
+      {
+        "label": "Balance",
+        "text": "He stays upright with at least one hand on the sofa."
+      },
+      {
+        "label": "Direction",
+        "text": "His chest faces the cushion while his feet move sideways."
+      },
+      {
+        "label": "Along the edge",
+        "text": "He moves his hands along the seat as he steps toward the toy."
+      },
+      {
+        "label": "Support",
+        "text": "The furniture provides balance through a whole run of steps. He hasn't let go to cross the room."
+      }
+    ],
+    "explanation": "Cruising means stepping while holding a support. A child might first move sideways with both hands on the sofa, then turn more toward the direction of travel and use one hand.",
+    "sources": [
+      {
+        "org": "Bedfordshire and Luton Children’s Health",
+        "title": "Learning to walk • Cruising",
+        "url": "https://www.bedslutonchildrenshealth.nhs.uk/moving-and-being-active/early-years-movement-skills-and-development/learning-to-walk/"
+      },
+      {
+        "org": "University Hospitals Dorset NHS Foundation Trust",
+        "title": "Sitting to Walking • Stepping between furniture",
+        "url": "https://www.uhd.nhs.uk/uploads/about/docs/our_publications/patient_information_leaflets/Childrens_therapy/Childrens_physiotherapy/Sitting-to-walking-advice.pdf#page=2"
+      }
+    ],
+    "followup": {
+      "prompt": "A toddler can step sideways along the sofa with ease. Which game lets him practice moving between supports?",
+      "options": [
+        "Put a toy on a stable low table within reach of the sofa.",
+        "Move the toy farther along the same cushion.",
+        "Offer a toy above his head while he stays at the sofa."
+      ],
+      "correct": 0,
+      "rationale": "Start with two stable surfaces close enough to reach between. As stepping across gets easier, a slightly wider gap asks more of his balance.",
+      "source": 1
+    }
+  },
+  {
+    "id": "developmental-coordination-disorder",
+    "answer": "Developmental coordination disorder",
+    "aliases": [
+      "DCD",
+      "Developmental co-ordination disorder",
+      "Developmental motor coordination disorder",
+      "Dyspraxia"
+    ],
+    "topic": "Motor development",
+    "category": "Condition",
+    "question": "He wants to catch a ball with his classmates. Why does it take so much practice when other children pick it up?",
+    "clues": [
+      {
+        "label": "History",
+        "text": "A child may reach early milestones on time but struggle to learn new movement skills as play becomes more demanding."
+      },
+      {
+        "label": "Participation",
+        "text": "These difficulties persist and interfere with everyday activities such as schoolwork or playground games."
+      },
+      {
+        "label": "Examples",
+        "text": "Catching a ball, learning to ride a bicycle or using scissors may take unusual effort despite chances to practice."
+      },
+      {
+        "label": "Assessment",
+        "text": "A therapist can measure motor performance with standardized testing. The assessment also considers vision, neurological conditions and intellectual development."
+      },
+      {
+        "label": "Defining feature",
+        "text": "Learning and carrying out coordinated movements falls well below expectations for the child’s age and opportunity to learn."
+      }
+    ],
+    "explanation": "DCD affects how children learn and perform motor skills. Assessment brings together early history, daily impact and motor testing, and checks whether another condition better explains the difficulties.",
+    "sources": [
+      {
+        "org": "Canadian Paediatric Society",
+        "title": "Assessment, diagnosis, and management of developmental coordination disorder",
+        "url": "https://cps.ca/en/documents/position/developmental-coordination-disorder"
+      },
+      {
+        "org": "NHS",
+        "title": "Developmental co-ordination disorder (dyspraxia) in children",
+        "url": "https://www.nhs.uk/conditions/developmental-coordination-disorder-dyspraxia/"
+      }
+    ],
+    "followup": {
+      "prompt": "A child with developmental coordination disorder wants to join a catching game at recess. What is the most direct first therapy activity for that goal?",
+      "options": [
+        "Start with general grip strengthening",
+        "Work through a sequence of balance exercises",
+        "Practice catching with a partner at a manageable distance"
+      ],
+      "correct": 2,
+      "rationale": "The Canadian Paediatric Society favors task-specific practice. Starting with a catch the child can nearly manage lets them work on the game they want to join.",
+      "source": 0
+    }
+  },
+  {
+    "id": "developmental-screening",
+    "answer": "Developmental screening",
+    "aliases": [
+      "Standardized developmental screening",
+      "Standardised developmental screening",
+      "Developmental screen",
+      "General developmental screening"
+    ],
+    "topic": "Motor development",
+    "category": "Assessment",
+    "question": "My 18-month-old still holds my hand to walk. What check should I ask the pediatrician about?",
+    "clues": [
+      {
+        "label": "At the visit",
+        "text": "The family brings a milestone checklist and describes exactly how their child gets around."
+      },
+      {
+        "label": "Wider picture",
+        "text": "The clinician asks about movement, communication and play."
+      },
+      {
+        "label": "How it’s done",
+        "text": "A trained professional uses a validated tool. A parent may fill out a questionnaire."
+      },
+      {
+        "label": "What it tells you",
+        "text": "The result helps decide whether the child needs a fuller evaluation."
+      },
+      {
+        "label": "In U.S. well-child care",
+        "text": "The American Academy of Pediatrics recommends this general check at 9, 18 and 30 months, and when a concern arises."
+      }
+    ],
+    "explanation": "At 18 months, the CDC asks whether a child walks without holding on. A family can bring that observation to a visit and ask for a developmental screen. The result helps guide further assessment.",
+    "sources": [
+      {
+        "org": "CDC",
+        "title": "Developmental Monitoring and Screening",
+        "url": "https://www.cdc.gov/act-early/about/developmental-monitoring-and-screening.html"
+      },
+      {
+        "org": "CDC",
+        "title": "18 Month Online Milestone Checklist",
+        "url": "https://www.cdc.gov/act-early/digital-online-checklist/18-months.html"
+      },
+      {
+        "org": "CDC",
+        "title": "Concerned About Your Child’s Development? • Get an evaluation",
+        "url": "https://www.cdc.gov/act-early/families/concerned.html"
+      }
+    ],
+    "followup": {
+      "prompt": "In the U.S., the parents of an 18-month-old who is still unable to walk alone are waiting for a specialist. When can they request an early-intervention evaluation?",
+      "options": [
+        "Once the specialist names a diagnosis",
+        "After a physician sends a written referral",
+        "Now, by contacting their state's early-intervention program"
+      ],
+      "correct": 2,
+      "rationale": "Families with a child under three can contact their state's early-intervention program directly. The program evaluates whether the child qualifies for services.",
+      "source": 2
+    }
+  },
+  {
+    "id": "early-hand-preference",
+    "answer": "Early hand preference",
+    "aliases": [
+      "Early handedness",
+      "Early hand dominance",
+      "Early asymmetry of hand function",
+      "Asymmetric hand use",
+      "Asymmetrical hand use"
+    ],
+    "topic": "Motor development",
+    "category": "Movement finding",
+    "question": "My 9-month-old reaches across his body for every toy. Is that worth checking?",
+    "clues": [
+      {
+        "label": "Two toys",
+        "text": "Offer a toy on each side. His right hand does almost all the reaching."
+      },
+      {
+        "label": "Other hand",
+        "text": "His left hand often stays closed while he plays."
+      },
+      {
+        "label": "Across the body",
+        "text": "Move the toy to his left and he still reaches with his right."
+      },
+      {
+        "label": "History",
+        "text": "The family sees the same pattern at home each day, including when he is rested."
+      },
+      {
+        "label": "Timing",
+        "text": "Consistently favoring the same hand before the first birthday is a reason for developmental assessment."
+      }
+    ],
+    "explanation": "What matters here is how little he uses one hand across several tasks. Tell the developmental team what happens when a toy is offered on either side and when both hands could play together.",
+    "sources": [
+      {
+        "org": "CanChild, McMaster University",
+        "title": "How to Recognize and Refer Children with Hemiplegic (Unilateral) Cerebral Palsy",
+        "url": "https://canchild.ca/wp-content/uploads/2025/06/EarlyIdentificationSeptember30_ACCESS.pdf?license=yes"
+      },
+      {
+        "org": "NICE",
+        "title": "NG127 • Recommendation 1.25.2, motor development delay",
+        "url": "https://www.nice.org.uk/guidance/ng127/resources/suspected-neurological-conditions-recognition-and-referral-pdf-66141663923653#page=65"
+      }
+    ],
+    "followup": {
+      "prompt": "The baby is 9 months corrected age and consistently favors one hand. What does NICE recommend?",
+      "options": [
+        "Refer to child development and consider PT or OT.",
+        "Review hand use only if walking is also delayed.",
+        "Recheck once the child starts drawing with crayons."
+      ],
+      "correct": 0,
+      "rationale": "NICE includes a clear hand preference before 12 months corrected age among its reasons for referral. The child can be meeting other milestones.",
+      "source": 1
+    }
+  },
+  {
+    "id": "motor-regression",
+    "answer": "Motor regression",
+    "aliases": [
+      "Motor developmental regression",
+      "Motor development regression",
+      "Loss of motor milestones",
+      "Loss of acquired motor skills",
+      "Developmental regression",
+      "Loss of motor skills"
+    ],
+    "topic": "Motor development",
+    "category": "Developmental finding",
+    "question": "She used to sit on the rug to play. Why does it matter that she can't anymore?",
+    "clues": [
+      {
+        "label": "A home video",
+        "text": "Two months ago she could sit without someone holding her."
+      },
+      {
+        "label": "Previous ability",
+        "text": "The family remembers her doing this every day, long enough to play with both hands."
+      },
+      {
+        "label": "What changed",
+        "text": "Over several weeks she has come to need help staying in the same position."
+      },
+      {
+        "label": "Check again",
+        "text": "At home and in the clinic, she now needs someone behind her to keep her upright."
+      },
+      {
+        "label": "Time course",
+        "text": "A movement skill she had mastered has been lost."
+      }
+    ],
+    "explanation": "Establish what the child used to do reliably and what has changed. Losing an established motor skill warrants specialist assessment, even when the cause is unclear at the first visit.",
+    "sources": [
+      {
+        "org": "NICE",
+        "title": "NG127 • Recommendation 1.25.4, motor development regression",
+        "url": "https://www.nice.org.uk/guidance/ng127/resources/suspected-neurological-conditions-recognition-and-referral-pdf-66141663923653#page=65"
+      }
+    ],
+    "followup": {
+      "prompt": "A child who used to sit unaided has gradually lost that skill over several weeks. Which referral does NICE recommend?",
+      "options": [
+        "Routine orthopedic review",
+        "Pediatric neurology or a neurodevelopmental service",
+        "A seating clinic as the sole referral"
+      ],
+      "correct": 1,
+      "rationale": "NICE directs children who lose motor skills to pediatric neurology or a neurodevelopmental service. The local pathway determines which service receives the referral.",
+      "source": 0
+    }
+  },
+  {
+    "id": "positional-plagiocephaly",
+    "answer": "Positional plagiocephaly",
+    "aliases": [
+      "Deformational plagiocephaly",
+      "Plagiocephaly",
+      "Nonsynostotic plagiocephaly",
+      "Non-synostotic plagiocephaly"
+    ],
+    "topic": "Motor development",
+    "category": "Condition",
+    "question": "One side of my baby's head looks flatter in photos. What do you look for?",
+    "clues": [
+      {
+        "label": "At home",
+        "text": "This 4-month-old usually turns toward the same end of the crib."
+      },
+      {
+        "label": "During play",
+        "text": "Check whether the baby can follow a toy as far to the left as to the right."
+      },
+      {
+        "label": "From above",
+        "text": "The back of the head is flatter on the right. The right ear sits a little farther forward."
+      },
+      {
+        "label": "Forehead",
+        "text": "The forehead can look fuller on the same side as the flat spot."
+      },
+      {
+        "label": "Outline",
+        "text": "Viewed from above, the outline resembles a parallelogram. Repeated pressure on one side can shape the growing skull this way."
+      }
+    ],
+    "explanation": "A flat area at the back with the ear shifted forward on that side fits positional plagiocephaly. Checking neck movement matters because a turn preference may keep pressure on the same spot.",
+    "sources": [
+      {
+        "org": "Royal Children’s Hospital Melbourne",
+        "title": "Positional plagiocephaly • Examination and counterpositioning",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/Positional_plagiocephaly/"
+      },
+      {
+        "org": "American Academy of Pediatrics",
+        "title": "When a Baby’s Head Is Misshapen",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/Cleft-Craniofacial/Pages/Positional-Skull-Deformities-and-Torticollis.aspx"
+      }
+    ],
+    "followup": {
+      "prompt": "The flat spot is on the right. During awake play on the baby's back, where would you hold a toy to encourage a turn away from it?",
+      "options": [
+        "At the right shoulder",
+        "On the baby's left",
+        "Directly above the nose"
+      ],
+      "correct": 1,
+      "rationale": "A toy on the left gives the baby a reason to turn left and take pressure off the right side. Continue to place the baby on their back for sleep.",
+      "source": 0
+    }
+  },
+  {
+    "id": "tummy-time",
+    "answer": "Tummy time",
+    "aliases": [
+      "Supervised tummy time",
+      "Awake tummy time",
+      "Supervised prone play",
+      "Prone play",
+      "Awake prone positioning",
+      "Supervised awake prone positioning"
+    ],
+    "topic": "Motor development",
+    "category": "Intervention",
+    "question": "My newborn protests the minute I put her on her front. What would a manageable start look like?",
+    "clues": [
+      {
+        "label": "Setting",
+        "text": "A caregiver can make this brief play activity part of everyday routines, such as after a diaper change."
+      },
+      {
+        "label": "Engagement",
+        "text": "A familiar face or a toy to reach for can help the infant engage in the activity."
+      },
+      {
+        "label": "Movement",
+        "text": "It gives an infant practice using muscles involved in rolling and crawling."
+      },
+      {
+        "label": "Safety",
+        "text": "The infant stays awake with an adult closely supervising. The recommended starting position for sleep is on the back."
+      },
+      {
+        "label": "Position",
+        "text": "The baby plays lying on their front, with the belly against the supporting surface."
+      }
+    ],
+    "explanation": "Tummy time is supervised play in prone while the infant is awake. It gives babies opportunities to reach and build movement skills during the day.",
+    "sources": [
+      {
+        "org": "American Academy of Pediatrics",
+        "title": "Back to Sleep, Tummy to Play: Give Your Baby a Safe, Strong Start",
+        "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/back-to-sleep-tummy-to-play.aspx"
+      }
+    ],
+    "followup": {
+      "prompt": "A healthy newborn tolerates only a short spell of play on their tummy. How can the family start?",
+      "options": [
+        "Wait for steady head control before trying again",
+        "Save up the day’s practice for one long session",
+        "Try brief supervised spells while awake, with a familiar face nearby"
+      ],
+      "correct": 2,
+      "rationale": "A few short opportunities, such as after a diaper change, are a workable starting point. Build up as the baby gets comfortable and place them on their back for sleep.",
+      "source": 0
+    }
+  }
+]

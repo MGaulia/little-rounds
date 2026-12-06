@@ -1,0 +1,75 @@
+"""Build the standalone Little Rounds game for GitHub Pages."""
+
+import argparse
+import base64
+import json
+from datetime import date
+from pathlib import Path
+from string import Template
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "src"
+CONTENT = ROOT / "content"
+OUTPUT = ROOT / "index.html"
+
+
+def asset_uri(name, mime):
+    data = (SOURCE / "assets" / name).read_bytes()
+    return f"data:{mime};base64,{base64.b64encode(data).decode('ascii')}"
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_catalog():
+    banks = {path.stem: read_json(path) for path in sorted((CONTENT / "cases").glob("*.json"))}
+    ids = [case["id"] for bank in banks.values() for case in bank]
+    known = set(ids)
+    if len(known) != len(ids):
+        raise ValueError("Each case must have a unique ID across all banks.")
+
+    rotation = read_json(CONTENT / "rotation.json")
+    editions = rotation["editions"]
+    dates = [date.fromisoformat(edition["from"]) for edition in editions]
+    if not dates or dates != sorted(set(dates)):
+        raise ValueError("Rotation start dates must be unique and ordered.")
+    for deck in [rotation["legacy"], *(edition["caseIds"] for edition in editions)]:
+        if not deck or len(deck) != len(set(deck)) or not set(deck) <= known:
+            raise ValueError("A rotation is empty or contains a duplicate or unknown case.")
+    if set(editions[-1]["caseIds"]) != known:
+        raise ValueError("Every case must appear in the latest daily rotation.")
+    return {"banks": banks, "rotation": rotation}
+
+
+def build():
+    # Escape '<' so even a literal closing script tag in a case is safe to embed.
+    catalog = json.dumps(load_catalog(), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    app = (SOURCE / "app.js").read_text(encoding="utf-8")
+    template = Template((SOURCE / "index.html").read_text(encoding="utf-8"))
+    return template.substitute(
+        icon=asset_uri("mark.svg", "image/svg+xml"),
+        styles=(SOURCE / "styles.css").read_text(encoding="utf-8"),
+        catalog=catalog,
+        engine=(SOURCE / "engine.js").read_text(encoding="utf-8"),
+        app=app.replace("__HERO_IMAGE__", asset_uri("play-forms.webp", "image/webp")),
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="fail if the published file differs from the sources")
+    parser.add_argument("--output", type=Path, default=OUTPUT, help="write to this file (default: repository index.html)")
+    args = parser.parse_args()
+    page = build().encode("utf-8")
+    if args.check:
+        if not args.output.is_file() or args.output.read_bytes() != page:
+            parser.exit(1, "The published file is out of date. Run python3 scripts/build.py.\n")
+        print("Published file matches the sources.")
+    else:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_bytes(page)
+
+
+if __name__ == "__main__":
+    main()

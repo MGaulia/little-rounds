@@ -1,0 +1,53 @@
+<img src="src/assets/mark.svg" width="48" height="48" alt="">
+
+# Little Rounds
+
+A daily five-clue puzzle for pediatric physiotherapists. A round starts with the kind of question a family might bring to an appointment. Read the case notes, name the condition, assessment or clinical concept, then try a question about what you would do next.
+
+**[Play Little Rounds](https://mgaulia.github.io/little-rounds/)** · [Clinic Q&A](https://mgaulia.github.io/little-rounds/#questions) · [Browse the sources](https://mgaulia.github.io/little-rounds/#sources)
+
+## Playing a round
+
+The first clue is open. Type a name or abbreviation and choose a matching term. A wrong guess or a skipped clue uses one of five attempts. At the end of the round, you can read the explanation, compare your guesses, and open the references.
+
+| Mode | What to expect |
+| --- | --- |
+| Daily round | Everyone gets the same case for the same local date. The puzzle changes at midnight. |
+| Practice | Play another case in orthopedics, motor development or neurorehabilitation. |
+| Clinic Q&A | Choose a next step, then read the rationale and its source. You can practice these questions independently of the daily puzzle. |
+
+The first collection has **40 cases, 200 clues and 40 clinical questions**. Progress stays in the browser you use to play. The game runs without an account or backend.
+
+## Clinical content
+
+Cases are fictional teaching scenarios. References include professional guidelines, assessment manuals, and family resources from organizations such as APTA Pediatrics, CanChild, NICE, and the Royal Children’s Hospital Melbourne. Each follow-up answer links to the specific source behind its rationale.
+
+Independent review by a pediatric physiotherapist is pending. The cases are for education. If a clue is ambiguous or guidance has changed, please [report a clinical correction](https://github.com/MGaulia/little-rounds/issues/new?template=clinical-correction.md).
+
+## Run locally
+
+After cloning the repository, open the root `index.html` in a browser to play offline. To serve the game over local HTTP, run the following from the repository root and visit [127.0.0.1:8000](http://127.0.0.1:8000/).
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+For development, use Python 3.9+ and Node.js 18+. Both the build and tests use their standard libraries.
+
+```sh
+python3 scripts/build.py          # Rebuild index.html after editing
+node --test tests/game.cjs        # Exercise the published game
+python3 scripts/build.py --check  # Verify the committed page matches its sources
+```
+
+## Repository guide
+
+| Path | Contents |
+| --- | --- |
+| [content/cases/](content/cases/) | Topic banks. Each case includes its clues, accepted names, follow-up question and references. |
+| [content/rotation.json](content/rotation.json) | Published daily puzzle orders and the dates they take effect. |
+| [src/](src/) | Page template, game rules, interface, styles and artwork. |
+| [scripts/build.py](scripts/build.py) | Builds the self-contained HTML page that GitHub Pages serves. |
+| [tests/](tests/) | Checks for case structure, scoring, keyboard selection, saved games and clinical Q&A. |
+
+For a content change, start with the [contributor guide](CONTRIBUTING.md).

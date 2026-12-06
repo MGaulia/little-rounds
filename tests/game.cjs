@@ -1,0 +1,191 @@
+const assert = require('node:assert/strict');
+const test = require('node:test');
+const { html, catalog, openGame } = require('./browser.cjs');
+
+function submitGuess(game, answer) {
+  game.input('answer-field', answer);
+  game.submit();
+}
+
+test('the published page embeds its scripts, styles and images', () => {
+  assert.doesNotMatch(html, /<script[^>]*src=|<link[^>]*href="(?!data:)|<img[^>]*src="(?!data:)/i);
+  assert.doesNotMatch(html, /__HERO_IMAGE__/);
+  assert.match(html, /data:image\/webp;base64,/);
+  assert.match(html, /data:image\/svg\+xml;base64,/);
+});
+
+test('each case has five clues, unambiguous names and a cited follow-up answer', () => {
+  const { rounds } = openGame();
+  const terms = new Map();
+  assert.equal(rounds.byId.size, Object.values(catalog.banks).flat().length);
+  for (const item of rounds.cases) {
+    assert.match(item.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.equal(item.clues.length, 5, item.id);
+    assert(item.question.endsWith('?') && item.explanation && item.category && item.topic, item.id);
+    for (const clue of item.clues) assert(clue.label && clue.text.trim().length > 10, item.id);
+    assert(item.sources.length > 0, item.id);
+    for (const source of item.sources) {
+      assert.equal(new URL(source.url).protocol, 'https:', item.id);
+      assert(source.org && source.title, item.id);
+    }
+    for (const term of [item.answer, ...item.aliases]) {
+      const normalized = rounds.normalized(term);
+      assert(normalized && (!terms.has(normalized) || terms.get(normalized) === item.id), term);
+      terms.set(normalized, item.id);
+      assert.equal(rounds.exact(term).id, item.id, term);
+      assert.equal(rounds.matches(term)[0].id, item.id, term);
+    }
+    const question = item.followup;
+    assert(question.prompt && question.rationale.trim().length > 20, item.id);
+    assert.equal(question.options.length, 3, item.id);
+    assert.equal(new Set(question.options).size, 3, item.id);
+    assert(question.options.every(option => option.trim()), item.id);
+    assert(Number.isInteger(question.correct) && question.options[question.correct], item.id);
+    assert(Number.isInteger(question.source) && item.sources[question.source], item.id);
+  }
+});
+
+test('all five solve paths and the final loss terminate every round', () => {
+  const { rounds } = openGame();
+  for (const item of rounds.cases) {
+    for (let skips = 0; skips < 5; skips++) {
+      const round = { id: item.id, actions: [] };
+      for (let i = 0; i < skips; i++) assert(rounds.addAction(round, null));
+      assert(rounds.addAction(round, item.id));
+      assert(rounds.won(round) && rounds.done(round));
+      assert.equal(rounds.revealed(round), skips + 1);
+      assert.equal(rounds.addAction(round, null), false);
+      assert.deepEqual(JSON.parse(JSON.stringify(rounds.cleanRound(round))), round);
+    }
+    const loss = { id: item.id, actions: [] };
+    for (let i = 0; i < 5; i++) assert(rounds.addAction(loss, null));
+    assert(rounds.done(loss) && !rounds.won(loss));
+    assert.equal(rounds.addAction(loss, item.id), false);
+  }
+});
+
+test('each daily rotation follows its published order and wraps at the end', () => {
+  const { rounds } = openGame();
+  for (const [index, edition] of catalog.rotation.editions.entries()) {
+    const start = Date.parse(edition.from + 'T00:00:00Z');
+    const next = catalog.rotation.editions[index + 1];
+    for (let offset = 0; offset < edition.caseIds.length * 2; offset++) {
+      const day = new Date(start + offset * 86400000).toISOString().slice(0, 10);
+      if (next && day >= next.from) break;
+      assert.equal(rounds.dailyCase(day).id, edition.caseIds[offset % edition.caseIds.length], day);
+    }
+  }
+});
+
+test('the daily puzzle checks guesses, accepts keyboard selection and resumes after reload', () => {
+  let game = openGame();
+  const today = game.rounds.dayKey();
+  const target = game.rounds.dailyCase(today);
+  const wrong = game.rounds.cases.find(c => c.id !== target.id);
+  assert(game.page().includes(target.clues[0].text));
+  assert(!game.page().includes(target.clues[4].text));
+  submitGuess(game, 'unrecognized word');
+  assert.match(game.element('#form-error').textContent, /Choose/);
+  assert.equal(game.storage.size, 0);
+  submitGuess(game, wrong.answer);
+  submitGuess(game, wrong.answer);
+  assert.match(game.element('#form-error').textContent, /already/);
+  assert.equal(game.saved().daily[today].actions.length, 1);
+  game.action('skip');
+  game = game.reload();
+  assert(game.page().includes(target.clues[2].text));
+  game.input('answer-field', target.aliases[0]);
+  game.key('ArrowDown');
+  game.key('Enter');
+  assert.equal(game.element('#answer-field').value, target.answer);
+  game.submit();
+  assert.match(game.page(), /Solved in 3 of 5/);
+  assert(game.page().includes(target.sources[0].url));
+  game.action('stats');
+  assert.match(game.element('#dialog-content').innerHTML, /Day streak/);
+  game.action('close');
+  assert(!game.element('#overlay').open);
+});
+
+test('practice excludes the daily answer and asks before revealing the final clue', () => {
+  const game = openGame();
+  game.navigate('practice');
+  game.practice();
+  const id = game.saved().practice.id;
+  assert.notEqual(id, game.rounds.dailyCase(game.rounds.dayKey()).id);
+  for (let i = 0; i < 5; i++) game.action('skip');
+  assert.equal(game.saved().practice.actions.length, 4);
+  assert(game.element('#overlay').open);
+  game.action('close');
+  game.action('skip');
+  game.action('finish');
+  assert.match(game.page(), /Round complete/);
+  assert.equal(game.saved().completedPractice, 1);
+  game.action('next-practice');
+  assert.notEqual(game.saved().practice.id, id);
+});
+
+test('source search filters by a known term and handles an empty result', () => {
+  const game = openGame();
+  game.navigate('sources');
+  game.change('source-filter', 'All topics');
+  game.input('source-q', 'Hammersmith');
+  assert.match(game.element('#source-results').innerHTML, /Hammersmith/);
+  game.input('source-q', 'unmatchedzz');
+  assert.match(game.element('#source-results').innerHTML, /No matches/);
+});
+
+test('clinic choices cite the rationale, support retries and keep an independent score', () => {
+  let game = openGame();
+  const daily = game.rounds.dailyCase(game.rounds.dayKey());
+  submitGuess(game, daily.answer);
+  const dailyScore = game.saved().daily;
+  game.navigate('questions');
+  game.change('clinic-set', 'all');
+  for (const item of game.rounds.cases) {
+    const q = item.followup;
+    game.change('clinic-jump', item.id);
+    assert.match(game.page(), /id="clinic-prompt"/);
+    assert.doesNotMatch(game.page(), /id="clinic-feedback"/);
+    const wrong = (q.correct + 1) % q.options.length;
+    game.pick(item.id, wrong);
+    assert.equal(game.answers().answers[item.id], wrong);
+    assert.match(game.page(), /Why this answer\?/);
+    assert.match(game.page(), /Correct answer/);
+    assert(game.page().includes(item.sources[q.source].url.replace(/&/g, '&amp;')));
+    game.action('retry-clinic', item.id);
+    assert.equal(game.answers().answers[item.id], undefined);
+    game.pick(item.id, q.correct);
+    assert.match(game.page(), /That’s right/);
+    assert.equal(game.answers().answers[item.id], q.correct);
+  }
+  assert.equal(Object.keys(game.answers().answers).length, game.rounds.cases.length);
+  game = game.reload();
+  assert.match(game.page(), /That’s right/);
+  const previous = game.answers().id;
+  game.action('next-clinic');
+  assert.notEqual(game.answers().id, previous);
+  for (const set of ['everyday', 'referrals', 'gait', 'development', 'assessment', 'all']) {
+    game.change('clinic-set', set);
+    assert.equal(game.answers().set, set);
+    assert.match(game.page(), /clinic-choice/);
+  }
+  game.navigate('daily');
+  assert.match(game.page(), /One more question/);
+  game.action('retry-clinic', daily.id);
+  game.pick(daily.id, daily.followup.correct);
+  assert.deepEqual(game.saved().daily, dailyScore);
+});
+
+test('a completed round from the original daily rotation survives a save', () => {
+  const game = openGame();
+  const date = '2026-12-07';
+  const legacy = game.rounds.originalDailyCase(date);
+  assert.notEqual(legacy.id, game.rounds.dailyCase(date).id);
+  const daily = { [date]: { id: legacy.id, actions: [legacy.id] } };
+  game.storage.set('little-rounds-v1', JSON.stringify({ daily }));
+  const reopened = game.reload();
+  reopened.navigate('practice');
+  reopened.practice();
+  assert.deepEqual(reopened.saved().daily[date], daily[date]);
+});

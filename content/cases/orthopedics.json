@@ -1,0 +1,993 @@
+[
+  {
+    "id": "adolescent-idiopathic-scoliosis",
+    "answer": "Adolescent idiopathic scoliosis",
+    "aliases": [
+      "AIS",
+      "idiopathic scoliosis of adolescence",
+      "adolescent idiopathic scoliosis (AIS)"
+    ],
+    "topic": "Orthopedics",
+    "category": "Condition",
+    "question": "One side of my teenager’s back sticks out when she ties her shoes. What are you looking for?",
+    "clues": [
+      {
+        "label": "Timing",
+        "text": "The change may first become noticeable during a pubertal growth spurt, often without pain."
+      },
+      {
+        "label": "Alignment",
+        "text": "One shoulder blade can stand out, or the two sides of the waist may look uneven."
+      },
+      {
+        "label": "Screening",
+        "text": "During a forward bend, the ribs can appear higher on one side of the back."
+      },
+      {
+        "label": "Imaging",
+        "text": "A spinal X-ray shows the location and size of a sideways curve. The vertebrae also rotate."
+      },
+      {
+        "label": "Classification",
+        "text": "The curve first appears from age ten to skeletal maturity and has no identified underlying cause."
+      }
+    ],
+    "explanation": "Adolescent idiopathic scoliosis combines lateral curvature with vertebral rotation. A rib prominence on the forward bend test can prompt assessment. Radiographs allow the curve to be measured.",
+    "sources": [
+      {
+        "org": "AAOS OrthoInfo",
+        "title": "Idiopathic Scoliosis in Children and Adolescents",
+        "url": "https://www.orthoinfo.org/bodypart/back/idiopathic-scoliosis-in-children-and-adolescents/"
+      }
+    ],
+    "followup": {
+      "prompt": "A teenager bends forward during a scoliosis screen. Which finding gives the examiner a reason to investigate further?",
+      "options": [
+        "Their fingertips stop above their shoes",
+        "The ribs are more prominent on one side",
+        "Their upper back rounds evenly"
+      ],
+      "correct": 1,
+      "rationale": "The forward bend brings rib asymmetry into view. If a spinal curve is suspected, radiographs show its size and shape.",
+      "source": 0
+    }
+  },
+  {
+    "id": "clubfoot",
+    "answer": "Clubfoot",
+    "aliases": [
+      "club foot",
+      "clubfeet",
+      "congenital talipes equinovarus",
+      "talipes equinovarus",
+      "CTEV",
+      "congenital clubfoot"
+    ],
+    "topic": "Orthopedics",
+    "category": "Condition",
+    "question": "The casts are off and our baby’s foot looks straight. Why do we still need boots and a bar?",
+    "clues": [
+      {
+        "label": "Timing",
+        "text": "This lower-limb condition is present at birth and can sometimes be seen on prenatal ultrasound."
+      },
+      {
+        "label": "Symmetry",
+        "text": "One or both feet can be affected. When one side is involved, the calf on that side may be noticeably thinner."
+      },
+      {
+        "label": "Appearance",
+        "text": "The foot turns inward, often with a deep crease across the sole."
+      },
+      {
+        "label": "Correction",
+        "text": "A common approach gradually changes the foot position with a series of long-leg casts."
+      },
+      {
+        "label": "Follow-up",
+        "text": "After correction with the Ponseti method, boots attached to a bar help keep the foot in position as the child grows."
+      }
+    ],
+    "explanation": "Clubfoot is a congenital change in foot alignment. In the Ponseti method, casting gradually corrects the position. Bracing then helps prevent the foot from turning inward again.",
+    "sources": [
+      {
+        "org": "AAOS OrthoInfo",
+        "title": "Clubfoot",
+        "url": "https://www.orthoinfo.org/bodypart/foot-ankle/clubfoot/"
+      }
+    ],
+    "followup": {
+      "prompt": "After Ponseti casting, a baby’s foot looks well corrected. What are the prescribed boots and bar for?",
+      "options": [
+        "Holding the correction as the foot grows",
+        "Strengthening the calf before the first steps",
+        "Helping both feet reach the same shoe size"
+      ],
+      "correct": 0,
+      "rationale": "A corrected clubfoot can turn inward again, even after successful casting. The brace helps maintain the position gained with treatment.",
+      "source": 0
+    }
+  },
+  {
+    "id": "congenital-muscular-torticollis",
+    "answer": "Congenital muscular torticollis",
+    "aliases": [
+      "CMT",
+      "congenital torticollis",
+      "muscular torticollis",
+      "infantile muscular torticollis"
+    ],
+    "topic": "Orthopedics",
+    "category": "Condition",
+    "question": "Why does my baby always turn to the same side in family photos?",
+    "clues": [
+      {
+        "label": "First observation",
+        "text": "In the first weeks of life, a baby may consistently prefer to look over the same shoulder."
+      },
+      {
+        "label": "Movement",
+        "text": "The therapist compares how far the baby can turn the head in each direction, both independently and with help."
+      },
+      {
+        "label": "Posture",
+        "text": "At rest, one ear tends to sit closer to the shoulder on that side."
+      },
+      {
+        "label": "Pattern",
+        "text": "The chin usually points away from the shoulder toward which the head tilts."
+      },
+      {
+        "label": "Anatomy",
+        "text": "The muscle typically shortened on the side of the tilt is the sternocleidomastoid."
+      }
+    ],
+    "explanation": "The combination of head tilt and rotation in opposite directions is characteristic of congenital muscular torticollis. The 2024 guideline also calls for screening other causes of asymmetry, including visual and neurologic conditions.",
+    "sources": [
+      {
+        "org": "APTA Pediatrics",
+        "title": "Congenital Muscular Torticollis Clinical Practice Guideline & Implementation Resources",
+        "url": "https://pediatricapta.org/clinical-practice-guidelines/Congenital-Muscular-Torticollis.cfm"
+      },
+      {
+        "org": "APTA Pediatrics",
+        "title": "2024 clinical practice guideline · Action statements and algorithms",
+        "url": "https://cdn-links.lww.com/permalink/ppt/a/ppt_2024_09_12_sargent_ped-pt-d-23-00223_sdc1.pdf"
+      }
+    ],
+    "followup": {
+      "prompt": "A baby referred for a head tilt also has trouble following a face with their eyes. What should the physiotherapist do next?",
+      "options": [
+        "Increase time spent practicing neck rotation",
+        "Discuss the visual finding with the baby’s primary care clinician",
+        "Recheck vision once neck movement is symmetrical"
+      ],
+      "correct": 1,
+      "rationale": "Poor visual tracking is a reason to look beyond muscle tightness. The torticollis guideline recommends consulting the infant’s primary care clinician when screening suggests another cause of asymmetry.",
+      "source": 1
+    }
+  },
+  {
+    "id": "developmental-dysplasia-hip",
+    "answer": "Developmental dysplasia of the hip",
+    "aliases": [
+      "DDH",
+      "developmental hip dysplasia",
+      "hip dysplasia",
+      "developmental dysplasia of hip"
+    ],
+    "topic": "Orthopedics",
+    "category": "Condition",
+    "question": "Our baby was breech and seems comfortable. Why did the doctor ask for a hip scan?",
+    "clues": [
+      {
+        "label": "History",
+        "text": "Breech presentation and an affected parent or sibling increase the chance of this condition."
+      },
+      {
+        "label": "Observation",
+        "text": "An infant may have no visible signs. In some babies, one leg appears shorter or one hip moves less freely."
+      },
+      {
+        "label": "Imaging",
+        "text": "When imaging is indicated in a young infant, ultrasound can show how the femoral head sits in the socket."
+      },
+      {
+        "label": "Equipment",
+        "text": "A Pavlik harness is one option for keeping the femoral head seated as the infant’s hip develops."
+      },
+      {
+        "label": "Structure",
+        "text": "The acetabulum is shallow. The spectrum includes hips that are unstable or fully dislocated."
+      }
+    ],
+    "explanation": "Developmental dysplasia of the hip covers a range of abnormalities in how the femoral head and socket fit together. A dislocated hip is one end of that spectrum. Age and severity influence management.",
+    "sources": [
+      {
+        "org": "AAOS",
+        "title": "Pediatric Developmental Dysplasia of the Hip · Clinical Practice Guideline",
+        "url": "https://www.aaos.org/quality/quality-programs/pediatric-developmental-dysplasia-of-the-hip/"
+      },
+      {
+        "org": "AAOS OrthoInfo",
+        "title": "Developmental Dysplasia of the Hip (DDH)",
+        "url": "https://www.orthoinfo.org/bodypart/hip-thigh/developmental-dislocation-dysplasia-of-the-hip-ddh/"
+      }
+    ],
+    "followup": {
+      "prompt": "A six-week-old born breech needs hip imaging. Which study can show how the femoral head sits in the socket at this age?",
+      "options": [
+        "A standing pelvis radiograph",
+        "A CT scan of both hips",
+        "A hip ultrasound"
+      ],
+      "correct": 2,
+      "rationale": "Ultrasound shows the position of the femoral head in a young infant. Breech presentation increases the chance of hip dysplasia even when the baby appears comfortable.",
+      "source": 1
+    }
+  },
+  {
+    "id": "flexible-flatfoot",
+    "answer": "Pediatric flexible flatfoot",
+    "aliases": [
+      "flexible flatfoot",
+      "flexible flat foot",
+      "flexible flat feet",
+      "flexible pes planus",
+      "flexible pes planovalgus",
+      "paediatric flexible flatfoot"
+    ],
+    "topic": "Orthopedics",
+    "category": "Condition",
+    "question": "My child’s arches disappear when he stands. Do we need to buy special shoes?",
+    "clues": [
+      {
+        "label": "Function",
+        "text": "This common foot shape usually allows children to walk, run and play without pain."
+      },
+      {
+        "label": "Development",
+        "text": "Its appearance can change as a child grows and the arches of the feet develop."
+      },
+      {
+        "label": "Assessment",
+        "text": "The therapist compares the shape of the feet while the child sits, stands and rises onto tiptoes."
+      },
+      {
+        "label": "Weight bearing",
+        "text": "In relaxed standing, the inner arch lowers until it is difficult to see."
+      },
+      {
+        "label": "Distinguishing feature",
+        "text": "The arch returns when the child sits or rises onto tiptoes."
+      }
+    ],
+    "explanation": "The arch in flexible flatfoot changes with loading. Seeing it return on tiptoes helps distinguish a flexible foot from a rigid one. Painless flexible flatfoot generally needs no treatment.",
+    "sources": [
+      {
+        "org": "AAOS OrthoInfo",
+        "title": "Flexible Flatfoot in Children",
+        "url": "https://www.orthoinfo.org/bodypart/foot-ankle/flexible-flatfoot-in-children"
+      }
+    ],
+    "followup": {
+      "prompt": "A child’s arches return on tiptoe. Both feet are comfortable, and the child keeps up at play. What would you tell the family?",
+      "options": [
+        "Painless flexible flatfoot usually needs no treatment",
+        "Order custom inserts now to help form the arches",
+        "Start heel-cord stretches solely to change the foot shape"
+      ],
+      "correct": 0,
+      "rationale": "An arch that reappears on tiptoe is typical of a flexible foot. Whether the child has pain or difficulty with activity matters more for treatment than the standing footprint.",
+      "source": 0
+    }
+  },
+  {
+    "id": "idiopathic-toe-walking",
+    "answer": "Idiopathic toe walking",
+    "aliases": [
+      "ITW",
+      "idiopathic tiptoe walking",
+      "habitual toe walking"
+    ],
+    "topic": "Orthopedics",
+    "category": "Gait pattern",
+    "question": "Why does my four-year-old walk with both heels off the ground?",
+    "clues": [
+      {
+        "label": "When it started",
+        "text": "The family remembers the same pattern from the child's very first steps."
+      },
+      {
+        "label": "At home",
+        "text": "It happens on both sides. The child keeps up with friends and has no pain."
+      },
+      {
+        "label": "In the hallway",
+        "text": "Asked to walk with heels down, the child can. A few steps later, they're back on the balls of their feet."
+      },
+      {
+        "label": "Exam",
+        "text": "Strength and reflexes are normal. The clinician checks ankle movement with the knee bent and straight."
+      },
+      {
+        "label": "Naming the pattern",
+        "text": "A developmental history and musculoskeletal and neurological exams turn up no underlying cause."
+      }
+    ],
+    "explanation": "Walking high on both forefeet describes what you see. The word idiopathic comes after an assessment has looked for an underlying cause. A child who can bring their heels down still needs that history and exam.",
+    "sources": [
+      {
+        "org": "British Society for Children's Orthopaedic Surgery",
+        "title": "Idiopathic toe walking consensus statement",
+        "url": "https://www.bscos.org.uk/public/guidelines-consensus-projects/consensus-project/itw"
+      },
+      {
+        "org": "AAOS OrthoInfo",
+        "title": "Toe Walking",
+        "url": "https://www.orthoinfo.org/bodypart/foot-ankle/toe-walking/"
+      }
+    ],
+    "followup": {
+      "prompt": "A child walks on the left toes only. You also find brisker reflexes in that leg. What should happen next?",
+      "options": [
+        "Try gait cues and recheck in six months",
+        "Arrange specialist assessment of the neurological findings",
+        "Measure calf length and start stretching"
+      ],
+      "correct": 1,
+      "rationale": "The asymmetry on neurological examination warrants specialist assessment. Being able to put the heel down on request would still leave that finding unexplained.",
+      "source": 0
+    }
+  },
+  {
+    "id": "increased-femoral-anteversion",
+    "answer": "Increased femoral anteversion",
+    "aliases": [
+      "femoral anteversion",
+      "excessive femoral anteversion",
+      "increased femoral antetorsion",
+      "increased femoral anteversion angle",
+      "excessive femoral torsion",
+      "hip anteversion"
+    ],
+    "topic": "Orthopedics",
+    "category": "Developmental variant",
+    "question": "Why do my daughter's knees and feet both turn in when she runs?",
+    "clues": [
+      {
+        "label": "Age",
+        "text": "It's particularly noticeable now, at six. She runs without pain."
+      },
+      {
+        "label": "Floor play",
+        "text": "She often chooses to sit with her knees together and a foot out to either side."
+      },
+      {
+        "label": "Standing",
+        "text": "When she stands comfortably, her kneecaps turn in along with her toes."
+      },
+      {
+        "label": "Hip movement",
+        "text": "With her pelvis steady, both hips turn inward much farther than they turn outward."
+      },
+      {
+        "label": "Anatomy",
+        "text": "The neck of each femur points farther forward relative to the lower end of the bone than usual."
+      }
+    ],
+    "explanation": "Increased femoral anteversion gives the hip more inward rotation. That helps explain why W-sitting feels comfortable and why the knees can point in during walking.",
+    "sources": [
+      {
+        "org": "AAOS OrthoInfo",
+        "title": "Intoeing",
+        "url": "https://www.orthoinfo.org/bodypart/foot-ankle/intoeing/"
+      },
+      {
+        "org": "Pediatric Orthopaedic Society of North America",
+        "title": "Torsional Problems",
+        "url": "https://posna.org/physician-education/study-guide/torsional-problems"
+      }
+    ],
+    "followup": {
+      "prompt": "A child runs with both knees and feet turned inward. Which part of your examination best checks for a hip contribution?",
+      "options": [
+        "Compare inward and outward hip rotation with the pelvis steady",
+        "Measure the thigh-foot angle with both knees bent",
+        "Trace a line from the middle of the heel toward the toes"
+      ],
+      "correct": 0,
+      "rationale": "Hip rotation tests the suspected level. The thigh-foot angle helps assess tibial rotation, and the heel-bisector line helps assess the shape of the forefoot.",
+      "source": 1
+    }
+  },
+  {
+    "id": "internal-tibial-torsion",
+    "answer": "Internal tibial torsion",
+    "aliases": [
+      "intoeing from internal tibial torsion",
+      "internal torsion of the tibia",
+      "medial tibial torsion"
+    ],
+    "topic": "Orthopedics",
+    "category": "Developmental variant",
+    "question": "My toddler's feet point in when she walks. Is it her feet or her shins?",
+    "clues": [
+      {
+        "label": "First steps",
+        "text": "The family first spotted it when she began walking. Both feet turn in a little."
+      },
+      {
+        "label": "Foot shape",
+        "text": "The outer edges of her feet look straight when she's sitting."
+      },
+      {
+        "label": "Walking toward you",
+        "text": "Her kneecaps face you even though her toes point inward."
+      },
+      {
+        "label": "On the plinth",
+        "text": "Lying on her tummy with her knees at right angles, her feet angle inward relative to her thighs."
+      },
+      {
+        "label": "Anatomy",
+        "text": "The inward twist lies in the shinbone between the knee and ankle."
+      }
+    ],
+    "explanation": "The direction of the kneecap is a useful landmark. Here the knee points ahead and the foot points in. An inward thigh-foot angle helps localize the turn to the lower leg.",
+    "sources": [
+      {
+        "org": "Pediatric Orthopaedic Society of North America",
+        "title": "Torsional Problems",
+        "url": "https://posna.org/physician-education/study-guide/torsional-problems"
+      },
+      {
+        "org": "Shriners Children's",
+        "title": "Intoeing",
+        "url": "https://www.shrinerschildrens.org/en/pediatric-care/intoeing"
+      },
+      {
+        "org": "AAOS OrthoInfo",
+        "title": "Intoeing",
+        "url": "https://www.orthoinfo.org/bodypart/foot-ankle/intoeing/"
+      }
+    ],
+    "followup": {
+      "prompt": "The family asks whether corrective shoes will straighten their two-year-old's shins. She runs comfortably. What would you tell them?",
+      "options": [
+        "An insole can gradually rotate each shin outward",
+        "A night splint will correct the twist as she sleeps",
+        "Ordinary shoes are fine. The rotation usually improves with growth."
+      ],
+      "correct": 2,
+      "rationale": "Most toddlers grow out of internal tibial torsion. Corrective shoes and splints have shown no benefit for this developmental twist.",
+      "source": 2
+    }
+  },
+  {
+    "id": "juvenile-idiopathic-arthritis",
+    "answer": "Juvenile idiopathic arthritis",
+    "aliases": [
+      "JIA",
+      "juvenile arthritis"
+    ],
+    "topic": "Orthopedics",
+    "category": "Condition",
+    "question": "Why is getting down the stairs hardest first thing in the morning?",
+    "clues": [
+      {
+        "label": "At breakfast",
+        "text": "A child limps on the way to the kitchen. By lunchtime, walking looks easier."
+      },
+      {
+        "label": "After a rest",
+        "text": "The knee feels stiff again after a long car ride. Moving around gradually helps."
+      },
+      {
+        "label": "On examination",
+        "text": "The knee has stayed swollen for weeks. The child reports little pain despite losing the last few degrees of extension."
+      },
+      {
+        "label": "Distribution",
+        "text": "One joint or several can be inflamed. The pediatric rheumatology team checks for other explanations."
+      },
+      {
+        "label": "Name",
+        "text": "The term covers several forms of persistent arthritis that begin before age 16 and have no identified cause."
+      }
+    ],
+    "explanation": "Ask what mornings look like at home. Swelling and stiffness after rest can be more revealing than a pain score, especially in a younger child. Pediatric rheumatology assesses the pattern and other possible causes.",
+    "sources": [
+      {
+        "org": "American Academy of Pediatrics",
+        "title": "Juvenile idiopathic arthritis in children and teens",
+        "url": "https://www.healthychildren.org/English/health-issues/conditions/chronic/Pages/Juvenile-Idiopathic-Arthritis.aspx"
+      },
+      {
+        "org": "American College of Rheumatology",
+        "title": "2026 juvenile idiopathic arthritis guideline summary · Nonpharmacologic therapies",
+        "url": "https://assets.contentstack.io/v3/assets/bltee37abb6b278ab2c/blt4e307b8933591fa5/jia-guidelines-summary-2026.pdf#page=6"
+      }
+    ],
+    "followup": {
+      "prompt": "A child with juvenile idiopathic arthritis has started medication. Their family asks whether to keep the physiotherapy appointment. How does the ACR guidance frame this?",
+      "options": [
+        "Physiotherapy and physical activity can be part of care alongside medication.",
+        "Wait until medication has completely settled every joint.",
+        "Use physiotherapy only if medication cannot be given."
+      ],
+      "correct": 0,
+      "rationale": "The ACR conditionally recommends PT, OT and physical activity regardless of whether a child is taking medication. The team can tailor activity to the child and their symptoms.",
+      "source": 1
+    }
+  },
+  {
+    "id": "metatarsus-adductus",
+    "answer": "Metatarsus adductus",
+    "aliases": [
+      "metatarsus varus",
+      "forefoot adduction"
+    ],
+    "topic": "Orthopedics",
+    "category": "Foot alignment",
+    "question": "Our newborn's foot curves inward. How can you tell whether it's clubfoot?",
+    "clues": [
+      {
+        "label": "At birth",
+        "text": "The curve was visible before the baby ever put weight on the foot."
+      },
+      {
+        "label": "From below",
+        "text": "The outside edge of the sole curves like a letter C."
+      },
+      {
+        "label": "Heel position",
+        "text": "Viewed from behind, the heel sits upright."
+      },
+      {
+        "label": "Flexibility",
+        "text": "Supporting the heel, the examiner can gently bring the front of this baby's foot back to straight."
+      },
+      {
+        "label": "Where it turns",
+        "text": "The toes and forefoot point toward the midline relative to the hindfoot."
+      }
+    ],
+    "explanation": "Metatarsus adductus affects the forefoot. A mild, flexible curve often straightens as the baby grows. The heel position and ankle motion help distinguish it from clubfoot.",
+    "sources": [
+      {
+        "org": "Pediatric Orthopaedic Society of North America",
+        "title": "Metatarsus Adductus",
+        "url": "https://posna.org/physician-education/study-guide/metatarsus-adductus"
+      },
+      {
+        "org": "Pediatric Orthopaedic Society of North America",
+        "title": "Clubfoot",
+        "url": "https://posna.org/physician-education/study-guide/clubfoot"
+      },
+      {
+        "org": "Shriners Children's",
+        "title": "Intoeing",
+        "url": "https://www.shrinerschildrens.org/en/pediatric-care/intoeing"
+      }
+    ],
+    "followup": {
+      "prompt": "Which additional finding would point toward clubfoot in a newborn with an inward-curving forefoot?",
+      "options": [
+        "A curved outer border to the forefoot",
+        "A heel tilted inward with the ankle fixed pointing down",
+        "A mild curve that straightens with gentle pressure"
+      ],
+      "correct": 1,
+      "rationale": "Clubfoot involves the hindfoot and ankle as well as the forefoot. Inward heel tilt (varus) and a fixed downward ankle position (equinus) are characteristic findings.",
+      "source": 1
+    }
+  },
+  {
+    "id": "osgood-schlatter-disease",
+    "answer": "Osgood-Schlatter disease",
+    "aliases": [
+      "Osgood Schlatter",
+      "Osgood Schlatters",
+      "OSD",
+      "tibial tubercle apophysitis",
+      "tibial tuberosity apophysitis"
+    ],
+    "topic": "Orthopedics",
+    "category": "Condition",
+    "question": "There’s a sore bump below my kneecap. Do I have to sit out the whole basketball season?",
+    "clues": [
+      {
+        "label": "Activity",
+        "text": "Running and jumping can bring on knee pain during an adolescent growth spurt."
+      },
+      {
+        "label": "Symptoms",
+        "text": "The symptoms can affect both knees. Kneeling can bring out the tenderness."
+      },
+      {
+        "label": "Landmark",
+        "text": "The tender spot is a bony bump on the front of the shin, just below the kneecap."
+      },
+      {
+        "label": "Loading",
+        "text": "As the quadriceps contracts, the patellar tendon pulls on this growing attachment."
+      },
+      {
+        "label": "Tissue",
+        "text": "Repeated traction irritates the tibial tubercle, which may swell or become more prominent."
+      }
+    ],
+    "explanation": "The site of tenderness helps distinguish Osgood-Schlatter disease from other causes of anterior knee pain. The patellar tendon attaches at the tibial tubercle, where repeated traction can irritate the growing bone.",
+    "sources": [
+      {
+        "org": "AAOS OrthoInfo",
+        "title": "Osgood-Schlatter Disease (Knee Pain)",
+        "url": "https://www.orthoinfo.org/bodypart/kneelower-leg/osgood-schlatter-disease-knee-pain/"
+      }
+    ],
+    "followup": {
+      "prompt": "A basketball player with diagnosed Osgood-Schlatter disease has a mild ache that settles soon after practice. They move comfortably and have no limp. What advice fits?",
+      "options": [
+        "Continue as tolerated and adjust if pain starts to affect play",
+        "Wait until the bump disappears before playing again",
+        "Avoid running and jumping until the growth plate closes"
+      ],
+      "correct": 0,
+      "rationale": "With mild symptoms, a player can usually stay involved. A limp, substantial pain at rest, or pain that interferes with participation calls for reviewing the activity plan.",
+      "source": 0
+    }
+  },
+  {
+    "id": "patellofemoral-pain",
+    "answer": "Patellofemoral pain",
+    "aliases": [
+      "PFP",
+      "PFPS",
+      "patellofemoral pain syndrome",
+      "runner’s knee"
+    ],
+    "topic": "Orthopedics",
+    "category": "Condition",
+    "question": "Why does my knee ache on the stairs after basketball?",
+    "clues": [
+      {
+        "label": "History",
+        "text": "A 14-year-old has been playing more basketball lately. There was no fall or single painful landing."
+      },
+      {
+        "label": "At school",
+        "text": "Getting up after a whole lesson sitting with the knee bent brings on the same ache."
+      },
+      {
+        "label": "In the gym",
+        "text": "Squatting and going downstairs both reproduce it."
+      },
+      {
+        "label": "Where it hurts",
+        "text": "The ache spreads around and behind the kneecap. The bump at the top of the shin is comfortable."
+      },
+      {
+        "label": "Assessment",
+        "text": "Other causes of anterior knee pain have been assessed. Loading the joint between the kneecap and thigh bone brings on the familiar pain."
+      }
+    ],
+    "explanation": "The location and the activities that bring the pain on belong together. Stairs, squats and prolonged sitting with a bent knee are familiar triggers. A tender tibial tubercle would point the examination in a different direction.",
+    "sources": [
+      {
+        "org": "Pediatric Orthopaedic Society of North America",
+        "title": "Patellofemoral knee pain",
+        "url": "https://posna.org/physician-education/study-guide/patellofemoral-knee-pain"
+      },
+      {
+        "org": "American Academy of Pediatrics",
+        "title": "Knee pain and patellofemoral pain syndrome",
+        "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/sports-injuries/Pages/knee-pain-and-patellofemoral-pain-syndrome.aspx"
+      }
+    ],
+    "followup": {
+      "prompt": "A teen with assessed patellofemoral pain wants to stay fit. Jump drills hurt, but easy cycling feels fine. What would you suggest for this week?",
+      "options": [
+        "Keep the jumping volume and add a longer warm-up.",
+        "Swap painful drills for comfortable, low-resistance cycling.",
+        "Pause all exercise until stairs are completely comfortable."
+      ],
+      "correct": 1,
+      "rationale": "Easy cycling gives this player a way to keep moving while reducing the load that brings on their pain. Progress back toward basketball as symptoms and function allow.",
+      "source": 1
+    }
+  },
+  {
+    "id": "perthes-disease",
+    "answer": "Legg-Calvé-Perthes disease",
+    "aliases": [
+      "Perthes disease",
+      "Perthes",
+      "Perthes' disease",
+      "Legg Calve Perthes",
+      "LCPD",
+      "Legg-Perthes disease"
+    ],
+    "topic": "Orthopedics",
+    "category": "Condition",
+    "question": "My seven-year-old points to his knee. Why are you checking his hip?",
+    "clues": [
+      {
+        "label": "Gait",
+        "text": "An intermittent limp in a child aged four to ten can be an early sign."
+      },
+      {
+        "label": "Pain pattern",
+        "text": "Activity can bring on groin, thigh or knee pain, even though the affected joint is the hip."
+      },
+      {
+        "label": "Movement",
+        "text": "Hip abduction and internal rotation are often limited on examination."
+      },
+      {
+        "label": "Imaging",
+        "text": "As the condition evolves, the femoral head can fragment and flatten before new bone forms."
+      },
+      {
+        "label": "Mechanism",
+        "text": "A temporary interruption of blood flow causes bone in the head of the growing femur to die."
+      }
+    ],
+    "explanation": "Perthes disease affects the developing femoral head. A child may point to the knee, so a limp accompanied by loss of hip motion is an important finding. Hip radiographs help establish the diagnosis and stage.",
+    "sources": [
+      {
+        "org": "The Royal Children’s Hospital Melbourne",
+        "title": "Perthes Disease · Orthopaedic referral guidance",
+        "url": "https://www.rch.org.au/ortho/for_health_professionals/Perthes_Disease/"
+      },
+      {
+        "org": "AAOS OrthoInfo",
+        "title": "Perthes Disease",
+        "url": "https://www.orthoinfo.org/bodypart/hip-thigh/perthes-disease/"
+      }
+    ],
+    "followup": {
+      "prompt": "A seven-year-old has an intermittent limp and knee pain. The knee exam is unremarkable. Which movement check is especially useful when considering Perthes disease?",
+      "options": [
+        "Knee extension and patellar mobility",
+        "Ankle dorsiflexion with the knee bent and straight",
+        "Hip internal rotation and abduction"
+      ],
+      "correct": 2,
+      "rationale": "Hip conditions can be felt at the knee. Perthes disease commonly restricts turning the thigh inward and moving it out to the side. These findings help direct further assessment.",
+      "source": 0
+    }
+  },
+  {
+    "id": "physiologic-genu-valgum",
+    "answer": "Physiologic genu valgum",
+    "aliases": [
+      "genu valgum",
+      "physiological genu valgum",
+      "knock knees",
+      "knock-knees",
+      "knocked knees",
+      "physiologic knock knees"
+    ],
+    "topic": "Orthopedics",
+    "category": "Developmental variant",
+    "question": "My four-year-old's knees touch when she stands. Will her legs straighten?",
+    "clues": [
+      {
+        "label": "Age",
+        "text": "This pattern is especially common between ages three and five."
+      },
+      {
+        "label": "Growth",
+        "text": "As a toddler, her legs curved the other way. Now both sides have changed together."
+      },
+      {
+        "label": "Function",
+        "text": "She plays without pain or a limp. Her knees look evenly angled when she faces you."
+      },
+      {
+        "label": "Standing",
+        "text": "With the knees just touching, there is space between the inner ankle bones."
+      },
+      {
+        "label": "Measurement",
+        "text": "The intermalleolar distance records the size of that space."
+      }
+    ],
+    "explanation": "Mild, symmetrical knock knees are common in preschoolers. For most children the angle decreases as they grow, usually by around age eight.",
+    "sources": [
+      {
+        "org": "Royal Children's Hospital Melbourne",
+        "title": "Knocked knees – genu valgum",
+        "url": "https://www.rch.org.au/ortho/for_health_professionals/Knocked_knees_%E2%80%93_genu_valgum/"
+      },
+      {
+        "org": "Royal Children's Hospital Melbourne",
+        "title": "Bow legs and knock knees in children",
+        "url": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/factsheets/BOWLEGS.pdf"
+      }
+    ],
+    "followup": {
+      "prompt": "A four-year-old stands with knees touching and ankles apart. You want to track the alignment over time. Which measurement will you record?",
+      "options": [
+        "The gap between the knees with the ankles touching",
+        "The angle of the feet during walking",
+        "The gap between the inner ankle bones with the knees touching"
+      ],
+      "correct": 2,
+      "rationale": "Record the intermalleolar distance in standing. Using the same position each time makes it easier to see whether the knee angle is improving.",
+      "source": 0
+    }
+  },
+  {
+    "id": "physiologic-genu-varum",
+    "answer": "Physiologic genu varum",
+    "aliases": [
+      "genu varum",
+      "physiological genu varum",
+      "physiologic bowing",
+      "bow legs",
+      "bowlegs",
+      "bowed legs",
+      "physiological bow legs"
+    ],
+    "topic": "Orthopedics",
+    "category": "Developmental variant",
+    "question": "My 18-month-old's legs look curved. Is this how legs usually grow?",
+    "clues": [
+      {
+        "label": "At home",
+        "text": "The shape became more obvious when the child began to walk."
+      },
+      {
+        "label": "Both legs",
+        "text": "The curve looks much the same on the left and right. The child walks comfortably."
+      },
+      {
+        "label": "Over time",
+        "text": "Family photos taken several months apart show the legs gradually straightening."
+      },
+      {
+        "label": "Standing",
+        "text": "When the ankles meet, there's still a gap between the knees."
+      },
+      {
+        "label": "Measurement",
+        "text": "The gap to record is the distance between the inner femoral condyles."
+      }
+    ],
+    "explanation": "Symmetrical bowing often becomes easier to see as toddlers start to walk. It usually improves by age two or three. Checking how each leg changes with growth is more useful than a single photograph.",
+    "sources": [
+      {
+        "org": "Royal Children's Hospital Melbourne",
+        "title": "Bowed legs – genu varum",
+        "url": "https://www.rch.org.au/ortho/for_health_professionals/Bowed_legs_%E2%80%93_genu_varum/"
+      },
+      {
+        "org": "Royal Children's Hospital Melbourne",
+        "title": "Bow legs and knock knees in children",
+        "url": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/factsheets/BOWLEGS.pdf"
+      }
+    ],
+    "followup": {
+      "prompt": "At follow-up, which change would prompt you to refer a toddler with bowed legs for orthopedic assessment?",
+      "options": [
+        "One leg is becoming more bowed while the other straightens",
+        "The gap between the knees is shrinking on repeat measurements",
+        "Both legs still have a slight, improving curve at 20 months"
+      ],
+      "correct": 0,
+      "rationale": "Progressive bowing on one side warrants assessment for an underlying cause. Age, symmetry and the direction of change all matter.",
+      "source": 0
+    }
+  },
+  {
+    "id": "scfe",
+    "answer": "Slipped capital femoral epiphysis",
+    "aliases": [
+      "SCFE",
+      "SUFE",
+      "slipped upper femoral epiphysis",
+      "slipped capital femoral epiphysis of the hip"
+    ],
+    "topic": "Orthopedics",
+    "category": "Condition",
+    "question": "He limps off the field with knee pain. What could we miss by examining only the knee?",
+    "clues": [
+      {
+        "label": "At the door",
+        "text": "A 13-year-old comes in with a limp and points to one knee. There was no clear injury."
+      },
+      {
+        "label": "Walking",
+        "text": "The foot on the painful side turns out. The knee itself does little to explain the limp."
+      },
+      {
+        "label": "Hip movement",
+        "text": "Hip internal rotation is restricted. As the hip bends, the thigh turns outward."
+      },
+      {
+        "label": "Referral",
+        "text": "The team suspects a hip disorder that needs urgent orthopedic assessment. The child is kept off their feet."
+      },
+      {
+        "label": "Imaging",
+        "text": "The femoral head has shifted relative to the neck across the growth plate."
+      }
+    ],
+    "explanation": "A growing teenager can feel hip pain entirely at the knee. The outward turn as the hip flexes is an important clue. Suspected SCFE needs urgent orthopedic assessment with the child kept non-weight-bearing.",
+    "sources": [
+      {
+        "org": "The Royal Children’s Hospital Melbourne",
+        "title": "Slipped upper femoral epiphysis · Emergency department guideline",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Slipped_upper_femoral_epiphysis_SUFE_-_Emergency_Department/"
+      }
+    ],
+    "followup": {
+      "prompt": "A limping teenager has knee pain and the thigh turns outward as the hip flexes. You suspect a slip at the hip growth plate. What happens next?",
+      "options": [
+        "Arrange a routine hip X-ray and allow walking as tolerated.",
+        "Keep the child off sport and reassess range next week.",
+        "Keep the child non-weight-bearing and arrange emergency assessment."
+      ],
+      "correct": 2,
+      "rationale": "A suspected slip needs urgent orthopedic assessment, even when the young person can still walk. Stop weight-bearing while arranging transfer.",
+      "source": 0
+    }
+  },
+  {
+    "id": "sever-disease",
+    "answer": "Sever disease",
+    "aliases": [
+      "Sever's disease",
+      "Severs",
+      "Sever",
+      "calcaneal apophysitis",
+      "Sever syndrome"
+    ],
+    "topic": "Orthopedics",
+    "category": "Condition",
+    "question": "Why do my heels hurt after soccer practice, even when I haven’t landed awkwardly?",
+    "clues": [
+      {
+        "label": "Activity",
+        "text": "During a growth spurt, repeated running or jumping can bring on pain in one or both feet."
+      },
+      {
+        "label": "Location",
+        "text": "The child points to the heel. A little swelling may be visible there."
+      },
+      {
+        "label": "Examination",
+        "text": "Pressure along the sides of the heel bone can reproduce the pain."
+      },
+      {
+        "label": "Anatomy",
+        "text": "The tender growth area lies where the Achilles tendon attaches to the back of the heel."
+      },
+      {
+        "label": "Tissue",
+        "text": "Repeated loading irritates the calcaneal apophysis while it is still open."
+      }
+    ],
+    "explanation": "Sever disease is calcaneal apophysitis. The painful structure is the growing attachment at the heel. Plain radiographs can look similar in children with and without symptoms.",
+    "sources": [
+      {
+        "org": "AAOS OrthoInfo",
+        "title": "Sever’s Disease",
+        "url": "https://www.orthoinfo.org/bodypart/foot-ankle/severs-disease"
+      }
+    ],
+    "followup": {
+      "prompt": "A parent asks whether an X-ray will prove that their runner’s heel pain is Sever disease. What is the most accurate answer?",
+      "options": [
+        "Matching changes in both heels establish the diagnosis",
+        "The heel can look similar in children with and without pain",
+        "A visible growth plate confirms the source of the pain"
+      ],
+      "correct": 1,
+      "rationale": "The history and heel examination matter. An X-ray can help investigate another cause, such as a fracture, when the presentation calls for it.",
+      "source": 0
+    }
+  }
+]

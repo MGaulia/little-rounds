@@ -1,2 +1,4 @@
 .DS_Store
 .openai/hosting.json
+/dist/
+__pycache__/

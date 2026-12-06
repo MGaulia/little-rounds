@@ -1,0 +1,287 @@
+[
+  {
+    "id": "constraint-induced-movement-therapy",
+    "answer": "Constraint-induced movement therapy",
+    "aliases": [
+      "CIMT",
+      "Constraint induced movement therapy",
+      "mCIMT",
+      "Modified constraint-induced movement therapy",
+      "Constraint therapy"
+    ],
+    "topic": "Neurorehabilitation",
+    "category": "Intervention",
+    "question": "She can use her left hand, but the right one takes over every time. How can we give the left a chance to practice?",
+    "clues": [
+      {
+        "label": "Population",
+        "text": "This approach can help children who have difficulty using one arm after a childhood stroke or because of cerebral palsy."
+      },
+      {
+        "label": "Goal",
+        "text": "Sessions give the more affected arm repeated chances to take the lead in practical tasks."
+      },
+      {
+        "label": "Program design",
+        "text": "Some programs follow this one-handed practice with a separate phase of two-handed activities."
+      },
+      {
+        "label": "Equipment",
+        "text": "A removable cast or glove can form part of the practice session."
+      },
+      {
+        "label": "Defining feature",
+        "text": "For part of the session, a mitt limits the less affected hand so the child can practice with the other."
+      }
+    ],
+    "explanation": "CIMT pairs intensive practice of meaningful tasks with temporary restriction of the less affected limb. Bimanual training practices how the two hands work together and can follow CIMT.",
+    "sources": [
+      {
+        "org": "Cincinnati Children’s",
+        "title": "Constraint Induced Movement Therapy (CIMT) plus Bimanual Training (BIT)",
+        "url": "https://www.cincinnatichildrens.org/service/o/ot-pt/services/cimt"
+      },
+      {
+        "org": "NICE",
+        "title": "Spasticity in under 19s: management, recommendation 1.2.11",
+        "url": "https://www.nice.org.uk/guidance/cg145/resources/spasticity-in-under-19s-management-pdf-35109572514757#page=14"
+      }
+    ],
+    "followup": {
+      "prompt": "After a block of one-handed practice, a child’s goal is to open their lunchbox. Which task fits the bimanual phase of therapy?",
+      "options": [
+        "Reach for the lunchbox with the more affected hand alone",
+        "Hold the box steady with one hand and work the latch with the other",
+        "Have an adult stabilize the box while the child opens the latch"
+      ],
+      "correct": 1,
+      "rationale": "Bimanual practice gives each hand a job in the same task. Stabilizing the box is just as much a part of opening a lunchbox as releasing the latch.",
+      "source": 0
+    }
+  },
+  {
+    "id": "dystonia",
+    "answer": "Dystonia",
+    "aliases": [
+      "Dystonia in cerebral palsy",
+      "Cerebral palsy with dystonia"
+    ],
+    "topic": "Neurorehabilitation",
+    "category": "Movement finding",
+    "question": "Why does his arm twist as he reaches for his cup, even though it looks relaxed a moment earlier?",
+    "clues": [
+      {
+        "label": "Context",
+        "text": "In children with cerebral palsy, this movement disorder can interfere with sitting comfortably and with daily care."
+      },
+      {
+        "label": "Trigger",
+        "text": "Trying to make a purposeful movement may bring the unwanted movement on or make it more apparent."
+      },
+      {
+        "label": "Overflow",
+        "text": "As the child moves one body part, muscles elsewhere may activate involuntarily."
+      },
+      {
+        "label": "Pattern",
+        "text": "The movement often follows a recognizable twisting pattern and can sometimes look tremulous."
+      },
+      {
+        "label": "Contractions",
+        "text": "Involuntary contractions may hold the child in a posture or come and go, causing repetitive movements."
+      }
+    ],
+    "explanation": "Dystonia produces patterned postures or movements and can become more evident during a task. A child with predominantly spastic cerebral palsy can also have dystonia.",
+    "sources": [
+      {
+        "org": "AACPDM",
+        "title": "Cerebral Palsy and Dystonia",
+        "url": "https://www.aacpdm.org/publications/care-pathways/dystonia-in-cerebral-palsy"
+      }
+    ],
+    "followup": {
+      "prompt": "A child with cerebral palsy has intermittent twisting postures that are hard to see at rest. What observation would best capture their effect on dressing?",
+      "options": [
+        "Measure passive elbow range while the child rests",
+        "Test resistance to a quick passive stretch in lying",
+        "Watch the child reach into a sleeve and note which muscles activate"
+      ],
+      "correct": 2,
+      "rationale": "Purposeful movement can bring out dystonia, including unwanted activity in other muscles. Watching a familiar task shows which part of dressing becomes difficult.",
+      "source": 0
+    }
+  },
+  {
+    "id": "gowers-sign",
+    "answer": "Gowers sign",
+    "aliases": [
+      "Gowers' sign",
+      "Gower's sign",
+      "Gower sign",
+      "Gowers maneuver",
+      "Gowers manoeuvre",
+      "Gowers' maneuver",
+      "Gowers' manoeuvre"
+    ],
+    "topic": "Neurorehabilitation",
+    "category": "Movement finding",
+    "question": "Why does my child push up on his thighs to get off the floor?",
+    "clues": [
+      {
+        "label": "Observation",
+        "text": "Watch a child get up from the floor after playing. The way they get there matters as much as whether they reach standing."
+      },
+      {
+        "label": "Location",
+        "text": "It points to weakness in muscles around the hips and upper legs."
+      },
+      {
+        "label": "Clinical setting",
+        "text": "The finding is associated with Duchenne muscular dystrophy and can occur in other conditions that cause proximal weakness."
+      },
+      {
+        "label": "Task",
+        "text": "The therapist watches how the child moves from the floor to standing and where they place their hands."
+      },
+      {
+        "label": "Movement pattern",
+        "text": "The child pushes with their hands against their own legs to bring the trunk upright."
+      }
+    ],
+    "explanation": "Gowers sign describes using the arms to help overcome proximal lower-limb weakness when rising. It identifies a movement pattern with several possible causes.",
+    "sources": [
+      {
+        "org": "National Library of Medicine",
+        "title": "MedGen: Gowers sign",
+        "url": "https://www.ncbi.nlm.nih.gov/medgen/65865"
+      },
+      {
+        "org": "Muscular Dystrophy Association",
+        "title": "Duchenne Muscular Dystrophy Fact Sheet",
+        "url": "https://www.mda.org/sites/default/files/2026/03/Duchenne-Muscular-Dystrophy-DMD-Fact-Sheet.pdf#page=3"
+      }
+    ],
+    "followup": {
+      "prompt": "A child rises from the floor by pushing on their thighs with both hands. What does that observation most directly suggest?",
+      "options": [
+        "Restricted ankle dorsiflexion is the main barrier",
+        "The arms are helping compensate for weakness around the hips and thighs",
+        "The child has weaker handgrip than expected"
+      ],
+      "correct": 1,
+      "rationale": "Using the hands on the legs helps the child bring the trunk upright. This finding can occur with more than one cause of proximal weakness, so the cause needs its own assessment.",
+      "source": 0
+    }
+  },
+  {
+    "id": "hip-surveillance",
+    "answer": "Hip surveillance",
+    "aliases": [
+      "Cerebral palsy hip surveillance",
+      "Hip surveillance in cerebral palsy",
+      "CP hip surveillance"
+    ],
+    "topic": "Neurorehabilitation",
+    "category": "Surveillance",
+    "question": "His hips don’t hurt. Why does the cerebral palsy team keep asking for pelvic X-rays?",
+    "clues": [
+      {
+        "label": "Purpose",
+        "text": "A child with cerebral palsy returns for regular checks even though sitting is comfortable and the family reports no pain."
+      },
+      {
+        "label": "Timing",
+        "text": "The interval between checks depends partly on the child’s age and Gross Motor Function Classification System level."
+      },
+      {
+        "label": "Examination",
+        "text": "At a visit, the team asks about pain and measures how far each thigh can move away from the midline."
+      },
+      {
+        "label": "Imaging",
+        "text": "The team also uses a front-view pelvic X-ray taken with the child lying on their back."
+      },
+      {
+        "label": "Measurement",
+        "text": "Migration percentage tracks how much of the femoral head extends beyond the outer edge of the socket."
+      }
+    ],
+    "explanation": "Hip surveillance combines repeated clinical checks with standardized pelvic X-rays. Tracking femoral head migration can identify displacement early enough for specialist assessment.",
+    "sources": [
+      {
+        "org": "AACPDM",
+        "title": "Hip Surveillance in Cerebral Palsy",
+        "url": "https://www.aacpdm.org/publications/care-pathways/hip-surveillance-in-cerebral-palsy"
+      }
+    ],
+    "followup": {
+      "prompt": "A child with cerebral palsy has no hip pain. A standardized pelvic X-ray shows 35% migration. What does the AACPDM hip surveillance pathway recommend?",
+      "options": [
+        "Refer to a pediatric orthopedic surgeon",
+        "Wait for pain before referring",
+        "Reassess only if walking ability changes"
+      ],
+      "correct": 0,
+      "rationale": "In this pathway, migration above 30% warrants orthopedic referral even without pain. The referral is for specialist assessment and does not determine treatment.",
+      "source": 0
+    }
+  },
+  {
+    "id": "return-to-sport",
+    "answer": "Graduated return to sport after concussion",
+    "aliases": [
+      "return to play progression",
+      "graduated return to play",
+      "return to sport progression",
+      "return to sport",
+      "return to play",
+      "graduated return to sport",
+      "six-step return to play",
+      "graduated return to sport protocol"
+    ],
+    "topic": "Neurorehabilitation",
+    "category": "Rehabilitation plan",
+    "question": "She’s back at school after a concussion. When can she play a match?",
+    "clues": [
+      {
+        "label": "Starting point",
+        "text": "A student athlete is back to usual daily activities and has medical approval to begin rebuilding sports participation."
+      },
+      {
+        "label": "First session",
+        "text": "Light aerobic activity comes early. Intensity increases in later sessions."
+      },
+      {
+        "label": "At practice",
+        "text": "The athlete works through heavier non-contact drills before returning to full-contact practice."
+      },
+      {
+        "label": "Pacing",
+        "text": "In the CDC progression each step usually takes at least 24 hours. The team checks for returning or new symptoms."
+      },
+      {
+        "label": "Finish",
+        "text": "Competition comes last in this six-step plan for returning after a concussion."
+      }
+    ],
+    "explanation": "School, non-contact drills, contact practice and competition place different demands on the athlete. The CDC progression separates them so the healthcare team can monitor symptoms as the load increases.",
+    "sources": [
+      {
+        "org": "CDC HEADS UP",
+        "title": "Returning to sports · Six-step return-to-play progression",
+        "url": "https://www.cdc.gov/heads-up/guidelines/returning-to-sports.html"
+      }
+    ],
+    "followup": {
+      "prompt": "A teen’s concussion headache returns during non-contact drills in the CDC return-to-sport progression. What should the coach do now?",
+      "options": [
+        "Repeat the drill at the same pace to see if the headache settles.",
+        "Stop the activity and contact the athlete’s healthcare provider.",
+        "Finish practice without contact and advance if tomorrow is symptom-free."
+      ],
+      "correct": 1,
+      "rationale": "Returning symptoms are a reason to stop and check in. Once symptoms have settled and the provider advises it, the athlete can resume at the previous step.",
+      "source": 0
+    }
+  }
+]

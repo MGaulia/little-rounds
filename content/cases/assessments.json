@@ -1,0 +1,452 @@
+[
+  {
+    "id": "aims",
+    "answer": "Alberta Infant Motor Scale",
+    "aliases": [
+      "AIMS"
+    ],
+    "topic": "Motor development",
+    "category": "Assessment",
+    "question": "She’s getting stronger on her tummy, but sitting is still hard. How would you look at the whole picture?",
+    "clues": [
+      {
+        "label": "Age range",
+        "text": "This measure follows emerging movement skills from birth through independent walking."
+      },
+      {
+        "label": "Observation",
+        "text": "The examiner watches how the infant moves. The total can be plotted against age to find a percentile."
+      },
+      {
+        "label": "Movement detail",
+        "text": "For each skill, look at the infant's posture, where weight is supported, and which movements lift against gravity."
+      },
+      {
+        "label": "Positions",
+        "text": "The examiner watches the infant in four positions. These are lying on the tummy, lying on the back, sitting, and standing."
+      },
+      {
+        "label": "Development",
+        "text": "A team at the University of Alberta developed this 58-item infant scale."
+      }
+    ],
+    "explanation": "The AIMS gives a structured account of an infant's gross motor development across four positions. Its age-based percentile helps put the observed skills in the context of the reference group.",
+    "sources": [
+      {
+        "org": "University of Alberta",
+        "title": "Piper and colleagues · Construction and validation of the Alberta Infant Motor Scale",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/1468050/"
+      },
+      {
+        "org": "Elsevier",
+        "title": "Piper and Darrah · Motor Assessment of the Developing Infant, 2nd edition",
+        "url": "https://shop.elsevier.com/books/motor-assessment-of-the-developing-infant/piper/978-0-323-76057-7"
+      }
+    ],
+    "followup": {
+      "prompt": "You have watched an infant move on their tummy and back during an Alberta Infant Motor Scale assessment. What else is part of the observation?",
+      "options": [
+        "Grasping and transferring objects",
+        "Movement in sitting and standing",
+        "Feeding and visual tracking"
+      ],
+      "correct": 1,
+      "rationale": "The AIMS covers four positions. Watching the infant in sitting and standing as well as on the floor helps capture a wider range of gross motor skills.",
+      "source": 0
+    }
+  },
+  {
+    "id": "chop-intend",
+    "answer": "CHOP INTEND",
+    "aliases": [
+      "CHOP-INTEND",
+      "Children's Hospital of Philadelphia Infant Test of Neuromuscular Disorders",
+      "Childrens Hospital of Philadelphia Infant Test of Neuromuscular Disorders",
+      "Infant Test of Neuromuscular Disorders"
+    ],
+    "topic": "Neurorehabilitation",
+    "category": "Assessment",
+    "question": "This baby can move a leg along the mat but can’t lift it yet. Which assessment will pick up that change?",
+    "clues": [
+      {
+        "label": "Purpose",
+        "text": "A small movement on the mat can earn credit for a baby with severe neuromuscular weakness."
+      },
+      {
+        "label": "Movement",
+        "text": "The examiner considers movements the infant makes spontaneously as well as responses elicited during the exam."
+      },
+      {
+        "label": "Development",
+        "text": "Infants with type 1 spinal muscular atrophy took part in developing this measure."
+      },
+      {
+        "label": "Format",
+        "text": "Sixteen items contribute to a total of up to 64 points."
+      },
+      {
+        "label": "Name",
+        "text": "The name begins with the initials of the children's hospital in Philadelphia where the test was developed."
+      }
+    ],
+    "explanation": "CHOP INTEND records motor performance even when an infant has little movement against gravity. Its full name is the Children's Hospital of Philadelphia Infant Test of Neuromuscular Disorders.",
+    "sources": [
+      {
+        "org": "Children's Hospital of Philadelphia",
+        "title": "Glanzman and colleagues · CHOP INTEND development and reliability",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20074952/"
+      },
+      {
+        "org": "POD-NMD",
+        "title": "CHOP-INTEND · Measurement framework",
+        "url": "https://pod-nmd.org/assessment/chop/"
+      }
+    ],
+    "followup": {
+      "prompt": "A team wants to track small gains in an infant with marked neuromuscular weakness. What makes CHOP INTEND suitable?",
+      "options": [
+        "It uses supported standing time as its main outcome",
+        "It classifies walking at home, school and in the community",
+        "It gives credit for movement when the effect of gravity is reduced"
+      ],
+      "correct": 2,
+      "rationale": "The scale can capture movement before an infant can lift the limb against gravity. Its items were designed for infants with very limited strength.",
+      "source": 1
+    }
+  },
+  {
+    "id": "fms",
+    "answer": "Functional Mobility Scale",
+    "aliases": [
+      "FMS",
+      "Functional Mobility Scale version 2"
+    ],
+    "topic": "Neurorehabilitation",
+    "category": "Assessment",
+    "question": "He walks from the sofa to the table but uses his chair on a school trip. How do we put both on the form?",
+    "clues": [
+      {
+        "label": "Daily life",
+        "text": "A child with cerebral palsy may walk in the kitchen and use a wheelchair on an outing. This measure makes room for both."
+      },
+      {
+        "label": "Method",
+        "text": "Ask the child or a parent what they use on an ordinary day."
+      },
+      {
+        "label": "Setting",
+        "text": "Home, school, and the wider community each have their own rating."
+      },
+      {
+        "label": "Mobility aids",
+        "text": "Each rating reflects the child's usual way of covering that distance, including the use of crutches, a walker, or wheeled mobility."
+      },
+      {
+        "label": "Distances",
+        "text": "The three reference distances are 5, 50, and 500 meters."
+      }
+    ],
+    "explanation": "The FMS was developed in Melbourne for children with cerebral palsy aged 4 to 18. Reporting the three ratings separately preserves differences that a single mobility score could hide.",
+    "sources": [
+      {
+        "org": "The Royal Children's Hospital Melbourne",
+        "title": "The Functional Mobility Scale · Version 2",
+        "url": "https://www.rch.org.au/uploadedFiles/Main/Content/ortho/MOBILITYSCALE.pdf"
+      }
+    ],
+    "followup": {
+      "prompt": "A child with cerebral palsy walks at home, uses crutches at school and uses a wheelchair for long outings. How should the Functional Mobility Scale capture that?",
+      "options": [
+        "Rate usual mobility separately over 5, 50 and 500 meters",
+        "Choose the most independent method and use it for all distances",
+        "Average the three methods into one rating"
+      ],
+      "correct": 0,
+      "rationale": "Short, medium and long distances stand for different parts of a child’s day. Each distance gets its own rating based on what the child or family says they usually do.",
+      "source": 0
+    }
+  },
+  {
+    "id": "gmfcs",
+    "answer": "Gross Motor Function Classification System",
+    "aliases": [
+      "GMFCS",
+      "GMFCS-E&R",
+      "GMFCS-ER",
+      "Gross Motor Function Classification System Expanded and Revised"
+    ],
+    "topic": "Neurorehabilitation",
+    "category": "Classification",
+    "question": "She took a few steps in clinic but uses a walker at school. Which should count when we describe her mobility?",
+    "clues": [
+      {
+        "label": "Purpose",
+        "text": "At a school meeting, the family and therapist need a common way to describe how a child with cerebral palsy gets around."
+      },
+      {
+        "label": "Daily life",
+        "text": "How the child gets around at home, at school, and in the community guides the choice."
+      },
+      {
+        "label": "Movement",
+        "text": "Consider how the child sits, transfers, and moves from place to place, including any mobility devices they use."
+      },
+      {
+        "label": "Age bands",
+        "text": "The descriptions change with age. The expanded version includes a band for young people aged 12 to 18."
+      },
+      {
+        "label": "Structure",
+        "text": "Choose the best fit from five levels of gross motor function, labeled I through V."
+      }
+    ],
+    "explanation": "The GMFCS classifies a child's usual gross motor performance. A child may show a skill once in the clinic while relying on different ways of moving through a full school day. Those everyday choices matter when identifying the level.",
+    "sources": [
+      {
+        "org": "CanChild, McMaster University",
+        "title": "GMFCS Expanded and Revised · Introduction and user instructions",
+        "url": "https://canchild.ca/wp-content/uploads/2025/03/GMFCS-ER_English-ACCESS.pdf?license=yes"
+      }
+    ],
+    "followup": {
+      "prompt": "An eight-year-old with cerebral palsy takes a few steps without support in therapy. How should the team choose a GMFCS level?",
+      "options": [
+        "Use the best unaided steps seen in the clinic",
+        "Use the level the team hopes the child will reach",
+        "Ask how the child usually gets around across everyday settings"
+      ],
+      "correct": 2,
+      "rationale": "The age-band descriptions reflect everyday performance. A new skill seen once in clinic and a goal for next year can both be worth recording separately.",
+      "source": 0
+    }
+  },
+  {
+    "id": "gmfm",
+    "answer": "Gross Motor Function Measure",
+    "aliases": [
+      "GMFM",
+      "GMFM-88",
+      "GMFM-66",
+      "Gross Motor Function Measure 88",
+      "Gross Motor Function Measure 66"
+    ],
+    "topic": "Neurorehabilitation",
+    "category": "Assessment",
+    "question": "Getting up from the floor is easier now. How can we show that progress at the next visit?",
+    "clues": [
+      {
+        "label": "Purpose",
+        "text": "A child with cerebral palsy has been practicing getting up from the floor. The therapist wants to track what changes between visits."
+      },
+      {
+        "label": "Method",
+        "text": "Watch the child try each task and score how much they manage."
+      },
+      {
+        "label": "Skills",
+        "text": "Tasks range from moving on the floor to standing, running, and jumping."
+      },
+      {
+        "label": "Structure",
+        "text": "The original measure groups tasks into five dimensions. Crawling and kneeling share a dimension."
+      },
+      {
+        "label": "Versions",
+        "text": "The original version contains 88 items. A second version uses a subset of 66."
+      }
+    ],
+    "explanation": "The GMFM measures change in the gross motor tasks a child can perform. A child can gain items on this measure while their broad classification of everyday mobility stays the same.",
+    "sources": [
+      {
+        "org": "CanChild, McMaster University",
+        "title": "Gross Motor Function Measure · GMFM-88 and GMFM-66",
+        "url": "https://canchild.ca/resources/44-gross-motor-function-measure-gmfm/"
+      },
+      {
+        "org": "CanChild, McMaster University",
+        "title": "GMFM score sheet · Instrument description and dimensions",
+        "url": "https://canchild.ca/system/tenon/assets/attachments/000/003/355/original/gmfm-88_and_66_scoresheet-V4.pdf?license=yes"
+      }
+    ],
+    "followup": {
+      "prompt": "A child with cerebral palsy still uses the same mobility aid but is learning to stand from the floor. Which measure was designed to track changes in gross motor skills over time?",
+      "options": [
+        "Gross Motor Function Classification System",
+        "Functional Mobility Scale",
+        "Gross Motor Function Measure"
+      ],
+      "correct": 2,
+      "rationale": "The GMFM records performance on individual motor tasks. It can capture gains in a skill even when the child’s broad mobility classification stays the same.",
+      "source": 0
+    }
+  },
+  {
+    "id": "hat",
+    "answer": "Hypertonia Assessment Tool",
+    "aliases": [
+      "HAT"
+    ],
+    "topic": "Neurorehabilitation",
+    "category": "Assessment",
+    "question": "The same arm feels stiff when I move it and twists when he reaches. Can both findings be present?",
+    "clues": [
+      {
+        "label": "Purpose",
+        "text": "A clinician finds increased muscle tone and wants to describe which type is present."
+      },
+      {
+        "label": "Population",
+        "text": "The developers give instructions for children and young people aged 4 to 19 with increased tone in at least one limb."
+      },
+      {
+        "label": "Method",
+        "text": "Each affected limb is examined separately. More than one tone pattern can be identified in the same limb."
+      },
+      {
+        "label": "Findings",
+        "text": "The examiner is looking for spasticity, dystonia and rigidity."
+      },
+      {
+        "label": "Format",
+        "text": "Holland Bloorview's tool uses seven yes-or-no items to identify types of hypertonia."
+      }
+    ],
+    "explanation": "The HAT helps identify which forms of hypertonia are present in each examined limb. Findings from more than one group can describe mixed tone, a useful distinction when communicating what the examiner felt or observed.",
+    "sources": [
+      {
+        "org": "Holland Bloorview Kids Rehabilitation Hospital",
+        "title": "Hypertonia Assessment Tool · Clinician education",
+        "url": "https://research.hollandbloorview.ca/research-education/bloorview-research-institute/outcome-measures/hypertonia-assessment-tool-hat/hat"
+      }
+    ],
+    "followup": {
+      "prompt": "A child’s Hypertonia Assessment Tool exam has positive findings for spasticity and for dystonia in the same arm. How should this be recorded?",
+      "options": [
+        "As a mixed pattern in that limb",
+        "As whichever type has more positive items",
+        "As an inconclusive assessment to be repeated"
+      ],
+      "correct": 0,
+      "rationale": "The HAT allows more than one type of hypertonia in a limb. A positive item in each of two groups supports recording both types.",
+      "source": 0
+    }
+  },
+  {
+    "id": "hine",
+    "answer": "Hammersmith Infant Neurological Examination",
+    "aliases": [
+      "HINE",
+      "Hammersmith Infant Neurological Evaluation",
+      "Hammersmith Infant Neurologic Examination",
+      "Hammersmith Infant Neurological Exam"
+    ],
+    "topic": "Motor development",
+    "category": "Assessment",
+    "question": "At this infant’s follow-up, how can we document posture, movement and reflexes in a consistent way?",
+    "clues": [
+      {
+        "label": "Purpose",
+        "text": "This exam documents an infant's neurological findings during a short clinical visit."
+      },
+      {
+        "label": "Clinical context",
+        "text": "The AACPDM includes it alongside brain MRI in an early detection pathway for infants at risk of cerebral palsy."
+      },
+      {
+        "label": "Observation",
+        "text": "The examiner records developmental milestones and behavior separately from the scored neurological findings."
+      },
+      {
+        "label": "Domains",
+        "text": "The scored exam covers cranial nerves, posture, movement, muscle tone, and reflexes and reactions."
+      },
+      {
+        "label": "Structure",
+        "text": "There are 26 neurological items, each worth up to three points. A complete exam has a maximum score of 78."
+      }
+    ],
+    "explanation": "The HINE brings together several aspects of an infant's neurological examination in one profile. Age matters when interpreting a score because typical responses on some tone and reflex items change during infancy.",
+    "sources": [
+      {
+        "org": "Mac Keith Press",
+        "title": "Hammersmith Infant Neurological Examination · Guidance notes",
+        "url": "https://www.mackeith.co.uk/wp-content/uploads/2025/06/Hammersmith-Infant-Neurological-Examination-HINE-Guidance-notes-update-10.06.2025.pdf"
+      },
+      {
+        "org": "AACPDM",
+        "title": "Early Detection of Cerebral Palsy · Care pathway",
+        "url": "https://www.aacpdm.org/publications/care-pathways/early-detection-of-cerebral-palsy/"
+      }
+    ],
+    "followup": {
+      "prompt": "In the AACPDM early-detection pathway for an eight-month-old at risk of cerebral palsy, which investigation is interpreted alongside the HINE when available?",
+      "options": [
+        "An anteroposterior pelvis radiograph",
+        "A brain MRI",
+        "A lower-limb nerve conduction study"
+      ],
+      "correct": 1,
+      "rationale": "The pathway uses the infant’s neurological examination together with evidence of brain injury on MRI. It also gives guidance for assessment where MRI is unavailable.",
+      "source": 1
+    }
+  },
+  {
+    "id": "nsaa",
+    "answer": "North Star Ambulatory Assessment",
+    "aliases": [
+      "NSAA",
+      "North Star",
+      "Northstar Ambulatory Assessment",
+      "North Star Ambulatory Assessment for Duchenne muscular dystrophy"
+    ],
+    "topic": "Neurorehabilitation",
+    "category": "Assessment",
+    "question": "Our patient with Duchenne still walks. What can we track now that will be useful at his next visit?",
+    "clues": [
+      {
+        "label": "Purpose",
+        "text": "At each neuromuscular clinic visit, the team checks which standing and walking tasks the child can still manage."
+      },
+      {
+        "label": "Population",
+        "text": "Physiotherapists developed it specifically for walking children with Duchenne muscular dystrophy."
+      },
+      {
+        "label": "Activities",
+        "text": "Activities include getting up from the floor, standing on one leg, and hopping."
+      },
+      {
+        "label": "Timed tasks",
+        "text": "The examiner records how long it takes to rise from the floor and to run or walk 10 meters."
+      },
+      {
+        "label": "Structure",
+        "text": "Seventeen items are each rated from zero to two, giving a maximum total of 34."
+      }
+    ],
+    "explanation": "The NSAA captures several components of mobility that matter in Duchenne muscular dystrophy. The total score summarizes performance across tasks, while the timed floor rise and 10-meter run or walk provide additional detail.",
+    "sources": [
+      {
+        "org": "UK North Star Clinical Network",
+        "title": "North Star Ambulatory Assessment · Manual",
+        "url": "https://www.pod-nmd.org/wp-content/uploads/2023/11/NSAA-_Manual_-15102020-Copy.pdf"
+      },
+      {
+        "org": "Shirley Ryan AbilityLab",
+        "title": "North Star Ambulatory Assessment · RehabMeasures Database",
+        "url": "https://www.sralab.org/rehabilitation-measures/north-star-ambulatory-assessment"
+      }
+    ],
+    "followup": {
+      "prompt": "At follow-up for a walking child with Duchenne muscular dystrophy, which pair of timings belongs with the North Star Ambulatory Assessment?",
+      "options": [
+        "Climbing four steps and walking for six minutes",
+        "Rising from the floor and covering 10 meters",
+        "Standing on one foot and sitting from standing"
+      ],
+      "correct": 1,
+      "rationale": "The NSAA records floor-rise time and the time to run or walk 10 meters alongside the task scores. A timing can change while a child still completes the task.",
+      "source": 0
+    }
+  }
+]

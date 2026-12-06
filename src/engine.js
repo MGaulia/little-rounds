@@ -1,0 +1,118 @@
+/* A round consists of up to five actions. A null action is a skipped clue. */
+(() => {
+  const { banks, rotation } = JSON.parse(document.querySelector('#case-data').textContent);
+  const byId = new Map(Object.values(banks).flat().map(item => [item.id, item]));
+  const assessmentIds = new Set(banks.assessments.map(item => item.id));
+  const editions = rotation.editions;
+  const currentEdition = editions[editions.length - 1];
+  const cases = currentEdition.caseIds.map(id => byId.get(id));
+  const millisecondsPerDay = 86400000;
+  const ordinal = date => Date.parse(date + 'T00:00:00Z') / millisecondsPerDay;
+  const firstDay = ordinal(editions[0].from);
+
+  function dayKey(date = new Date()) {
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return [date.getFullYear(), month, day].join('-');
+  }
+  const dailyNumber = key => ordinal(key) - firstDay + 1;
+
+  function scheduled(caseIds, offset) {
+    const index = ((offset % caseIds.length) + caseIds.length) % caseIds.length;
+    return byId.get(caseIds[index]);
+  }
+
+  function dailyCase(date) {
+    let edition = editions[0];
+    for (const candidate of editions) {
+      if (candidate.from > date) break;
+      edition = candidate;
+    }
+    return scheduled(edition.caseIds, ordinal(date) - ordinal(edition.from));
+  }
+
+  // Older devices may have a saved round from the original 24-case rotation.
+  const originalDailyCase = date => scheduled(rotation.legacy, ordinal(date) - firstDay);
+  const normalized = value => String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+  const names = new Map(cases.map(item => [item.id, [item.answer, ...item.aliases].map(normalized)]));
+
+  function matches(query) {
+    const q = normalized(query);
+    if (!q) return [];
+    const rank = item => {
+      const terms = names.get(item.id);
+      if (terms.includes(q)) return 0;
+      if (terms.some(term => term.startsWith(q))) return 1;
+      return terms.some(term => term.includes(q)) ? 2 : 3;
+    };
+    return cases
+      .map(item => ({ item, score: rank(item) }))
+      .filter(hit => hit.score < 3)
+      .sort((a, b) => a.score - b.score || a.item.answer.localeCompare(b.item.answer))
+      .map(hit => hit.item);
+  }
+  function exact(query) {
+    const term = normalized(query);
+    return cases.find(item => names.get(item.id).includes(term));
+  }
+
+  function cleanRound(obj) {
+    if (!obj || !byId.has(obj.id) || !Array.isArray(obj.actions)) return null;
+    const actions = [];
+    for (const id of obj.actions.slice(0, 5)) {
+      if (id !== null && (!byId.has(id) || actions.includes(id))) break;
+      actions.push(id);
+      if (id === obj.id) break;
+    }
+    return {
+      id: obj.id,
+      actions
+    };
+  }
+  const won = round => round.actions.includes(round.id);
+  const done = round => won(round) || round.actions.length >= 5;
+  const revealed = round => Math.min(5, round.actions.length + (done(round) ? 0 : 1));
+
+  function addAction(round, guess) {
+    if (done(round) || (guess !== null && (!byId.has(guess) || round.actions.includes(guess)))) return false;
+    round.actions.push(guess);
+    return true;
+  }
+
+  function stats(daily, today) {
+    const days = Object.keys(daily).filter(key => done(daily[key]) && key <= today).sort();
+    const wins = days.filter(key => won(daily[key]));
+    const winDays = new Set(wins.map(ordinal));
+    let d = ordinal(today);
+    if (!winDays.has(d) && !days.includes(today)) d--;
+    let streak = 0;
+    while (winDays.has(d--)) streak++;
+    return {
+      played: days.length,
+      won: wins.length,
+      streak,
+      distribution: Array.from({
+        length: 5
+      }, (_, i) => wins.filter(key => daily[key].actions.length === i + 1).length)
+    };
+  }
+  window.Rounds = {
+    cases,
+    byId,
+    assessmentIds,
+    dayKey,
+    dailyCase,
+    originalDailyCase,
+    dailyNumber,
+    normalized,
+    matches,
+    exact,
+    cleanRound,
+    won,
+    done,
+    revealed,
+    addAction,
+    stats
+  };
+})();
