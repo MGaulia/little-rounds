@@ -4,12 +4,11 @@
   const $ = sel => document.querySelector(sel);
   const main = $('#main');
   const overlay = $('#overlay');
+  const siteMenu = $('#site-menu');
   const key = 'little-rounds-v1';
   const topics = [...new Set(rounds.cases.map(c => c.topic))];
   const paths = {
     book: '<path d="M3 4.5c3-1 6-.4 9 1.5 3-1.9 6-2.5 9-1.5v14.3c-3-1-6-.4-9 1.5-3-1.9-6-2.5-9-1.5zM12 6v14"/>',
-    help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 0 1 4.9.6c0 1.6-2.5 2-2.5 4M12 17h.01"/>',
-    chart: '<path d="M4 20h16M6 16v-5m6 5V4m6 12V8"/>',
     search: '<circle cx="10.5" cy="10.5" r="6.7"/><path d="m15.5 15.5 4.8 4.8"/>',
     check: '<path d="m4 12 5 5L20 6"/>',
     x: '<path d="m6 6 12 12M18 6 6 18"/>',
@@ -21,7 +20,6 @@
   function icon(name, size = 18) {
     return `<svg class="icon" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths[name] || ''}</svg>`;
   }
-  document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
   const entities = {
     '&': '&amp;',
     '<': '&lt;',
@@ -88,41 +86,38 @@
   }
 
   function gameHeading(practice) {
-    const date = new Date(today + 'T12:00:00').toLocaleDateString('en-US', {
-      weekday: 'long', month: 'short', day: 'numeric'
-    });
+    const edition = practice ? `Practice · ${esc(puzzle.topic)}` : `Daily round #${rounds.dailyNumber(today)}`;
     return `<header class="case-heading">
-      <div class="edition-line"><span>${practice ? 'Practice round' : `Daily round #${rounds.dailyNumber(today)}`}</span>
-        <span>${practice ? esc(puzzle.topic) : esc(date)}</span></div>
-      <h1 id="case-title">${esc(puzzle.question)}</h1>
+      <div class="case-copy"><p class="edition-line">${edition}</p><h1 id="case-title">${esc(puzzle.question)}</h1></div>
+      <img class="case-art" alt="" src="__HERO_IMAGE__">
     </header>`;
-  }
-
-  function earlierClues(count, summary) {
-    if (!count) return '';
-    const rows = puzzle.clues.slice(0, count).map((clue, i) =>
-      `<li><strong>${i + 1}. ${esc(clue.label)}</strong><p>${esc(clue.text)}</p></li>`).join('');
-    return `<details class="recap"><summary>${summary}</summary><ol class="clue-recap">${rows}</ol></details>`;
   }
 
   function clueBoard() {
     const count = rounds.revealed(current);
     const clue = puzzle.clues[count - 1];
-    const marks = puzzle.clues.map((_, i) => `<i${i < count ? ' class="seen"' : ''}></i>`).join('');
     return `<section class="clue-sheet" aria-labelledby="clues-title">
-      <div class="clue-header"><h2 id="clues-title" tabindex="-1">Clue ${count} of ${puzzle.clues.length}</h2><span class="clue-track" aria-hidden="true">${marks}</span></div>
-      <h3>${esc(clue.label)}</h3><p class="clue-text">${esc(clue.text)}</p>
+      <div class="clue-header"><h2 id="clues-title" tabindex="-1">Clue ${count} of ${puzzle.clues.length}</h2>
+        <span class="clue-label">${esc(clue.label)}</span></div>
+      <p class="clue-text">${esc(clue.text)}</p>
     </section>`;
   }
 
   function history() {
     if (!current.actions.length) return '';
-    const rows = current.actions.map((id, i) => {
-      const answer = id === null ? 'Skipped' : esc(rounds.byId.get(id).answer);
-      const status = id === null ? '' : id === puzzle.id ? 'Correct' : 'Incorrect';
-      return `<li><span class="attempt-index">${i + 1}</span><span>${answer}</span><span class="attempt-status">${status}</span></li>`;
+    const finished = rounds.done(current);
+    const clues = finished ? puzzle.clues : puzzle.clues.slice(0, current.actions.length);
+    const rows = clues.map((clue, index) => {
+      const guess = current.actions[index];
+      let outcome = '';
+      if (guess === null) outcome = 'Skipped';
+      else if (guess !== undefined) {
+        const status = guess === puzzle.id ? 'Correct' : 'Incorrect';
+        outcome = `${esc(rounds.byId.get(guess).answer)} · ${status}`;
+      }
+      return `<li><strong>${esc(clue.label)}</strong><p>${esc(clue.text)}</p>${outcome ? `<small class="attempt-status">${outcome}</small>` : ''}</li>`;
     }).join('');
-    return `<details class="recap"><summary>Your attempts (${current.actions.length})</summary><ol class="history-items">${rows}</ol></details>`;
+    return `<details class="recap round-recap"><summary>${finished ? 'Review the round' : 'Round so far'}</summary><ol class="clue-recap">${rows}</ol></details>`;
   }
 
   function answerPanel() {
@@ -138,9 +133,9 @@
             <button class="primary" type="submit">Guess</button></div>
           <div id="form-error" class="form-error" role="status"></div>
         </form>
-        <div class="skip-line"><button class="text-btn" data-action="skip">${count === 5 ? 'Reveal answer' : 'Skip to next clue'} <span aria-hidden="true">→</span></button><span>Uses one attempt</span></div>
+        <div class="skip-line"><button type="button" class="text-btn" data-action="skip" aria-describedby="skip-cost">${count === puzzle.clues.length ? 'Reveal answer' : 'Skip this attempt'}</button><span class="sr" id="skip-cost">Uses one attempt.</span></div>
       </section>
-      ${earlierClues(count - 1, `Earlier clues (${count - 1})`)}${history()}`;
+      ${history()}`;
   }
 
   function sourceLinks(item) {
@@ -345,7 +340,7 @@
       <div class="result-actions"><button class="primary" data-action="${nextAction}">${page === 'play' ? 'Next puzzle' : 'Play a practice round'}</button>
       <button class="secondary" data-action="share">${icon('copy',16)} Copy result</button></div><div id="share-state" role="status"></div>
       <details class="recap round-sources"><summary>References for the case</summary>${sourceLinks(puzzle)}</details>
-      ${earlierClues(puzzle.clues.length, 'Review the five clues')}${history()}${compareGuesses()}
+      ${history()}${compareGuesses()}
       ${choicesPanel(puzzle,true)}</section>`;
   }
 
@@ -368,7 +363,7 @@
       const count = pool(topic).length;
       const mixed = topic === 'Mixed practice';
       return `<button type="button" class="topic-card${mixed ? ' mixed' : ''}" data-topic="${esc(topic)}" ${count ? '' : 'disabled'}>
-        <span class="topic-name">${mixed ? 'Play a mixed puzzle' : esc(topic)}</span>
+        <span class="topic-name">${mixed ? 'Mixed practice' : esc(topic)}</span>
         <span class="topic-count">${count} ${count === 1 ? 'puzzle' : 'puzzles'}</span></button>`;
     });
     const resume = state.practice && !rounds.done(state.practice) ? `<div class="resume">
@@ -594,6 +589,12 @@
     if (e.target.id === 'clinic-jump') jumpClinic(e.target.value);
   });
   document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && siteMenu.open) {
+      e.preventDefault();
+      siteMenu.open = false;
+      $('#menu-toggle').focus();
+      return;
+    }
     if (e.target.id !== 'answer-field') return;
     const list = $('#answer-list');
     if (e.key === 'Escape') {
@@ -624,6 +625,9 @@
       choose(optionIndex);
     }
   });
+  document.addEventListener('focusin', e => {
+    if (siteMenu.open && !e.target.closest('#site-menu')) siteMenu.open = false;
+  });
   document.addEventListener('focusout', e => {
     if (e.target.id === 'answer-field' && !e.relatedTarget?.closest('.combo')) closeOptions();
   });
@@ -632,6 +636,18 @@
   });
   let pendingTopic = '';
   document.addEventListener('click', e => {
+    if (siteMenu.open) {
+      const link = e.target.closest('[data-nav]');
+      if (link) {
+        siteMenu.open = false;
+        main.focus({ preventScroll: true });
+      } else if (e.target.closest('#site-menu button')) {
+        siteMenu.open = false;
+        $('#menu-toggle').focus();
+      } else if (!e.target.closest('#site-menu')) {
+        siteMenu.open = false;
+      }
+    }
     if (e.target.closest('.skip-link')) {
       e.preventDefault();
       main.focus();
@@ -691,7 +707,10 @@
         .close();
     }
   });
-  window.addEventListener('hashchange', render);
+  window.addEventListener('hashchange', () => {
+    siteMenu.open = false;
+    render();
+  });
   window.addEventListener('storage', e => {
     if (e.key === key) {
       state = read();

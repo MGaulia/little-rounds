@@ -9,15 +9,10 @@ function submitGuess(game, answer) {
   game.submit();
 }
 
-test('the published page embeds its scripts, styles, fonts and icon', () => {
+test('the published page embeds its scripts, styles and images', () => {
   assert.doesNotMatch(html, /<script[^>]*src=|<link[^>]*href="(?!data:)|<img[^>]*src="(?!data:)/i);
-  assert.doesNotMatch(html, /__[A-Z][A-Z0-9_]+__/);
-  const styles = html.match(/<style>([\s\S]*?)<\/style>/)[1];
-  for (const filename of ['spectral-semibold-latin.woff2', 'dm-sans-latin.woff2']) {
-    const font = readFileSync(path.join(__dirname, '..', 'src', 'assets', 'fonts', filename));
-    assert.equal(font.toString('ascii', 0, 4), 'wOF2', filename);
-    assert(styles.includes('data:font/woff2;base64,' + font.toString('base64')), filename);
-  }
+  assert.doesNotMatch(html, /__HERO_IMAGE__/);
+  assert.match(html, /data:image\/webp;base64,/);
   assert.match(html, /data:image\/svg\+xml;base64,/);
 });
 
@@ -189,39 +184,59 @@ test('the daily puzzle checks guesses, accepts keyboard selection and resumes af
   assert(!game.element('#overlay').open);
 });
 
-test('a live round shows one current clue and keeps earlier clues and attempts in closed recaps', () => {
+function recapSteps(page, summary) {
+  const disclosures = [...page.matchAll(/<details\b([^>]*)>\s*<summary>([^<]+)<\/summary>([\s\S]*?)<\/details>/g)];
+  const matches = disclosures.filter(([, , title]) => title === summary);
+  assert.equal(matches.length, 1, summary);
+  const [, attributes, , body] = matches[0];
+  assert.doesNotMatch(attributes, /\bopen\b/);
+  return [...body.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, row]) => row);
+}
+
+test('a live round shows one current clue and pairs each previous clue with its attempt', () => {
   const game = openGame();
   const target = game.rounds.dailyCase(game.rounds.dayKey());
   const wrong = game.rounds.cases.find(item => item.id !== target.id);
-
   for (let i = 0; i < target.clues.length; i++) {
     const page = game.page();
-    const recaps = [...page.matchAll(/<details\b([^>]*)>([\s\S]*?)<\/details>/g)];
     const current = page.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, '');
     assert(current.includes(`Clue ${i + 1} of 5`));
+    assert(current.includes(target.clues[i].label));
     assert(current.includes(target.clues[i].text));
     assert(!page.includes(target.answer));
     for (const clue of target.clues.slice(i + 1)) assert(!page.includes(clue.text));
-
-    const earlier = recaps.find(([, , body]) => body.includes('Earlier clues'));
-    const history = recaps.find(([, , body]) => body.includes('Your attempts'));
+    assert.equal((page.match(/<details\b/g) || []).length, i === 0 ? 0 : 1);
     if (i === 0) {
-      assert.equal(earlier, undefined);
-      assert.equal(history, undefined);
       submitGuess(game, wrong.answer);
-    } else {
-      assert(earlier && history);
-      assert.doesNotMatch(earlier[1], /\bopen\b/);
-      assert.doesNotMatch(history[1], /\bopen\b/);
-      for (const clue of target.clues.slice(0, i)) {
-        assert(!current.includes(clue.text));
-        assert(earlier[2].includes(clue.text));
-      }
-      assert(history[2].includes(`Your attempts (${i})`));
-      assert(history[2].includes(wrong.answer));
-      assert(history[2].includes('Incorrect'));
-      assert.equal((history[2].match(/>Skipped</g) || []).length, i - 1);
-      if (i < target.clues.length - 1) game.action('skip');
+      continue;
+    }
+    const rows = recapSteps(page, 'Round so far');
+    assert.equal(rows.length, i);
+    for (const [index, row] of rows.entries()) {
+      const clue = target.clues[index];
+      assert(!current.includes(clue.text));
+      assert(row.includes(clue.text) && row.includes(clue.label));
+      assert(row.includes(index === 0 ? `${wrong.answer} · Incorrect` : 'Skipped'));
+    }
+    if (i < target.clues.length - 1) game.action('skip');
+  }
+});
+
+test('the finished recap includes all five clues and only the attempts actually made', () => {
+  for (const skips of [0, 4]) {
+    const game = openGame();
+    const target = game.rounds.dailyCase(game.rounds.dayKey());
+    for (let i = 0; i < skips; i++) game.action('skip');
+    submitGuess(game, target.answer);
+    const page = game.reload().page();
+    assert(page.includes(`Solved in ${skips + 1} of 5`));
+    const rows = recapSteps(page, 'Review the round');
+    assert.equal(rows.length, target.clues.length);
+    for (const [index, row] of rows.entries()) {
+      assert(row.includes(target.clues[index].text));
+      if (index < skips) assert(row.includes('Skipped'));
+      else if (index === skips) assert(row.includes(`${target.answer} · Correct`));
+      else assert(!row.includes('attempt-status'));
     }
   }
 });

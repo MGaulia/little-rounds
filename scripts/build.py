@@ -65,21 +65,14 @@ def load_catalog():
 def build():
     # Escape '<' so even a literal closing script tag in a case is safe to embed.
     catalog = json.dumps(load_catalog(), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    styles = (SOURCE / "styles.css").read_text(encoding="utf-8")
-    styles = styles.replace("__SPECTRAL_FONT__", asset_uri("fonts/spectral-semibold-latin.woff2", "font/woff2"))
-    styles = styles.replace("__DM_SANS_FONT__", asset_uri("fonts/dm-sans-latin.woff2", "font/woff2"))
-    # The fonts travel inside the standalone page, so their licenses travel with it.
-    font_licenses = "\n".join(
-        path.read_text(encoding="utf-8")
-        for path in sorted((SOURCE / "assets" / "fonts").glob("*-OFL.txt"))
-    )
+    app = (SOURCE / "app.js").read_text(encoding="utf-8")
     template = Template((SOURCE / "index.html").read_text(encoding="utf-8"))
     return template.substitute(
         icon=asset_uri("mark.svg", "image/svg+xml"),
-        styles=f"/*\n{font_licenses}*/\n{styles}",
+        styles=(SOURCE / "styles.css").read_text(encoding="utf-8"),
         catalog=catalog,
         engine=(SOURCE / "engine.js").read_text(encoding="utf-8"),
-        app=(SOURCE / "app.js").read_text(encoding="utf-8"),
+        app=app.replace("__HERO_IMAGE__", asset_uri("play-forms.webp", "image/webp")),
     )
 
 
