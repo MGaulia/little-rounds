@@ -1,0 +1,30 @@
+{
+  "id": "dcd-rate-priorities-and-satisfaction",
+  "sets": [
+    "assessment"
+  ],
+  "question": "How can she tell the team whether the activities she chose are going better?",
+  "followup": {
+    "prompt": "A thirteen-year-old with DCD has chosen two goals: changing independently for swimming and carrying her lunch tray. She wants to rate both how well each activity goes and how satisfied she feels, now and again after therapy. Which measure was designed for that?",
+    "options": [
+      "Canadian Occupational Performance Measure",
+      "Movement Assessment Battery for Children",
+      "Gross Motor Function Classification System"
+    ],
+    "correct": 0,
+    "rationale": "The COPM uses an interview to identify everyday activities that matter to the person. They rate performance and satisfaction for the selected activities, then rate them again at reassessment.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "COPM authors",
+      "title": "Learn to Use the COPM · Problem Definition, Scoring Performance and Satisfaction, Re-assessment",
+      "url": "https://www.thecopm.ca/learn/"
+    },
+    {
+      "org": "APTA Academy of Pediatric Physical Therapy",
+      "title": "Developmental Coordination Disorder (DCD): Assessment: What Physical Therapists Should Know · Measuring progress",
+      "url": "https://pediatricapta.org/sl_files/145BF3A7-FBF7-4457-A0884E354351E1C5.pdf#page=3"
+    }
+  ]
+}
