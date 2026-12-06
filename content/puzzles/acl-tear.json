@@ -1,0 +1,58 @@
+{
+  "id": "acl-tear",
+  "answer": "Anterior cruciate ligament tear",
+  "aliases": [
+    "ACL tear",
+    "Torn ACL",
+    "ACL rupture"
+  ],
+  "topic": "Orthopedics",
+  "category": "Injury",
+  "question": "There was a pop as she cut across the court. Why does the knee now give way when she turns?",
+  "clues": [
+    {
+      "label": "Setting",
+      "text": "A teen athlete changes direction rapidly with one foot planted and feels a pop."
+    },
+    {
+      "label": "Symptoms",
+      "text": "The knee swells and feels unreliable during turns."
+    },
+    {
+      "label": "Examination",
+      "text": "Compared with the other knee, the upper shin moves unusually far forwards relative to the thigh."
+    },
+    {
+      "label": "End feel",
+      "text": "During the clinician’s Lachman test, there is no firm endpoint to that motion."
+    },
+    {
+      "label": "Imaging",
+      "text": "MRI shows disrupted fibers in the front of the pair of ligaments that cross inside the joint, with the tibial attachment bone intact."
+    }
+  ],
+  "explanation": "The ACL helps restrain forward tibial movement and provides rotational stability. A pivoting injury can tear it and produce an effusion and a sense of giving way.",
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Acute knee injuries - emergency department",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Acute_knee_injuries_-_emergency_department/"
+    },
+    {
+      "org": "American Academy of Orthopaedic Surgeons, OrthoInfo",
+      "title": "Anterior Cruciate Ligament (ACL) Injuries",
+      "url": "https://www.orthoinfo.org/bodypart/kneelower-leg/anterior-cruciate-ligament-acl-injuries/"
+    }
+  ],
+  "followup": {
+    "prompt": "A teenager with an isolated confirmed ACL tear starts prescribed prehabilitation. Swelling has left the knee short of full extension. Which initial goal fits this phase?",
+    "options": [
+      "Match her best single-leg hop distance before starting mobility work.",
+      "Regain knee range of motion and restore quadriceps control as swelling settles.",
+      "Time her fastest cutting drill to decide whether reconstruction is needed."
+    ],
+    "correct": 1,
+    "rationale": "Early rehabilitation addresses motion and muscle function to prepare the knee for subsequent care. Hopping and change-of-direction testing serve later sport goals.",
+    "source": 0
+  }
+}
