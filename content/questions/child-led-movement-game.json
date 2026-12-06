@@ -18,8 +18,18 @@
   },
   "sources": [
     {
+      "org": "Raising Children Network",
+      "title": "Child-led play benefits & activities · How to follow your child’s lead in play",
+      "url": "https://raisingchildren.net.au/guides/activity-guides/imagination-and-make-believe/letting-your-child-lead-play"
+    },
+    {
       "org": "UNICEF · Bebbo Pacific",
       "title": "Letting your child lead play: children 0-6 years · How to follow your child’s lead in play",
+      "url": "https://raw.githubusercontent.com/UNICEFECAR/parenting-app-bebbo-mobile/f2e1bd4428ab2f37b0dc975dc6508a3a9c01d89f/app/instances/bebboPacific/assets/offlinecontent/article.ts#L10557-L10563:~:text=2026-06-16T01%3A40%3A12%2B02%3A00"
+    },
+    {
+      "org": "UNICEF · Bebbo Pacific",
+      "title": "Letting your child lead play: children 0-6 years · How to follow your child’s lead in play (in the mobile app)",
       "url": "https://bebbopacific.app/share/fj-en/article/181"
     }
   ]
