@@ -1,0 +1,31 @@
+{
+  "id": "plagiocephaly-motor-delay-independent-assessment",
+  "sets": [
+    "development",
+    "assessment"
+  ],
+  "question": "Does the flat spot explain his motor difficulties?",
+  "followup": {
+    "prompt": "A seven-month-old with diagnosed positional plagiocephaly has poor head control. His parents ask whether to wait until his head rounds out before assessing his movement. What would you tell them?",
+    "options": [
+      "Assess his head control and motor development now, alongside the head-shape follow-up.",
+      "Wait for the flat area to round out before assessing his movement.",
+      "Use the severity of the flattening to estimate his level of motor development."
+    ],
+    "correct": 0,
+    "rationale": "Positional flattening does not explain a motor delay. Reduced head movement or tone can make a baby spend more time on one part of the head, so a head-shape visit is a reason to assess development as well.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Clinical Practice Guidelines: Positional plagiocephaly · Key points, Background and Assessment: History",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Positional_plagiocephaly/"
+    },
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Kids Health Info: Plagiocephaly and brachycephaly (misshapen head) · Common questions: Does a misshapen head hurt a baby?",
+      "url": "https://www.rch.org.au/kidsinfo/fact_sheets/Plagiocephaly_Misshapen_head/"
+    }
+  ]
+}
