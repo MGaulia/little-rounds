@@ -39,14 +39,14 @@
     }
   ],
   "followup": {
-    "prompt": "A child has a bowed ulna after a fall. The first image shows only the mid-forearm. Which additional view of the injury is most important for detecting an associated dislocation?",
+    "prompt": "A child has a bowed ulna after a fall. The first image shows only the mid-forearm. Which additional views best show whether the radial head has dislocated?",
     "options": [
-      "Views including the elbow to check the radial head against the capitellum.",
+      "True AP and lateral elbow views to check the radial head against the capitellum.",
       "A magnified view confined to the point of greatest ulnar bowing.",
       "A thumb view to inspect the first carpometacarpal joint."
     ],
     "correct": 0,
-    "rationale": "The elbow must be visible to check radiocapitellar alignment. A closer view of the ulnar bend alone cannot show what happened to the radial head.",
+    "rationale": "The forearm films should include the wrist and elbow. Dedicated front and side views of the elbow show whether the radial head aligns with the capitellum.",
     "source": 0
   }
 }
