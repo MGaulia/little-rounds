@@ -1,0 +1,53 @@
+{
+  "id": "posterior-walker",
+  "answer": "Posterior walker",
+  "aliases": [
+    "Reverse walker",
+    "Posterior rolling walker",
+    "Posterior walking frame"
+  ],
+  "topic": "Motor development",
+  "category": "Mobility aid",
+  "question": "My child can already take steps. Which frame leaves the space in front clear?",
+  "clues": [
+    {
+      "label": "Clinic trial",
+      "text": "The child holds on with both hands while walking down the corridor."
+    },
+    {
+      "label": "Support",
+      "text": "They can support their trunk and do not need a harness or a seat."
+    },
+    {
+      "label": "Movement",
+      "text": "The frame rolls as they step, so they can keep their hands on the grips."
+    },
+    {
+      "label": "Direction",
+      "text": "They draw the frame along behind them rather than pushing a frame out ahead."
+    },
+    {
+      "label": "Layout",
+      "text": "The child stands between the side handles, with the crosspiece behind their body."
+    }
+  ],
+  "explanation": "In a posterior walker the frame follows the child. Its position distinguishes it from a front-mounted walker, even when both have wheels.",
+  "sources": [
+    {
+      "org": "St. Jude Children’s Research Hospital",
+      "title": "Types of Walkers · Rolling walkers, Posterior rolling walkers (September 2019)",
+      "url": "https://together.stjude.org/en-us/medical-care/rehabilitation/types-of-walkers.html"
+    }
+  ],
+  "followup": {
+    "prompt": "A child is trying a correctly sized posterior walker for the first time. Where should they stand for the trial?",
+    "options": [
+      "Behind the crosspiece, with the frame ahead",
+      "Between the handles, with the crosspiece behind",
+      "Facing the crosspiece, pulling it toward their chest"
+    ],
+    "correct": 1,
+    "rationale": "The side handles are within reach and the supporting frame follows as the child takes a step.",
+    "source": 0
+  }
+}
