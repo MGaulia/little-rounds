@@ -1,0 +1,25 @@
+{
+  "id": "clinic-reserve-accessible-exam-room",
+  "sets": [
+    "assessment"
+  ],
+  "question": "Can we plan ahead so she can use the exam table?",
+  "followup": {
+    "prompt": "At a private U.S. pediatric PT clinic, a teenager books a follow-up that includes measuring hip motion lying down. She uses a wheelchair and tells you she can transfer onto the clinic’s adjustable table. The other rooms have high fixed tables. Last visit she waited while the adjustable table was in use. What should the team do when booking this visit?",
+    "options": [
+      "Reserve the room with the adjustable table for her appointment.",
+      "Book any room and ask her to come early to wait for the adjustable table.",
+      "Use the next free room and do the entire planned examination in her wheelchair."
+    ],
+    "correct": 0,
+    "rationale": "When the need is known in advance, the clinic can reserve the accessible room and record the arrangement for future visits. That gives her access to the planned examination at her appointment time.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "U.S. Department of Justice",
+      "title": "Access to Medical Care for Individuals with Mobility Disabilities · Part 2, FAQ about an accessible table already in use",
+      "url": "https://www.ada.gov/resources/medical-care-mobility/"
+    }
+  ]
+}
