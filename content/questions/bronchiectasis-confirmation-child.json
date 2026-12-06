@@ -1,0 +1,25 @@
+{
+  "id": "bronchiectasis-confirmation-child",
+  "sets": [
+    "assessment"
+  ],
+  "question": "Why is the specialist discussing a CT scan for a persistent wet cough?",
+  "followup": {
+    "prompt": "A seven-year-old has had a daily wet cough for months and repeated chest infections. A paediatric respiratory specialist suspects bronchiectasis. The family asks the physiotherapist what can confirm the structural airway change the specialist is looking for. Which answer fits?",
+    "options": [
+      "A single sputum culture showing which bacteria are present.",
+      "A chest CT interpreted using criteria appropriate for children, alongside the clinical picture.",
+      "Spirometry showing that the child can blow air out more slowly than expected."
+    ],
+    "correct": 1,
+    "rationale": "CT can show abnormal bronchial dilatation. Paediatric criteria and the history matter when interpreting it. A culture can guide antimicrobial decisions and spirometry can measure function, but neither shows the shape of the bronchi.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Thoracic Society of Australia and New Zealand",
+      "title": "Position statement on chronic suppurative lung disease and bronchiectasis (2023), Statement 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10947421/"
+    }
+  ]
+}
