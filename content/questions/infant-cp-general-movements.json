@@ -1,0 +1,31 @@
+{
+  "id": "infant-cp-general-movements",
+  "sets": [
+    "assessment",
+    "development"
+  ],
+  "question": "Which assessment would capture her spontaneous movements at this age?",
+  "followup": {
+    "prompt": "A baby born at term is now eleven weeks old. After neonatal encephalopathy she is having follow-up for possible cerebral palsy. The team wants a trained observer to assess the quality of her spontaneous movements, including fidgety movements. Which assessment fits that question?",
+    "options": [
+      "Prechtl General Movements Assessment",
+      "Alberta Infant Motor Scale",
+      "Gross Motor Function Measure"
+    ],
+    "correct": 0,
+    "rationale": "The General Movements Assessment looks at the quality of spontaneous movements during early infancy. At this age the fidgety movement pattern can contribute to the assessment of risk alongside her history, neurological examination and imaging.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "American Academy for Cerebral Palsy and Developmental Medicine",
+      "title": "Early Detection of Cerebral Palsy · Section I, E. Early detection strategies, Newborn Detected Risks pathway",
+      "url": "https://www.aacpdm.org/publications/care-pathways/early-detection-of-cerebral-palsy"
+    },
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Cerebral palsy in under 25s: assessment and management (NG62) · 1.3.2",
+      "url": "https://www.nice.org.uk/guidance/ng62/chapter/recommendations#ng62-1_3_2"
+    }
+  ]
+}
