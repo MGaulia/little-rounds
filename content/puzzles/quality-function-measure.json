@@ -1,0 +1,57 @@
+{
+  "id": "quality-function-measure",
+  "answer": "Quality Function Measure",
+  "aliases": [
+    "Quality FM",
+    "QFM"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Assessment",
+  "question": "My eight-year-old with cerebral palsy still finishes the same standing and walking tasks, but looks steadier. Can we measure how she does them?",
+  "clues": [
+    {
+      "label": "Observation",
+      "text": "The therapist is interested in how the child moves during skills they can already perform."
+    },
+    {
+      "label": "Walking ability",
+      "text": "The assessment was designed for children with cerebral palsy who can walk."
+    },
+    {
+      "label": "Recording",
+      "text": "A trained examiner reviews video of selected gross motor tasks."
+    },
+    {
+      "label": "Attributes",
+      "text": "Alignment, coordination, dissociated movement, stability and weight shift each have a score."
+    },
+    {
+      "label": "Partner measure",
+      "text": "The recording comes from the standing and walking, running and jumping items of the GMFM."
+    }
+  ],
+  "explanation": "The Quality Function Measure gives a separate result for each of five movement attributes during ambulatory GMFM tasks.",
+  "sources": [
+    {
+      "org": "Holland Bloorview Kids Rehabilitation Hospital",
+      "title": "About the Quality FM",
+      "url": "https://research.hollandbloorview.ca/research-education/bloorview-research-institute/outcome-measures/quality-fm/about-quality-fm"
+    },
+    {
+      "org": "CanChild, McMaster University",
+      "title": "Quality FM",
+      "url": "https://canchild.ca/resources/45-quality-fm/"
+    }
+  ],
+  "followup": {
+    "prompt": "The therapist sees more stable movement but little change in alignment. How should they summarize the Quality FM?",
+    "options": [
+      "Report the GMFM completion score as the change in quality",
+      "Average stability and alignment into a global change score",
+      "Report each quality attribute’s score, including stability and alignment"
+    ],
+    "correct": 2,
+    "rationale": "The Quality FM gives each attribute its own final score. Those scores show where a child’s movement has changed and where it has stayed similar.",
+    "source": 0
+  }
+}
