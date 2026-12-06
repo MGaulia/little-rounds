@@ -1,0 +1,31 @@
+{
+  "id": "cp-first-mealtime-assessment",
+  "sets": [
+    "assessment",
+    "referrals"
+  ],
+  "question": "Who should see how meals usually go before the team chooses a swallowing test?",
+  "followup": {
+    "prompt": "A two-year-old with cerebral palsy is well at a routine visit. Their parents describe increasingly long, stressful meals and occasional coughing with drinks. They have never had a specialist swallowing assessment. What should the team arrange as the first investigation under NICE guidance?",
+    "options": [
+      "Videofluoroscopy first so the team can decide whether a mealtime history is needed.",
+      "A diary of meal duration alone, to see whether the problem persists across several weeks.",
+      "A clinical history and observation of a usual meal by a speech and language therapist trained in dysphagia."
+    ],
+    "correct": 2,
+    "rationale": "The first assessment looks at safety, efficiency and enjoyment. It includes a history, including any previous chest infections, and skilled observation in a normal mealtime setting. The specialist team can then decide whether an instrumental study would answer a remaining question.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Cerebral palsy in under 25s: assessment and management (NG62) · 1.8.1",
+      "url": "https://www.nice.org.uk/guidance/ng62/chapter/recommendations#ng62-1_8_1"
+    },
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Cerebral palsy in under 25s: assessment and management (NG62) · 1.8.3",
+      "url": "https://www.nice.org.uk/guidance/ng62/chapter/recommendations#ng62-1_8_3"
+    }
+  ]
+}
