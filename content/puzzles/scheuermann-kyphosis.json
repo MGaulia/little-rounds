@@ -1,0 +1,54 @@
+{
+  "id": "scheuermann-kyphosis",
+  "answer": "Scheuermann kyphosis",
+  "aliases": [
+    "Scheuermann’s kyphosis",
+    "Scheuermann disease",
+    "Scheuermann’s disease",
+    "juvenile Scheuermann kyphosis"
+  ],
+  "topic": "Orthopedics",
+  "category": "Condition",
+  "question": "My teenager tries to stand tall, but there is still a bend in the middle of their back. What might explain it?",
+  "clues": [
+    {
+      "label": "Timing",
+      "text": "The rounding became noticeable during the teenage years."
+    },
+    {
+      "label": "Discomfort",
+      "text": "After standing for a long time, the teenager feels an ache near the most prominent part of the curve."
+    },
+    {
+      "label": "Shape",
+      "text": "From the side, the bend is angular rather than a smooth sweep."
+    },
+    {
+      "label": "Flexibility",
+      "text": "The bend persists when the teenager stands as straight as possible and when lying down."
+    },
+    {
+      "label": "Vertebrae",
+      "text": "On a side-view X-ray, several consecutive thoracic vertebrae are wedge-shaped, with their shorter edges toward the front."
+    }
+  ],
+  "explanation": "Scheuermann kyphosis is a structural curve. Anterior wedging of adjacent vertebrae produces a stiff bend that the teenager cannot simply straighten on request.",
+  "sources": [
+    {
+      "org": "American Academy of Orthopaedic Surgeons, OrthoInfo",
+      "title": "Kyphosis (Roundback) of the Spine",
+      "url": "https://www.orthoinfo.org/bodypart/back/kyphosis-roundback-of-the-spine/"
+    }
+  ],
+  "followup": {
+    "prompt": "A teenager with a stable curve, tight hamstrings and activity-related back discomfort has been referred for exercise. Which goal should guide the PT plan?",
+    "options": [
+      "Improve comfort and posture through trunk strengthening and hamstring flexibility work",
+      "Restore rectangular vertebral body shape through repeated extension",
+      "Use passive stretching as the sole way to track whether the bony curve is progressing"
+    ],
+    "correct": 0,
+    "rationale": "Exercise can address discomfort, posture and muscle flexibility. Vertebral wedging is structural, and follow-up of the curve is a separate clinical task.",
+    "source": 0
+  }
+}
