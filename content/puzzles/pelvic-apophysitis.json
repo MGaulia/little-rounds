@@ -1,0 +1,58 @@
+{
+  "id": "pelvic-apophysitis",
+  "answer": "Pelvic apophysitis",
+  "aliases": [
+    "Iliac apophysitis",
+    "Iliac crest apophysitis",
+    "Apophysitis of the pelvis"
+  ],
+  "topic": "Orthopedics",
+  "category": "Injury",
+  "question": "Her hip aches at the top of her shorts each time she runs. Why has it crept up over weeks?",
+  "clues": [
+    {
+      "label": "History",
+      "text": "A growing runner describes gradually increasing pain as her training builds, without a single sudden pull."
+    },
+    {
+      "label": "Timing",
+      "text": "Running brings the ache on and resting eases it."
+    },
+    {
+      "label": "Location",
+      "text": "There is a very specific tender spot on the bony rim at the top of the pelvis."
+    },
+    {
+      "label": "Imaging",
+      "text": "A plain film may look normal; in this case it shows no displaced fragment."
+    },
+    {
+      "label": "Tissue",
+      "text": "The painful area is a growth center where muscles attach to the iliac crest and repeatedly pull during sport."
+    }
+  ],
+  "explanation": "An irritated muscle attachment at a pelvic apophysis can cause localized overuse pain during growth. A sudden sharp onset during a forceful contraction raises a different question about acute avulsion.",
+  "sources": [
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Apophysitis of the Pelvis and Hip - Emergency Department",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Apophysitis_of_the_Pelvis_and_Hip_-_Emergency_Department/"
+    },
+    {
+      "org": "Nationwide Children’s Hospital",
+      "title": "Sports Medicine: Iliac Apophysitis | Nationwide Children's Hospital",
+      "url": "https://www.nationwidechildrens.org/conditions/sports-medicine-iliac-apophysitis"
+    }
+  ],
+  "followup": {
+    "prompt": "Her usual walk is comfortable, but the pain returns when she tries faster running during her graded return. What adjustment fits the diagnosed overuse injury?",
+    "options": [
+      "Finish the planned fast runs as long as the pain settles overnight.",
+      "Step back to comfortable activity and build speed more gradually with the physio.",
+      "Keep the fast running and add stretches that reproduce the pain at the attachment."
+    ],
+    "correct": 1,
+    "rationale": "Pain during the return to running is a cue to reduce the provoking load. Relative rest means continuing comfortable activities while allowing the attachment to settle.",
+    "source": 0
+  }
+}
