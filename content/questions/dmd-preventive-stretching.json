@@ -1,0 +1,35 @@
+{
+  "id": "dmd-preventive-stretching",
+  "sets": [
+    "everyday"
+  ],
+  "question": "His ankles still move fully. When should we learn the home routine?",
+  "followup": {
+    "prompt": "A family attends their first neuromuscular physiotherapy visit after their son’s Duchenne muscular dystrophy diagnosis. He still walks and has full passive ankle movement. His parents ask when to begin learning a home mobility routine. What fits the care considerations?",
+    "options": [
+      "Wait for the first measurable loss of ankle range before teaching the family.",
+      "Begin an individualized preventive stretching routine with the therapist while range is still available.",
+      "Wait until ankle stiffness changes the way he walks at school."
+    ],
+    "correct": 1,
+    "rationale": "The care considerations advise starting preventive stretching before passive range is lost. The therapist can show the family which areas to work on and review how the routine fits daily life as his needs change.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "DMD Care Considerations Working Group",
+      "title": "Diagnosis and management of Duchenne muscular dystrophy, part 1: diagnosis, and neuromuscular, rehabilitation, endocrine, and gastrointestinal and nutritional management (2018) — Rehabilitation management, Interventions",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5869704/#S12"
+    },
+    {
+      "org": "DMD Care UK Orthopaedic Working Group",
+      "title": "Development of a guideline for orthopaedic management in the care of children and young people with Duchenne muscular dystrophy in the UK National Health Service (2025) — Elective orthopaedic management",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12187703/#section4-18632521251348972"
+    },
+    {
+      "org": "Brazilian Duchenne muscular dystrophy consensus panel",
+      "title": "Update of the Brazilian consensus recommendations on Duchenne muscular dystrophy (2023) — What therapy is recommended in each stage of DMD?",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10014210/#sec14"
+    }
+  ]
+}
