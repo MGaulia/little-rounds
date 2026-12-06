@@ -1,0 +1,26 @@
+{
+  "id": "dmd-sleep-symptoms",
+  "sets": [
+    "assessment",
+    "referrals"
+  ],
+  "question": "What do new morning headaches tell us about breathing in Duchenne?",
+  "followup": {
+    "prompt": "At a UK neuromuscular clinic, a fifteen-year-old with Duchenne muscular dystrophy reports waking with headaches and falling asleep in class despite going to bed on time. His daytime oxygen saturation is in his usual range. Which next step best addresses the breathing concern?",
+    "options": [
+      "Reassure him that the daytime reading rules out a breathing problem during sleep.",
+      "Wait for a fall in his forced vital capacity before discussing the symptoms with the respiratory team.",
+      "Refer him to the specialist respiratory team to assess breathing during sleep."
+    ],
+    "correct": 2,
+    "rationale": "Morning headaches and unusual daytime sleepiness can accompany sleep-disordered breathing. A reassuring daytime oxygen reading cannot rule it out. The respiratory team can decide which assessment he needs, including whether to measure oxygen and carbon dioxide overnight.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "DMD Care UK Respiratory Working Group (endorsed by the British Thoracic Society)",
+      "title": "Development of respiratory care guidelines for Duchenne muscular dystrophy in the UK (Thorax, 2024), Box 3, Sleep-disordered breathing, and Box 4",
+      "url": "https://thorax.bmj.com/content/79/5/476"
+    }
+  ]
+}
