@@ -55,12 +55,13 @@ function openGame(storage = new Map(), hash = '', catalogText = catalog, today =
   }
 
   element('#case-data').textContent = catalogText;
-  const navs = ['daily', 'practice', 'questions', 'sources'].map(nav => {
+  const navs = Array.from(html.matchAll(/<a\b[^>]*\bdata-nav="([^"]+)"/g), ([, nav]) => {
     const link = new Element(nav);
     link.dataset.nav = nav;
     return link;
   });
   const document = {
+    body: element('body'),
     querySelector: element,
     querySelectorAll: selector => selector === '[data-nav]' ? navs : [],
     addEventListener: (name, fn) => { handlers[name] = fn; }
@@ -126,6 +127,7 @@ function openGame(storage = new Map(), hash = '', catalogText = catalog, today =
     },
     reload: () => openGame(storage, location.hash, catalogText, today),
     page: () => element('#main').innerHTML,
+    currentNav: () => navs.filter(link => link.attrs['aria-current'] === 'page').map(link => link.dataset.nav),
     saved: () => JSON.parse(storage.get('little-rounds-v1')),
     answers: () => JSON.parse(storage.get('little-rounds-questions-v1')),
     input: (id, value) => field('input', id, value),

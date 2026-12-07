@@ -9,11 +9,47 @@ function submitGuess(game, answer) {
   game.submit();
 }
 
-test('the published page embeds its scripts, styles and images', () => {
+test('the published page embeds its scripts, styles and logo', () => {
   assert.doesNotMatch(html, /<script[^>]*src=|<link[^>]*href="(?!data:)|<img[^>]*src="(?!data:)/i);
-  assert.doesNotMatch(html, /__HERO_IMAGE__/);
-  assert.match(html, /data:image\/webp;base64,/);
-  assert.match(html, /data:image\/svg\+xml;base64,/);
+  assert.match(html, /<img\b[^>]*src="data:image\/svg\+xml;base64,/);
+  assert.doesNotMatch(html, /class="case-art"|__HERO_IMAGE__/);
+});
+
+test('the homepage previews the daily case and offers the appropriate action without changing progress', () => {
+  const game = openGame();
+  const item = game.rounds.dailyCase(game.rounds.dayKey());
+  function checkHome(action) {
+    const page = game.page();
+    assert.deepEqual(game.currentNav(), ['home']);
+    assert(page.includes(item.question));
+    assert(page.includes(`href="#daily">${action}</a>`));
+    assert.doesNotMatch(page, /id="guess-form"|class="result-panel"/);
+    for (const mode of ['practice', 'questions', 'sources']) {
+      assert(page.includes(`href="#${mode}"`), mode);
+    }
+  }
+  checkHome('Play the daily round');
+  assert.equal(game.storage.size, 0);
+
+  function revisit(action) {
+    const before = new Map(game.storage);
+    game.navigate('home');
+    checkHome(action);
+    assert.deepEqual(game.storage, before);
+    game.navigate('daily');
+  }
+  game.navigate('daily');
+  assert.deepEqual(game.currentNav(), ['daily']);
+  assert.match(game.page(), /Clue 1 of 5/);
+  game.action('skip');
+  revisit('Resume the daily round');
+  assert.match(game.page(), /Clue 2 of 5/);
+  submitGuess(game, item.answer);
+  revisit('Continue to the follow-up');
+  assert.match(game.page(), /Choose an answer to finish the round/);
+  game.pick(item.id, item.followup.correct);
+  revisit('View today’s result');
+  assert.match(game.page(), /Round complete/);
 });
 
 test('each case has five clues and unambiguous names', () => {
@@ -140,7 +176,7 @@ test('new case files appear in practice and guesses independently of the daily e
 
 test('a future daily edition starts on its date and preserves a round started on an older schedule', () => {
   const start = '2099-04-21';
-  const old = openGame(new Map(), '', JSON.stringify(catalog), start);
+  const old = openGame(new Map(), '#daily', JSON.stringify(catalog), start);
   const priorCase = old.rounds.dailyCase(start);
   const newCase = old.rounds.cases.find(c => c.id !== priorCase.id && c.id !== old.rounds.originalDailyCase(start).id);
   const edition = { from: start, caseIds: [newCase.id, priorCase.id] };
@@ -151,7 +187,12 @@ test('a future daily edition starts on its date and preserves a round started on
   assert.equal(fresh.rounds.dailyCase('2099-04-22').id, priorCase.id);
   assert.deepEqual(Array.from(fresh.rounds.cases, c => c.id), Array.from(old.rounds.cases, c => c.id));
   old.action('skip');
+  const beforeUpgrade = new Map(old.storage);
   const upgraded = openGame(old.storage, '', data, start);
+  assert(upgraded.page().includes(priorCase.question));
+  assert.match(upgraded.page(), /Resume the daily round/);
+  assert.deepEqual(old.storage, beforeUpgrade);
+  upgraded.navigate('daily');
   assert.match(upgraded.page(), /Clue 2 of 5/);
   submitGuess(upgraded, priorCase.answer);
   assert.match(upgraded.page(), /Solved in 2 of 5/);
@@ -159,7 +200,7 @@ test('a future daily edition starts on its date and preserves a round started on
 });
 
 test('the daily puzzle checks guesses, accepts keyboard selection and resumes after reload', () => {
-  let game = openGame();
+  let game = openGame(new Map(), '#daily');
   const today = game.rounds.dayKey();
   const target = game.rounds.dailyCase(today);
   const wrong = game.rounds.cases.find(c => c.id !== target.id);
@@ -189,7 +230,7 @@ test('the daily puzzle checks guesses, accepts keyboard selection and resumes af
 });
 
 test('a partial Guess reopens suggestions and a touch selection fills the answer without submitting', () => {
-  const game = openGame();
+  const game = openGame(new Map(), '#daily');
   const field = game.element('#answer-field');
   const list = game.element('#answer-list');
   const error = game.element('#form-error');
@@ -218,7 +259,7 @@ test('a partial Guess reopens suggestions and a touch selection fills the answer
 });
 
 test('an outside click dismisses suggestions after a touch blur with no destination', () => {
-  const game = openGame();
+  const game = openGame(new Map(), '#daily');
   const list = game.element('#answer-list');
   game.input('answer-field', 'Re');
   game.blurAnswer();
@@ -230,7 +271,7 @@ test('an outside click dismisses suggestions after a touch blur with no destinat
 });
 
 test('suggestions fit above the keyboard and follow changes to the visible viewport', () => {
-  const game = openGame();
+  const game = openGame(new Map(), '#daily');
   const combo = game.element('.combo');
   const list = game.element('#answer-list');
   combo.rect = { top: 320, bottom: 360, height: 40 };
@@ -249,7 +290,7 @@ test('suggestions fit above the keyboard and follow changes to the visible viewp
 });
 
 test('daily and practice ask for a name without giving away a narrow clinical category', () => {
-  const daily = openGame();
+  const daily = openGame(new Map(), '#daily');
   assert.match(daily.page(), /<label for="answer-field">Name the injury<\/label>/);
   const examples = [
     ['primary-ciliary-dyskinesia', 'Name the condition'],
@@ -327,7 +368,7 @@ for (const mode of ['daily', 'practice']) {
 
 test('the finished recap includes all five clues and only the attempts actually made', () => {
   for (const skips of [0, 4]) {
-    const game = openGame();
+    const game = openGame(new Map(), '#daily');
     const target = game.rounds.dailyCase(game.rounds.dayKey());
     for (let i = 0; i < skips; i++) game.action('skip');
     submitGuess(game, target.answer);
@@ -364,13 +405,10 @@ function assertFollowupLayout(page, nextAction, answered) {
 for (const mode of ['daily', 'practice']) {
   for (const solve of [true, false]) {
     test(`the ${mode} follow-up counts once after a ${solve ? 'solve' : 'reveal'}`, () => {
-      let game = openGame();
-      const today = game.rounds.dayKey();
       const isDaily = mode === 'daily';
-      if (!isDaily) {
-        game.navigate('practice');
-        game.practice();
-      }
+      let game = openGame(new Map(), isDaily ? '#daily' : '#practice');
+      const today = game.rounds.dayKey();
+      if (!isDaily) game.practice();
       const item = isDaily ? game.rounds.dailyCase(today) : game.rounds.byId.get(game.saved().practice.id);
       const current = () => isDaily ? game.saved().daily[today] : game.saved().practice;
       const stats = () => game.rounds.stats(game.saved().daily, today);
@@ -506,7 +544,7 @@ test('source search filters by a known term and handles an empty result', () => 
 });
 
 test('clinic choices cite the rationale, support retries and keep an independent score', () => {
-  let game = openGame();
+  let game = openGame(new Map(), '#daily');
   const daily = game.rounds.dailyCase(game.rounds.dayKey());
   submitGuess(game, daily.answer);
   const dailyScore = game.saved().daily;
@@ -548,7 +586,7 @@ test('clinic choices cite the rationale, support retries and keep an independent
 });
 
 test('standalone questions join their sets, retain mixed progress and stay out of word puzzles', () => {
-  const baseline = openGame();
+  const baseline = openGame(new Map(), '#daily');
   const today = baseline.rounds.dayKey();
   const daily = baseline.rounds.dailyCase(today);
   const legacy = baseline.rounds.cases.find(item => item.id !== daily.id);
@@ -597,6 +635,12 @@ test('completed daily and practice rounds from older saves keep their completion
   const practice = { id: 'gmfcs', actions: Array(5).fill(null) };
   game.storage.set('little-rounds-v1', JSON.stringify({ daily, practice, completedPractice: 8 }));
   const reopened = game.reload();
+  const beforeHome = new Map(reopened.storage);
+  reopened.navigate('home');
+  assert(reopened.page().includes(legacy.question));
+  assert.match(reopened.page(), /View today’s result/);
+  assert.deepEqual(reopened.storage, beforeHome);
+  reopened.navigate('daily');
   assert.match(reopened.page(), /data-action="share"/);
   assert.doesNotMatch(reopened.page(), /Choose an answer to finish the round/);
   assert.equal(reopened.rounds.complete(reopened.rounds.cleanRound(daily[date])), true);

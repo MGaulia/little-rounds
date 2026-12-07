@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f2">
+  <meta name="theme-color" content="#faf2e5">
   <meta name="description"
     content="Play a daily pediatric physiotherapy puzzle. Uncover five clinical clues, practice by topic, and explore the original sources.">
   <title>Little Rounds · Pediatric physiotherapy puzzles</title>
@@ -15,18 +15,19 @@ $styles
 </head>
 
 <body>
-  <a class="skip-link" href="#main">Skip to puzzle</a>
-  <header class="masthead">
-    <div class="bar wrap">
-      <a class="brand" href="#daily" aria-label="Little Rounds home"><img src="$icon" alt="" width="36" height="36">Little Rounds</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead st-mast">
+    <div class="st-mast-inner">
+      <a class="brand st-brand" href="#home" data-nav="home" aria-label="Little Rounds home"><img src="$icon" width="36" height="36" alt=""><span>Little Rounds<small>Pediatric physiotherapy</small></span></a>
+      <nav class="st-nav" aria-label="Main navigation">
+        <a href="#daily" data-nav="daily">Daily round</a>
+        <a href="#practice" data-nav="practice">Practice</a>
+        <a href="#questions" data-nav="questions">Clinic Q&amp;A</a>
+        <a href="#sources" data-nav="sources">Sources</a>
+      </nav>
       <details id="site-menu">
         <summary id="menu-toggle">Menu</summary>
-        <nav class="menu-links" aria-label="Little Rounds">
-          <a href="#daily" data-nav="daily">Daily round</a>
-          <a href="#practice" data-nav="practice">Practice</a>
-          <a href="#questions" data-nav="questions">Clinic Q&amp;A</a>
-          <a href="#sources" data-nav="sources">Sources</a>
-          <hr>
+        <nav class="menu-links" aria-label="Help and statistics">
           <button type="button" data-action="help">How to play</button>
           <button type="button" data-action="stats">Your statistics</button>
           <button type="button" data-action="about">About the evidence</button>
