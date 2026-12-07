@@ -118,41 +118,36 @@
     </header>`;
   }
 
-  function clueBoard() {
-    const count = rounds.revealed(current);
-    const clue = puzzle.clues[count - 1];
-    return `<section class="clue-sheet" aria-labelledby="clues-title">
-      <div class="clue-header"><h2 id="clues-title" tabindex="-1">Clue ${count} of ${puzzle.clues.length}</h2>
-        <span class="clue-label">${esc(clue.label)}</span></div>
-      <p class="clue-text">${esc(clue.text)}</p>
-    </section>`;
+  function attemptStatus(guess) {
+    if (guess === undefined) return '';
+    if (guess === null) return '<small class="attempt-status">Skipped</small>';
+    const answer = esc(rounds.byId.get(guess).answer);
+    if (guess === puzzle.id) return `<small class="attempt-status">${answer} · Correct</small>`;
+    return `<small class="attempt-status guess-feedback"><strong>${answer}</strong> was incorrect.</small>`;
   }
 
-  function history() {
-    if (!current.actions.length) return '';
-    const finished = rounds.done(current);
-    const clues = finished ? puzzle.clues : puzzle.clues.slice(0, current.actions.length);
-    const rows = clues.map((clue, index) => {
-      const guess = current.actions[index];
-      let outcome = '';
-      if (guess === null) outcome = 'Skipped';
-      else if (guess !== undefined) {
-        const status = guess === puzzle.id ? 'Correct' : 'Incorrect';
-        outcome = `${esc(rounds.byId.get(guess).answer)} · ${status}`;
-      }
-      return `<li><strong>${esc(clue.label)}</strong> <p>${esc(clue.text)}</p>${outcome ? `<small class="attempt-status">${outcome}</small>` : ''}</li>`;
+  function clueBoard(count) {
+    const rows = puzzle.clues.slice(0, count).map((clue, index) => {
+      const focusTarget = index === count - 1 ? ' id="current-clue" tabindex="-1"' : '';
+      return `<li>
+        <div class="clue-header"><h2${focusTarget}>Clue ${index + 1} of ${puzzle.clues.length}</h2>
+          <span class="clue-label">${esc(clue.label)}</span></div>
+        <p class="clue-text">${esc(clue.text)}</p>${attemptStatus(current.actions[index])}
+      </li>`;
     }).join('');
-    const list = `<ol class="clue-recap">${rows}</ol>`;
-    if (finished) return `<details class="recap round-recap"><summary>Review the round</summary>${list}</details>`;
-    return `<section class="earlier-clues" aria-labelledby="earlier-clues-title">
-      <h2 id="earlier-clues-title">Earlier clues</h2>${list}</section>`;
+    return `<ol class="clue-list" role="list" aria-label="Revealed clues">${rows}</ol>`;
+  }
+
+  function roundRecap() {
+    const rows = puzzle.clues.map((clue, index) =>
+      `<li><strong>${esc(clue.label)}</strong><p>${esc(clue.text)}</p>${attemptStatus(current.actions[index])}</li>`
+    ).join('');
+    return `<details class="recap round-recap"><summary>Review the round</summary><ol class="clue-recap">${rows}</ol></details>`;
   }
 
   function answerPanel() {
     const count = rounds.revealed(current);
-    const lastGuess = current.actions.at(-1);
-    const feedback = lastGuess ? `<p class="guess-feedback"><strong>${esc(rounds.byId.get(lastGuess).answer)}</strong> was incorrect.</p>` : '';
-    return `${feedback}${clueBoard()}${history()}
+    return `${clueBoard(count)}
       <section class="answer-panel" aria-label="Make a guess">
         <form id="guess-form" autocomplete="off">
           <label for="answer-field">${guessPrompts.get(puzzle.category) || 'Name the clinical term'}</label>
@@ -367,7 +362,7 @@
       <div class="result-actions"><button class="primary" data-action="${nextAction}">${page === 'play' ? 'Next puzzle' : 'Play a practice round'}</button>
       <button class="secondary" data-action="share">${icon('copy',16)} Copy result</button></div><div id="share-state" role="status"></div>
       <details class="recap round-sources"><summary>References for the case</summary>${sourceLinks(puzzle)}</details>
-      ${history()}${compareGuesses()}
+      ${roundRecap()}${compareGuesses()}
       ${choicesPanel(puzzle,true)}</section>`;
   }
 
@@ -523,7 +518,7 @@
       const msg = id === null ? 'Clue skipped.' : 'That guess is incorrect.';
       const i = rounds.revealed(current);
       say(`${msg} ${puzzle.clues[i-1].text}`);
-      $('#clues-title').focus();
+      $('#current-clue').focus();
     }
   }
 

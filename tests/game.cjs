@@ -223,43 +223,43 @@ function recapSteps(page, summary) {
   return clueRows(body);
 }
 
-test('a live round keeps earlier clues and their attempts visible before the guess field', () => {
-  let game = openGame();
-  const target = game.rounds.dailyCase(game.rounds.dayKey());
-  const wrong = game.rounds.cases.find(item => item.id !== target.id);
-  for (let i = 0; i < target.clues.length; i++) {
-    const page = game.page();
-    const visible = page.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, '');
-    const current = visible.match(/<section class="clue-sheet"[^>]*>[\s\S]*?<\/section>/)?.[0];
-    assert(current);
-    assert(current.includes(`Clue ${i + 1} of 5`));
-    assert(current.includes(target.clues[i].label));
-    assert(current.includes(target.clues[i].text));
-    assert(!page.includes(target.answer));
-    for (const clue of target.clues.slice(i + 1)) assert(!page.includes(clue.text));
-    if (i === 0) {
-      assert(!page.includes('class="earlier-clues"'));
-      submitGuess(game, wrong.answer);
-      game = game.reload();
-      continue;
+for (const mode of ['daily', 'practice']) {
+  test(`the ${mode} round lists each revealed clue with its own attempt in order`, () => {
+    const storage = new Map([['little-rounds-v1', JSON.stringify({ practice: { id: 'gmfcs', actions: [] } })]]);
+    let game = openGame(storage, mode === 'practice' ? '#play' : '#daily');
+    const target = mode === 'practice' ? game.rounds.byId.get('gmfcs') : game.rounds.dailyCase(game.rounds.dayKey());
+    const wrong = game.rounds.cases.filter(item => item.id !== target.id).slice(0, 2);
+    for (let step = 0; step < target.clues.length; step++) {
+      const page = game.page();
+      const visible = page.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, '');
+      const lists = visible.match(/<ol class="clue-list"[^>]*>[\s\S]*?<\/ol>/g) || [];
+      assert.equal(lists.length, 1);
+      const [list] = lists;
+      const afterList = visible.slice(visible.indexOf(list) + list.length).trimStart();
+      assert(afterList.startsWith('<section class="answer-panel"'));
+      const rows = clueRows(list);
+      assert.equal(rows.length, step + 1);
+      assert(!page.includes(target.answer));
+      for (const clue of target.clues.slice(step + 1)) assert(!page.includes(clue.text));
+
+      assert.equal((page.match(/was incorrect\./g) || []).length, Math.min(step, wrong.length));
+      for (const [index, row] of rows.entries()) {
+        const clue = target.clues[index];
+        assert(row.includes(`Clue ${index + 1} of ${target.clues.length}`));
+        assert(row.includes(clue.label) && row.includes(clue.text));
+        assert.equal(page.split(clue.text).length - 1, 1);
+        if (index === step) assert.doesNotMatch(row, /was incorrect\.|Skipped/);
+        else if (index < wrong.length) {
+          const feedback = `<strong>${wrong[index].answer}</strong> was incorrect.`;
+          assert(row.indexOf(feedback) > row.indexOf(clue.text));
+        } else assert(row.indexOf('Skipped') > row.indexOf(clue.text));
+      }
+      if (step < wrong.length) submitGuess(game, wrong[step].answer);
+      else if (step < target.clues.length - 1) game.action('skip');
+      if (step === 1) game = game.reload();
     }
-    const earlier = visible.match(/<section class="earlier-clues"[^>]*>[\s\S]*?<\/section>/)?.[0];
-    assert(earlier);
-    assert.match(earlier, /aria-labelledby="earlier-clues-title"/);
-    assert.match(earlier, /<h2 id="earlier-clues-title">Earlier clues<\/h2>/);
-    assert(visible.indexOf(current) < visible.indexOf(earlier));
-    assert(visible.indexOf(earlier) < visible.indexOf('<section class="answer-panel"'));
-    const rows = clueRows(earlier);
-    assert.equal(rows.length, i);
-    for (const [index, row] of rows.entries()) {
-      const clue = target.clues[index];
-      assert(!current.includes(clue.text));
-      assert(row.includes(clue.text) && row.includes(clue.label));
-      assert(row.includes(index === 0 ? `${wrong.answer} · Incorrect` : 'Skipped'));
-    }
-    if (i < target.clues.length - 1) game.action('skip');
-  }
-});
+  });
+}
 
 test('the finished recap includes all five clues and only the attempts actually made', () => {
   for (const skips of [0, 4]) {
@@ -269,7 +269,7 @@ test('the finished recap includes all five clues and only the attempts actually 
     submitGuess(game, target.answer);
     const page = game.reload().page();
     assert(page.includes(`Solved in ${skips + 1} of 5`));
-    assert(!page.includes('class="earlier-clues"'));
+    assert(!page.includes('class="clue-list"'));
     const rows = recapSteps(page, 'Review the round');
     assert.equal(rows.length, target.clues.length);
     for (const [index, row] of rows.entries()) {

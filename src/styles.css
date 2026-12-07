@@ -89,12 +89,16 @@ button, label, summary { line-height: 1.35; }
 .page-heading { margin-bottom: 26px; }
 .page-heading h1 { font-size: clamp(2.2rem, 4vw, 3rem); }
 .page-heading p { margin-top: 8px; color: var(--muted); }
-.clue-sheet { border-left: 4px solid #c7d6bd; padding: 3px 0 3px 16px; }
+.clue-list { display: grid; gap: 14px; padding: 0; list-style: none; }
+.clue-list > li { border-left: 4px solid transparent; padding: 3px 0 3px 16px; }
+.clue-list > li:last-child { border-color: #c7d6bd; }
 .clue-header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 9px; margin-bottom: 6px; }
 .clue-header h2 { font-size: .88rem; color: #365537; font-weight: 700; }
 .clue-label { color: #51604d; font-size: .88rem; }
 .clue-label::before { content: "·" / ""; margin-right: 9px; color: var(--muted); }
-.clue-text { font-size: 1.17rem; line-height: 1.5; color: #29392d; }
+.clue-text { font-size: 1.17rem; color: #29392d; }
+.clue-list .attempt-status { display: block; margin-top: 3px; }
+.clue-list > li:nth-last-child(2) .guess-feedback { color: var(--rust); font-size: 1rem; }
 .answer-panel { margin: 23px 0 8px; }
 #guess-form label { display: block; font-weight: 650; margin-bottom: 7px; }
 .answer-line { display: flex; align-items: stretch; gap: 8px; }
@@ -121,8 +125,7 @@ input[aria-invalid="true"] { border-color: var(--rust); }
 #answer-list li { min-height: 44px; padding: 7px 9px; }
 #answer-list [role="option"] { cursor: pointer; }
 #answer-list [role="option"]:hover, #answer-list [aria-selected="true"] { background: var(--sage); }
-.form-error:not(:empty), .guess-feedback { color: var(--rust); margin-top: 8px; }
-.guess-feedback { margin: 0 0 12px; }
+.form-error:not(:empty) { color: var(--rust); margin-top: 8px; }
 .skip-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding-top: 3px; }
 .text-btn {
   min-height: 44px; color: var(--green); padding: 8px 0; font-size: .95rem; font-weight: 650;
@@ -143,14 +146,7 @@ input[aria-invalid="true"] { border-color: var(--rust); }
 .clue-recap { padding: 0 0 14px 1.5rem; }
 .clue-recap li { padding: 4px 0 10px 4px; }
 .clue-recap li::marker { color: var(--muted); }
-.clue-recap .attempt-status { color: var(--muted); font-size: .875rem; }
-.earlier-clues { margin-top: 16px; }
-.earlier-clues h2 { color: var(--muted); font-size: .9rem; }
-.earlier-clues ol { padding-bottom: 0; }
-.earlier-clues li { padding: 5px 0 0 2px; }
-.earlier-clues li > strong::after { content: " ·" / ""; color: var(--muted); }
-.earlier-clues li > p { display: inline; }
-.earlier-clues .attempt-status { display: block; }
+.attempt-status { color: var(--muted); font-size: .875rem; }
 .result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
 
 noscript { margin: 24px auto; max-width: 40rem; padding: 0 20px; }
@@ -163,7 +159,7 @@ noscript { margin: 24px auto; max-width: 40rem; padding: 0 20px; }
   #main { padding: 20px 0 40px; }
   .case-heading { margin-bottom: 23px; padding: 19px; gap: 10px; }
   .case-heading h1 { font-size: 1.76rem; }
-  .clue-sheet { padding-left: 12px; }
+  .clue-list > li { padding-left: 12px; }
   .clue-text { font-size: 1.07rem; }
   .answer-panel { margin-top: 23px; }
   .answer-line .primary { min-width: 74px; padding-inline: 13px; }
