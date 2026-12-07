@@ -31,6 +31,8 @@ For a new puzzle, add one JSON object at `content/puzzles/<id>.json` on its own 
 | `explanation`, `sources` | Why the answer fits, plus the organization, title, and direct HTTPS link for each reference. |
 | `followup` | A clinical decision with three distinct options, one correct answer, and a rationale. `correct` indexes the options and `source` indexes the case references. Both start at zero. |
 
+Write the opening from the family’s or clinician’s point of view. If it mentions a symptom, say what someone actually noticed. Ask for something a player can answer with a name or abbreviation. Keep distinctive examination findings, tests and mechanisms in their intended clues. The guess field groups clinical categories into broader prompts such as “Name the injury” and “Name the equipment.” A follow-up also appears on its own in Clinic Q&A, so include the facts needed to answer it there.
+
 Prefer the organization that issued the guideline or developed the assessment. If a referral pathway is local, name the service or jurisdiction in the case. Check that the cited passage supports the specific decision in the rationale.
 
 A merged puzzle is available in Practice, answer suggestions, Sources and Clinic Q&A. A puzzle PR can be built and played on its own.
