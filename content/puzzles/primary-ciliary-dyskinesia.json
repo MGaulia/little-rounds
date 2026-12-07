@@ -7,7 +7,7 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Condition",
-  "question": "Our son has always had a stuffy nose and a wet cough. Could his ear trouble be related?",
+  "question": "My eight-year-old has a wet cough and a stuffy nose even between colds. He often asks me to repeat what I’ve said. What condition could explain these things together?",
   "clues": [
     {
       "label": "Timing",
@@ -19,7 +19,7 @@
     },
     {
       "label": "Ears",
-      "text": "Persistent middle-ear fluid can interfere with hearing."
+      "text": "At several visits, his doctor has found fluid behind his eardrums. This can make speech harder to hear."
     },
     {
       "label": "Laterality",
@@ -44,14 +44,14 @@
     }
   ],
   "followup": {
-    "prompt": "A school-age child has just been diagnosed, has persistent ear effusions and misses parts of the exercise instructions. Which assessment belongs in the care plan?",
+    "prompt": "An eight-year-old with newly diagnosed primary ciliary dyskinesia has persistent middle-ear fluid and misses parts of spoken instructions during therapy. His hearing has not yet been tested. Which assessment belongs in his care plan?",
     "options": [
       "A vision assessment as the first investigation for the ear symptoms",
       "An automatic referral for ventilation tubes without checking hearing",
       "An audiology assessment coordinated with the ear, nose and throat team"
     ],
     "correct": 2,
-    "rationale": "The consensus recommends audiology at diagnosis and subsequent assessment as indicated by otolaryngology. Hearing difficulty can affect how the child participates in therapy.",
+    "rationale": "The PCD Foundation consensus suggests a hearing assessment at diagnosis. Persistent middle-ear fluid can reduce hearing, and the ear, nose and throat team coordinates further hearing assessments as needed.",
     "source": 0
   }
 }

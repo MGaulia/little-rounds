@@ -184,6 +184,32 @@ test('the daily puzzle checks guesses, accepts keyboard selection and resumes af
   assert(!game.element('#overlay').open);
 });
 
+test('daily and practice ask for a name without giving away a narrow clinical category', () => {
+  const daily = openGame();
+  assert.match(daily.page(), /<label for="answer-field">Name the injury<\/label>/);
+  const examples = [
+    ['primary-ciliary-dyskinesia', 'Name the condition'],
+    ['gmfcs', 'Name the assessment or measure'],
+    ['single-leg-hop', 'Name the movement or activity'],
+    ['motor-regression', 'Name the finding or pattern'],
+    ['ankle-foot-orthosis', 'Name the equipment'],
+    ['return-to-sport', 'Name the approach to care'],
+    ['fontan-circulation', 'Name the treatment or procedure']
+  ];
+  for (const [id, prompt] of examples) {
+    const storage = new Map([['little-rounds-v1', JSON.stringify({ practice: { id, actions: [] } })]]);
+    const game = openGame(storage, '#play');
+    const target = game.rounds.byId.get(id);
+    assert(game.page().includes(`<label for="answer-field">${prompt}</label>`), id);
+    assert.match(game.page(), /class="edition-line">Mixed practice</);
+    game.input('answer-field', target.aliases[0] || target.answer);
+    const options = game.element('#answer-list').innerHTML;
+    assert(options.includes(target.answer), id);
+    assert(!options.includes(`>${target.category}<`), id);
+    assert(!game.page().includes(target.clues[4].text), id);
+  }
+});
+
 function recapSteps(page, summary) {
   const disclosures = [...page.matchAll(/<details\b([^>]*)>\s*<summary>([^<]+)<\/summary>([\s\S]*?)<\/details>/g)];
   const matches = disclosures.filter(([, , title]) => title === summary);

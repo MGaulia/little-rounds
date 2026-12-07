@@ -65,7 +65,7 @@
     ],
     "topic": "Orthopedics",
     "category": "Condition",
-    "question": "The casts are off and our baby’s foot looks straight. Why do we still need boots and a bar?",
+    "question": "Our baby’s foot looks straight after casting, and now she wears boots joined by a bar. What condition was the team treating?",
     "clues": [
       {
         "label": "Timing",
@@ -77,7 +77,7 @@
       },
       {
         "label": "Appearance",
-        "text": "The foot turns inward, often with a deep crease across the sole."
+        "text": "Before casting, the foot turned inward. A deep crease across the sole is common."
       },
       {
         "label": "Correction",
@@ -595,7 +595,7 @@
     ],
     "topic": "Orthopedics",
     "category": "Condition",
-    "question": "There’s a sore bump below my kneecap. Do I have to sit out the whole basketball season?",
+    "question": "What could be causing the sore bump below my kneecap when I play basketball?",
     "clues": [
       {
         "label": "Activity",

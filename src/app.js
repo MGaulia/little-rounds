@@ -85,8 +85,33 @@
     else location.hash = '#' + to;
   }
 
+  // Keep the requested answer broad. Several of the clinical categories name a single case.
+  const guessPrompts = new Map();
+  const promptCategories = {
+    'Name the condition': [
+      'Condition', 'Neurodevelopmental condition', 'Inherited coordination disorder', 'Cerebral palsy subtype',
+      'Neuromuscular condition', 'Treatment complication', 'Acquired brain injury', 'Inherited muscle disorder',
+      'Birth-related nerve injury', 'Neurological condition', 'Acquired peripheral nerve disorder',
+      'Neural tube defect', 'Inherited motor neuron disorder', 'Spinal cord disorder'
+    ],
+    'Name the injury': ['Injury'],
+    'Name the finding or pattern': [
+      'Movement finding', 'Developmental finding', 'Developmental variant', 'Foot alignment',
+      'Gait pattern', 'Pain phenomenon', 'Motor distribution'
+    ],
+    'Name the movement or activity': ['Movement pattern', 'Motor skill', 'Movement skill', 'Adapted sport'],
+    'Name the assessment or measure': ['Assessment', 'Classification', 'Developmental concept'],
+    'Name the treatment or procedure': ['Intervention', 'Surgical approach', 'Cardiac circulation'],
+    'Name the approach to care': ['Rehabilitation plan', 'Rehabilitation approach', 'Surveillance'],
+    'Name the equipment': ['Orthosis', 'Mobility aid', 'Device', 'Prosthetic component', 'Rehabilitation equipment']
+  };
+  for (const [prompt, categories] of Object.entries(promptCategories)) {
+    for (const category of categories) guessPrompts.set(category, prompt);
+  }
+
   function gameHeading(practice) {
-    const edition = practice ? `Practice · ${esc(puzzle.topic)}` : `Daily round #${rounds.dailyNumber(today)}`;
+    let edition = `Daily round #${rounds.dailyNumber(today)}`;
+    if (practice) edition = state.topic === 'Mixed practice' ? 'Mixed practice' : `Practice · ${esc(state.topic)}`;
     return `<header class="case-heading">
       <div class="case-copy"><p class="edition-line">${edition}</p><h1 id="case-title">${esc(puzzle.question)}</h1></div>
       <img class="case-art" alt="" src="__HERO_IMAGE__">
@@ -127,7 +152,7 @@
     return `${feedback}${clueBoard()}
       <section class="answer-panel" aria-label="Make a guess">
         <form id="guess-form" autocomplete="off">
-          <label for="answer-field">Your guess <span class="answer-type">· ${esc(puzzle.category)}</span></label>
+          <label for="answer-field">${guessPrompts.get(puzzle.category) || 'Name the clinical term'}</label>
           <div class="answer-line"><div class="combo"><input id="answer-field" type="text" role="combobox" aria-autocomplete="list" aria-controls="answer-list" aria-expanded="false" placeholder="Name or abbreviation" enterkeyhint="go" spellcheck="false" maxlength="140">
             <ul id="answer-list" role="listbox" aria-label="Matching answers" hidden></ul></div>
             <button class="primary" type="submit">Guess</button></div>
@@ -443,7 +468,7 @@
     optionIndex = -1;
     field.removeAttribute('aria-activedescendant');
     list.innerHTML = options.length ? options.map((c, i) =>
-      `<li id="opt-${i}" data-option="${i}" role="option" aria-selected="false"><strong>${esc(c.answer)}</strong><small>${esc(c.category)}</small></li>`
+      `<li id="opt-${i}" data-option="${i}" role="option" aria-selected="false">${esc(c.answer)}</li>`
       ).join('') : '<li class="no-match" role="presentation">No matching terms. Try another name.</li>';
     list.hidden = false;
     field.setAttribute('aria-expanded', 'true');
@@ -529,7 +554,7 @@
   }
 
   function help() {
-    dialog('How to play', `<ol class="rules"><li>Read the case and its first clue.</li>
+    dialog('How to play', `<ol class="rules"><li>Read the case and its first clue. The guess field tells you what to name, such as an injury or an assessment.</li>
       <li>Enter a name or abbreviation and submit your guess. A wrong guess or a skip uses one attempt. You have five attempts in all.</li>
       <li>After the reveal, read the explanation and try the clinical follow-up.</li></ol>
       <p class="modal-note">A new Daily round starts at local midnight. Practice uses the same rules. In Clinic Q&amp;A, choose an answer to a clinical scenario.</p>`);
