@@ -77,7 +77,7 @@
 
   function route() {
     const requested = location.hash.slice(1);
-    return ['practice', 'play', 'questions', 'sources'].includes(requested) ? requested : 'daily';
+    return ['daily', 'practice', 'play', 'questions', 'sources'].includes(requested) ? requested : 'home';
   }
 
   function go(to) {
@@ -109,12 +109,37 @@
     for (const category of categories) guessPrompts.set(category, prompt);
   }
 
+  function home() {
+    const daily = state.daily[today];
+    const item = daily ? rounds.byId.get(daily.id) : rounds.dailyCase(today);
+    const date = new Date(today + 'T12:00:00').toLocaleDateString('en-US', {
+      weekday: 'long', month: 'long', day: 'numeric'
+    });
+    let action = 'Play the daily round';
+    if (daily && rounds.complete(daily)) action = 'View today’s result';
+    else if (daily && rounds.done(daily)) action = 'Continue to the follow-up';
+    else if (daily?.actions.length) action = 'Resume the daily round';
+
+    return `<div class="st-home">
+      <section class="st-today" aria-labelledby="st-home-title">
+        <p class="st-edition"><strong>Daily round</strong><span><time datetime="${today}">${esc(date)}</time></span></p>
+        <h1 id="st-home-title">${esc(item.question)}</h1>
+        <a class="st-launch" href="#daily">${action}</a>
+        <p class="st-how">Up to five clues, then a follow-up about the same case.</p>
+      </section>
+      <nav class="st-dir-list" aria-label="More ways to use Little Rounds">
+        <a class="st-dir-row" href="#practice"><strong>Practice</strong><span>Choose a topic for a five-clue puzzle.</span></a>
+        <a class="st-dir-row" href="#questions"><strong>Clinic Q&amp;A</strong><span>Decide what you would do next in clinic.</span></a>
+        <a class="st-dir-row" href="#sources"><strong>Sources</strong><span>Find the guidance behind a puzzle.</span></a>
+      </nav>
+    </div>`;
+  }
+
   function gameHeading(practice) {
     let edition = `Daily round #${rounds.dailyNumber(today)}`;
     if (practice) edition = state.topic === 'Mixed practice' ? 'Mixed practice' : `Practice · ${esc(state.topic)}`;
     return `<header class="case-heading">
       <div class="case-copy"><p class="edition-line">${edition}</p><h1 id="case-title">${esc(puzzle.question)}</h1></div>
-      <img class="case-art" alt="" src="__HERO_IMAGE__">
     </header>`;
   }
 
@@ -384,7 +409,8 @@
       actions: []
     };
     puzzle = rounds.byId.get(current.id);
-    return gameHeading(practice) + (rounds.done(current) ? resultPanel() : answerPanel());
+    const content = rounds.done(current) ? resultPanel() : answerPanel();
+    return `${gameHeading(practice)}<div class="st-game-content">${content}</div>`;
   }
   function pool(topic) {
     return rounds.cases.filter(c => (topic === 'Mixed practice' || c.topic === topic) && c.id !== (state.daily[
@@ -429,6 +455,7 @@
     const requested = route();
     today = rounds.dayKey();
     page = requested === 'play' && !state.practice ? 'practice' : requested;
+    document.body.dataset.page = page;
     options = [];
     optionIndex = -1;
     const nav = page === 'play' ? 'practice' : page;
@@ -436,7 +463,8 @@
       if (el.dataset.nav === nav) el.setAttribute('aria-current', 'page');
       else el.removeAttribute('aria-current');
     });
-    if (page === 'practice') main.innerHTML = practiceHome();
+    if (page === 'home') main.innerHTML = home();
+    else if (page === 'practice') main.innerHTML = practiceHome();
     else if (page === 'questions') main.innerHTML = questionsHome();
     else if (page === 'sources') {
       main.innerHTML = library();
@@ -445,7 +473,7 @@
     if (!storageAvailable) main.insertAdjacentHTML('beforeend',
       '<p role="status">Progress lasts for this visit because browser storage is unavailable.</p>');
     document.title =
-      `${{daily:'Daily round',play:'Practice round',practice:'Practice',questions:'Clinic Q&A',sources:'Sources'}[page]} · Little Rounds`;
+      `${{home:'Home',daily:'Daily round',play:'Practice round',practice:'Practice',questions:'Clinic Q&A',sources:'Sources'}[page]} · Little Rounds`;
     if (previousPage && previousPage !== page) {
       window.scrollTo(0, 0);
       main.focus({

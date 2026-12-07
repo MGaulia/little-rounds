@@ -65,14 +65,13 @@ def load_catalog():
 def build():
     # Escape '<' so even a literal closing script tag in a case is safe to embed.
     catalog = json.dumps(load_catalog(), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    app = (SOURCE / "app.js").read_text(encoding="utf-8")
     template = Template((SOURCE / "index.html").read_text(encoding="utf-8"))
     return template.substitute(
         icon=asset_uri("mark.svg", "image/svg+xml"),
         styles=(SOURCE / "styles.css").read_text(encoding="utf-8"),
         catalog=catalog,
         engine=(SOURCE / "engine.js").read_text(encoding="utf-8"),
-        app=app.replace("__HERO_IMAGE__", asset_uri("play-forms.webp", "image/webp")),
+        app=(SOURCE / "app.js").read_text(encoding="utf-8"),
     )
 
 
