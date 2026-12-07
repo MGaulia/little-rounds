@@ -284,14 +284,16 @@ noscript { margin: 24px auto; max-width: 40rem; padding: 0 20px; }
 #result-heading { margin: .45rem 0 .45rem; color: var(--ink); font: 600 clamp(1.9rem, 1.55rem + 1.4vw, 2.55rem)/1.16 var(--serif); }
 .explanation { margin: 0; line-height: 1.65; }
 #share-state:not(:empty) { margin: .6rem 0; color: var(--green); font-size: .88rem; }
-.comparisons, .clinic-card.embedded { margin-top: 2rem; }
-.comparisons h3, .clinic-subtitle {
+.comparisons { margin-top: 2rem; }
+.comparisons h3 {
   margin: 0 0 .8rem;
   color: var(--muted);
   font-size: .9rem;
   font-weight: 600;
 }
-.clinic-card.embedded { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.clinic-card.embedded { margin: 1.25rem 0; border-top: 1px solid var(--line); padding-top: 1rem; }
+.clinic-subtitle { margin-bottom: .5rem; font-size: 1rem; color: var(--green); }
+.followup-instruction { margin-bottom: .85rem; color: var(--muted); }
 
 /* Source index and citations */
 .library-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; }

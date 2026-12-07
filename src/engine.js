@@ -1,4 +1,4 @@
-/* A round consists of up to five actions. A null action is a skipped clue. */
+/* A round has up to five clue actions and a follow-up. A null action is a skipped clue. */
 (() => {
   const { banks, rotation, puzzles = [], questions = [] } = JSON.parse(document.querySelector('#case-data').textContent);
   const byId = new Map([...Object.values(banks).flat(), ...puzzles].map(item => [item.id, item]));
@@ -75,23 +75,28 @@
       actions.push(id);
       if (id === obj.id) break;
     }
-    return {
-      id: obj.id,
-      actions
-    };
+    const round = { id: obj.id, actions };
+    if (done(round) && Object.hasOwn(obj, 'followupAnswer')) {
+      const answer = obj.followupAnswer;
+      round.followupAnswer = Number.isInteger(answer) && answer >= 0 && answer < 3 ? answer : null;
+    }
+    return round;
   }
   const won = round => round.actions.includes(round.id);
   const done = round => won(round) || round.actions.length >= 5;
+  // Completed rounds saved before follow-ups became required have no answer field.
+  const complete = round => done(round) && round.followupAnswer !== null;
   const revealed = round => Math.min(5, round.actions.length + (done(round) ? 0 : 1));
 
   function addAction(round, guess) {
     if (done(round) || (guess !== null && (!byId.has(guess) || round.actions.includes(guess)))) return false;
     round.actions.push(guess);
+    if (done(round)) round.followupAnswer = null;
     return true;
   }
 
   function stats(daily, today) {
-    const days = Object.keys(daily).filter(key => done(daily[key]) && key <= today).sort();
+    const days = Object.keys(daily).filter(key => complete(daily[key]) && key <= today).sort();
     const wins = days.filter(key => won(daily[key]));
     const winDays = new Set(wins.map(ordinal));
     let d = ordinal(today);
@@ -123,6 +128,7 @@
     cleanRound,
     won,
     done,
+    complete,
     revealed,
     addAction,
     stats

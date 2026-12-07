@@ -211,7 +211,7 @@
   function saveClinic(id, choice) {
     if (clinicStored) clinic.answers = readClinic().answers;
     if (id && choice === undefined) delete clinic.answers[id];
-    else if (id) clinic.answers[id] = choice;
+    else if (id && clinic.answers[id] === undefined) clinic.answers[id] = choice;
     try {
       localStorage.setItem(clinicKey, JSON.stringify(clinic));
     } catch {
@@ -249,9 +249,9 @@
       undefined) || deck[0];
   }
 
-  function choicesPanel(item, compact = false) {
+  function choicesPanel(item, inRound = false) {
     const q = item.followup;
-    const picked = clinic.answers[item.id];
+    const picked = inRound && current.followupAnswer !== undefined ? current.followupAnswer : clinic.answers[item.id];
     const answered = Number.isInteger(picked);
     const source = item.sources[q.source];
     const choices = q.options.map((option, index) => {
@@ -263,15 +263,16 @@
         <span class="choice-letter" aria-hidden="true">${String.fromCharCode(65 + index)}</span>
         <span class="choice-body">${esc(option)}${status ? `<strong>${status}</strong>` : ''}</span></button>`;
     }).join('');
-    const heading = compact ? 'h4' : 'h2';
+    const heading = inRound ? 'h4' : 'h2';
     const feedback = answered ? `<div class="clinic-feedback" tabindex="-1" id="clinic-feedback">
       <strong>${picked === q.correct ? 'That’s right.' : 'Why this answer?'}</strong><p>${esc(q.rationale)}</p>
       <a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.org)} · ${esc(source.title)}<span class="sr"> (opens in a new tab)</span></a></div>` : '';
-    const retry = answered ? `<button type="button" class="text-btn" data-action="retry-clinic" data-case="${esc(item.id)}">Try again</button>` : '';
-    const advance = compact ? '' : `<button type="button" class="${answered ? 'primary' : 'text-btn'}" data-action="next-clinic">${answered ? 'Next question' : 'Skip this question'}</button>`;
-    return `<section class="clinic-card ${compact ? 'embedded' : 'panel'}" aria-labelledby="clinic-prompt">
-      ${compact ? '<h3 class="clinic-subtitle">One more question</h3>' : ''}
-      <${heading} id="clinic-prompt" tabindex="-1">${esc(q.prompt)}</${heading}>
+    const retry = !inRound && answered ? `<button type="button" class="text-btn" data-action="retry-clinic" data-case="${esc(item.id)}">Try again</button>` : '';
+    const advance = inRound ? '' : `<button type="button" class="${answered ? 'primary' : 'text-btn'}" data-action="next-clinic">${answered ? 'Next question' : 'Skip this question'}</button>`;
+    return `<section class="clinic-card ${inRound ? 'embedded' : 'panel'}" aria-labelledby="clinic-prompt">
+      ${inRound ? '<h3 class="clinic-subtitle">Follow-up on this case</h3>' : ''}
+      ${inRound && current.followupAnswer === null ? '<p class="followup-instruction">Choose an answer to finish the round.</p>' : ''}
+      <${heading} id="clinic-prompt" tabindex="-1">${esc(inRound && q.casePrompt ? q.casePrompt : q.prompt)}</${heading}>
       <div class="clinic-choices" role="group" aria-labelledby="clinic-prompt">${choices}</div>
       ${feedback}${retry || advance ? `<div class="clinic-bottom">${retry}${advance}</div>` : ''}
       ${clinicStored ? '' : '<p class="source-count">Answers are saved for this visit only.</p>'}</section>`;
@@ -331,15 +332,23 @@
 
   function recordClinic(id, pick) {
     const item = shownClinicItem();
-    if (item?.id !== id || !Number.isInteger(pick) || pick < 0 || pick > 2 || clinic.answers[id] !==
-      undefined) return;
-    if (page === 'questions') clinic.id = id;
+    if (item?.id !== id || !Number.isInteger(pick) || pick < 0 || pick >= item.followup.options.length) return;
+    if (page === 'questions') {
+      if (clinic.answers[id] !== undefined) return;
+      clinic.id = id;
+    } else {
+      if (!syncRound() || Number.isInteger(current.followupAnswer)) return;
+      if (page === 'play' && current.followupAnswer === null) state.completedPractice++;
+      current.followupAnswer = pick;
+      save();
+      say('Round complete.');
+    }
     saveClinic(id, pick);
     drawQuestion('#clinic-feedback');
   }
 
   function retryClinic(id) {
-    if (shownClinicItem()?.id !== id) return;
+    if (page !== 'questions' || shownClinicItem()?.id !== id) return;
     saveClinic(id);
     drawQuestion('#clinic-prompt');
   }
@@ -357,13 +366,15 @@
     const won = rounds.won(current);
     const count = current.actions.length;
     const nextAction = page === 'play' ? 'next-practice' : 'open-practice';
-    return `<section class="result-panel"><div class="result-kicker">${icon(won ? 'check' : 'flag', 16)}${won ? `Solved in ${count} of 5` : 'Round complete'}</div>
+    const complete = rounds.complete(current);
+    const actions = complete ? `<div class="result-actions"><button class="primary" data-action="${nextAction}">${page === 'play' ? 'Next puzzle' : 'Play a practice round'}</button>
+      <button class="secondary" data-action="share">${icon('copy',16)} Copy result</button></div><div id="share-state" role="status"></div>` : '';
+    const outcome = won ? `Solved in ${count} of 5` : 'Answer revealed';
+    return `<section class="result-panel"><div class="result-kicker">${icon(won ? 'check' : 'flag', 16)}${complete ? 'Round complete · ' : ''}${outcome}</div>
       <h2 tabindex="-1" id="result-heading">${esc(puzzle.answer)}</h2><p class="explanation">${esc(puzzle.explanation)}</p>
-      <div class="result-actions"><button class="primary" data-action="${nextAction}">${page === 'play' ? 'Next puzzle' : 'Play a practice round'}</button>
-      <button class="secondary" data-action="share">${icon('copy',16)} Copy result</button></div><div id="share-state" role="status"></div>
+      ${choicesPanel(puzzle,true)}${actions}
       <details class="recap round-sources"><summary>References for the case</summary>${sourceLinks(puzzle)}</details>
-      ${roundRecap()}${compareGuesses()}
-      ${choicesPanel(puzzle,true)}</section>`;
+      ${roundRecap()}${compareGuesses()}</section>`;
   }
 
   function game() {
@@ -388,11 +399,12 @@
         <span class="topic-name">${mixed ? 'Mixed practice' : esc(topic)}</span>
         <span class="topic-count">${count} ${count === 1 ? 'puzzle' : 'puzzles'}</span></button>`;
     });
-    const resume = state.practice && !rounds.done(state.practice) ? `<div class="resume">
-      <div><strong>Round in progress</strong><span>${esc(state.topic)} · ${rounds.revealed(state.practice)} of 5 clues revealed</span></div>
-      <button type="button" class="secondary" data-action="resume">Resume round</button></div>` : '';
-    return `<header class="page-heading"><h1>Practice</h1><p>Identify a clinical concept in up to five clues.</p></header>
-      ${resume}<div class="topic-list">${cards.join('')}</div>`;
+    const pending = state.practice?.followupAnswer === null;
+    const resume = state.practice && !rounds.complete(state.practice) ? `<div class="resume">
+      <div><strong>Round in progress</strong><span>${esc(state.topic)} · ${pending ? 'Case follow-up' : `${rounds.revealed(state.practice)} of 5 clues revealed`}</span></div>
+      <button type="button" class="secondary" data-action="resume">${pending ? 'Resume follow-up' : 'Resume round'}</button></div>` : '';
+    return `<header class="page-heading"><h1>Practice</h1><p>Identify a clinical concept in up to five clues, then answer a follow-up on the case.</p></header>
+      ${resume}${pending ? '' : `<div class="topic-list">${cards.join('')}</div>`}`;
   }
 
   function library() {
@@ -488,32 +500,35 @@
     field.focus();
   }
 
-  function act(id) {
-    // Reload persisted changes first, including actions in another tab.
-    const before = current,
-      originalDay = today;
-    if (storageAvailable) {
-      const saved = read();
-      const round = page === 'play' ? saved.practice : saved.daily[today];
-      if (round && (JSON.stringify(round) !== JSON.stringify(before))) {
-        state = saved;
-        render();
-        say('Progress updated from another tab. Review the round before continuing.');
-        return;
-      }
-    }
-    if (originalDay !== rounds.dayKey() && page === 'daily') {
+  function syncRound() {
+    if (page === 'daily' && today !== rounds.dayKey()) {
       render();
       say('A new daily round is ready.');
-      return;
+      return false;
     }
+    if (!storageAvailable) return true;
+    const saved = read();
+    const round = page === 'play' ? saved.practice : saved.daily[today];
+    if (round && JSON.stringify(round) !== JSON.stringify(current)) {
+      state = saved;
+      render();
+      say('Progress updated from another tab. Review the round before continuing.');
+      return false;
+    }
+    state = saved;
+    if (page === 'play') state.practice = current;
+    else state.daily[today] = current;
+    return true;
+  }
+
+  function act(id) {
+    if (!syncRound()) return;
     if (!rounds.addAction(current, id)) return;
-    if (page === 'play' && rounds.done(current)) state.completedPractice++;
     save();
     render();
     if (rounds.done(current)) {
       $('#result-heading').focus();
-      say(rounds.won(current) ? 'Correct. Round solved.' : 'Round complete. The answer is available.');
+      say(`${rounds.won(current) ? 'Correct.' : 'Answer revealed.'} Answer the follow-up to finish the round.`);
     } else {
       const msg = id === null ? 'Clue skipped.' : 'That guess is incorrect.';
       const i = rounds.revealed(current);
@@ -523,6 +538,11 @@
   }
 
   function startPractice(topic) {
+    if (storageAvailable) state = read();
+    if (state.practice?.followupAnswer === null) {
+      go('play');
+      return;
+    }
     const available = pool(topic);
     let choices = available.filter(c => !state.seen.includes(c.id));
     if (!choices.length) {
@@ -553,7 +573,7 @@
   function help() {
     dialog('How to play', `<ol class="rules"><li>Read the case and its first clue. The guess field tells you what to name, such as an injury or an assessment.</li>
       <li>Enter a name or abbreviation and submit your guess. A wrong guess or a skip uses one attempt. You have five attempts in all.</li>
-      <li>After the reveal, read the explanation and try the clinical follow-up.</li></ol>
+      <li>After the reveal, choose an answer to the case follow-up to finish the round. Your five-clue score stays the same.</li></ol>
       <p class="modal-note">A new Daily round starts at local midnight. Practice uses the same rules. In Clinic Q&amp;A, choose an answer to a clinical scenario.</p>`);
   }
 
@@ -707,7 +727,7 @@
     if (action === 'close') overlay.close();
     if (action === 'skip') {
       if (current.actions.length === 4) dialog('Reveal the answer?',
-        `<p>This uses your final attempt and opens the explanation and references.</p><div class="modal-actions"><button class="secondary" data-action="close">Keep playing</button><button class="primary" data-action="finish">Reveal answer</button></div>`
+        `<p>This uses your final attempt. You’ll see the explanation and answer a follow-up to finish the round.</p><div class="modal-actions"><button class="secondary" data-action="close">Keep playing</button><button class="primary" data-action="finish">Reveal answer</button></div>`
         );
       else act(null);
     }
@@ -715,9 +735,9 @@
       overlay.close();
       act(null);
     }
-    if (action === 'share') copyResult();
-    if (action === 'open-practice') go('practice');
-    if (action === 'next-practice') startPractice(state.topic);
+    if (action === 'share' && current && rounds.complete(current)) copyResult();
+    if (action === 'open-practice' && current && rounds.complete(current)) go('practice');
+    if (action === 'next-practice' && page === 'play' && syncRound() && rounds.complete(current)) startPractice(state.topic);
     if (action === 'replace-practice') {
       overlay.close();
       startPractice(pendingTopic);
