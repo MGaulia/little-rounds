@@ -188,6 +188,66 @@ test('the daily puzzle checks guesses, accepts keyboard selection and resumes af
   assert(!game.element('#overlay').open);
 });
 
+test('a partial Guess reopens suggestions and a touch selection fills the answer without submitting', () => {
+  const game = openGame();
+  const field = game.element('#answer-field');
+  const list = game.element('#answer-list');
+  const error = game.element('#form-error');
+  game.input('answer-field', 'Re');
+  const matches = game.rounds.matches('Re');
+  const index = matches.findIndex(item => item.id === 'rett-syndrome');
+  assert(index >= 0);
+  assert(!list.hidden && list.innerHTML.includes(matches[index].answer));
+  game.blurAnswer(game.element('#menu-toggle'));
+  assert(list.hidden);
+  game.submit();
+  assert.match(error.textContent, /Choose/);
+  assert(!list.hidden && list.innerHTML.includes(matches[index].answer));
+  assert.equal(field.attrs['aria-expanded'], 'true');
+  assert.equal(game.storage.size, 0);
+
+  game.tapSuggestion(index);
+  assert.equal(field.value, matches[index].answer);
+  assert.equal(error.textContent, '');
+  assert.equal(field.attrs['aria-invalid'], undefined);
+  assert.equal(field.attrs['aria-expanded'], 'false');
+  assert(list.hidden);
+  assert.equal(game.storage.size, 0);
+  game.submit();
+  assert.deepEqual(game.saved().daily[game.rounds.dayKey()].actions, [matches[index].id]);
+});
+
+test('an outside click dismisses suggestions after a touch blur with no destination', () => {
+  const game = openGame();
+  const list = game.element('#answer-list');
+  game.input('answer-field', 'Re');
+  game.blurAnswer();
+  assert(!list.hidden);
+  game.clickElement(game.element('#main'));
+  assert(list.hidden);
+  assert.equal(game.element('#answer-field').attrs['aria-expanded'], 'false');
+  assert.equal(game.storage.size, 0);
+});
+
+test('suggestions fit above the keyboard and follow changes to the visible viewport', () => {
+  const game = openGame();
+  const combo = game.element('.combo');
+  const list = game.element('#answer-list');
+  combo.rect = { top: 320, bottom: 360, height: 40 };
+  list.rect = { height: 240 };
+  game.viewportChange('resize', { offsetTop: 0, height: 750 });
+  game.input('answer-field', 'Re');
+  assert.equal(list.dataset.placement, 'below');
+
+  game.viewportChange('resize', { height: 410 });
+  assert.equal(list.dataset.placement, 'above');
+  game.viewportChange('scroll', { offsetTop: 170 });
+  assert.equal(list.dataset.placement, 'below');
+  const maxHeight = Number.parseFloat(list.style.maxHeight);
+  assert(maxHeight > 0 && maxHeight <= 170 + 410 - combo.rect.bottom);
+  assert.equal(game.element('#answer-field').attrs['aria-expanded'], 'true');
+});
+
 test('daily and practice ask for a name without giving away a narrow clinical category', () => {
   const daily = openGame();
   assert.match(daily.page(), /<label for="answer-field">Name the injury<\/label>/);

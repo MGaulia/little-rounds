@@ -122,8 +122,12 @@ input[aria-invalid="true"] { border-color: var(--rust); }
   padding: 3px; margin: 0; list-style: none; border: 1px solid #929f93; border-radius: 4px;
   background: var(--white); box-shadow: 0 5px 12px rgb(22 45 29 / 10%);
 }
-#answer-list li { min-height: 44px; padding: 7px 9px; }
-#answer-list [role="option"] { cursor: pointer; }
+#answer-list[data-placement="above"] { inset: auto 0 calc(100% + 3px); }
+#answer-list .no-match, #answer-list [role="option"] { min-height: 44px; padding: 7px 9px; }
+#answer-list [role="option"] {
+  display: block; width: 100%; text-align: left; overflow-wrap: anywhere;
+  border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
 #answer-list [role="option"]:hover, #answer-list [aria-selected="true"] { background: var(--sage); }
 .form-error:not(:empty) { color: var(--rust); margin-top: 8px; }
 .skip-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding-top: 3px; }
