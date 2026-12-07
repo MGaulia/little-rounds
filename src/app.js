@@ -465,6 +465,26 @@
     field.removeAttribute('aria-activedescendant');
   }
 
+  function positionOptions() {
+    const list = $('#answer-list');
+    if (!list || list.hidden) return;
+    const anchor = $('#answer-field').closest('.combo').getBoundingClientRect();
+    const viewport = window.visualViewport;
+    const top = viewport?.offsetTop ?? 0;
+    const bottom = top + (viewport?.height ?? window.innerHeight);
+    // Allow for the gap at the field and a small margin at the keyboard or viewport edge.
+    const above = Math.max(0, anchor.top - top - 8);
+    const below = Math.max(0, bottom - anchor.bottom - 8);
+    const scrollTop = list.scrollTop;
+    list.style.maxHeight = '';
+    const preferredHeight = list.getBoundingClientRect().height;
+    const placeAbove = below < preferredHeight && above > below;
+    list.dataset.placement = placeAbove ? 'above' : 'below';
+    const space = placeAbove ? above : below;
+    if (space < preferredHeight) list.style.maxHeight = `${space}px`;
+    if (list.scrollTop !== scrollTop) list.scrollTop = scrollTop;
+  }
+
   function suggest() {
     const field = $('#answer-field'),
       list = $('#answer-list'),
@@ -477,9 +497,11 @@
     optionIndex = -1;
     field.removeAttribute('aria-activedescendant');
     list.innerHTML = options.length ? options.map((c, i) =>
-      `<li id="opt-${i}" data-option="${i}" role="option" aria-selected="false">${esc(c.answer)}</li>`
+      `<li role="presentation"><button type="button" id="opt-${i}" data-option="${i}" role="option" tabindex="-1" aria-selected="false">${esc(c.answer)}</button></li>`
       ).join('') : '<li class="no-match" role="presentation">No matching terms. Try another name.</li>';
     list.hidden = false;
+    list.scrollTop = 0;
+    positionOptions();
     field.setAttribute('aria-expanded', 'true');
     say(`${options.length} matching answers`);
   }
@@ -488,8 +510,19 @@
     if (!options[index]) return;
     const field = $('#answer-field');
     field.value = options[index].answer;
+    clearGuessError(field);
     closeOptions();
     field.focus();
+  }
+
+  function reopenSuggestions(field) {
+    if ($('#answer-list').hidden && field.value.trim() && !rounds.exact(field.value)) suggest();
+  }
+
+  function clearGuessError(field) {
+    $('#form-error').textContent = '';
+    field.removeAttribute('aria-invalid');
+    field.removeAttribute('aria-describedby');
   }
 
   function problem(message) {
@@ -605,8 +638,9 @@
     const input = $('#answer-field'),
       hit = rounds.exact(input.value);
     if (!hit) {
-      problem(input.value.trim() ? 'Choose a matching term from the suggestions.' :
-        'Enter a name or abbreviation first.');
+      const hasQuery = Boolean(input.value.trim());
+      problem(hasQuery ? 'Choose a matching term from the suggestions.' : 'Enter a name or abbreviation first.');
+      if (hasQuery && $('#answer-list').hidden) suggest();
       return;
     }
     if (current.actions.includes(hit.id)) {
@@ -618,9 +652,7 @@
   });
   document.addEventListener('input', e => {
     if (e.target.id === 'answer-field') {
-      $('#form-error').textContent = '';
-      e.target.removeAttribute('aria-invalid');
-      e.target.removeAttribute('aria-describedby');
+      clearGuessError(e.target);
       suggest();
     }
     if (e.target.id === 'source-q') showSources();
@@ -669,15 +701,21 @@
   });
   document.addEventListener('focusin', e => {
     if (siteMenu.open && !e.target.closest('#site-menu')) siteMenu.open = false;
+    if (e.target.id === 'answer-field') reopenSuggestions(e.target);
   });
   document.addEventListener('focusout', e => {
-    if (e.target.id === 'answer-field' && !e.relatedTarget?.closest('.combo')) closeOptions();
+    // A touch browser can blur the field without a focus target before the option's click.
+    if (e.target.id === 'answer-field' && e.relatedTarget && !e.relatedTarget.closest('.combo')) closeOptions();
   });
   document.addEventListener('pointerdown', e => {
+    if (!e.target.closest('.combo')) closeOptions();
+  });
+  document.addEventListener('mousedown', e => {
     if (e.target.closest('[data-option]')) e.preventDefault();
   });
   let pendingTopic = '';
   document.addEventListener('click', e => {
+    if (e.target.id === 'answer-field') reopenSuggestions(e.target);
     if (siteMenu.open) {
       const link = e.target.closest('[data-nav]');
       if (link) {
@@ -749,6 +787,10 @@
         .close();
     }
   });
+  window.addEventListener('scroll', positionOptions, { passive: true });
+  window.addEventListener('resize', positionOptions);
+  window.visualViewport?.addEventListener('scroll', positionOptions, { passive: true });
+  window.visualViewport?.addEventListener('resize', positionOptions);
   window.addEventListener('hashchange', () => {
     siteMenu.open = false;
     render();

@@ -11,6 +11,7 @@ function openGame(storage = new Map(), hash = '', catalogText = catalog, today =
   const elements = new Map();
   const handlers = {};
   const windowHandlers = {};
+  const viewportHandlers = {};
   const location = { hash };
 
   class Element {
@@ -19,6 +20,7 @@ function openGame(storage = new Map(), hash = '', catalogText = catalog, today =
       this.value = '';
       this.dataset = {};
       this.attrs = {};
+      this.style = {};
       this.open = false;
       this.hidden = false;
       this.html = '';
@@ -38,8 +40,13 @@ function openGame(storage = new Map(), hash = '', catalogText = catalog, today =
     focus() {}
     select() {}
     scrollIntoView() {}
+    getBoundingClientRect() { return this.rect || { top: 100, bottom: 140, height: 40 }; }
     querySelectorAll() { return []; }
-    closest() { return null; }
+    closest(selector) {
+      if (selector === '[data-option]' && this.dataset.option !== undefined) return this;
+      if (selector === '.combo' && (this.id === 'answer-field' || this.dataset.option !== undefined)) return element('.combo');
+      return null;
+    }
   }
 
   function element(selector) {
@@ -60,6 +67,11 @@ function openGame(storage = new Map(), hash = '', catalogText = catalog, today =
   };
   const window = {
     document,
+    innerHeight: 800,
+    visualViewport: {
+      offsetTop: 0, height: 800,
+      addEventListener: (name, fn) => { viewportHandlers[name] = fn; }
+    },
     scrollTo() {},
     addEventListener: (name, fn) => { windowHandlers[name] = fn; }
   };
@@ -88,8 +100,30 @@ function openGame(storage = new Map(), hash = '', catalogText = catalog, today =
     target.value = value;
     handlers[event]({ target });
   }
+  function blurAnswer(relatedTarget = null) {
+    handlers.focusout({ target: element('#answer-field'), relatedTarget });
+  }
+  function tapSuggestion(index) {
+    const list = element('#answer-list');
+    const tag = [...list.innerHTML.matchAll(/<button\b[^>]*>/g)]
+      .map(match => match[0]).find(button => button.includes('data-option="' + index + '"'));
+    const id = tag?.match(/\bid="([^"]+)"/)?.[1];
+    const target = elements.get('#' + id);
+    if (list.hidden || !target || !/\btype="button"/.test(tag)) {
+      throw new Error('Expected a visible, non-submitting suggestion button');
+    }
+    target.dataset.option = String(index);
+    handlers.pointerdown?.({ target, pointerType: 'touch', preventDefault() {} });
+    blurAnswer();
+    if (!list.hidden) handlers.click({ target });
+  }
   return {
-    rounds: window.Rounds, storage, element, navigate,
+    rounds: window.Rounds, storage, element, navigate, blurAnswer, tapSuggestion,
+    clickElement: target => handlers.click({ target }),
+    viewportChange: (event, values) => {
+      Object.assign(window.visualViewport, values);
+      viewportHandlers[event]?.();
+    },
     reload: () => openGame(storage, location.hash, catalogText, today),
     page: () => element('#main').innerHTML,
     saved: () => JSON.parse(storage.get('little-rounds-v1')),
