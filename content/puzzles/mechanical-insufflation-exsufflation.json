@@ -48,6 +48,7 @@
   ],
   "followup": {
     "prompt": "Two brothers with Duchenne receive the same model of cough machine. How should the new user’s program be set up?",
+    "casePrompt": "His brother also has Duchenne and already uses the same model of cough machine. How should the respiratory team set up this boy’s new machine?",
     "options": [
       "Copy the other brother’s settings because the diagnosis and model match",
       "Have an experienced team individually assess settings, interface fit and a plan for review",

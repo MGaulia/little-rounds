@@ -2,13 +2,15 @@
 
 # Little Rounds
 
-A daily five-clue puzzle for pediatric physiotherapists. A round starts with the kind of question a family might bring to an appointment. Read the case notes, name the condition, assessment or clinical concept, then try a question about what you would do next.
+A daily five-clue puzzle for pediatric physiotherapists. A round starts with the kind of question a family might bring to an appointment. Read the case notes, name the condition, assessment or clinical concept, then answer a question about what you would do next.
 
 **[Play Little Rounds](https://mgaulia.github.io/little-rounds/)** · [Clinic Q&A](https://mgaulia.github.io/little-rounds/#questions) · [Browse the sources](https://mgaulia.github.io/little-rounds/#sources)
 
 ## Playing a round
 
-The first clue is open. Type a name or abbreviation and choose a matching term. A wrong guess or a skipped clue uses one of five attempts. At the end of the round, you can read the explanation, compare your guesses, and open the references.
+The first clue is open. Type a name or abbreviation and choose a matching term. A wrong guess or a skipped clue uses one of five attempts.
+
+After you solve the case or reveal the answer, choose a response to the clinical follow-up to finish the Daily or Practice round. Even an incorrect choice completes the round and shows the rationale. Your five-clue score comes from your guesses and skips. You can also compare your guesses and open the references.
 
 | Mode | What to expect |
 | --- | --- |
