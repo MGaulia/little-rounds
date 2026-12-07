@@ -144,6 +144,13 @@ input[aria-invalid="true"] { border-color: var(--rust); }
 .clue-recap li { padding: 4px 0 10px 4px; }
 .clue-recap li::marker { color: var(--muted); }
 .clue-recap .attempt-status { color: var(--muted); font-size: .875rem; }
+.earlier-clues { margin-top: 16px; }
+.earlier-clues h2 { color: var(--muted); font-size: .9rem; }
+.earlier-clues ol { padding-bottom: 0; }
+.earlier-clues li { padding: 5px 0 0 2px; }
+.earlier-clues li > strong::after { content: " ·" / ""; color: var(--muted); }
+.earlier-clues li > p { display: inline; }
+.earlier-clues .attempt-status { display: block; }
 .result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
 
 noscript { margin: 24px auto; max-width: 40rem; padding: 0 20px; }

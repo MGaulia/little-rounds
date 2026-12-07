@@ -140,16 +140,19 @@
         const status = guess === puzzle.id ? 'Correct' : 'Incorrect';
         outcome = `${esc(rounds.byId.get(guess).answer)} · ${status}`;
       }
-      return `<li><strong>${esc(clue.label)}</strong><p>${esc(clue.text)}</p>${outcome ? `<small class="attempt-status">${outcome}</small>` : ''}</li>`;
+      return `<li><strong>${esc(clue.label)}</strong> <p>${esc(clue.text)}</p>${outcome ? `<small class="attempt-status">${outcome}</small>` : ''}</li>`;
     }).join('');
-    return `<details class="recap round-recap"><summary>${finished ? 'Review the round' : 'Round so far'}</summary><ol class="clue-recap">${rows}</ol></details>`;
+    const list = `<ol class="clue-recap">${rows}</ol>`;
+    if (finished) return `<details class="recap round-recap"><summary>Review the round</summary>${list}</details>`;
+    return `<section class="earlier-clues" aria-labelledby="earlier-clues-title">
+      <h2 id="earlier-clues-title">Earlier clues</h2>${list}</section>`;
   }
 
   function answerPanel() {
     const count = rounds.revealed(current);
     const lastGuess = current.actions.at(-1);
     const feedback = lastGuess ? `<p class="guess-feedback"><strong>${esc(rounds.byId.get(lastGuess).answer)}</strong> was incorrect.</p>` : '';
-    return `${feedback}${clueBoard()}
+    return `${feedback}${clueBoard()}${history()}
       <section class="answer-panel" aria-label="Make a guess">
         <form id="guess-form" autocomplete="off">
           <label for="answer-field">${guessPrompts.get(puzzle.category) || 'Name the clinical term'}</label>
@@ -159,8 +162,7 @@
           <div id="form-error" class="form-error" role="status"></div>
         </form>
         <div class="skip-line"><button type="button" class="text-btn" data-action="skip" aria-describedby="skip-cost">${count === puzzle.clues.length ? 'Reveal answer' : 'Skip this attempt'}</button><span class="sr" id="skip-cost">Uses one attempt.</span></div>
-      </section>
-      ${history()}`;
+      </section>`;
   }
 
   function sourceLinks(item) {

@@ -210,33 +210,46 @@ test('daily and practice ask for a name without giving away a narrow clinical ca
   }
 });
 
+function clueRows(markup) {
+  return [...markup.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, row]) => row);
+}
+
 function recapSteps(page, summary) {
   const disclosures = [...page.matchAll(/<details\b([^>]*)>\s*<summary>([^<]+)<\/summary>([\s\S]*?)<\/details>/g)];
   const matches = disclosures.filter(([, , title]) => title === summary);
   assert.equal(matches.length, 1, summary);
   const [, attributes, , body] = matches[0];
   assert.doesNotMatch(attributes, /\bopen\b/);
-  return [...body.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, row]) => row);
+  return clueRows(body);
 }
 
-test('a live round shows one current clue and pairs each previous clue with its attempt', () => {
-  const game = openGame();
+test('a live round keeps earlier clues and their attempts visible before the guess field', () => {
+  let game = openGame();
   const target = game.rounds.dailyCase(game.rounds.dayKey());
   const wrong = game.rounds.cases.find(item => item.id !== target.id);
   for (let i = 0; i < target.clues.length; i++) {
     const page = game.page();
-    const current = page.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, '');
+    const visible = page.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, '');
+    const current = visible.match(/<section class="clue-sheet"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert(current);
     assert(current.includes(`Clue ${i + 1} of 5`));
     assert(current.includes(target.clues[i].label));
     assert(current.includes(target.clues[i].text));
     assert(!page.includes(target.answer));
     for (const clue of target.clues.slice(i + 1)) assert(!page.includes(clue.text));
-    assert.equal((page.match(/<details\b/g) || []).length, i === 0 ? 0 : 1);
     if (i === 0) {
+      assert(!page.includes('class="earlier-clues"'));
       submitGuess(game, wrong.answer);
+      game = game.reload();
       continue;
     }
-    const rows = recapSteps(page, 'Round so far');
+    const earlier = visible.match(/<section class="earlier-clues"[^>]*>[\s\S]*?<\/section>/)?.[0];
+    assert(earlier);
+    assert.match(earlier, /aria-labelledby="earlier-clues-title"/);
+    assert.match(earlier, /<h2 id="earlier-clues-title">Earlier clues<\/h2>/);
+    assert(visible.indexOf(current) < visible.indexOf(earlier));
+    assert(visible.indexOf(earlier) < visible.indexOf('<section class="answer-panel"'));
+    const rows = clueRows(earlier);
     assert.equal(rows.length, i);
     for (const [index, row] of rows.entries()) {
       const clue = target.clues[index];
@@ -256,6 +269,7 @@ test('the finished recap includes all five clues and only the attempts actually 
     submitGuess(game, target.answer);
     const page = game.reload().page();
     assert(page.includes(`Solved in ${skips + 1} of 5`));
+    assert(!page.includes('class="earlier-clues"'));
     const rows = recapSteps(page, 'Review the round');
     assert.equal(rows.length, target.clues.length);
     for (const [index, row] of rows.entries()) {
