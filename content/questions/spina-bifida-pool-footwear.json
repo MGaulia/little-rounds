@@ -1,0 +1,30 @@
+{
+  "id": "spina-bifida-pool-footwear",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Should he take his water shoes off when he gets into the pool?",
+  "followup": {
+    "prompt": "A five-year-old with spina bifida is starting swimming lessons. He cannot feel heat or a scrape on the soles of his feet. His skin is healthy and the pool allows water shoes. His dad asks the physiotherapist what his son should wear. What would you suggest?",
+    "options": [
+      "Wear well-fitting water shoes on the pool deck and keep them on in the water.",
+      "Wear water shoes on the deck, then take them off on the pool steps.",
+      "Try the first lesson barefoot and check his feet afterward to decide whether he needs shoes."
+    ],
+    "correct": 0,
+    "rationale": "He could scrape the sole of his foot on a step or the pool floor without feeling it. Water shoes protect his feet in the pool as well as on the deck. Checking his skin after a lesson can help his dad spot an injury, but it cannot prevent one.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Spina Bifida Association",
+      "title": "Guidelines for the Care of People with Spina Bifida: Integument (Skin), October 2018, ages 3–5 years 11 months, guideline 9, p. 3",
+      "url": "https://www.spinabifidaassociation.org/wp-content/uploads/2026/10/Reformatted-2018-Integument-1.pdf#page=3"
+    },
+    {
+      "org": "Sydney Children’s Hospitals Network",
+      "title": "Spina Bifida handbook: Skin care (updated October 2025), Change or loss of feeling and Preventing skin breakdown",
+      "url": "https://www.schn.health.nsw.gov.au/spina-bifida-handbook/management/skin-care"
+    }
+  ]
+}
