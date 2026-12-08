@@ -1,0 +1,30 @@
+{
+  "id": "cf-football-camp-fluid-salt",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Is a bigger water bottle enough for football camp?",
+  "followup": {
+    "prompt": "A twelve-year-old with cystic fibrosis in England usually trains indoors. At summer football camp she’ll play several matches outdoors each day, and hot weather is forecast. She feels well but sweats heavily during matches. Her dad plans to pack extra water. What should her CF physiotherapist advise before camp?",
+    "options": [
+      "Plan water breaks and keep her usual salt intake, since that has worked for indoor training.",
+      "Plan drink breaks and ask her CF dietitian whether she’ll need extra salt on match days.",
+      "Use the club’s sports drink at each break and count that as enough salt for her match days."
+    ],
+    "correct": 1,
+    "rationale": "Children with CF can lose more salt in their sweat. Extra water can replace fluid, but it doesn’t replace that salt. Her CF dietitian can help the family decide whether she needs extra salt for long, hot days on the pitch and how to get it.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "ESPEN, ESPGHAN and the European Cystic Fibrosis Society",
+      "title": "ESPEN-ESPGHAN-ECFS guideline on nutrition care for cystic fibrosis (2024), section 12.5, recommendation 57, table 7 and section 12.5.3, pp. 429–430",
+      "url": "https://www.espen.org/files/ESPEN-Guidelines/ESPEN-ESPGHAN-ECFS-guideline-on-nutrition-care-for-cystic-fibrosis.pdf"
+    },
+    {
+      "org": "Cystic Fibrosis Trust and British Dietetic Association Cystic Fibrosis Specialist Group",
+      "title": "Exercise nutrition in cystic fibrosis (November 2025), pp. 3, 7–8, Sodium and Hydration around exercise",
+      "url": "https://www.cysticfibrosis.org.uk/sites/default/files/2025-10/INF30-2-2%20Exercise%20Nutrition_Nov2025.pdf"
+    }
+  ]
+}
