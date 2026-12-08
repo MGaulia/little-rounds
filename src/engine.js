@@ -55,19 +55,20 @@
     .replace(/[^a-z0-9]/g, '');
   const names = new Map(cases.map(item => [item.id, [item.answer, ...item.aliases].map(normalized)]));
 
-  function matches(query) {
+  function matches(query, preferredCategories = []) {
     const q = normalized(query);
     if (!q) return [];
     const rank = item => {
       const terms = names.get(item.id);
       if (terms.includes(q)) return 0;
-      if (terms.some(term => term.startsWith(q))) return 1;
-      return terms.some(term => term.includes(q)) ? 2 : 3;
+      if (terms[0].startsWith(q)) return 1;
+      if (terms.some(term => term.startsWith(q))) return 2;
+      return terms.some(term => term.includes(q)) ? 3 : 4;
     };
     return cases
-      .map(item => ({ item, score: rank(item) }))
-      .filter(hit => hit.score < 3)
-      .sort((a, b) => a.score - b.score || a.item.answer.localeCompare(b.item.answer))
+      .map(item => ({ item, score: rank(item), preferred: preferredCategories.includes(item.category) }))
+      .filter(hit => hit.score < 4)
+      .sort((a, b) => a.score - b.score || Number(b.preferred) - Number(a.preferred) || a.item.answer.localeCompare(b.item.answer))
       .map(hit => hit.item);
   }
   function exact(query) {

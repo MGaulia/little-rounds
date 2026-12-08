@@ -93,9 +93,9 @@
       "name": "Current clue",
       "kind": "card",
       "refersTo": "current-clue",
-      "description": "Give the latest update a soft paper surface.",
+      "description": "Set the current observation between two rules on the paper surface.",
       "html": "<article class=\"ds-clue\"><strong>Clue 1 of 5</strong><p>The family describes what happens during everyday play.</p></article>",
-      "css": ".ds-clue{padding:.9rem;border-radius:var(--radius-panel,8px);background:var(--surface,#fff9ef);color:var(--ink,#302b26);font:400 1.0625rem/1.55 var(--body,sans-serif)}.ds-clue strong{color:var(--action,#a7432d);font:700 .875rem var(--display,sans-serif)}.ds-clue p{margin:.38rem 0 0}"
+      "css": ".ds-clue{padding:1rem .9rem;border-top:2px solid var(--case-ink,#283b32);border-bottom:1px solid var(--rule,#b8a795);background:var(--surface,#fff9ef);color:var(--ink,#302b26);font:400 1.0625rem/1.55 var(--body,sans-serif)}.ds-clue strong{color:var(--action,#a7432d);font:700 .875rem var(--display,sans-serif)}.ds-clue p{margin:.38rem 0 0}"
     }
   ],
   "narrative": {

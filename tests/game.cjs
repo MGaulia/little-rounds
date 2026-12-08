@@ -175,7 +175,7 @@ test('new case files appear in practice, guesses and Clinic Q&A', () => {
   game.change('clinic-set', 'assessment');
   game.action('jump-clinic', item.id);
   game.pick(item.id, item.followup.correct);
-  assert.match(game.reload().page(), /That’s right/);
+  assert.match(game.reload().page(), /class="decision-status">Your answer · Correct/);
 });
 
 test('a newly published puzzle is immediately selectable and joins the entire Daily pool', () => {
@@ -214,7 +214,7 @@ test('the daily puzzle checks guesses, accepts keyboard selection and resumes af
   assert.match(game.element('#form-error').textContent, /No matching terms/);
   assert.equal(game.element('#answer-field').attrs['aria-expanded'], 'false');
   assert.equal(game.element('#answer-hint').textContent, '');
-  assert.equal(game.storage.size, 0);
+  assert.equal(game.storage.has('little-rounds-v1'), false);
   submitGuess(game, wrong.answer);
   submitGuess(game, wrong.answer);
   assert.match(game.element('#form-error').textContent, /already/);
@@ -251,7 +251,7 @@ test('a partial Guess reopens suggestions and a touch selection fills the answer
   assert.match(error.textContent, /Choose/);
   assert(!list.hidden && list.innerHTML.includes(matches[index].answer));
   assert.equal(field.attrs['aria-expanded'], 'true');
-  assert.equal(game.storage.size, 0);
+  assert.equal(game.storage.has('little-rounds-v1'), false);
 
   game.tapSuggestion(index);
   assert.equal(field.value, matches[index].answer);
@@ -259,7 +259,7 @@ test('a partial Guess reopens suggestions and a touch selection fills the answer
   assert.equal(field.attrs['aria-invalid'], undefined);
   assert.equal(field.attrs['aria-expanded'], 'false');
   assert(list.hidden);
-  assert.equal(game.storage.size, 0);
+  assert.equal(game.storage.has('little-rounds-v1'), false);
   game.submit();
   assert.deepEqual(game.saved().daily[game.rounds.dayKey()].actions, [matches[index].id]);
 });
@@ -305,7 +305,7 @@ test('an outside click dismisses suggestions after a touch blur with no destinat
   game.clickElement(game.element('#main'));
   assert(list.hidden);
   assert.equal(game.element('#answer-field').attrs['aria-expanded'], 'false');
-  assert.equal(game.storage.size, 0);
+  assert.equal(game.storage.has('little-rounds-v1'), false);
 });
 
 test('suggestions fit above the keyboard and follow changes to the visible viewport', () => {
@@ -406,7 +406,8 @@ for (const mode of ['daily', 'practice']) {
       const [list] = lists;
       const afterList = visible.slice(visible.indexOf(list) + list.length).trimStart();
       assert(afterList.startsWith('<section class="answer-panel"'));
-      const rows = clueRows(list);
+      const earlier = step ? recapSteps(page, `Earlier clues (${step})`) : [];
+      const rows = [...earlier, ...clueRows(list)];
       assert.equal(rows.length, step + 1);
       assert(!page.includes(target.answer));
       for (const clue of target.clues.slice(step + 1)) assert(!page.includes(clue.text));
@@ -506,7 +507,7 @@ for (const mode of ['daily', 'practice']) {
       // A wrong follow-up still finishes a solved case. A right one does not turn a reveal into a solve.
       const choice = solve ? wrong : correct;
       game.pick(item.id, choice);
-      assert.match(game.page(), choice === correct ? /That’s right/ : /Why this answer\?/);
+      assert.match(game.page(), choice === correct ? /class="decision-status">Your answer · Correct/ : /class="chosen-answer"><strong>Your answer · Incorrect/);
       assert.equal(current().followupAnswer, choice);
       assert.equal(game.answers().answers[item.id], choice);
       assert.equal(game.rounds.complete(current()), true);
@@ -548,14 +549,14 @@ test('the cough-machine case continues the family story while Clinic Q&A retains
   const wordSave = game.storage.get('little-rounds-v1');
   game.navigate('questions');
   assert.equal(game.answers().answers[id], standaloneChoice);
-  assert.match(game.page(), /Why this answer\?/);
+  assert.match(game.page(), /class="chosen-answer"><strong>Your answer · Incorrect/);
   game.action('retry-clinic', id);
   assert.equal(game.answers().answers[id], undefined);
   assert.equal(game.storage.get('little-rounds-v1'), wordSave);
   game.navigate('play');
   assert.equal(game.saved().completedPractice, 1);
   assert.equal(game.saved().practice.followupAnswer, correct);
-  assert.match(game.page(), /That’s right/);
+  assert.match(game.page(), /class="decision-status">Your answer · Correct/);
 });
 
 test('practice excludes the daily answer, confirms revealing it and resumes its pending follow-up', () => {
@@ -726,18 +727,18 @@ test('clinic choices cite the rationale, support retries and keep an independent
     const wrong = (q.correct + 1) % q.options.length;
     game.pick(item.id, wrong);
     assert.equal(game.answers().answers[item.id], wrong);
-    assert.match(game.page(), /Why this answer\?/);
+    assert.match(game.page(), /class="chosen-answer"><strong>Your answer · Incorrect/);
     assert.match(game.page(), /Correct answer/);
     assert(game.page().includes(item.sources[q.source].url.replace(/&/g, '&amp;')));
     game.action('retry-clinic', item.id);
     assert.equal(game.answers().answers[item.id], undefined);
     game.pick(item.id, q.correct);
-    assert.match(game.page(), /That’s right/);
+    assert.match(game.page(), /class="decision-status">Your answer · Correct/);
     assert.equal(game.answers().answers[item.id], q.correct);
   }
   assert.equal(Object.keys(game.answers().answers).length, items.length);
   game = game.reload();
-  assert.match(game.page(), /That’s right/);
+  assert.match(game.page(), /class="decision-status">Your answer · Correct/);
   const previous = game.answers().id;
   game.action('next-clinic');
   assert.notEqual(game.answers().id, previous);
@@ -771,7 +772,7 @@ test('standalone questions join their sets, retain mixed progress and stay out o
   const oldAnswers = { [legacy.id]: legacy.followup.correct };
   baseline.storage.set('little-rounds-questions-v1', JSON.stringify({ set: 'all', id: legacy.id, answers: oldAnswers }));
   let game = openGame(baseline.storage, '#questions', data);
-  assert.match(game.page(), /That’s right/);
+  assert.match(game.page(), /class="decision-status">Your answer · Correct/);
   assert.match(game.element('#clinic-results').innerHTML, new RegExp(`data-case="${legacy.id}" aria-current="true"`));
   game.input('clinic-search', daily.followup.prompt);
   assert(!game.element('#clinic-results').innerHTML.includes(`data-case="${daily.id}"`));
@@ -786,7 +787,7 @@ test('standalone questions join their sets, retain mixed progress and stay out o
   game = game.reload();
   assert.equal(game.answers().id, item.id);
   assert(caseCopy(game.page()).includes(item.followup.prompt));
-  assert.match(game.page(), /That’s right/);
+  assert.match(game.page(), /class="decision-status">Your answer · Correct/);
   assert.deepEqual(game.answers().answers, { ...oldAnswers, [item.id]: item.followup.correct });
   game.action('retry-clinic', item.id);
   assert.deepEqual(game.answers().answers, oldAnswers);
@@ -823,4 +824,26 @@ test('completed daily and practice rounds from older saves keep their completion
   reopened.practice();
   assert.deepEqual(reopened.saved().daily[date], daily[date]);
   assert.equal(reopened.saved().completedPractice, 8);
+});
+
+test('equipment suggestions prefer a displayed equipment name to a broad alias', () => {
+  const game = openGame(new Map(), '#practice');
+  game.action('pick-practice', 'pavlik-harness');
+  game.navigate('play');
+  game.input('answer-field', 'pa');
+  game.key('ArrowDown');
+  game.key('Enter');
+  assert.equal(game.element('#answer-field').value, 'Pavlik harness');
+  assert.deepEqual(game.saved().practice.actions, []);
+});
+
+test('practice keeps a draft through reopening and drops it when advancing a clue', () => {
+  let game = openGame(new Map(), '#practice');
+  game.practice();
+  game.action('skip');
+  game.input('answer-field', 'partial <guess>');
+  game = game.reload();
+  assert.match(game.page(), /value="partial &lt;guess&gt;"/);
+  game.action('skip');
+  assert.doesNotMatch(game.reload().page(), /partial/);
 });

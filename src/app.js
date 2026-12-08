@@ -5,11 +5,40 @@
   const main = $('#main');
   const overlay = $('#overlay');
   const siteMenu = $('#site-menu');
+  if (window.ResizeObserver) {
+    const nav = $('.st-nav');
+    const pages = $('.nav-pages');
+    const menuLinks = $('.menu-links');
+    const observer = new ResizeObserver(() => {
+      const compact = getComputedStyle(nav).getPropertyValue('--compact-nav').trim() === '1';
+      const parent = compact ? menuLinks : nav;
+      if (pages.parentElement === parent) return;
+      const active = document.activeElement;
+      parent.prepend(pages);
+      if (pages.contains(active)) (compact && !siteMenu.open ? $('#menu-toggle') : active).focus();
+    });
+    observer.observe($('.st-mast-inner'));
+    observer.observe($('.st-brand'));
+  }
   const key = 'little-rounds-v1';
   const suggestionLimit = 6;
   const browsePageSize = 8;
-  let practiceListSize = browsePageSize;
   const topics = [...new Set(rounds.cases.map(c => c.topic))];
+  const browseKey = 'little-rounds-browsing';
+  let savedBrowse;
+  try {
+    savedBrowse = JSON.parse(sessionStorage.getItem(browseKey));
+  } catch { /* Browsing still works without session storage. */ }
+  function storedFilters(saved) {
+    return {
+      query: typeof saved?.query === 'string' ? saved.query : '',
+      topic: topics.includes(saved?.topic) ? saved.topic : 'All topics',
+      open: saved?.open === true
+    };
+  }
+  const practiceFilters = storedFilters(savedBrowse?.practiceFilters);
+  const sourceFilters = storedFilters(savedBrowse?.sourceFilters);
+  let practiceListSize = Math.min(rounds.cases.length, Math.max(browsePageSize, Number(savedBrowse?.practiceListSize) || 0));
   const paths = {
     arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
     book: '<path d="M3 4.5c3-1 6-.4 9 1.5 3-1.9 6-2.5 9-1.5v14.3c-3-1-6-.4-9 1.5-3-1.9-6-2.5-9-1.5zM12 6v14"/>',
@@ -80,6 +109,31 @@
     optionIndex = -1,
     previousPage;
   let practiceNotice = '';
+
+  // Drafts are independent of scored progress. A keystroke must never overwrite another tab’s round.
+  const drafts = new Map();
+  function draftKey(mode, round) {
+    return `little-rounds-draft-${mode === 'daily' ? today : 'practice'}-${round.id}`;
+  }
+  function readDraft(mode, round) {
+    const id = draftKey(mode, round);
+    let draft = drafts.get(id);
+    try {
+      draft = draft ?? JSON.parse(localStorage.getItem(id));
+    } catch { /* Storage can be unavailable in private browsing. */ }
+    return draft?.step === round.actions.length && typeof draft.value === 'string' ? draft.value : '';
+  }
+  function writeDraft(mode, round, value) {
+    if (!round) return;
+    const id = draftKey(mode, round);
+    const draft = { step: round.actions.length, value: value.slice(0, 140) };
+    if (value) drafts.set(id, draft);
+    else drafts.delete(id);
+    try {
+      if (value) localStorage.setItem(id, JSON.stringify(draft));
+      else localStorage.removeItem(id);
+    } catch { /* The in-memory draft survives navigation in this tab. */ }
+  }
 
   function route() {
     const requested = location.hash.slice(1);
@@ -183,8 +237,13 @@
           <span class="clue-label">${esc(clue.label)}</span></div>
         <p class="clue-text">${esc(clue.text)}</p>${attemptStatus(current.actions[index])}
       </li>`;
-    }).join('');
-    return `<ol class="clue-list" role="list" aria-label="Revealed clues">${rows}</ol>`;
+    });
+    const active = rows.pop();
+    const lastGuess = rounds.byId.get(current.actions.at(-1));
+    const feedback = lastGuess ? `<p class="last-guess">Previous guess: ${esc(lastGuess.answer)} · Incorrect</p>` : '';
+    const history = rows.length ? `<details class="recap clue-history"><summary>Earlier clues (${rows.length})</summary>
+      <ol class="clue-list" role="list" aria-label="Earlier clues">${rows.join('')}</ol></details>` : '';
+    return `${history}${feedback}<ol class="clue-list" start="${count}" role="list" aria-label="Current clue">${active}</ol>`;
   }
 
   function roundRecap() {
@@ -202,7 +261,7 @@
       <section class="answer-panel" aria-label="Make a guess">
         <form id="guess-form" autocomplete="off">
           <label for="answer-field">${guessPrompts.get(puzzle.category) || 'Name the clinical term'}</label>
-          <div class="answer-line"><div class="combo"><input id="answer-field" type="text" role="combobox" aria-autocomplete="list" aria-controls="answer-list" aria-expanded="false" placeholder="Name or abbreviation" enterkeyhint="go" spellcheck="false" maxlength="140">
+          <div class="answer-line"><div class="combo"><input id="answer-field" type="text" role="combobox" aria-autocomplete="list" aria-controls="answer-list" aria-expanded="false" placeholder="Name or abbreviation" enterkeyhint="go" spellcheck="false" maxlength="140" value="${esc(readDraft(page, current))}">
             <ul id="answer-list" role="listbox" aria-label="Matching answers" hidden></ul></div>
             <button class="primary" type="submit">Guess</button></div>
           <div id="form-error" class="form-error" role="status"></div>
@@ -218,14 +277,16 @@
       </section>`;
   }
 
-  function sourceLinks(item) {
-    return `<ul class="source-links">${item.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><span>${icon('book',17)}</span><div><strong>${esc(s.org)}</strong><span>${esc(s.title)}</span></div><span class="sr"> (opens in a new tab)</span></a></li>`).join('')}</ul>`;
+  function sourceLinks(item, sources = item.sources) {
+    return `<ul class="source-links">${sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><span>${icon('book',17)}</span><div><strong>${esc(s.org)}</strong><span>${esc(s.title)}</span></div><span class="sr"> (opens in a new tab)</span></a></li>`).join('')}</ul>`;
   }
 
   // Question practice and word puzzles keep independent progress on this device.
   const clinicKey = 'little-rounds-questions-v1';
   const clinicIds = new Set([...rounds.byId.keys(), ...rounds.questionIds]);
   let clinicListSize = browsePageSize;
+  let clinicSearch = typeof savedBrowse?.clinicSearch === 'string' ? savedBrowse.clinicSearch : '';
+  let unansweredOnly = savedBrowse?.unansweredOnly === true;
   let clinicLoad = rounds.questionFile ? 'idle' : 'ready';
   const everydayIds = [
     'flexible-flatfoot', 'idiopathic-toe-walking', 'developmental-screening', 'positional-plagiocephaly',
@@ -349,17 +410,19 @@
         <span class="choice-body">${esc(option)}${status ? `<strong>${status}</strong>` : ''}</span></button>`;
     }).join('');
     const heading = inRound ? 'h3' : 'h2';
+    const review = `<div class="clinic-choices" role="group" aria-labelledby="clinic-prompt">${choices}</div>`;
     const feedback = answered ? `<div class="clinic-feedback" tabindex="-1" id="clinic-feedback">
-      <strong>${picked === q.correct ? 'That’s right.' : 'Why this answer?'}</strong><p>${esc(q.rationale)}</p>
-      <a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.org)} · ${esc(source.title)}<span class="sr"> (opens in a new tab)</span></a></div>` : '';
+      <p class="decision-status">${picked === q.correct ? 'Your answer · Correct' : 'Correct answer'}</p>
+      <p class="takeaway">${esc(q.options[q.correct])}</p><p class="decision-reason">${esc(q.rationale)}</p>
+      ${sourceLinks(item, [source])}${picked !== q.correct ? `<p class="chosen-answer"><strong>Your answer · Incorrect</strong> ${esc(q.options[picked])}</p>` : ''}</div>` : '';
     const retry = !inRound && answered ? `<button type="button" class="text-btn" data-action="retry-clinic" data-case="${esc(item.id)}">Try again</button>` : '';
     const advance = inRound ? '' : `<button type="button" class="${answered ? 'primary' : 'text-btn'}" data-action="next-clinic">${answered ? 'Next question' : 'Skip this question'}</button>`;
     return `<section class="clinic-card ${inRound ? 'embedded' : 'panel'}" aria-labelledby="clinic-prompt">
       ${inRound ? '<h2 class="clinic-subtitle">Follow-up on this case</h2>' : ''}
       ${inRound && current.followupAnswer === null ? '<p class="followup-instruction">Choose an answer to finish the round.</p>' : ''}
       <${heading} id="clinic-prompt" tabindex="-1">${caseText(inRound && q.casePrompt ? q.casePrompt : q.prompt)}</${heading}>
-      <div class="clinic-choices" role="group" aria-labelledby="clinic-prompt">${choices}</div>
-      ${feedback}${retry || advance ? `<div class="clinic-bottom">${retry}${advance}</div>` : ''}
+      ${answered ? `${feedback}<details class="recap answer-review"><summary>Review answer choices</summary>${review}</details>` : review}
+      ${retry || advance ? `<div class="clinic-bottom">${retry}${advance}</div>` : ''}
       ${clinicStored ? '' : '<p class="source-count">Answers are saved for this visit only.</p>'}</section>`;
   }
 
@@ -379,40 +442,54 @@
       `<option value="${esc(id)}" ${clinic.set === id ? 'selected' : ''}>${esc(name)}</option>`).join('');
     return `<header class="page-heading"><h1>Clinic Q&amp;A</h1>
       <p>Decide what you would do next, then read the rationale and its source.</p></header>
-      <div class="clinic-navigation">
-        <div class="clinic-toolbar">
+      <details class="picker clinic-navigation"><summary><span>${esc(questionSets[clinic.set])}<small id="clinic-progress">${answered} of ${deck.length} answered</small></span><span class="browse-label">Browse questions</span></summary>
+        <div class="picker-fields">
           <label for="clinic-set">Question set<select id="clinic-set">${sets}</select></label>
-          <div class="clinic-progress"><strong id="clinic-progress">${answered} of ${deck.length} answered</strong><small>Case follow-ups count here too.</small></div>
-        </div>
-        <details class="picker"><summary>Browse questions</summary><div class="picker-fields">
-          <label for="clinic-search">Search questions<input id="clinic-search" type="search" placeholder="Search cases and decisions"></label>
-          <label class="check-filter"><input type="checkbox" id="clinic-unanswered"> Unanswered only</label>
+          <p class="source-count">Set totals include case follow-ups.</p>
+          <label for="clinic-search">Search questions<input id="clinic-search" type="search" value="${esc(clinicSearch)}" placeholder="Search cases and decisions"></label>
+          <label class="check-filter"><input type="checkbox" id="clinic-unanswered" ${unansweredOnly ? 'checked' : ''}> Unanswered only</label>
           <p id="clinic-count" class="source-count" role="status"></p>
           <div id="clinic-results"></div>
         </div></details>
-      </div>
       ${choicesPanel(item)}`;
   }
 
-  function showClinicQuestions() {
-    const query = rounds.normalized($('#clinic-search').value);
-    const unanswered = $('#clinic-unanswered').checked;
-    const item = activeQuestion();
-    const matches = questionPool().filter(c =>
-      (!unanswered || clinic.answers[c.id] === undefined) &&
+  function matchingQuestions() {
+    const query = rounds.normalized(clinicSearch);
+    return questionPool().filter(c =>
+      (!unansweredOnly || clinic.answers[c.id] === undefined) &&
       [c.followup.prompt, c.answer, c.topic].some(value => rounds.normalized(value || '').includes(query)));
+  }
+
+  function showClinicQuestions() {
+    const item = activeQuestion();
+    const matches = matchingQuestions();
     const shown = matches.slice(0, clinicListSize);
-    $('#clinic-count').textContent = `Showing ${shown.length} of ${matches.length} questions`;
+    const rawQuery = clinicSearch.trim();
+    const unanswered = unansweredOnly;
+    $('#clinic-count').textContent = shown.length ? `Showing ${shown.length} of ${matches.length} questions`
+      : rawQuery ? `No ${unanswered ? 'unanswered ' : ''}questions match “${rawQuery}” in this set.` : 'You’ve answered every question in this set.';
+    const advance = $('[data-action="next-clinic"]');
+    if (advance) {
+      const more = matches.some(c => c.id !== item.id);
+      const answered = Number.isInteger(clinic.answers[item.id]);
+      advance.textContent = more ? (answered ? 'Next question' : 'Skip this question') : 'Browse other questions';
+    }
     $('#clinic-results').innerHTML = shown.length ? `<ul class="browse-results" role="list">${shown.map((c, index) =>
       `<li><button type="button" id="clinic-option-${index}" data-action="jump-clinic" data-case="${esc(c.id)}"${c.id === item.id ? ' aria-current="true"' : ''}>
         ${esc(c.followup.prompt)}<small>${clinic.answers[c.id] === undefined ? 'Unanswered' : 'Answered'}</small></button></li>`).join('')}</ul>
       ${shown.length < matches.length ? '<button type="button" class="text-btn" data-action="more-clinic">Show more questions</button>' : ''}` :
-      '<p class="empty-state">No questions match. Try a different search or include answered questions.</p>';
+      `${rawQuery ? '<button type="button" class="text-btn" data-action="clear-clinic">Clear search</button>' : ''}
+       ${unanswered ? '<button type="button" class="text-btn" data-action="all-clinic">Include answered questions</button>' : ''}`;
   }
 
   function drawQuestion(focusTarget) {
     render();
-    if (focusTarget) $(focusTarget)?.focus();
+    const target = focusTarget && $(focusTarget);
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start' });
+    }
   }
 
   function selectClinicSet(value) {
@@ -423,6 +500,7 @@
     saveClinic();
     clinicListSize = browsePageSize;
     render();
+    $('.clinic-navigation').open = true;
     $('#clinic-set').focus();
   }
 
@@ -435,10 +513,16 @@
   }
 
   function nextClinic() {
-    const deck = questionPool(),
-      i = deck.findIndex(c => c.id === activeQuestion().id);
-    const rest = [...deck.slice(i + 1), ...deck.slice(0, i)];
-    jumpClinic((rest.find(c => clinic.answers[c.id] === undefined) || rest[0] || deck[i]).id);
+    const deck = matchingQuestions();
+    const i = deck.findIndex(c => c.id === activeQuestion().id);
+    const rest = i < 0 ? deck : [...deck.slice(i + 1), ...deck.slice(0, i)];
+    const next = rest.find(c => clinic.answers[c.id] === undefined) || rest[0];
+    if (next) jumpClinic(next.id);
+    else {
+      $('.clinic-navigation').open = true;
+      $('#clinic-search').focus();
+      say('No other matching questions. Change the search or set to continue.');
+    }
   }
 
   function shownClinicItem() {
@@ -520,20 +604,22 @@
         <span class="topic-name">${mixed ? 'Mixed practice' : esc(topic)}</span>
         <span class="topic-count">${count} ${count === 1 ? 'puzzle' : 'puzzles'}</span>${icon('arrow', 19)}</button>`;
     });
-    const picker = `<details class="picker practice-picker"><summary>Find a specific case</summary><div class="picker-fields">
+    const picker = `<details class="picker practice-picker" ${practiceFilters.open ? 'open' : ''}><summary>Find a specific case</summary><div class="picker-fields">
       <div class="library-controls">
-        <label for="practice-search">Search cases<input type="search" id="practice-search" placeholder="Search case descriptions"></label>
-        <label for="practice-topic">Topic<select id="practice-topic"><option>All topics</option>${topics.map(t => `<option>${esc(t)}</option>`).join('')}</select></label>
+        <label for="practice-search">Search cases<input type="search" id="practice-search" value="${esc(practiceFilters.query)}" placeholder="Search case descriptions"></label>
+        <label for="practice-topic">Topic<select id="practice-topic"><option>All topics</option>${topics.map(t => `<option ${practiceFilters.topic === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
       </div>
       <p class="source-count" id="practice-count" role="status"></p><div id="practice-results"></div>
     </div></details>`;
     const pending = state.practice?.followupAnswer === null;
+    const resumeQuestion = rounds.byId.get(state.practice?.id)?.question || '';
+    const opening = sentenceBoundaries?.segment(resumeQuestion).containing(0)?.segment || resumeQuestion;
     const resume = state.practice && !rounds.complete(state.practice) ? `<div class="resume">
-      <div><strong>Round in progress</strong><span>${esc(state.topic)} · ${pending ? 'Case follow-up' : `${rounds.revealed(state.practice)} of 5 clues revealed`}</span></div>
+      <div><strong>Round in progress</strong><p class="resume-case">${esc(opening.trim())}</p><span>${esc(state.topic)} · ${pending ? 'Case follow-up' : `${rounds.revealed(state.practice)} of 5 clues revealed`}</span></div>
       <button type="button" class="secondary" data-action="resume">${pending ? 'Resume follow-up' : 'Resume round'}</button></div>` : '';
     return `<header class="page-heading"><h1>Practice</h1><p>Identify a clinical concept in up to five clues, then answer a follow-up on the case.</p></header>
       ${practiceNotice ? `<p class="practice-notice" role="status">${esc(practiceNotice)}</p>` : ''}
-      ${resume}${pending ? '' : `${picker}<div class="topic-list">${cards.join('')}</div>`}`;
+      ${resume}${pending ? '' : `${picker}<div class="topic-list">${cards.join('')}</div><p class="source-count">Random practice leaves out today’s Daily round. The case finder includes it.</p>`}`;
   }
 
   function showPracticeCases() {
@@ -554,17 +640,19 @@
   function library() {
     return `<header class="page-heading"><h1>Sources</h1><p>Browse the references behind the five-clue puzzles. Titles can reveal answers.</p></header>
       <div class="panel library"><div class="library-controls">
-        <label class="library-search">${icon('search',18)}<span class="sr">Search puzzle sources by concept or organization</span><input type="search" id="source-q" placeholder="Search puzzle sources…"></label>
-        <label class="filter-label"><span class="sr">Filter by topic</span><select id="source-filter"><option>All topics</option>${topics.map(t => `<option>${esc(t)}</option>`).join('')}</select>${icon('down',15)}</label>
+        <label class="library-search">${icon('search',18)}<span class="sr">Search puzzle sources by concept or organization</span><input type="search" id="source-q" value="${esc(sourceFilters.query)}" placeholder="Search puzzle sources…"></label>
+        <label class="filter-label"><span class="sr">Filter by topic</span><select id="source-filter"><option>All topics</option>${topics.map(t => `<option ${sourceFilters.topic === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>${icon('down',15)}</label>
       </div><div class="source-summary"><p class="source-count" id="source-count" role="status"></p>
         <button class="text-btn" type="button" data-action="clear-sources" hidden>Clear filters</button>
       </div><div id="source-results"></div></div>`;
   }
 
   function showSources() {
-    const text = $('#source-q').value.trim();
+    sourceFilters.query = $('#source-q').value;
+    const text = sourceFilters.query.trim();
     const query = rounds.normalized(text);
     const filter = $('#source-filter').value || 'All topics';
+    sourceFilters.topic = filter;
     const hits = rounds.cases.filter(c => (filter === 'All topics' || c.topic === filter) && (!query || [c.answer,
       ...c.aliases, ...c.sources.flatMap(s => [s.org, s.title])
     ].some(t => rounds.normalized(t).includes(query)))).sort((a, b) => a.answer.localeCompare(b.answer));
@@ -664,7 +752,7 @@
       closeOptions();
       return;
     }
-    const matches = rounds.matches(q);
+    const matches = rounds.matches(q, promptCategories[guessPrompts.get(puzzle.category)]);
     const available = matches.filter(item => !current.actions.includes(item.id));
     if (!available.length) {
       closeOptions();
@@ -693,6 +781,7 @@
     if (!options[index]) return;
     const field = $('#answer-field');
     field.value = options[index].answer;
+    writeDraft(page, current, field.value);
     clearGuessError(field);
     closeOptions();
     field.focus();
@@ -757,19 +846,26 @@
   function act(id) {
     if (!syncRound()) return;
     if (!rounds.addAction(current, id)) return;
+    writeDraft(page, current, '');
     practiceNotice = '';
     save();
     render();
     if (rounds.done(current)) {
-      focusDecision();
-      say(`${rounds.won(current) ? 'Correct.' : 'Answer revealed.'} Answer the follow-up to finish the round.`);
+      if (rounds.won(current)) {
+        focusDecision();
+        say('Correct. Answer the follow-up to finish the round.');
+      } else {
+        $('#result-heading').focus({ preventScroll: true });
+        keepRoundControlsInView($('.round-outcome'), $('.clinic-choices'));
+        say(`Answer revealed: ${puzzle.answer}. Answer the follow-up to finish the round.`);
+      }
     } else {
       const msg = id === null ? 'Another clue revealed.' : 'That guess is incorrect.';
       const i = rounds.revealed(current);
       say(`${msg} ${puzzle.clues[i-1].text}`);
       $('.active-clue').dataset.arrival = 'true';
       $('#current-clue').focus({ preventScroll: true });
-      keepRoundControlsInView($('.active-clue'), $('.skip-line'));
+      keepRoundControlsInView($('.last-guess') || $('.active-clue'), $('.skip-line'));
     }
   }
 
@@ -804,10 +900,12 @@
   }
 
   function beginPractice(chosen, topic, skipping) {
+    if (state.practice?.id !== chosen.id) writeDraft('play', state.practice, '');
     state.practice = {
       id: chosen.id,
       actions: []
     };
+    writeDraft('play', state.practice, '');
     if (!state.seen.includes(chosen.id)) state.seen.push(chosen.id);
     state.topic = topic;
     practiceNotice = skipping ? 'Puzzle skipped. A new case is ready.' : '';
@@ -876,15 +974,18 @@
   });
   document.addEventListener('input', e => {
     if (e.target.id === 'answer-field') {
+      writeDraft(page, current, e.target.value);
       clearGuessError(e.target);
       suggest();
     }
     if (e.target.id === 'source-q') showSources();
     if (e.target.id === 'clinic-search') {
+      clinicSearch = e.target.value;
       clinicListSize = browsePageSize;
       showClinicQuestions();
     }
     if (e.target.id === 'practice-search') {
+      practiceFilters.query = e.target.value;
       practiceListSize = browsePageSize;
       showPracticeCases();
     }
@@ -893,10 +994,12 @@
     if (e.target.id === 'source-filter') showSources();
     if (e.target.id === 'clinic-set') selectClinicSet(e.target.value);
     if (e.target.id === 'clinic-unanswered') {
+      unansweredOnly = e.target.checked;
       clinicListSize = browsePageSize;
       showClinicQuestions();
     }
     if (e.target.id === 'practice-topic') {
+      practiceFilters.topic = e.target.value;
       practiceListSize = browsePageSize;
       showPracticeCases();
     }
@@ -991,7 +1094,7 @@
     const picked = picking ? rounds.byId.get(e.target.closest('[data-case]')?.dataset.case) : null;
     const topic = picked?.topic || e.target.closest('[data-topic]')?.dataset.topic;
     if (topic) {
-      if (state.practice && !rounds.done(state.practice) && state.practice.actions.length) {
+      if (state.practice && !rounds.done(state.practice) && (state.practice.actions.length || readDraft('play', state.practice))) {
         pendingTopic = topic;
         pendingPick = picked;
         dialog('Start a new practice round?',
@@ -999,6 +1102,18 @@
           );
       } else startPractice(topic, picked);
       return;
+    }
+    if (action === 'clear-clinic' || action === 'all-clinic') {
+      if (action === 'clear-clinic') {
+        clinicSearch = '';
+        $('#clinic-search').value = '';
+      } else {
+        unansweredOnly = false;
+        $('#clinic-unanswered').checked = false;
+      }
+      clinicListSize = browsePageSize;
+      showClinicQuestions();
+      $(action === 'clear-clinic' ? '#clinic-search' : '#clinic-unanswered').focus();
     }
     if (action === 'clear-sources') {
       $('#source-q').value = '';
@@ -1043,7 +1158,7 @@
     }
     if (action === 'share' && current && rounds.complete(current)) copyResult();
     if (action === 'skip-puzzle' && page === 'play' && syncRound() && !rounds.complete(current)) {
-      if (!current.actions.length) drawPractice(state.topic, true);
+      if (!current.actions.length && !readDraft(page, current)) drawPractice(state.topic, true);
       else {
         pendingSkip = current;
         dialog('Skip this puzzle?',
@@ -1073,13 +1188,19 @@
   window.addEventListener('resize', positionOptions);
   window.visualViewport?.addEventListener('scroll', positionOptions, { passive: true });
   window.visualViewport?.addEventListener('resize', positionOptions);
+  window.addEventListener('pagehide', () => {
+    if (page === 'practice' && $('.practice-picker')) practiceFilters.open = $('.practice-picker').open;
+    try {
+      sessionStorage.setItem(browseKey, JSON.stringify({ practiceFilters, practiceListSize, sourceFilters, clinicSearch, unansweredOnly }));
+    } catch { /* Filters still survive navigation in this tab. */ }
+  });
   window.addEventListener('hashchange', () => {
+    if (page === 'practice' && $('.practice-picker')) practiceFilters.open = $('.practice-picker').open;
     siteMenu.open = false;
     pendingSkip = null;
     if (overlay.open) overlay.close();
     if (!['play', 'practice'].includes(route())) practiceNotice = '';
     if (route() === 'practice') {
-      practiceListSize = browsePageSize;
       if (state.practice) practiceNotice = '';
     }
     render();
