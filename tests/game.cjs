@@ -310,14 +310,38 @@ test('suggestions fit above the keyboard and follow changes to the visible viewp
   game.viewportChange('resize', { offsetTop: 0, height: 750 });
   game.input('answer-field', 'Re');
   assert.equal(list.dataset.placement, 'below');
+  assert.equal(combo.style.marginBottom, '243px');
 
   game.viewportChange('resize', { height: 410 });
   assert.equal(list.dataset.placement, 'above');
+  assert.equal(combo.style.marginBottom, '');
   game.viewportChange('scroll', { offsetTop: 170 });
   assert.equal(list.dataset.placement, 'below');
   const maxHeight = Number.parseFloat(list.style.maxHeight);
-  assert(maxHeight > 0 && maxHeight <= 170 + 410 - combo.rect.bottom);
+  const controlsHeight = game.element('.skip-line').getBoundingClientRect().height;
+  assert(maxHeight > 0 && maxHeight + controlsHeight <= 170 + 410 - combo.rect.bottom);
+  assert.equal(Number.parseFloat(combo.style.marginBottom), maxHeight + 3);
   assert.equal(game.element('#answer-field').attrs['aria-expanded'], 'true');
+  game.key('Escape');
+  assert.equal(combo.style.marginBottom, '');
+});
+
+test('a tap on Next clue keeps the control in place until the click advances the round', () => {
+  const game = openGame(new Map(), '#daily');
+  const next = game.element('[data-action="skip"]');
+  next.dataset.action = 'skip';
+  const list = game.element('#answer-list');
+  const combo = game.element('.combo');
+  game.input('answer-field', 'Re');
+  const reserved = combo.style.marginBottom;
+  assert(Number.parseFloat(reserved) > 0);
+  game.pointerDown(next);
+  game.blurAnswer(next);
+  assert(!list.hidden);
+  assert.equal(combo.style.marginBottom, reserved);
+  game.clickElement(next);
+  assert.deepEqual(game.saved().daily[game.rounds.dayKey()].actions, [null]);
+  assert.equal(combo.style.marginBottom, '');
 });
 
 test('daily and practice ask for a name without giving away a narrow clinical category', () => {

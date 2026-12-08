@@ -183,7 +183,11 @@
             <button class="primary" type="submit">Guess</button></div>
           <div id="form-error" class="form-error" role="status"></div>
         </form>
-        <div class="skip-line"><button type="button" class="text-btn" data-action="skip" aria-describedby="skip-cost">${count === puzzle.clues.length ? 'Reveal answer' : 'Next clue'}</button><span class="sr" id="skip-cost">Uses one attempt.</span>
+        <div class="skip-line">
+          <span class="clue-step">
+            <button type="button" class="text-btn" data-action="skip" aria-describedby="skip-cost">${count === puzzle.clues.length ? 'Reveal answer' : 'Next clue'}</button>
+            <small id="skip-cost">${count === puzzle.clues.length ? 'Uses your last attempt.' : 'Uses one attempt.'}</small>
+          </span>
           ${page === 'play' ? skipPuzzleButton : ''}</div>
       </section>`;
   }
@@ -492,6 +496,7 @@
     options = [];
     optionIndex = -1;
     $('#answer-list').hidden = true;
+    field.closest('.combo').style.marginBottom = '';
     field.setAttribute('aria-expanded', 'false');
     field.removeAttribute('aria-activedescendant');
   }
@@ -499,20 +504,24 @@
   function positionOptions() {
     const list = $('#answer-list');
     if (!list || list.hidden) return;
-    const anchor = $('#answer-field').closest('.combo').getBoundingClientRect();
+    const combo = $('#answer-field').closest('.combo');
+    const anchor = combo.getBoundingClientRect();
     const viewport = window.visualViewport;
     const top = viewport?.offsetTop ?? 0;
     const bottom = top + (viewport?.height ?? window.innerHeight);
     // Allow for the gap at the field and a small margin at the keyboard or viewport edge.
     const above = Math.max(0, anchor.top - top - 8);
-    const below = Math.max(0, bottom - anchor.bottom - 8);
+    const controlsHeight = $('.skip-line').getBoundingClientRect().height;
+    const below = Math.max(0, bottom - anchor.bottom - controlsHeight - 8);
     const scrollTop = list.scrollTop;
     list.style.maxHeight = '';
     const preferredHeight = list.getBoundingClientRect().height;
-    const placeAbove = below < preferredHeight && above > below;
+    // Keep clues in view when at least two 44px options and their list edges fit below.
+    const placeAbove = below < Math.min(preferredHeight, 96) && above > below;
     list.dataset.placement = placeAbove ? 'above' : 'below';
     const space = placeAbove ? above : below;
     if (space < preferredHeight) list.style.maxHeight = `${space}px`;
+    combo.style.marginBottom = placeAbove ? '' : `${Math.min(space, preferredHeight) + 3}px`;
     if (list.scrollTop !== scrollTop) list.scrollTop = scrollTop;
   }
 
@@ -750,10 +759,11 @@
   });
   document.addEventListener('focusout', e => {
     // A touch browser can blur the field without a focus target before the option's click.
-    if (e.target.id === 'answer-field' && e.relatedTarget && !e.relatedTarget.closest('.combo')) closeOptions();
+    if (e.target.id === 'answer-field' && e.relatedTarget && !e.relatedTarget.closest('.combo') && !e.relatedTarget.closest('.skip-line')) closeOptions();
   });
   document.addEventListener('pointerdown', e => {
-    if (!e.target.closest('.combo')) closeOptions();
+    // Collapsing the list before pointerup would move the skip button out from under a tap.
+    if (!e.target.closest('.combo') && !e.target.closest('.skip-line')) closeOptions();
   });
   document.addEventListener('mousedown', e => {
     if (e.target.closest('[data-option]')) e.preventDefault();

@@ -44,6 +44,8 @@ function openGame(storage = new Map(), hash = '', catalogText = catalog, today =
     querySelectorAll() { return []; }
     closest(selector) {
       if (selector === '[data-option]' && this.dataset.option !== undefined) return this;
+      if (selector === '[data-action]' && this.dataset.action !== undefined) return this;
+      if (selector === '.skip-line' && ['skip', 'skip-puzzle'].includes(this.dataset.action)) return element('.skip-line');
       if (selector === '.combo' && (this.id === 'answer-field' || this.dataset.option !== undefined)) return element('.combo');
       return null;
     }
@@ -120,6 +122,7 @@ function openGame(storage = new Map(), hash = '', catalogText = catalog, today =
   }
   return {
     rounds: window.Rounds, storage, element, navigate, blurAnswer, tapSuggestion,
+    pointerDown: target => handlers.pointerdown({ target, pointerType: 'touch' }),
     clickElement: target => handlers.click({ target }),
     viewportChange: (event, values) => {
       Object.assign(window.visualViewport, values);
