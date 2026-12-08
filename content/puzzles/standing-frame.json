@@ -1,0 +1,63 @@
+{
+  "id": "standing-frame",
+  "answer": "Standing frame",
+  "aliases": [
+    "Stander",
+    "Static stander",
+    "Static standing frame"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Rehabilitation equipment",
+  "question": "My son has cerebral palsy and wants to stand beside his friends to paint the class mural. He needs more support than he gets from holding the easel. Which piece of equipment could his physiotherapist try?",
+  "clues": [
+    {
+      "label": "Art class",
+      "text": "He wants one hand free for the paint pot and the other for his brush."
+    },
+    {
+      "label": "During the trial",
+      "text": "The therapist brings the equipment up to the mural. He stays in one spot to paint."
+    },
+    {
+      "label": "Fit",
+      "text": "Supports at his legs and trunk hold him steady while he reaches."
+    },
+    {
+      "label": "Feet",
+      "text": "He takes weight through his feet without having to balance or take steps on his own."
+    },
+    {
+      "label": "Design",
+      "text": "A rigid upright frame on a wide base supports him in standing."
+    }
+  ],
+  "explanation": "A standing frame can support a child’s legs and trunk in an upright position. The therapist can try it during art class to see whether he is comfortable and can reach the mural with his brush.",
+  "sources": [
+    {
+      "org": "Goodwin and colleagues, Child: Care, Health and Development",
+      "title": "Understanding frames: A UK survey of parents and professionals regarding the use of standing frames for children with cerebral palsy",
+      "url": "https://doi.org/10.1111/cch.12505"
+    },
+    {
+      "org": "National Institute for Health and Care Excellence (NICE)",
+      "title": "Cerebral palsy in under 25s: assessment and management (NG62), recommendations 1.12.5–1.12.9",
+      "url": "https://www.nice.org.uk/guidance/ng62/chapter/recommendations#low-bone-mineral-density"
+    },
+    {
+      "org": "Holland Bloorview Kids Rehabilitation Hospital",
+      "title": "Guide for physiotherapists developing weight bearing programs for children with physical disabilities, pp. 1–2",
+      "url": "https://hollandbloorview.ca/weight-bearing-fact-sheet"
+    }
+  ],
+  "followup": {
+    "prompt": "A child with cerebral palsy who cannot walk uses a standing frame for art at school. His parents ask for a second frame at home solely to prevent low bone density. Under NICE guidance, what should his team do?",
+    "options": [
+      "Offer a home frame for bone protection because he already tolerates one at school",
+      "Make an individual bone-health plan without offering a frame for this reason alone",
+      "Wait until he has a low-impact fracture before making a bone-health plan"
+    ],
+    "correct": 1,
+    "rationale": "Being unable to walk is a risk factor for low bone density, so his team should make an individual plan. NICE advises against offering a standing frame solely for prevention. Painting with his friends gives the school frame a separate purpose.",
+    "source": 1
+  }
+}
