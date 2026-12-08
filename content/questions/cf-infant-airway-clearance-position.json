@@ -1,0 +1,30 @@
+{
+  "id": "cf-infant-airway-clearance-position",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Should I lower my baby's head for chest percussion?",
+  "followup": {
+    "prompt": "At a US cystic fibrosis clinic, a parent is learning chest percussion for her six-month-old. The baby is lying on her side across her mother's lap. Her mother asks if lowering the baby's head would help drain the lower parts of the lungs. What should the physiotherapist teach her?",
+    "options": [
+      "Add a gentle head-down tilt for the lower parts of the lungs if the baby has no signs of reflux.",
+      "Use the supported position the team showed her and keep the baby's head from tipping down.",
+      "Leave out percussion over the lower parts of the lungs until the child is old enough to use a head-down position."
+    ],
+    "correct": 1,
+    "rationale": "The US Cystic Fibrosis Foundation advises against head-down positioning for percussion and postural drainage in children with CF under two. The parent can use the positions the CF physiotherapist has shown her for each area of the chest.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Cystic Fibrosis Foundation",
+      "title": "Infant Care Clinical Care Guidelines (2009, reviewed 2021), Airway Clearance, recommendation 20",
+      "url": "https://www.cff.org/medical-professionals/infant-care-clinical-care-guidelines"
+    },
+    {
+      "org": "Button et al., Australian and New Zealand CF physiotherapy guideline working group",
+      "title": "Physiotherapy for cystic fibrosis in Australia and New Zealand: A clinical practice guideline (2016), Airway clearance techniques, recommendations",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4840479/"
+    }
+  ]
+}
