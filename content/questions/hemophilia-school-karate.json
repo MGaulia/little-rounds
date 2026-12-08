@@ -1,0 +1,30 @@
+{
+  "id": "hemophilia-school-karate",
+  "sets": [
+    "everyday"
+  ],
+  "question": "How can he take part in karate club with his friends?",
+  "followup": {
+    "prompt": "An eleven-year-old with hemophilia A wants to join his school’s karate club. He has no current joint pain or bleeding. His hemophilia team supports non-contact exercise and hasn’t assessed him for contact training. The instructor teaches movement sequences that pupils practise on their own, then offers partner sparring. What should his physiotherapist suggest?",
+    "options": [
+      "Try partner sparring with protective pads and increase contact if he has no bruising afterward.",
+      "Join his friends for the solo sequences and keep partner sparring out of his current plan.",
+      "Choose a different club because some pupils in this one take part in sparring."
+    ],
+    "correct": 1,
+    "rationale": "He can learn the same sequences alongside his friends without receiving kicks or punches. Protective pads reduce some injuries, but they cannot make sparring a non-contact activity. If he wants to spar later, his hemophilia team should discuss the specific risks and whether his treatment covers that activity.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "National Bleeding Disorders Foundation",
+      "title": "Playing It Safe: Bleeding Disorders, Sports and Exercise (2026), Martial Arts, pp. 63–64",
+      "url": "https://www.bleeding.org/sites/default/files/document/files/playing-it-safe_0.pdf#page=66"
+    },
+    {
+      "org": "World Federation of Hemophilia",
+      "title": "WFH Guidelines for the Management of Hemophilia, 3rd edition (2020), Recommendations 2.3.2–2.3.3, p. 27",
+      "url": "https://www1.wfh.org/publications/files/pdf-1863.pdf#page=29"
+    }
+  ]
+}
