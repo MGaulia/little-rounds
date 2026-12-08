@@ -3,3 +3,6 @@
 /dist/
 __pycache__/
 /index.html
+
+# Platform binary cached by the project-local Impeccable launcher
+/.agents/skills/impeccable/scripts/bin/
