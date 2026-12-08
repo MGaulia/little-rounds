@@ -40,12 +40,12 @@
     },
     {
       "org": "Friedreich Ataxia Clinical Management Guidelines working group",
-      "title": "Clinical management guidelines for Friedreich ataxia: best practice in rare diseases · Section 3.10, Auditory and vestibular function",
+      "title": "Clinical management guidelines for Friedreich ataxia: best practice in rare diseases (2022) · Table 3, Section 3.10, Auditory and vestibular function",
       "url": "https://doi.org/10.1186/s13023-022-02568-3"
     }
   ],
   "followup": {
-    "prompt": "She misses spoken instructions in a busy gym, and audiology has confirmed an auditory deficit. Which support do the Friedreich ataxia guidelines specifically suggest discussing?",
+    "prompt": "A teenager with Friedreich ataxia can follow her balance exercises in a quiet room but misses spoken cues during group practice in the school gym. Audiology has confirmed a hearing difficulty. What could her physiotherapist discuss with her and the hearing team?",
     "options": [
       "A remote microphone that brings the speaker’s voice to her listening device.",
       "A cochlear implant as the preferred first option for everyone with this diagnosis.",

@@ -13,7 +13,7 @@
   "clues": [
     {
       "label": "Course",
-      "text": "He was able to walk as a young child. His difficulties with trips and balance have increased gradually."
+      "text": "On the way between classrooms he increasingly catches the front of a shoe during the swing phase of walking."
     },
     {
       "label": "Foot shape",
@@ -41,12 +41,12 @@
     },
     {
       "org": "Muscular Dystrophy Association",
-      "title": "Charcot-Marie-Tooth disease — Medical Management · Medical Management",
+      "title": "Charcot-Marie-Tooth disease · Medical Management: Hand weakness; Leg, ankle, and foot difficulties",
       "url": "https://www.mda.org/disease/charcot-marie-tooth/medical-management"
     }
   ],
   "followup": {
-    "prompt": "He wants to dress himself before school, but his fingers cannot manage the small buttons on his shirt. Which option directly addresses his goal?",
+    "prompt": "A teenager with Charcot–Marie–Tooth disease can walk to school in his ankle braces but needs help buttoning his shirt each morning. He wants to get ready on his own. Which change could his therapy team try?",
     "options": [
       "Increase the distance he walks while wearing his usual footwear.",
       "Measure lower-leg strength again before changing his morning routine.",

@@ -7,7 +7,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Injury",
-  "question": "After a teenager falls, an X-ray shows a forearm fracture and a joint out of place at the wrist. What is this combination of injuries called?",
+  "question": "A teenager falls onto an outstretched hand. The forearm is fractured and turning the palm up hurts at the wrist. Which combined injury could account for both?",
   "clues": [
     {
       "label": "Mechanism",
@@ -36,18 +36,22 @@
       "org": "Royal Children’s Hospital Melbourne",
       "title": "Galeazzi fracture-dislocation - Emergency Department",
       "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Galeazzi_fracturedislocations_Emergency_Department_setting/"
+    },
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Galeazzi fracture-dislocation – Fracture clinics",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Galeazzi_fracturedislocations_Outpatient_fracture_clinics/"
     }
   ],
   "followup": {
-    "prompt": "In another child, the lower radial shaft is broken and the distal radioulnar joint is still aligned. What accompanying finding would make this the pediatric equivalent of the paired injury?",
-    "casePrompt": "Another child has a fracture of the lower radial shaft, but the joint between the radius and ulna at the wrist is still aligned. Which additional fracture would make this a pediatric Galeazzi-equivalent injury?",
+    "prompt": "A child is regaining forearm rotation after a lower radial shaft fracture. The joint between the radius and ulna at the wrist stayed aligned. Which associated injury makes this a pediatric Galeazzi-equivalent fracture and explains why the clinic will monitor wrist growth?",
     "options": [
       "A radial head dislocation at the elbow.",
       "A fracture through the distal ulnar growth plate.",
       "An isolated fracture of the scaphoid waist."
     ],
     "correct": 1,
-    "rationale": "In the pediatric equivalent, the injury goes through the growth plate at the wrist end of the ulna while the distal radioulnar joint stays aligned.",
-    "source": 0
+    "rationale": "In a growing child, the wrist end of the ulna can fracture through its growth plate in a Galeazzi-equivalent injury. The ulna may then grow more slowly than the radius, affecting their joint at the wrist even after movement improves.",
+    "source": 1
   }
 }

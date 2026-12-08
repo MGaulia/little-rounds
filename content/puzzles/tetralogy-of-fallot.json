@@ -8,7 +8,7 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Condition",
-  "question": "Before heart surgery, a baby had a murmur and sometimes had bluish lips. Which congenital heart condition did the surgeons repair?",
+  "question": "A schoolchild wants to run farther in PE. Her cardiology records describe a murmur and episodes of blue lips before heart surgery in infancy. Which heart condition was repaired?",
   "clues": [
     {
       "label": "Presentation",
@@ -50,7 +50,7 @@
     }
   ],
   "followup": {
-    "prompt": "A school-age child had a repair that opened the pulmonary outflow tract. Imaging now shows substantial backward flow through the pulmonary valve. What does the cardiac team need to follow as activity demands increase?",
+    "prompt": "A child wants to join running games after repair of tetralogy of Fallot. Her cardiologist reports substantial backward flow through the pulmonary valve. Which finding should the physiotherapist ask about when discussing exercise with cardiology?",
     "options": [
       "Whether the right ventricle enlarges or loses function under the extra volume load",
       "Whether the left atrium becomes enlarged by leakage through the mitral valve",

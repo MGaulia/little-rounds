@@ -36,17 +36,22 @@
       "org": "National Institute for Health and Care Excellence",
       "title": "Bronchiolitis in children: diagnosis and management (NG9)",
       "url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations"
+    },
+    {
+      "org": "Royal Children’s Hospital Melbourne",
+      "title": "Clinical Practice Guidelines: Bronchiolitis, “Investigations” and “Chest physiotherapy”",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Bronchiolitis/"
     }
   ],
   "followup": {
-    "prompt": "A baby with typical signs of bronchiolitis is stable on the ward. Intensive care is not being considered. Does the baby need a routine chest X-ray?",
+    "prompt": "A previously healthy infant with typical bronchiolitis is stable on the ward. The family asks the physiotherapist whether the team needs a chest X-ray. Intensive care is not being considered. What should the therapist explain?",
     "options": [
       "Obtain a baseline film for every first episode of wheeze",
       "Use the clinical assessment without a routine chest film",
       "Use a chest film to decide whether antibiotic treatment is necessary"
     ],
     "correct": 1,
-    "rationale": "NICE advises against routine chest X-ray. Changes can resemble pneumonia and should not determine whether antibiotics are needed.",
+    "rationale": "NICE advises against a routine chest X-ray in this situation. Changes on the film can resemble pneumonia and should not determine antibiotic use. Routine chest physiotherapy is also unnecessary for bronchiolitis in an infant without relevant conditions that affect secretion clearance.",
     "source": 0
   }
 }

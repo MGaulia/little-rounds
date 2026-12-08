@@ -7,11 +7,11 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Inherited coordination disorder",
-  "question": "My daughter took her first steps at the usual age, but her walking stayed unsteady as she grew. Which condition could explain that pattern?",
+  "question": "A girl walked at the usual age but has become less steady. She now holds the wall to get between classrooms. Which condition could explain this change in balance?",
   "clues": [
     {
       "label": "Course",
-      "text": "Her unsteady toddler gait persisted; by primary school she steadies herself on walls more often."
+      "text": "In preschool she could walk across a room on her own. Over the past year she has needed more support."
     },
     {
       "label": "Hand use",
@@ -30,7 +30,7 @@
       "text": "The genetics service identified disease-causing changes in both copies of ATM, a gene involved in repairing damaged DNA."
     }
   ],
-  "explanation": "Ataxia-telangiectasia can cause progressive childhood incoordination, abnormal eye movements, dilated surface vessels and immune dysfunction. The features need not all develop together.",
+  "explanation": "Ataxia-telangiectasia can cause progressive childhood incoordination, abnormal eye movements, dilated surface vessels and immune dysfunction. The features need not all develop together. If a child initially thought to have cerebral palsy loses an established skill, such as independent walking, NICE recommends referral to pediatric neurology.",
   "sources": [
     {
       "org": "U.S. National Library of Medicine",
@@ -41,17 +41,22 @@
       "org": "Johns Hopkins Ataxia Telangiectasia Clinical Center and collaborators",
       "title": "Ataxia telangiectasia: a review · Clinical description: Ataxia and other neurological manifestations; Telangiectasia; Eye and vision",
       "url": "https://doi.org/10.1186/s13023-016-0543-7"
+    },
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Cerebral palsy in under 25s: assessment and management (NG62, 2017) · Red flags for other neurological disorders, recommendations 1.4.1–1.4.2",
+      "url": "https://www.nice.org.uk/guidance/ng62/chapter/recommendations#red-flags-for-other-neurological-disorders"
     }
   ],
   "followup": {
-    "prompt": "A child with worsening balance had no prominent blood vessels on the whites of her eyes at her first assessment. Could she still have ataxia-telangiectasia?",
+    "prompt": "A physiotherapist notices that a girl who used to walk across the gym unaided now holds the wall. Her parents ask whether the absence of prominent blood vessels in her eyes rules out ataxia-telangiectasia. What should the therapist explain?",
     "options": [
       "The eye vessels can appear later or never become visible, so their absence early does not exclude the condition.",
       "The characteristic eye vessels must appear before the walking difficulty for this diagnosis to fit.",
       "The absence of the eye vessels at the first visit distinguishes an acquired coordination problem from an inherited one."
     ],
     "correct": 0,
-    "rationale": "The motor changes may be evident before the visible vessels develop. The course and accompanying neurologic and medical findings remain important when this diagnosis is considered.",
+    "rationale": "Walking can deteriorate before the characteristic eye findings appear, and some people never develop them. A therapist who sees a child lose a previously acquired walking skill should report the change to the medical team.",
     "source": 1
   }
 }
