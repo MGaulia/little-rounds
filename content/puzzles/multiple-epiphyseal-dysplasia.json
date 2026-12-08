@@ -9,7 +9,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "A school-age child has aching hips and knees after walking. Several joints are stiff. Which bone growth disorder could cause this pattern?",
+  "question": "A child develops a limp on long walks. Both hips and knees are stiff on examination. Which bone growth disorder could affect several joints this way?",
   "clues": [
     {
       "label": "Timing",
@@ -41,14 +41,14 @@
     }
   ],
   "followup": {
-    "prompt": "The first hip films raised the possibility of bilateral Perthes disease. Which additional finding would most favor a generalized disorder of epiphyseal development?",
+    "prompt": "A child referred for a limp has changes in both hips that could be Perthes disease. Which finding in the orthopedic report suggests a bone growth disorder affecting joints beyond the hips?",
     "options": [
       "Pain felt in the knee when the hip is moved",
       "Irregular ossification centers at knees and wrists as well as at both hips",
       "A limp that becomes more obvious after a long walk"
     ],
     "correct": 1,
-    "rationale": "Abnormal epiphyses at anatomically separate joints support a generalized skeletal disorder. Referred knee pain and a limp can occur with disease confined to the hips.",
+    "rationale": "Irregular bone development at several joints supports a generalized skeletal disorder. Walking tolerance and movement at the knees as well as the hips help describe its effect on this child. A limp and referred knee pain can both occur with a hip condition alone.",
     "source": 0
   }
 }

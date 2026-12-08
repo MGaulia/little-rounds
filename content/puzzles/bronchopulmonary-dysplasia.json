@@ -45,7 +45,7 @@
     }
   ],
   "followup": {
-    "prompt": "An infant with lung disease after preterm birth coughs repeatedly and has persistent drops in oxygen saturation during feeds by mouth. Which test does the American Thoracic Society suggest discussing?",
+    "prompt": "At follow-up for chronic lung disease after a very preterm birth, parents tell the physiotherapist that their baby repeatedly coughs during bottle feeds. The team also records persistent drops in oxygen saturation during feeds. Which assessment does the ATS suggest discussing with the team?",
     "options": [
       "A routine exercise challenge to identify airway narrowing",
       "An overnight sleep study as the only evaluation of the feed-related events",

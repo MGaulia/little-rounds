@@ -6,7 +6,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "My child’s thigh aches on long walks. Part of the thighbone looks hazy on an X-ray. Which bone condition could explain these findings?",
+  "question": "A child starts limping when the thigh aches on longer walks. The family brings an X-ray report describing a hazy area in the thighbone. Which bone condition fits these findings?",
   "clues": [
     {
       "label": "Pattern",
@@ -38,14 +38,14 @@
     }
   ],
   "followup": {
-    "prompt": "The team proposes a bone scan after identifying one affected region in the femur. What additional information could that scan provide?",
+    "prompt": "A child with fibrous dysplasia in one thighbone needs a walking assessment. Which information from the team’s bone scan could help the therapist decide what other areas to assess?",
     "options": [
       "The degree of pain that the femoral lesion causes during walking",
       "The microscopic identity of the tissue in the femoral lesion",
       "Whether there are other areas of abnormal bone elsewhere in the skeleton"
     ],
     "correct": 2,
-    "rationale": "Bone scintigraphy can help map other skeletal sites. A bone scan cannot by itself identify the histology of an area of uptake.",
+    "rationale": "A bone scan maps other affected skeletal sites. The therapist can use that information alongside the child’s report of pain and observation of how the child bears weight. A scan alone cannot measure walking ability.",
     "source": 0
   }
 }

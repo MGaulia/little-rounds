@@ -8,7 +8,7 @@
   ],
   "topic": "Motor development",
   "category": "Assessment",
-  "question": "At our toddler’s two-year visit, the team asks what our child understands and says at home. Which developmental questionnaire can we complete as parents?",
+  "question": "At a preterm follow-up visit, the therapist watches how a two-year-old walks. Which parent questionnaire can the team use alongside the movement assessment to learn about thinking and language at home?",
   "clues": [
     {
       "label": "Timing",
@@ -31,12 +31,17 @@
       "text": "The University of Leicester manual provides separate standard scores for non-verbal cognition and language."
     }
   ],
-  "explanation": "The PARCA-R is a parent-completed assessment of non-verbal cognition and language around age two. The two domain scores can show different developmental profiles.",
+  "explanation": "The PARCA-R asks parents about non-verbal thinking and language around age two. At a preterm follow-up visit those scores complement the team’s observations of movement. Walking and balance are assessed separately.",
   "sources": [
     {
       "org": "University of Leicester",
-      "title": "Johnson et al. · PARCA-R Technical and Interpretive Manual (2019)",
+      "title": "Johnson et al. · PARCA-R Technical and Interpretive Manual (2019) · Section 2.1",
       "url": "https://le.ac.uk/-/media/uol/docs/microsites/parca-r/parcar-manual-final.pdf"
+    },
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Developmental follow-up of children and young people born preterm (NG72, 2017) · Enhanced developmental surveillance, recommendation 1.3.11",
+      "url": "https://www.nice.org.uk/guidance/ng72/chapter/recommendations#developmental-assessment-at-2-years-corrected-age"
     }
   ],
   "followup": {

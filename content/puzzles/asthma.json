@@ -9,7 +9,7 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Condition",
-  "question": "My nine-year-old sometimes wakes at night coughing and wheezing, then sounds well the next day. Which condition could cause these episodes?",
+  "question": "My nine-year-old stops playing tag because she coughs and wheezes. She sometimes wakes with the same cough but feels well between episodes. Which condition could explain this pattern?",
   "clues": [
     {
       "label": "Timing",
@@ -41,7 +41,7 @@
     }
   ],
   "followup": {
-    "prompt": "A child with confirmed asthma still has symptoms at night despite being prescribed preventer treatment. They are well at today’s review. Before changing the prescription, what should the team check?",
+    "prompt": "A nine-year-old with asthma tells her physiotherapist that coughing still wakes her at night and wheezing cuts her games short. She is well at today’s visit. What should the team check before her prescriber considers changing treatment?",
     "options": [
       "Use nighttime symptoms alone to choose the next higher dose",
       "Ask how doses fit into daily life, check prescription use and watch the child use the inhaler",

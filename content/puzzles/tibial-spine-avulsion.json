@@ -40,14 +40,14 @@
     }
   ],
   "followup": {
-    "prompt": "The knee is held bent after injury. A front-view X-ray does not clearly show the suspected fragment at the ACL attachment. What is the value of reviewing a lateral view?",
+    "prompt": "A young player cannot straighten the knee after a twisting injury. The initial front-view X-ray looks normal. How can a side-view X-ray help the team investigate the loss of extension?",
     "options": [
       "It measures the strength of the quadriceps contraction.",
       "It excludes all meniscal injuries if the joint space looks normal.",
       "It may reveal the lifted tibial fragment that was hidden on the front view."
     ],
     "correct": 2,
-    "rationale": "The fragment can be missed on the front view. The lateral projection can show the raised eminence and its relation to the femoral notch.",
+    "rationale": "A fragment lifted into the femoral notch can physically block straightening. It can be missed on the front view and seen on the side view. The bent-knee posture and lost extension are useful findings to communicate to the orthopedic team.",
     "source": 0
   }
 }

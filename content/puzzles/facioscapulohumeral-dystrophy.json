@@ -42,17 +42,22 @@
       "org": "Muscular Dystrophy Association",
       "title": "Facioscapulohumeral muscular dystrophy — Medical Management · Medical Management",
       "url": "https://www.mda.org/disease/facioscapulohumeral-muscular-dystrophy/medical-management"
+    },
+    {
+      "org": "American Academy of Neurology and American Association of Neuromuscular & Electrodiagnostic Medicine",
+      "title": "Evidence-based guideline summary: Evaluation, diagnosis, and management of facioscapulohumeral muscular dystrophy (2015) · Scapular surgical fixation, recommendation (Level C)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4520817/"
     }
   ],
   "followup": {
-    "prompt": "The specialist discusses scapular fixation for a selected adolescent with troublesome scapular winging. What is its intended functional effect?",
+    "prompt": "During physiotherapy, a teenager with facioscapulohumeral muscular dystrophy reaches higher when the therapist steadies her shoulder blade. Her specialist is considering scapular fixation. How might the operation help her reach a shelf at school?",
     "options": [
       "Strengthen the fingers so they can hold objects for longer.",
       "Stabilize the shoulder blade so remaining shoulder muscles may lift the arm more effectively.",
       "Correct weak facial muscles by changing the resting posture of the shoulder."
     ],
     "correct": 1,
-    "rationale": "Scapular fixation can improve arm function in selected people by stabilizing the shoulder blade. Selection and the individual trade-offs require assessment by an experienced team.",
-    "source": 1
+    "rationale": "Stabilizing the shoulder blade can let the remaining shoulder muscles lift the arm more effectively. The change in active reach with manual support helps the specialist estimate the possible gain alongside arm strength, progression and surgical risks.",
+    "source": 2
   }
 }

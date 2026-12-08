@@ -4,23 +4,28 @@
     "development",
     "everyday"
   ],
-  "question": "How do you measure a baby's head for the growth chart?",
+  "question": "Which head circumference should the therapist record at this visit?",
   "followup": {
-    "prompt": "At a UK child development clinic, you're showing the parent of a five-month-old how you measure head size. A narrow paper tape gives slightly different readings as you move it around the baby's forehead and the back of the head. Which circumference belongs on the growth chart?",
+    "prompt": "At a child development clinic in England, you are assessing a five-month-old with an unusual head shape. The child health team needs a head circumference for the growth chart. The disposable paper tape gives slightly different readings as you position it around the forehead and back of the head. Which circumference should you plot?",
     "options": [
       "The average of the readings taken at different tape positions",
       "The measurement around the widest part of the head",
       "The reading at the level where the baby's hat brim usually sits"
     ],
     "correct": 1,
-    "rationale": "Find the greatest circumference around the head with a narrow paper or plastic tape. Averaging measurements from different positions can give a smaller value than the dimension the chart tracks.",
-    "source": 0
+    "rationale": "NICE advises taking three consecutive measurements at the same appointment and plotting the longest on the growth chart. Position the tape around the greatest circumference so the team can follow head growth over time.",
+    "source": 1
   },
   "sources": [
     {
       "org": "Royal College of Paediatrics and Child Health",
       "title": "Chart information for Health staff · Centile Terminology, Head circumference",
       "url": "https://growth.rcpch.ac.uk/clinician/chart-information-health-staff/#centile-terminology"
+    },
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Suspected neurological conditions: recognition and referral (NG127) · 1.22.2, children aged under 4 with suspected abnormal head shape or size",
+      "url": "https://www.nice.org.uk/guidance/ng127/chapter/recommendations-for-children-aged-under-16#head-shape-or-size-abnormalities"
     }
   ]
 }

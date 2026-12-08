@@ -7,11 +7,11 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Condition",
-  "question": "At the hardest part of a race, a runner feels tightness in her throat and makes a harsh sound when breathing in. Which condition could cause this?",
+  "question": "A 14-year-old has to stop during sprints in PE. Her throat feels tight and her breathing gets noisy. Which condition should her physiotherapist discuss with the respiratory team?",
   "clues": [
     {
       "label": "Pattern",
-      "text": "The athlete can usually breathe comfortably at rest."
+      "text": "She breathes comfortably at rest and during the easy part of the warm-up."
     },
     {
       "label": "Timing",
@@ -19,7 +19,7 @@
     },
     {
       "label": "Location",
-      "text": "The athlete feels tightness high in the throat. The harsh sound occurs when breathing in."
+      "text": "At peak effort, the physiotherapist hears a harsh sound as she breathes in. She points to her throat when asked where it feels tight."
     },
     {
       "label": "Comparison",
@@ -30,7 +30,7 @@
       "text": "A flexible camera during running shows the entrance to the voice box narrowing as the athlete breathes in."
     }
   ],
-  "explanation": "Exercise-induced laryngeal obstruction is transient narrowing at the glottic or supraglottic level during exertion. It can coexist with exercise-induced bronchoconstriction.",
+  "explanation": "In exercise-induced laryngeal obstruction, the upper airway narrows temporarily during exertion. Tell the respiratory team when the noise starts, whether it occurs on breathing in or out, and how quickly it settles. These observations guide assessment. They cannot confirm the diagnosis, and asthma can coexist.",
   "sources": [
     {
       "org": "American Thoracic Society",
@@ -41,17 +41,22 @@
       "org": "IOC consensus subgroup",
       "title": "Exercise-induced laryngeal obstruction in athletes: a narrative review",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9120388/"
+    },
+    {
+      "org": "Sheffield Children’s NHS Foundation Trust",
+      "title": "Complex exercise laryngoscopy (2022), “What is a complex exercise laryngoscopy test?”",
+      "url": "https://library.sheffieldchildrens.nhs.uk/complex-exercise-laryngoscopy/"
     }
   ],
   "followup": {
-    "prompt": "Testing confirms isolated EILO. An athlete wants to continue training. Which support directly addresses the mechanism of the episodes?",
+    "prompt": "A respiratory specialist confirms exercise-induced laryngeal obstruction in a 14-year-old who has been sitting out PE. What support should her physiotherapist help her arrange so she can take part again?",
     "options": [
       "Work with a clinician experienced in laryngeal breathing retraining during exercise",
       "Increase asthma preventer medication despite normal lower-airway assessment",
       "Start expiratory mucus-clearance exercises as the main treatment"
     ],
     "correct": 0,
-    "rationale": "Breathing retraining with an experienced clinician can help the athlete manage throat tension and airflow during exertion. Speech-language therapists may provide this care.",
+    "rationale": "A clinician experienced in EILO, often a speech-language therapist, can teach the student how to relax the throat and control airflow during exercise. She can then practise those techniques during running in PE.",
     "source": 0
   }
 }
