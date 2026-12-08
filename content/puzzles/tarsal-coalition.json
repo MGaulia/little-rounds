@@ -38,15 +38,14 @@
     }
   ],
   "followup": {
-    "prompt": "The specialist suspects a fibrous bridge after plain films and CT fail to show a bony bar. Which study can show the tissue in question?",
-    "casePrompt": "X-rays and CT show no bony bridge between the two foot bones. The specialist still suspects a bridge made of fibrous tissue. Which imaging test could show it?",
+    "prompt": "A teenager referred for recurrent ankle sprains has a rigid flatfoot and limited side-to-side motion of the heel. CT shows no bony bridge. Which test could show a fibrous bridge that might explain the stiffness?",
     "options": [
       "A repeat standing X-ray to measure arch height",
       "MRI of the foot to examine the suspected bridge",
       "A second CT focused on the mineralized bone"
     ],
     "correct": 1,
-    "rationale": "MRI can show a bridge made of fibrous tissue or cartilage. CT is especially useful for delineating a bony bar.",
+    "rationale": "A bridge of fibrous tissue can restrict hindfoot movement even when CT shows no bony bar. MRI can show that tissue. The limited movement helps explain why uneven ground is difficult and why the ankle repeatedly rolls.",
     "source": 0
   }
 }

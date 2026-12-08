@@ -4,9 +4,9 @@
     "assessment",
     "referrals"
   ],
-  "question": "Who should see how meals usually go before the team chooses a swallowing test?",
+  "question": "A child coughs with drinks. Who should the physiotherapist involve?",
   "followup": {
-    "prompt": "A two-year-old with cerebral palsy is well at a routine visit. Their parents describe increasingly long, stressful meals and occasional coughing with drinks. They have never had a specialist swallowing assessment. What should the team arrange as the first investigation under NICE guidance?",
+    "prompt": "At a seating review for a two-year-old with cerebral palsy, the parents describe long, stressful meals and coughing with drinks. They ask whether a chair adjustment will be enough. The child is well today and has never had a swallowing assessment. What should the physiotherapist arrange with the team?",
     "options": [
       "Videofluoroscopy first so the team can decide whether a mealtime history is needed.",
       "A diary of meal duration alone, to see whether the problem persists across several weeks.",
@@ -19,7 +19,7 @@
   "sources": [
     {
       "org": "National Institute for Health and Care Excellence",
-      "title": "Cerebral palsy in under 25s: assessment and management (NG62) · 1.8.1",
+      "title": "Cerebral palsy in under 25s: assessment and management (NG62) · 1.8.1–1.8.2",
       "url": "https://www.nice.org.uk/guidance/ng62/chapter/recommendations#ng62-1_8_1"
     },
     {

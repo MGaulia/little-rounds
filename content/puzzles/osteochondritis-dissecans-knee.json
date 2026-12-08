@@ -9,7 +9,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "A young athlete’s knee repeatedly becomes sore and swollen after sport. She can’t recall twisting it. Which condition could explain her symptoms?",
+  "question": "A young netball player’s knee repeatedly swells after practice, and she sometimes has to stop playing. She recalls no injury. Which condition could explain this?",
   "clues": [
     {
       "label": "Setting",
@@ -41,15 +41,14 @@
     }
   ],
   "followup": {
-    "prompt": "Her X-ray has shown the size and location of the lesion. What further question can MRI help the orthopaedic team answer?",
+    "prompt": "A young athlete with osteochondritis dissecans wants to resume jumping. The therapist can check the knee’s strength and response to activity. What separate information can the orthopedic team get from MRI?",
     "options": [
       "How far her quadriceps can move the joint against resistance.",
       "How much the cartilage over and around the bone lesion is involved.",
       "How much pain she feels after a full training session."
     ],
     "correct": 1,
-    "rationale": "MRI shows cartilage and other soft tissues more clearly than plain X-ray. The team uses that information alongside symptoms, examination and skeletal maturity.",
-    "source": 0,
-    "casePrompt": "An X-ray shows the size and location of an area of osteochondritis dissecans in a young athlete’s knee. What else can an MRI show the orthopaedic team?"
+    "rationale": "MRI can show how much cartilage around the lesion is involved. Strength and the knee’s response to activity need a clinical assessment. The team considers these findings and healing together when planning a return to sport.",
+    "source": 0
   }
 }

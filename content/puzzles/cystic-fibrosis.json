@@ -7,7 +7,7 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Condition",
-  "question": "My child gets repeated chest infections and needs digestive enzymes with meals. Which condition could explain both?",
+  "question": "My child has repeated chest infections and takes digestive enzymes with meals. The physiotherapist is teaching us how to clear thick mucus. Which condition links these needs?",
   "clues": [
     {
       "label": "Chest",
@@ -44,7 +44,7 @@
     }
   ],
   "followup": {
-    "prompt": "A preschooler with established CF is well at a routine lung review and cannot produce sputum. How can the team obtain a sample for microbiology?",
+    "prompt": "At a routine cystic fibrosis visit, a preschooler feels well but cannot spit out sputum after airway clearance. The team needs a sample for microbiology. What can the physiotherapist arrange with the CF team?",
     "options": [
       "Wait for a productive infection before collecting any sample",
       "Collect a cough swab according to local protocol",

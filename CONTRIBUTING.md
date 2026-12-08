@@ -6,6 +6,8 @@ If a clue could reasonably fit two answers, tell us which clue and which alterna
 
 [Report a clinical correction](https://github.com/MGaulia/little-rounds/issues/new?template=clinical-correction.md)
 
+Choose a decision a pediatric physiotherapist could face. Describe what the child wants or needs to do and what the physiotherapist can observe, assess, adapt, teach or discuss with the team. When a specialist makes the diagnosis or provides treatment, make each person’s role clear.
+
 ## Add one Clinic Q&A question
 
 Add `content/questions/<id>.json` on its own branch. Use a stable, unique lowercase ID with words separated by hyphens. The file holds one object with these fields.

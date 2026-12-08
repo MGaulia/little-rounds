@@ -4,9 +4,9 @@
     "assessment",
     "development"
   ],
-  "question": "Does a passed newborn hearing screen settle a new concern?",
+  "question": "She turns towards a toy she can see but often misses its sound. What should the physiotherapist share?",
   "followup": {
-    "prompt": "At a developmental visit, a ten-month-old turns to games she can see but often misses familiar sounds behind her. Her dad has noticed the same thing at home. He asks whether hearing could still be relevant because she passed her newborn screen. What is the most accurate reply?",
+    "prompt": "At physiotherapy, a ten-month-old turns either way to follow a toy she can see but often misses a familiar voice behind her. Her dad notices the same at home. He asks what to make of this since she passed her newborn hearing screen. What should the physiotherapist tell him?",
     "options": [
       "Passing the screen rules out hearing difficulties until she begins talking.",
       "The screen checked hearing at birth. Tell her healthcare team about what you are seeing now.",

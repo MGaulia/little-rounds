@@ -4,9 +4,9 @@
     "assessment",
     "development"
   ],
-  "question": "Could pain be why this newborn barely moves one arm?",
+  "question": "What should the team check before starting arm exercises for this newborn?",
   "followup": {
-    "prompt": "After a difficult birth, a newborn hardly moves one arm. The team is assessing for brachial plexus palsy. The baby cries when the upper arm is handled and there is local swelling. Before attributing all the loss of movement to nerve weakness, which explanation best accounts for the local swelling and pain?",
+    "prompt": "A newborn barely moves one arm after a difficult birth. The upper arm is swollen, and the baby cries when it is handled. Before showing the family exercises for possible brachial plexus palsy, what should the physiotherapist ask the neonatal team to assess?",
     "options": [
       "A shoulder contracture from weeks of limited use after the injury.",
       "A clavicle or humerus fracture causing the baby to avoid movement.",

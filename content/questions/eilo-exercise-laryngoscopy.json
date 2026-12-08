@@ -3,9 +3,9 @@
   "sets": [
     "assessment"
   ],
-  "question": "How can the team see what the voice box does during a sprint?",
+  "question": "Why test a student’s breathing while she runs if it sounds normal at rest?",
   "followup": {
-    "prompt": "A sixteen-year-old runner describes throat tightness and noisy breathing in at maximal effort. It settles quickly when she stops. As part of a wider assessment, her specialist wants to see whether her larynx narrows while the symptoms are happening. Which investigation answers that question most directly?",
+    "prompt": "A 16-year-old has to stop during PE sprints. Her physiotherapist hears a harsh sound when she breathes in at peak effort. Within minutes of rest the sound is gone. Which specialist test can show whether her voice box narrows during those episodes?",
     "options": [
       "Spirometry at rest before training.",
       "Laryngoscopy at rest on a day when she has no symptoms.",
@@ -25,6 +25,11 @@
       "org": "IOC Consensus subgroup on acute respiratory illness in athletes",
       "title": "Exercise-induced laryngeal obstruction in athletes (2022), Continuous laryngoscopy exercise testing",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9120388/"
+    },
+    {
+      "org": "Sheffield Children’s NHS Foundation Trust",
+      "title": "Complex exercise laryngoscopy (2022), “What is a complex exercise laryngoscopy test?”",
+      "url": "https://library.sheffieldchildrens.nhs.uk/complex-exercise-laryngoscopy/"
     }
   ]
 }

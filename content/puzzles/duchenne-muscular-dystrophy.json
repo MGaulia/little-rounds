@@ -45,14 +45,14 @@
     }
   ],
   "followup": {
-    "prompt": "At school he struggles to remember spoken instructions even when he is rested and seated. His family and teacher have noticed the same difficulty. What should the PT suggest?",
+    "prompt": "A boy with Duchenne can do each part of a movement task once shown, but loses track of spoken instructions with several steps. His teacher notices the same difficulty. What should his physiotherapist discuss with the family?",
     "options": [
       "Use his walking ability to decide whether he needs any learning support.",
       "Allow extra physical rest and defer discussion until his walking worsens.",
       "Share the learning concerns with his family and team and discuss developmental or pediatric neuropsychological assessment."
     ],
     "correct": 2,
-    "rationale": "Learning and verbal memory difficulties can accompany Duchenne. Identifying his own learning profile can guide support at school and in therapy.",
+    "rationale": "Duchenne can affect verbal learning and memory as well as strength. A developmental or neuropsychological assessment can help the family, school and physiotherapist find ways of teaching new tasks that work for this child.",
     "source": 1
   }
 }

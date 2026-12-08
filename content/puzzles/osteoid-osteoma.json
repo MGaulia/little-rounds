@@ -6,15 +6,15 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "My teenager has a persistent ache in one spot on their shin. Which bone condition could cause this pain?",
+  "question": "A teenager takes a break from training, but the same spot on the shin keeps aching on rest days. Which bone condition could explain this pain?",
   "clues": [
     {
       "label": "History",
       "text": "The same spot has hurt for months, and the teenager cannot recall an injury."
     },
     {
-      "label": "Loading",
-      "text": "It comes on even on days when the teenager does very little walking."
+      "label": "Activity",
+      "text": "The teenager cannot identify a run, jump or other activity that consistently brings on the pain."
     },
     {
       "label": "Timing",
@@ -29,7 +29,7 @@
       "text": "Imaging shows thickened bone around a tiny central focus in the tibia. The radiologist calls that focus a nidus."
     }
   ],
-  "explanation": "An osteoid osteoma is a small benign bone tumor. The nidus and surrounding reactive bone help explain a pattern of focal pain that is often worse at night and responds to an anti-inflammatory medicine.",
+  "explanation": "An osteoid osteoma is a small benign bone tumor. A history of focal pain at rest that becomes more intense at night is worth sharing with the medical team when a teenager presents with shin pain. Imaging can identify the small central focus, called a nidus.",
   "sources": [
     {
       "org": "American Academy of Orthopaedic Surgeons, OrthoInfo",
@@ -38,15 +38,14 @@
     }
   ],
   "followup": {
-    "prompt": "MRI shows extensive reactive change but leaves the suspected nidus indistinct. What question might a focused CT help the specialist answer?",
+    "prompt": "A teenager’s shin pain persists at night after a break from training. MRI shows a reaction in the surrounding bone, but the center of the lesion is hard to see. What could a focused CT clarify for the specialist?",
     "options": [
       "How well can the teen bear weight through the whole leg?",
       "Where is the small central focus within the reactive bone?",
       "What is the intensity of the inflammation in the surrounding soft tissues?"
     ],
     "correct": 1,
-    "rationale": "CT can delineate the nidus within the surrounding bone. MRI can be helpful for surrounding inflammation but may leave the central focus difficult to identify.",
-    "source": 0,
-    "casePrompt": "A specialist suspects an osteoid osteoma. MRI shows changes in the surrounding bone, but the small central lesion is hard to see. What could a focused CT clarify?"
+    "rationale": "A walking assessment records how pain affects loading and function. CT can locate the small nidus within the thickened bone, even when MRI mainly shows the surrounding reaction.",
+    "source": 0
   }
 }
