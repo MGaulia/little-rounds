@@ -524,12 +524,13 @@
       closeOptions();
       return;
     }
-    options = rounds.matches(q);
+    const matches = rounds.matches(q);
+    options = matches.filter(item => !current.actions.includes(item.id));
     optionIndex = -1;
     field.removeAttribute('aria-activedescendant');
     list.innerHTML = options.length ? options.map((c, i) =>
       `<li role="presentation"><button type="button" id="opt-${i}" data-option="${i}" role="option" tabindex="-1" aria-selected="false">${esc(c.answer)}</button></li>`
-      ).join('') : '<li class="no-match" role="presentation">No matching terms. Try another name.</li>';
+      ).join('') : `<li class="no-match" role="presentation">${matches.length ? 'You already tried the matching answers.' : 'No matching terms.'} Try another name.</li>`;
     list.hidden = false;
     list.scrollTop = 0;
     positionOptions();
