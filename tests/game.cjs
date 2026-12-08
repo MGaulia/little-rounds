@@ -258,6 +258,37 @@ test('a partial Guess reopens suggestions and a touch selection fills the answer
   assert.deepEqual(game.saved().daily[game.rounds.dayKey()].actions, [matches[index].id]);
 });
 
+test('autocomplete excludes earlier guesses and their aliases only within the current round', () => {
+  let game = openGame(new Map(), '#daily');
+  const rejected = game.rounds.byId.get('tibial-spine-avulsion');
+  assert.notEqual(game.rounds.dailyCase(game.rounds.dayKey()).id, rejected.id);
+  function suggests(query) {
+    game.input('answer-field', query);
+    return game.element('#answer-list').innerHTML.includes(`>${rejected.answer}</button>`);
+  }
+  assert(suggests('tibial'));
+  submitGuess(game, rejected.aliases[0]);
+  game = game.reload();
+  assert(!suggests('tibial'));
+  assert.match(game.element('#answer-list').innerHTML, /role="option"/);
+  assert(!suggests(rejected.aliases[0]));
+  assert.doesNotMatch(game.element('#answer-list').innerHTML, /role="option"/);
+  game.submit();
+  assert.match(game.element('#form-error').textContent, /already tried/);
+  assert.deepEqual(game.saved().daily[game.rounds.dayKey()].actions, [rejected.id]);
+
+  game.navigate('practice');
+  game.practice('Motor development');
+  assert(suggests(rejected.aliases[0]));
+  game.tapSuggestion(0);
+  game.submit();
+  assert(!suggests('tibial'));
+  game.action('skip-puzzle');
+  assert(suggests('tibial'));
+  game.navigate('daily');
+  assert(!suggests('tibial'));
+});
+
 test('an outside click dismisses suggestions after a touch blur with no destination', () => {
   const game = openGame(new Map(), '#daily');
   const list = game.element('#answer-list');
