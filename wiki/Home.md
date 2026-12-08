@@ -1,7 +1,5 @@
-**Play Little Rounds at [playlittlerounds.com](https://playlittlerounds.com/).**
+[Play Little Rounds](https://playlittlerounds.com/)
 
-Little Rounds is a browser game for pediatric physiotherapists. Choose where to start.
+The [Daily round](https://playlittlerounds.com/#daily) starts with a pediatric physio case and one clue. Make a guess or reveal the next clue. Once you know the answer, decide what you’d do next for that child.
 
-- [Daily round](https://playlittlerounds.com/#daily) — Use up to five clues to identify today’s case, then answer a follow-up question about the case.
-- [Practice](https://playlittlerounds.com/#practice) — Play another five-clue case whenever you like.
-- [Clinic Q&A](https://playlittlerounds.com/#questions) — Go straight to a clinical decision, choose your answer and read the reasoning.
+For another five-clue case, pick a topic in [Practice](https://playlittlerounds.com/#practice). For a stand-alone question about a clinical decision, try [Clinic Q&A](https://playlittlerounds.com/#questions).
