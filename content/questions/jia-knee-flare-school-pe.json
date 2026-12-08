@@ -1,0 +1,28 @@
+{
+  "id": "jia-knee-flare-school-pe",
+  "sets": ["everyday"],
+  "question": "Her knee arthritis has flared. How can she join the jump-rope lesson?",
+  "followup": {
+    "prompt": "A 10-year-old’s rheumatology team is treating a flare of juvenile idiopathic arthritis in her knee. Walking is comfortable, but her knee is still swollen and jumping hurts. She wants to join her class for jump rope. What should her physiotherapist suggest to the PE teacher?",
+    "options": [
+      "Let her jump for shorter turns with a rest between rounds.",
+      "Invite her to turn the rope for classmates and ease back into jumping as her knee settles.",
+      "Have her sit out PE until she can jump for a full lesson."
+    ],
+    "correct": 1,
+    "rationale": "Shorter turns still mean repeated landings on an inflamed knee. Turning the rope is one way to take part comfortably during the flare. Her physio and rheumatology team can help her return to jumping gradually as the swelling and pain settle.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Sheffield Children’s NHS Foundation Trust, Rheumatology Team",
+      "title": "Physical activity and juvenile idiopathic arthritis (JIA) – advice for teachers (RHM5, updated June 2023), “Active juvenile idiopathic arthritis”",
+      "url": "https://library.sheffieldchildrens.nhs.uk/physical-activity-and-jia/#cmtoc_anchor_id_1"
+    },
+    {
+      "org": "Hospital for Special Surgery, Pediatric Rheumatology and Pediatric Rehabilitation & Young Athlete Center",
+      "title": "Physical Activity and Sports for Children With Juvenile Idiopathic Arthritis (HSS Journal, 2024), “Participating in Physical Activity With Juvenile Idiopathic Arthritis” and “Returning to or Starting Sports Participation”",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11299316/#section6-15563316241247828"
+    }
+  ]
+}
