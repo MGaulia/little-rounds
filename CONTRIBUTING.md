@@ -39,13 +39,7 @@ The follow-up also appears on its own in Clinic Q&A, so include the facts needed
 
 Prefer the organization that issued the guideline or developed the assessment. If a referral pathway is local, name the service or jurisdiction in the case. Check that the cited passage supports the specific decision in the rationale.
 
-A merged puzzle is available in Practice, answer suggestions, Sources and Clinic Q&A. A puzzle PR can be built and played on its own.
-
-## Schedule a daily edition
-
-After the chosen puzzle files land, open a separate PR adding `content/editions/YYYY-MM-DD.json`. Set `from` to that same future local date. Set `caseIds` to the complete ordered list of IDs for this edition, including any existing puzzles that should continue to recur. The first ID plays on the start date and the list repeats in order. Review the date before merging so the release reaches players ahead of their local midnight.
-
-The build checks dates, duplicate IDs and references to missing puzzles. Leave [the original rotation](content/rotation.json) and published edition files intact. Subsequent case submissions leave the daily schedule in place. Players returning from an older offline copy can finish a daily round they already started under its schedule.
+Publish each question in full with its content PR. When Pages deploys, all five-clue puzzles are selectable by their opening question in Practice and belong to the shared Daily pool. Standalone questions are immediately selectable in Clinic Q&A. Do not create dated editions or stage questions for later release. Existing edition files preserve historical rounds.
 
 ## Build and check
 
