@@ -1,0 +1,54 @@
+{
+  "id": "pavlik-harness",
+  "answer": "Pavlik harness",
+  "aliases": ["Pavlik", "Pavlik's harness", "Pavlik hip harness"],
+  "topic": "Orthopedics",
+  "category": "Orthosis",
+  "question": "My eight-week-old has an unstable left hip. The hip team fitted her with a soft brace, and I’d like to know how to play with her while she wears it. What is this brace called?",
+  "clues": [
+    {
+      "label": "Purpose",
+      "text": "The brace helps keep the ball at the top of her thigh bone in the hip socket as it develops."
+    },
+    {
+      "label": "Both legs",
+      "text": "Only her left hip is unstable, but both legs go into the brace."
+    },
+    {
+      "label": "Movement",
+      "text": "She can still kick her legs while wearing it."
+    },
+    {
+      "label": "Position",
+      "text": "Her hips and knees are bent, and her thighs can fall apart naturally."
+    },
+    {
+      "label": "Fastenings",
+      "text": "A band around her chest and straps over her shoulders connect to straps around her lower legs and feet."
+    }
+  ],
+  "explanation": "A Pavlik harness uses soft straps to guide a baby’s hips into position while allowing movement. It supports both legs even when only one hip is unstable.",
+  "sources": [
+    {
+      "org": "The Royal Children’s Hospital Melbourne, Orthotics and Prosthetics",
+      "title": "Pavlik Harness for DDH · Positioning your baby and Common questions our doctors are asked (reviewed August 2020)",
+      "url": "https://www.rch.org.au/kidsinfo/fact_sheets/Pavlik_Harness_for_DDH/"
+    },
+    {
+      "org": "International Hip Dysplasia Institute",
+      "title": "Pavlik Harness Tips For Parents · General tips, Play Time and Prescribed Time Out of the Harness",
+      "url": "https://hipdysplasia.org/pavlik-harness/pavlik-harness-tips-for-parents/"
+    }
+  ],
+  "followup": {
+    "prompt": "An eight-week-old with hip dysplasia wears a Pavlik harness. Her hip team wants it left on day and night. She enjoys being on her tummy while her dad talks to her on the play mat. What should the physiotherapist suggest?",
+    "options": [
+      "Save tummy time for when the hip team starts allowing time out of the harness.",
+      "Keep the harness on and try short periods on her tummy while she is awake and her dad is watching.",
+      "Take the harness off just for tummy time, then put it back on as soon as play is over."
+    ],
+    "correct": 1,
+    "rationale": "She can play on her tummy in the harness while she is awake and supervised. Her dad can change her position if she becomes uncomfortable. The hip team decides when she can have time out of the harness. For sleep, place her on her back.",
+    "source": 0
+  }
+}
