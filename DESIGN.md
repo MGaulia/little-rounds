@@ -126,7 +126,6 @@ components:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     typography: "{typography.clue}"
-    rounded: "{rounded.panel}"
 ---
 
 # Design System for Little Rounds
@@ -159,9 +158,9 @@ Use the field radius on controls, the panel radius for notes and results, and th
 
 ## Components
 
-- **Current clue.** Group the clue number, label, and text. A brief tint change marks a new clue, with the same final state under reduced motion.
+- **Current clue.** Group the current clue number, label, and text between horizontal rules. Keep earlier observations and attempts in a chronological disclosure. A brief tint change marks a new clue, with the same final state under reduced motion.
 - **Guess controls.** Group label, input, and action. Keep suggestions in the visible viewport and explain how to recover from an invalid guess.
-- **Clinical choices.** Keep the player’s answer, the correct answer, rationale, and citation readable after selection.
+- **Clinical choices.** Lead the debrief with the correct clinical decision in serif and the rationale in body type. Show the publisher and linked reference together. Identify an incorrect choice next to the player’s actual answer. Keep the full choice list available for review.
 - **Sources.** Pair references with publishers and let people clear active filters.
 - **Focus.** Provide a visible outline and at least 44px targets for frequently used controls.
 

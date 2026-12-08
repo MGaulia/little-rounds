@@ -86,6 +86,7 @@ function openGame(storage = new Map(), hash = '', catalogText = catalog, today =
     window, document, location, Date: GameDate, setInterval() {},
     localStorage: {
       getItem: key => storage.get(key) ?? null,
+      removeItem: key => storage.delete(key),
       setItem: (key, value) => storage.set(key, value)
     }
   });
