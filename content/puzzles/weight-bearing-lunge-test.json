@@ -1,0 +1,62 @@
+{
+  "id": "weight-bearing-lunge-test",
+  "answer": "Weight-bearing lunge test",
+  "aliases": [
+    "WBLT",
+    "Knee to wall test",
+    "Knee to wall",
+    "Ankle lunge test",
+    "Weightbearing lunge test",
+    "Dorsiflexion lunge test",
+    "Ankle dorsiflexion lunge test"
+  ],
+  "topic": "Orthopedics",
+  "category": "Assessment",
+  "question": "An eight-year-old treated for a right clubfoot finds it hard to squat low enough to play catcher. Which standing test can his physiotherapist use to measure how far his ankle bends forward?",
+  "clues": [
+    {
+      "label": "Set-up",
+      "text": "He stands with his right foot in front and rests both hands on a wall for balance."
+    },
+    {
+      "label": "Movement",
+      "text": "He bends his front knee and guides it forward over his second toe."
+    },
+    {
+      "label": "Heel",
+      "text": "His front heel must stay on the floor as his shin moves forward."
+    },
+    {
+      "label": "Next try",
+      "text": "When his knee touches the wall easily, he moves his right foot a little farther back and tries again."
+    },
+    {
+      "label": "Measurement",
+      "text": "The therapist records the greatest distance from his big toe to the wall at which his knee can still touch it."
+    }
+  ],
+  "explanation": "The weight-bearing lunge test measures ankle dorsiflexion with the foot on the ground and the knee bent. Recording the toe-to-wall distance in the same position gives the therapist a way to track this movement across visits.",
+  "sources": [
+    {
+      "org": "University of South Australia and Women’s and Children’s Hospital, Adelaide · PeerJ",
+      "title": "The reliability and validity of the weight-bearing lunge test in a Congenital Talipes Equinovarus population (2021) · Procedure, Figure 2, Discussion and Conclusion",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7792513/"
+    },
+    {
+      "org": "Chand and colleagues · Journal of Children’s Orthopaedics",
+      "title": "Relapse following use of Ponseti method in idiopathic clubfoot (2018) · Materials and methods, Results and Table 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6293330/"
+    }
+  ],
+  "followup": {
+    "prompt": "An eight-year-old treated for a right clubfoot can still reach the same knee-to-wall distance as at his last visit. His dad has noticed that the foot now rolls onto its outer edge when he walks. What should the physiotherapist do next?",
+    "options": [
+      "Measure the left ankle too and use the difference between the two distances to explain the rolling.",
+      "Watch him walk, check how the right foot moves and discuss the new change with his clubfoot team.",
+      "Track the right ankle’s distance at home and review his walking if the distance starts to fall."
+    ],
+    "correct": 1,
+    "rationale": "The test tracks how far the shin moves forward over the foot. A change in how the foot turns or lands can occur even if that distance is steady. Observing his walking and examining the foot helps the team work out what has changed.",
+    "source": 0
+  }
+}
