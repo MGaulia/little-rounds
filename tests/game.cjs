@@ -135,20 +135,20 @@ test('all five solve paths and the final loss open a pending follow-up', () => {
   }
 });
 
-test('each daily rotation follows its published order and wraps at the end', () => {
+test('historical Daily rounds follow their published orders', () => {
   const { rounds } = openGame();
   for (const [index, edition] of catalog.rotation.editions.entries()) {
     const start = Date.parse(edition.from + 'T00:00:00Z');
     const next = catalog.rotation.editions[index + 1];
     for (let offset = 0; offset < edition.caseIds.length * 2; offset++) {
       const day = new Date(start + offset * 86400000).toISOString().slice(0, 10);
-      if (next && day >= next.from) break;
+      if (day >= catalog.rotation.catalogFrom || (next && day >= next.from)) break;
       assert.equal(rounds.dailyCase(day).id, edition.caseIds[offset % edition.caseIds.length], day);
     }
   }
 });
 
-test('new case files appear in practice and guesses independently of the daily edition', () => {
+test('new case files appear in practice, guesses and Clinic Q&A', () => {
   const item = {
     ...catalog.banks.assessments[0],
     id: 'fixture-new-assessment', answer: 'Fixture assessment', aliases: ['FXTEST'],
@@ -174,29 +174,28 @@ test('new case files appear in practice and guesses independently of the daily e
   assert.match(game.reload().page(), /That’s right/);
 });
 
-test('a future daily edition starts on its date and preserves a round started on an older schedule', () => {
-  const start = '2099-04-21';
-  const old = openGame(new Map(), '#daily', JSON.stringify(catalog), start);
-  const priorCase = old.rounds.dailyCase(start);
-  const newCase = old.rounds.cases.find(c => c.id !== priorCase.id && c.id !== old.rounds.originalDailyCase(start).id);
-  const edition = { from: start, caseIds: [newCase.id, priorCase.id] };
-  const data = JSON.stringify({ ...catalog, rotation: { ...catalog.rotation, editions: [...catalog.rotation.editions, edition] } });
-  const fresh = openGame(new Map(), '', data, start);
-  assert.equal(fresh.rounds.dailyCase('2099-04-20').id, old.rounds.dailyCase('2099-04-20').id);
-  assert.equal(fresh.rounds.dailyCase(start).id, newCase.id);
-  assert.equal(fresh.rounds.dailyCase('2099-04-22').id, priorCase.id);
-  assert.deepEqual(Array.from(fresh.rounds.cases, c => c.id), Array.from(old.rounds.cases, c => c.id));
+test('a newly published puzzle is immediately selectable and joins the entire Daily pool', () => {
+  const item = { ...catalog.puzzles[0], id: 'release-fixture', question: 'Which new case is this?' };
+  const data = JSON.stringify({ ...catalog, puzzles: [item, ...catalog.puzzles] });
+  const date = '2026-12-08';
+  const game = openGame(new Map(), '#practice', data, date);
+  assert(game.page().includes(`<option value="${item.id}">${item.question}</option>`));
+  game.element('#practice-case').value = item.id;
+  game.action('pick-practice');
+  assert.equal(game.saved().practice.id, item.id);
+  const ids = new Set();
+  for (let offset = 0; offset < game.rounds.cases.length; offset++) {
+    const day = new Date(Date.parse(date) + offset * 86400000).toISOString().slice(0, 10);
+    ids.add(game.rounds.dailyCase(day).id);
+  }
+  assert.deepEqual(ids, new Set(game.rounds.byId.keys()));
+  const old = openGame(new Map(), '#daily', JSON.stringify(catalog), date);
   old.action('skip');
-  const beforeUpgrade = new Map(old.storage);
-  const upgraded = openGame(old.storage, '', data, start);
-  assert(upgraded.page().includes(priorCase.question));
-  assert.match(upgraded.page(), /Resume the daily round/);
-  assert.deepEqual(old.storage, beforeUpgrade);
-  upgraded.navigate('daily');
+  const saved = old.saved().daily[date];
+  assert.notEqual(saved.id, game.rounds.dailyCase(date).id);
+  const upgraded = openGame(old.storage, '#daily', data, date);
+  assert(upgraded.page().includes(upgraded.rounds.byId.get(saved.id).question));
   assert.match(upgraded.page(), /Clue 2 of 5/);
-  submitGuess(upgraded, priorCase.answer);
-  assert.match(upgraded.page(), /Solved in 2 of 5/);
-  assert.deepEqual(upgraded.saved().daily[start], { id: priorCase.id, actions: [null, priorCase.id], followupAnswer: null });
 });
 
 test('the daily puzzle checks guesses, accepts keyboard selection and resumes after reload', () => {

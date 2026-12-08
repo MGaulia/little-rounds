@@ -432,12 +432,18 @@
         <span class="topic-name">${mixed ? 'Mixed practice' : esc(topic)}</span>
         <span class="topic-count">${count} ${count === 1 ? 'puzzle' : 'puzzles'}</span></button>`;
     });
+    const byTopic = topics.map(topic => `<optgroup label="${esc(topic)}">${rounds.cases
+      .filter(item => item.topic === topic)
+      .map(item => `<option value="${esc(item.id)}">${esc(item.question)}</option>`).join('')}</optgroup>`).join('');
+    const picker = `<details class="picker"><summary>Choose a specific puzzle</summary><div class="picker-fields">
+      <label for="practice-case">Case<select id="practice-case">${byTopic}</select></label>
+      <button type="button" class="secondary" data-action="pick-practice">Play selected puzzle</button></div></details>`;
     const pending = state.practice?.followupAnswer === null;
     const resume = state.practice && !rounds.complete(state.practice) ? `<div class="resume">
       <div><strong>Round in progress</strong><span>${esc(state.topic)} · ${pending ? 'Case follow-up' : `${rounds.revealed(state.practice)} of 5 clues revealed`}</span></div>
       <button type="button" class="secondary" data-action="resume">${pending ? 'Resume follow-up' : 'Resume round'}</button></div>` : '';
     return `<header class="page-heading"><h1>Practice</h1><p>Identify a clinical concept in up to five clues, then answer a follow-up on the case.</p></header>
-      ${resume}${pending ? '' : `<div class="topic-list">${cards.join('')}</div>`}`;
+      ${resume}${pending ? '' : `<div class="topic-list">${cards.join('')}</div>${picker}`}`;
   }
 
   function library() {
@@ -611,13 +617,14 @@
     }
   }
 
-  function startPractice(topic) {
+  function startPractice(topic, picked) {
     if (storageAvailable) state = read();
     if (state.practice?.followupAnswer === null) {
       go('play');
       return;
     }
-    drawPractice(topic);
+    if (picked) beginPractice(picked, topic, false);
+    else drawPractice(topic);
   }
 
   function drawPractice(topic, skipping = false) {
@@ -637,12 +644,15 @@
       choices = eligible;
     }
     if (!choices.length) return;
-    const chosen = choices[Math.floor(Math.random() * choices.length)];
+    beginPractice(choices[Math.floor(Math.random() * choices.length)], topic, skipping);
+  }
+
+  function beginPractice(chosen, topic, skipping) {
     state.practice = {
       id: chosen.id,
       actions: []
     };
-    state.seen.push(chosen.id);
+    if (!state.seen.includes(chosen.id)) state.seen.push(chosen.id);
     state.topic = topic;
     save();
     go('play');
@@ -769,6 +779,7 @@
     if (e.target.closest('[data-option]')) e.preventDefault();
   });
   let pendingTopic = '';
+  let pendingPick;
   document.addEventListener('click', e => {
     if (e.target.id === 'answer-field') reopenSuggestions(e.target);
     if (siteMenu.open) {
@@ -799,14 +810,17 @@
       return;
     }
     if (!e.target.closest('.combo')) closeOptions();
-    const topic = e.target.closest('[data-topic]')?.dataset.topic;
+    const picking = page === 'practice' && e.target.closest('[data-action]')?.dataset.action === 'pick-practice';
+    const picked = picking ? rounds.byId.get($('#practice-case').value) : null;
+    const topic = picked?.topic || e.target.closest('[data-topic]')?.dataset.topic;
     if (topic) {
       if (state.practice && !rounds.done(state.practice) && state.practice.actions.length) {
         pendingTopic = topic;
+        pendingPick = picked;
         dialog('Start a new practice round?',
           `<p>This replaces your unfinished practice round.</p><div class="modal-actions"><button class="secondary" data-action="close">Keep current round</button><button class="primary" data-action="replace-practice">Start new round</button></div>`
           );
-      } else startPractice(topic);
+      } else startPractice(topic, picked);
       return;
     }
     const action = e.target.closest('[data-action]')?.dataset.action;
@@ -836,7 +850,7 @@
     if (action === 'next-practice' && page === 'play' && syncRound() && rounds.complete(current)) startPractice(state.topic);
     if (action === 'replace-practice') {
       overlay.close();
-      startPractice(pendingTopic);
+      startPractice(pendingTopic, pendingPick);
     }
     if (action === 'resume') go('play');
     if (e.target === overlay) {

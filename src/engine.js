@@ -27,7 +27,13 @@
 
   const editionCase = (edition, date) => scheduled(edition.caseIds, ordinal(date) - ordinal(edition.from));
 
+  // Dated editions are kept only to read rounds played before catalog-wide release.
+  const historicalIds = editions[editions.length - 1].caseIds;
+  const previouslyReleased = new Set(historicalIds);
+  const dailyIds = [...byId.keys()].filter(id => !previouslyReleased.has(id)).concat(historicalIds);
+
   function dailyCase(date) {
+    if (date >= rotation.catalogFrom) return scheduled(dailyIds, ordinal(date) - ordinal(rotation.catalogFrom));
     let edition = editions[0];
     for (const candidate of editions) {
       if (candidate.from > date) break;
@@ -39,6 +45,7 @@
   // Older devices may have a saved round from the original 24-case rotation.
   const originalDailyCase = date => scheduled(rotation.legacy, ordinal(date) - firstDay);
   function validSavedDaily(date, id) {
+    if (date >= rotation.catalogFrom) return byId.has(id);
     // An offline copy can start a round before it learns about a newer edition.
     return originalDailyCase(date)?.id === id || editions.some((edition, i) =>
       (i === 0 || edition.from <= date) && editionCase(edition, date)?.id === id);

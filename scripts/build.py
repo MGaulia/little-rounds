@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "src"
 CONTENT = ROOT / "content"
 OUTPUT = ROOT / "index.html"
+CATALOG_DAILY_FROM = "2026-12-08"
 
 
 def asset_uri(name, mime):
@@ -55,6 +56,9 @@ def load_catalog():
     if (dates != sorted(set(dates))
             or any(date.fromisoformat(start).isoformat() != start for start in dates)):
         raise ValueError("Rotation start dates must be unique, ordered YYYY-MM-DD dates.")
+    if dates[-1] >= CATALOG_DAILY_FROM:
+        raise ValueError("New puzzles are published immediately. Remove the dated rollout edition.")
+    rotation["catalogFrom"] = CATALOG_DAILY_FROM
     for deck in [rotation["legacy"], *(edition["caseIds"] for edition in editions)]:
         if not deck or len(deck) != len(set(deck)) or not set(deck) <= known:
             raise ValueError("A rotation is empty or contains a duplicate or unknown case.")
