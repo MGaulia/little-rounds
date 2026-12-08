@@ -1,0 +1,30 @@
+{
+  "id": "down-syndrome-ordinary-school-pe",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Does he need a neck X-ray before school table tennis?",
+  "followup": {
+    "prompt": "An eight-year-old with Down syndrome wants to play table tennis in his UK school’s PE class. He has no neck pain or stiffness, and his walking and hand use are unchanged. His recent health review found no warning signs or activity restrictions. His mum asks the physiotherapist whether he needs a neck X-ray before he joins in. What would you tell her?",
+    "options": [
+      "Ask for a baseline neck X-ray before he starts so future changes can be spotted.",
+      "He can join the class. A screening X-ray isn’t needed, and new neck symptoms or changes in movement should be reported.",
+      "Wait for a spine specialist to clear him for PE, even if his health review found no concerns."
+    ],
+    "correct": 1,
+    "rationale": "A screening X-ray is a poor predictor of which children will develop problems in the upper neck. Ordinary school sport can continue when there are no warning signs. If he develops neck pain, a head tilt or a change in walking or hand use, his family should seek medical assessment.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Down Syndrome Medical Interest Group (UK)",
+      "title": "Basic Medical Surveillance Essentials: Cervical Spine Disorders – Craniovertebral Instability (revised 2024), Screening, p. 3, and Sport, pp. 4–5",
+      "url": "https://www.dsmig.org.uk/wp-content/uploads/2025/11/CS-guide-final-10.10.2025.pdf#page=3"
+    },
+    {
+      "org": "American Academy of Pediatrics",
+      "title": "Health Care Information for Families of Children and Adolescents with Down Syndrome, version 2 (October 2022), ages 5–12, Neck instability, p. 9",
+      "url": "https://downloads.aap.org/HC/6-Five_to_Twelve_Years.pdf#page=2"
+    }
+  ]
+}
