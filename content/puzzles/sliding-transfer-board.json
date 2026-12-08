@@ -1,0 +1,60 @@
+{
+  "id": "sliding-transfer-board",
+  "answer": "Sliding transfer board",
+  "aliases": [
+    "Transfer board",
+    "Sliding board",
+    "Slide board",
+    "Slideboard",
+    "Transfer slide board"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Rehabilitation equipment",
+  "question": "A 12-year-old with a spinal cord injury wants to help with the move from her bed to her wheelchair. She can sit up and use her arms but cannot stand. What piece of equipment is her physiotherapist teaching her to use?",
+  "clues": [
+    {
+      "label": "Getting ready",
+      "text": "She sits at the edge of the bed. Her wheelchair is close beside her, with the wheels locked."
+    },
+    {
+      "label": "Space to move",
+      "text": "Her therapist removes the armrest on the side next to the bed so she can move sideways into the seat."
+    },
+    {
+      "label": "Her part",
+      "text": "She pushes through her hands to shift her weight a little at a time, staying seated throughout the move."
+    },
+    {
+      "label": "Position",
+      "text": "She leans to one side while the therapist places one end of the aid under her hip and thigh."
+    },
+    {
+      "label": "Across the gap",
+      "text": "The other end rests on the wheelchair seat. The flat surface bridges the gap as she moves across."
+    }
+  ],
+  "explanation": "A sliding transfer board bridges two surfaces so a child can move sideways between them while seated. How much the child does and how much help they need depend on their abilities and the transfer setup.",
+  "sources": [
+    {
+      "org": "St. Jude Children’s Research Hospital",
+      "title": "How to Use a Sliding Board · Prepare to use the sliding board and How to move your child to a wheelchair (reviewed September 2022)",
+      "url": "https://together.stjude.org/en-us/medical-care/rehabilitation/using-a-sliding-board.html"
+    },
+    {
+      "org": "Bethany Children’s Health Center",
+      "title": "Transfers: Sliding Board · Performing the Sliding Board Transfer, page 1, steps 1–7 (revised September 2025)",
+      "url": "https://www.bethanychildrens.org/wp-content/uploads/2026/06/Transfers-Sliding-Board.pdf"
+    }
+  ],
+  "followup": {
+    "prompt": "A child has reduced sensation in her thighs. She is practising a sliding board transfer from bed to wheelchair with her therapist. Her shorts leave the backs of her thighs bare. What change in setup would best protect that skin from rubbing on the board?",
+    "options": [
+      "Put a soft pad on the wheelchair seat where she will finish",
+      "Cover the exposed skin with clothing or use a transfer sheet under her hips and thighs",
+      "Put grip socks on her feet before she starts moving"
+    ],
+    "correct": 1,
+    "rationale": "Cover the skin that will touch the board. A pad placed only on the wheelchair seat leaves her thighs exposed during the move. Grip socks help keep her feet from slipping.",
+    "source": 0
+  }
+}
