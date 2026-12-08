@@ -22,7 +22,7 @@ test('the homepage previews the daily case and offers the appropriate action wit
     const page = game.page();
     assert.deepEqual(game.currentNav(), ['home']);
     assert(page.includes(item.question));
-    assert(page.includes(`href="#daily">${action}</a>`));
+    assert(page.includes(`href="#daily">${action}`));
     assert.doesNotMatch(page, /id="guess-form"|class="result-panel"/);
     for (const mode of ['practice', 'questions', 'sources']) {
       assert(page.includes(`href="#${mode}"`), mode);
@@ -169,7 +169,7 @@ test('new case files appear in practice, guesses and Clinic Q&A', () => {
   assert.match(game.page(), /Solved in 1 of 5/);
   game.navigate('questions');
   game.change('clinic-set', 'assessment');
-  game.change('clinic-jump', item.id);
+  game.action('jump-clinic', item.id);
   game.pick(item.id, item.followup.correct);
   assert.match(game.reload().page(), /That’s right/);
 });
@@ -206,7 +206,9 @@ test('the daily puzzle checks guesses, accepts keyboard selection and resumes af
   assert(game.page().includes(target.clues[0].text));
   assert(!game.page().includes(target.clues[4].text));
   submitGuess(game, 'unrecognized word');
-  assert.match(game.element('#form-error').textContent, /Choose/);
+  assert.match(game.element('#form-error').textContent, /No matching terms/);
+  assert.equal(game.element('#answer-field').attrs['aria-expanded'], 'false');
+  assert.equal(game.element('#answer-hint').textContent, '');
   assert.equal(game.storage.size, 0);
   submitGuess(game, wrong.answer);
   submitGuess(game, wrong.answer);
@@ -233,8 +235,8 @@ test('a partial Guess reopens suggestions and a touch selection fills the answer
   const field = game.element('#answer-field');
   const list = game.element('#answer-list');
   const error = game.element('#form-error');
-  game.input('answer-field', 'Re');
-  const matches = game.rounds.matches('Re');
+  game.input('answer-field', 'Ret');
+  const matches = game.rounds.matches('Ret').slice(0, 6);
   const index = matches.findIndex(item => item.id === 'rett-syndrome');
   assert(index >= 0);
   assert(!list.hidden && list.innerHTML.includes(matches[index].answer));
@@ -283,6 +285,7 @@ test('autocomplete excludes earlier guesses and their aliases only within the cu
   game.submit();
   assert(!suggests('tibial'));
   game.action('skip-puzzle');
+  game.action('confirm-skip-puzzle');
   assert(suggests('tibial'));
   game.navigate('daily');
   assert(!suggests('tibial'));
@@ -372,7 +375,7 @@ test('daily and practice ask for a name without giving away a narrow clinical ca
 });
 
 function clueRows(markup) {
-  return [...markup.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, row]) => row);
+  return [...markup.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(([, row]) => row);
 }
 
 function recapSteps(page, summary) {
@@ -445,7 +448,9 @@ test('the finished recap includes all five clues and only the attempts actually 
 function assertFollowupLayout(page, nextAction, answered) {
   const explanation = page.indexOf('class="explanation"');
   const followup = page.indexOf('Follow-up on this case');
-  assert(explanation >= 0 && followup > explanation);
+  assert(explanation >= 0 && followup >= 0);
+  assert(answered ? explanation < followup : explanation > followup);
+  if (!answered) assert.match(page, /aria-current="step"[^>]*>.*Case follow-up/);
   assert(page.indexOf('References for the case') > followup);
   for (const action of [nextAction, 'share']) {
     const button = page.match(new RegExp(`<button\\b[^>]*data-action="${action}"[^>]*>`));
@@ -523,7 +528,7 @@ test('the cough-machine case continues the family story while Clinic Q&A retains
   assert.match(casePrompt, /his brother/i);
   assert.match(prompt, /two brothers with Duchenne/i);
   game.change('clinic-set', 'all');
-  game.change('clinic-jump', id);
+  game.action('jump-clinic', id);
   assert(game.page().includes(prompt));
   assert(!game.page().includes(casePrompt));
   const standaloneChoice = (correct + 1) % item.followup.options.length;
@@ -590,6 +595,14 @@ test('skipping a practice puzzle starts an unseen case in the same topic without
     const previous = game.saved();
     assert.match(game.page(), /data-action="skip-puzzle"/);
     game.action('skip-puzzle');
+    if (previous.practice.actions.length) {
+      assert.deepEqual(game.saved(), previous);
+      assert.match(game.element('#dialog-content').innerHTML, /Skip this puzzle/);
+      game.action('close');
+      assert.deepEqual(game.saved(), previous);
+      game.action('skip-puzzle');
+      game.action('confirm-skip-puzzle');
+    }
     const next = game.saved();
     assert.notEqual(next.practice.id, previous.practice.id);
     assert(!previous.seen.includes(next.practice.id));
@@ -622,6 +635,7 @@ test('skipping an older saved puzzle cannot immediately draw it again at the end
   })]]);
   const game = openGame(storage, '#play');
   game.action('skip-puzzle');
+  game.action('confirm-skip-puzzle');
   const next = game.saved();
   assert(seen.some(item => item.id === next.practice.id));
   assert.deepEqual(next.practice.actions, []);
@@ -637,6 +651,7 @@ test('skipping the only practice puzzle in a topic returns to the picker without
   submitGuess(game, puzzles[0].answer);
   assert.equal(game.saved().practice.followupAnswer, null);
   game.action('skip-puzzle');
+  game.action('confirm-skip-puzzle');
   const reopened = game.reload();
   assert.deepEqual(reopened.currentNav(), ['practice']);
   assert.equal(reopened.saved().practice, null);
@@ -700,7 +715,7 @@ test('clinic choices cite the rationale, support retries and keep an independent
   const items = [...game.rounds.cases, ...catalog.questions];
   for (const item of items) {
     const q = item.followup;
-    game.change('clinic-jump', item.id);
+    game.action('jump-clinic', item.id);
     assert.match(game.page(), /id="clinic-prompt"/);
     assert.doesNotMatch(game.page(), /id="clinic-feedback"/);
     const wrong = (q.correct + 1) % q.options.length;
@@ -742,7 +757,7 @@ test('standalone questions join their sets, retain mixed progress and stay out o
     sets: ['referrals', 'assessment'],
     question: 'Fixture question',
     sources: legacy.sources,
-    followup: legacy.followup
+    followup: { ...legacy.followup, prompt: 'Which next step belongs to the fixture decision?' }
   };
   const data = JSON.stringify({ ...catalog, questions: [...catalog.questions, item] });
   // A device with an in-progress word puzzle and an answer from the original clinic deck.
@@ -752,17 +767,20 @@ test('standalone questions join their sets, retain mixed progress and stay out o
   baseline.storage.set('little-rounds-questions-v1', JSON.stringify({ set: 'all', id: legacy.id, answers: oldAnswers }));
   let game = openGame(baseline.storage, '#questions', data);
   assert.match(game.page(), /That’s right/);
-  assert(game.page().includes(`value="${legacy.id}" selected`));
-  assert(!game.page().includes(`value="${daily.id}"`));
+  assert.match(game.element('#clinic-results').innerHTML, new RegExp(`data-case="${legacy.id}" aria-current="true"`));
+  game.input('clinic-search', daily.followup.prompt);
+  assert(!game.element('#clinic-results').innerHTML.includes(`data-case="${daily.id}"`));
 
   for (const set of ['everyday', 'gait', 'development', 'assessment', 'referrals', 'all']) {
     game.change('clinic-set', set);
-    assert.equal(game.page().includes(`value="${item.id}"`), set === 'all' || item.sets.includes(set), set);
+    game.input('clinic-search', 'fixture decision');
+    assert.equal(game.element('#clinic-results').innerHTML.includes(`data-case="${item.id}"`), set === 'all' || item.sets.includes(set), set);
   }
-  game.change('clinic-jump', item.id);
+  game.action('jump-clinic', item.id);
   game.pick(item.id, item.followup.correct);
   game = game.reload();
-  assert(game.page().includes(`value="${item.id}" selected`));
+  assert.equal(game.answers().id, item.id);
+  assert(game.page().includes(item.followup.prompt));
   assert.match(game.page(), /That’s right/);
   assert.deepEqual(game.answers().answers, { ...oldAnswers, [item.id]: item.followup.correct });
   game.action('retry-clinic', item.id);

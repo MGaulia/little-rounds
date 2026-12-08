@@ -6,8 +6,10 @@
   const overlay = $('#overlay');
   const siteMenu = $('#site-menu');
   const key = 'little-rounds-v1';
+  const suggestionLimit = 6;
   const topics = [...new Set(rounds.cases.map(c => c.topic))];
   const paths = {
+    arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
     book: '<path d="M3 4.5c3-1 6-.4 9 1.5 3-1.9 6-2.5 9-1.5v14.3c-3-1-6-.4-9 1.5-3-1.9-6-2.5-9-1.5zM12 6v14"/>',
     search: '<circle cx="10.5" cy="10.5" r="6.7"/><path d="m15.5 15.5 4.8 4.8"/>',
     check: '<path d="m4 12 5 5L20 6"/>',
@@ -74,6 +76,7 @@
   let page, current, puzzle, options = [],
     optionIndex = -1,
     previousPage;
+  let practiceNotice = '';
 
   function route() {
     const requested = location.hash.slice(1);
@@ -124,13 +127,13 @@
       <section class="st-today" aria-labelledby="st-home-title">
         <p class="st-edition"><strong>Daily round</strong><span><time datetime="${today}">${esc(date)}</time></span></p>
         <h1 id="st-home-title">${esc(item.question)}</h1>
-        <a class="st-launch" href="#daily">${action}</a>
-        <p class="st-how">Up to five clues, then a follow-up about the same case.</p>
+        <p class="st-how">Read up to five clues, then make a clinical decision about the same case.</p>
+        <a class="st-launch" href="#daily">${action}${icon('arrow', 17)}</a>
       </section>
       <nav class="st-dir-list" aria-label="More ways to use Little Rounds">
-        <a class="st-dir-row" href="#practice"><strong>Practice</strong><span>Choose a topic for a five-clue puzzle.</span></a>
-        <a class="st-dir-row" href="#questions"><strong>Clinic Q&amp;A</strong><span>Decide what you would do next in clinic.</span></a>
-        <a class="st-dir-row" href="#sources"><strong>Sources</strong><span>Find the guidance behind a puzzle.</span></a>
+        <a class="st-dir-row" href="#practice"><strong>Practice</strong><span>Choose a topic for a five-clue puzzle.</span>${icon('arrow', 18)}</a>
+        <a class="st-dir-row" href="#questions"><strong>Clinic Q&amp;A</strong><span>Decide what you would do next in clinic.</span>${icon('arrow', 18)}</a>
+        <a class="st-dir-row" href="#sources"><strong>Sources</strong><span>Find the guidance behind a puzzle.</span>${icon('arrow', 18)}</a>
       </nav>
     </div>`;
   }
@@ -139,8 +142,17 @@
     let edition = `Daily round #${rounds.dailyNumber(today)}`;
     if (practice) edition = state.topic === 'Mixed practice' ? 'Mixed practice' : `Practice · ${esc(state.topic)}`;
     return `<header class="case-heading">
-      <div class="case-copy"><p class="edition-line">${edition}</p><h1 id="case-title" tabindex="-1">${esc(puzzle.question)}</h1></div>
+      <p class="edition-line">${edition}</p><h1 id="case-title" tabindex="-1">${esc(puzzle.question)}</h1>
     </header>`;
+  }
+
+  function roundSteps() {
+    const identified = rounds.done(current);
+    const complete = rounds.complete(current);
+    return `<ol class="round-steps" role="list" aria-label="Round steps">
+      <li ${identified ? 'class="step-complete"' : 'aria-current="step"'}><span aria-hidden="true">${identified ? icon('check', 14) : '1'}</span>Identify the answer${identified ? '<span class="sr"> (complete)</span>' : ''}</li>
+      <li ${complete ? 'class="step-complete"' : identified ? 'aria-current="step"' : ''}><span aria-hidden="true">${complete ? icon('check', 14) : '2'}</span>Case follow-up${complete ? '<span class="sr"> (complete)</span>' : ''}</li>
+    </ol>`;
   }
 
   function attemptStatus(guess) {
@@ -154,7 +166,7 @@
   function clueBoard(count) {
     const rows = puzzle.clues.slice(0, count).map((clue, index) => {
       const focusTarget = index === count - 1 ? ' id="current-clue" tabindex="-1"' : '';
-      return `<li>
+      return `<li${focusTarget ? ' class="active-clue"' : ''}>
         <div class="clue-header"><h2${focusTarget}>Clue ${index + 1} of ${puzzle.clues.length}</h2>
           <span class="clue-label">${esc(clue.label)}</span></div>
         <p class="clue-text">${esc(clue.text)}</p>${attemptStatus(current.actions[index])}
@@ -182,6 +194,7 @@
             <ul id="answer-list" role="listbox" aria-label="Matching answers" hidden></ul></div>
             <button class="primary" type="submit">Guess</button></div>
           <div id="form-error" class="form-error" role="status"></div>
+          <p id="answer-hint" class="answer-hint" role="status"></p>
         </form>
         <div class="skip-line">
           <span class="clue-step">
@@ -189,6 +202,7 @@
             <small id="skip-cost">${count === puzzle.clues.length ? 'Uses your last attempt.' : 'Uses one attempt.'}</small>
           </span>
           ${page === 'play' ? skipPuzzleButton : ''}</div>
+        ${count === 1 ? '<div class="round-help"><p>Wrong guesses use an attempt. Finish with the case decision.</p><button type="button" class="text-btn" data-action="help">How to play</button></div>' : ''}
       </section>`;
   }
 
@@ -198,7 +212,10 @@
 
   // Question practice and word puzzles keep independent progress on this device.
   const clinicKey = 'little-rounds-questions-v1';
-  const clinicIds = new Set([...rounds.byId.keys(), ...rounds.questions.map(item => item.id)]);
+  const clinicIds = new Set([...rounds.byId.keys(), ...rounds.questionIds]);
+  const clinicPageSize = 8;
+  let clinicListSize = clinicPageSize;
+  let clinicLoad = rounds.questionFile ? 'idle' : 'ready';
   const everydayIds = [
     'flexible-flatfoot', 'idiopathic-toe-walking', 'developmental-screening', 'positional-plagiocephaly',
     'patellofemoral-pain',
@@ -251,6 +268,31 @@
     }
   }
 
+  async function loadClinicQuestions() {
+    if (clinicLoad === 'ready' || clinicLoad === 'loading') return;
+    const retry = clinicLoad === 'error';
+    clinicLoad = 'loading';
+    if (retry) {
+      render();
+      $('#clinic-load')?.focus();
+    }
+    try {
+      const response = await fetch(rounds.questionFile);
+      if (!response.ok) throw new Error('Question catalog could not be loaded');
+      const questions = await response.json();
+      if (!Array.isArray(questions) || questions.length !== rounds.questionIds.length) throw new Error('Unexpected question catalog');
+      rounds.questions = questions;
+      clinicLoad = 'ready';
+    } catch {
+      clinicLoad = 'error';
+    }
+    if (page === 'questions') {
+      const restoreFocus = document.activeElement?.id === 'clinic-load';
+      render();
+      if (restoreFocus) ($('#clinic-prompt') || $('#clinic-load'))?.focus();
+    }
+  }
+
   function questionPool() {
     const daily = state.daily[today] || {
       id: rounds.dailyCase(today).id,
@@ -289,20 +331,20 @@
     const choices = q.options.map((option, index) => {
       const correct = answered && index === q.correct;
       const selected = answered && index === picked;
-      const status = correct ? (selected ? 'Your answer · Correct' : 'Correct answer') : (selected ? 'Your answer' : '');
+      const status = correct ? (selected ? 'Your answer · Correct' : 'Correct answer') : (selected ? 'Your answer · Incorrect' : '');
       const stateClass = correct ? ' correct' : selected ? ' incorrect' : '';
       return `<button type="button" data-clinic-option="${index}" data-case="${esc(item.id)}" class="clinic-choice${stateClass}" ${answered ? 'disabled' : ''}>
         <span class="choice-letter" aria-hidden="true">${String.fromCharCode(65 + index)}</span>
         <span class="choice-body">${esc(option)}${status ? `<strong>${status}</strong>` : ''}</span></button>`;
     }).join('');
-    const heading = inRound ? 'h4' : 'h2';
+    const heading = inRound ? 'h3' : 'h2';
     const feedback = answered ? `<div class="clinic-feedback" tabindex="-1" id="clinic-feedback">
       <strong>${picked === q.correct ? 'That’s right.' : 'Why this answer?'}</strong><p>${esc(q.rationale)}</p>
       <a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.org)} · ${esc(source.title)}<span class="sr"> (opens in a new tab)</span></a></div>` : '';
     const retry = !inRound && answered ? `<button type="button" class="text-btn" data-action="retry-clinic" data-case="${esc(item.id)}">Try again</button>` : '';
     const advance = inRound ? '' : `<button type="button" class="${answered ? 'primary' : 'text-btn'}" data-action="next-clinic">${answered ? 'Next question' : 'Skip this question'}</button>`;
     return `<section class="clinic-card ${inRound ? 'embedded' : 'panel'}" aria-labelledby="clinic-prompt">
-      ${inRound ? '<h3 class="clinic-subtitle">Follow-up on this case</h3>' : ''}
+      ${inRound ? '<h2 class="clinic-subtitle">Follow-up on this case</h2>' : ''}
       ${inRound && current.followupAnswer === null ? '<p class="followup-instruction">Choose an answer to finish the round.</p>' : ''}
       <${heading} id="clinic-prompt" tabindex="-1">${esc(inRound && q.casePrompt ? q.casePrompt : q.prompt)}</${heading}>
       <div class="clinic-choices" role="group" aria-labelledby="clinic-prompt">${choices}</div>
@@ -311,20 +353,50 @@
   }
 
   function questionsHome() {
+    if (clinicLoad !== 'ready') {
+      const error = clinicLoad === 'error';
+      return `<header class="page-heading"><h1>Clinic Q&amp;A</h1></header>
+        <section id="clinic-load" class="empty-state" tabindex="-1" aria-label="Question catalog">
+          <p role="status">${error ? 'The question catalog couldn’t load. Check your connection and try again.' : 'Loading clinic questions…'}</p>
+          ${error ? '<button type="button" class="secondary" data-action="reload-clinic">Try again</button>' : ''}
+        </section>`;
+    }
     const deck = questionPool();
     const item = activeQuestion();
     const answered = deck.filter(c => Number.isInteger(clinic.answers[c.id])).length;
     const sets = Object.entries(questionSets).map(([id, name]) =>
       `<option value="${esc(id)}" ${clinic.set === id ? 'selected' : ''}>${esc(name)}</option>`).join('');
-    const questions = deck.map(c =>
-      `<option value="${esc(c.id)}" ${c.id === item.id ? 'selected' : ''}>${esc(c.question)}</option>`).join('');
     return `<header class="page-heading"><h1>Clinic Q&amp;A</h1>
-      <p>${esc(questionSets[clinic.set])} · ${answered} of ${deck.length} answered</p></header>
-      ${choicesPanel(item)}
-      <details class="picker"><summary>Choose a question</summary><div class="picker-fields">
-        <label for="clinic-set">Question set<select id="clinic-set">${sets}</select></label>
-        <label for="clinic-jump">Question<select id="clinic-jump">${questions}</select></label>
-      </div></details>`;
+      <p>Decide what you would do next, then read the rationale and its source.</p></header>
+      <div class="clinic-navigation">
+        <div class="clinic-toolbar">
+          <label for="clinic-set">Question set<select id="clinic-set">${sets}</select></label>
+          <div class="clinic-progress"><strong id="clinic-progress">${answered} of ${deck.length} answered</strong><small>Case follow-ups count here too.</small></div>
+        </div>
+        <details class="picker"><summary>Browse questions</summary><div class="picker-fields">
+          <label for="clinic-search">Search questions<input id="clinic-search" type="search" placeholder="Search cases and decisions"></label>
+          <label class="check-filter"><input type="checkbox" id="clinic-unanswered"> Unanswered only</label>
+          <p id="clinic-count" class="source-count" role="status"></p>
+          <div id="clinic-results"></div>
+        </div></details>
+      </div>
+      ${choicesPanel(item)}`;
+  }
+
+  function showClinicQuestions() {
+    const query = rounds.normalized($('#clinic-search').value);
+    const unanswered = $('#clinic-unanswered').checked;
+    const item = activeQuestion();
+    const matches = questionPool().filter(c =>
+      (!unanswered || clinic.answers[c.id] === undefined) &&
+      [c.followup.prompt, c.answer, c.topic].some(value => rounds.normalized(value || '').includes(query)));
+    const shown = matches.slice(0, clinicListSize);
+    $('#clinic-count').textContent = `Showing ${shown.length} of ${matches.length} questions`;
+    $('#clinic-results').innerHTML = shown.length ? `<ul class="question-results" role="list">${shown.map((c, index) =>
+      `<li><button type="button" id="clinic-option-${index}" data-action="jump-clinic" data-case="${esc(c.id)}"${c.id === item.id ? ' aria-current="true"' : ''}>
+        ${esc(c.followup.prompt)}<small>${clinic.answers[c.id] === undefined ? 'Unanswered' : 'Answered'}</small></button></li>`).join('')}</ul>
+      ${shown.length < matches.length ? '<button type="button" class="text-btn" data-action="more-clinic">Show more questions</button>' : ''}` :
+      '<p class="empty-state">No questions match. Try a different search or include answered questions.</p>';
   }
 
   function drawQuestion(focusTarget) {
@@ -338,8 +410,8 @@
     clinic.id = null;
     clinic.id = activeQuestion().id;
     saveClinic();
+    clinicListSize = clinicPageSize;
     render();
-    $('.picker').open = true;
     $('#clinic-set').focus();
   }
 
@@ -347,6 +419,7 @@
     if (!questionPool().some(c => c.id === id)) return;
     clinic.id = id;
     saveClinic();
+    clinicListSize = clinicPageSize;
     drawQuestion('#clinic-prompt');
   }
 
@@ -402,11 +475,15 @@
     const actions = complete ? `<div class="result-actions"><button class="primary" data-action="${nextAction}">${page === 'play' ? 'Next puzzle' : 'Play a practice round'}</button>
       <button class="secondary" data-action="share">${icon('copy',16)} Copy result</button></div><div id="share-state" role="status"></div>` : '';
     const outcome = won ? `Solved in ${count} of 5` : 'Answer revealed';
-    return `<section class="result-panel"><div class="result-kicker">${icon(won ? 'check' : 'flag', 16)}${complete ? 'Round complete · ' : ''}${outcome}</div>
-      <h2 tabindex="-1" id="result-heading">${esc(puzzle.answer)}</h2><p class="explanation">${esc(puzzle.explanation)}</p>
-      ${choicesPanel(puzzle,true)}${actions}${page === 'play' && !complete ? skipPuzzleButton : ''}
+    return `<section class="result-panel ${complete ? 'round-complete' : 'round-pending'}">
+      <div class="round-outcome"><p class="result-kicker">${icon(won ? 'check' : 'flag', 16)}${complete ? 'Round complete · ' : ''}${outcome}</p>
+        <h2 tabindex="-1" id="result-heading">${esc(puzzle.answer)}</h2>
+        ${complete ? `<p class="explanation">${esc(puzzle.explanation)}</p>` : ''}</div>
+      ${choicesPanel(puzzle,true)}${actions}
+      ${!complete ? `<details class="recap"><summary>About this answer</summary><p class="explanation">${esc(puzzle.explanation)}</p></details>` : ''}
       <details class="recap round-sources"><summary>References for the case</summary>${sourceLinks(puzzle)}</details>
-      ${roundRecap()}${compareGuesses()}</section>`;
+      ${roundRecap()}${compareGuesses()}
+      ${page === 'play' && !complete ? skipPuzzleButton : ''}</section>`;
   }
 
   function game() {
@@ -417,7 +494,7 @@
     };
     puzzle = rounds.byId.get(current.id);
     const content = rounds.done(current) ? resultPanel() : answerPanel();
-    return `${gameHeading(practice)}<div class="st-game-content">${content}</div>`;
+    return `${gameHeading(practice)}${roundSteps()}${practice && practiceNotice ? `<p class="practice-notice" role="status">${esc(practiceNotice)}</p>` : ''}<div class="st-game-content">${content}</div>`;
   }
   function pool(topic) {
     return rounds.cases.filter(c => (topic === 'Mixed practice' || c.topic === topic) && c.id !== (state.daily[
@@ -430,7 +507,7 @@
       const mixed = topic === 'Mixed practice';
       return `<button type="button" class="topic-card${mixed ? ' mixed' : ''}" data-topic="${esc(topic)}" ${count ? '' : 'disabled'}>
         <span class="topic-name">${mixed ? 'Mixed practice' : esc(topic)}</span>
-        <span class="topic-count">${count} ${count === 1 ? 'puzzle' : 'puzzles'}</span></button>`;
+        <span class="topic-count">${count} ${count === 1 ? 'puzzle' : 'puzzles'}</span>${icon('arrow', 19)}</button>`;
     });
     const byTopic = topics.map(topic => `<optgroup label="${esc(topic)}">${rounds.cases
       .filter(item => item.topic === topic)
@@ -443,6 +520,7 @@
       <div><strong>Round in progress</strong><span>${esc(state.topic)} · ${pending ? 'Case follow-up' : `${rounds.revealed(state.practice)} of 5 clues revealed`}</span></div>
       <button type="button" class="secondary" data-action="resume">${pending ? 'Resume follow-up' : 'Resume round'}</button></div>` : '';
     return `<header class="page-heading"><h1>Practice</h1><p>Identify a clinical concept in up to five clues, then answer a follow-up on the case.</p></header>
+      ${practiceNotice ? `<p class="practice-notice" role="status">${esc(practiceNotice)}</p>` : ''}
       ${resume}${pending ? '' : `<div class="topic-list">${cards.join('')}</div>${picker}`}`;
   }
 
@@ -451,17 +529,23 @@
       <div class="panel library"><div class="library-controls">
         <label class="library-search">${icon('search',18)}<span class="sr">Search puzzle sources by concept or organization</span><input type="search" id="source-q" placeholder="Search puzzle sources…"></label>
         <label class="filter-label"><span class="sr">Filter by topic</span><select id="source-filter"><option>All topics</option>${topics.map(t => `<option>${esc(t)}</option>`).join('')}</select>${icon('down',15)}</label>
+      </div><div class="source-summary"><p class="source-count" id="source-count" role="status"></p>
+        <button class="text-btn" type="button" data-action="clear-sources" hidden>Clear filters</button>
       </div><div id="source-results"></div></div>`;
   }
 
   function showSources() {
-    const query = rounds.normalized($('#source-q').value),
-      filter = $('#source-filter').value;
+    const text = $('#source-q').value.trim();
+    const query = rounds.normalized(text);
+    const filter = $('#source-filter').value || 'All topics';
     const hits = rounds.cases.filter(c => (filter === 'All topics' || c.topic === filter) && (!query || [c.answer,
       ...c.aliases, ...c.sources.flatMap(s => [s.org, s.title])
     ].some(t => rounds.normalized(t).includes(query)))).sort((a, b) => a.answer.localeCompare(b.answer));
+    $('#source-count').textContent = `${hits.length} ${hits.length === 1 ? 'concept' : 'concepts'}${filter === 'All topics' ? '' : ` in ${filter}`}${text ? ` matching “${text}”` : ''}`;
+    $('[data-action="clear-sources"]').hidden = !text && filter === 'All topics';
     $('#source-results').innerHTML =
-      `<p class="source-count" role="status">${hits.length} ${hits.length===1?'concept':'concepts'}</p>${hits.map(c=>`<details class="source-row"><summary><span><strong>${esc(c.answer)}</strong><small>${esc(c.topic)} · ${esc(c.category)}</small></span>${icon('down',18)}</summary><p>${esc(c.explanation)}</p>${sourceLinks(c)}</details>`).join('')||'<p>No matches. Try a different term or topic.</p>'}`;
+      hits.map(c=>`<details class="source-row"><summary><span><strong>${esc(c.answer)}</strong><small>${esc(c.topic)} · ${esc(c.category)}</small></span>${icon('down',18)}</summary><p>${esc(c.explanation)}</p>${sourceLinks(c)}</details>`).join('') ||
+      '<p class="empty-state">No matches. Clear the filters or try a different term.</p>';
   }
 
   function render() {
@@ -478,7 +562,10 @@
     });
     if (page === 'home') main.innerHTML = home();
     else if (page === 'practice') main.innerHTML = practiceHome();
-    else if (page === 'questions') main.innerHTML = questionsHome();
+    else if (page === 'questions') {
+      main.innerHTML = questionsHome();
+      if (clinicLoad === 'ready') showClinicQuestions();
+    }
     else if (page === 'sources') {
       main.innerHTML = library();
       showSources();
@@ -489,11 +576,13 @@
       `${{home:'Home',daily:'Daily round',play:'Practice round',practice:'Practice',questions:'Clinic Q&A',sources:'Sources'}[page]} · Little Rounds`;
     if (previousPage && previousPage !== page) {
       window.scrollTo(0, 0);
-      main.focus({
-        preventScroll: true
-      });
+      main.focus({ preventScroll: true });
+    }
+    if (previousPage !== page && ['daily', 'play'].includes(page) && current.followupAnswer === null) {
+      focusDecision();
     }
     previousPage = page;
+    if (page === 'questions' && clinicLoad === 'idle') loadClinicQuestions();
   }
 
   function closeOptions() {
@@ -502,9 +591,15 @@
     options = [];
     optionIndex = -1;
     $('#answer-list').hidden = true;
+    $('#answer-list').innerHTML = '';
+    $('#answer-hint').textContent = '';
     field.closest('.combo').style.marginBottom = '';
     field.setAttribute('aria-expanded', 'false');
     field.removeAttribute('aria-activedescendant');
+  }
+
+  function sameRound(first, second) {
+    return JSON.stringify(first) === JSON.stringify(second);
   }
 
   function positionOptions() {
@@ -540,17 +635,28 @@
       return;
     }
     const matches = rounds.matches(q);
-    options = matches.filter(item => !current.actions.includes(item.id));
+    const available = matches.filter(item => !current.actions.includes(item.id));
+    if (!available.length) {
+      closeOptions();
+      const message = matches.length ? 'You already tried the matching answers.' : 'No matching terms. Try another name or abbreviation.';
+      if (!$('#form-error').textContent) $('#answer-hint').textContent = message;
+      return message;
+    }
+    options = available.slice(0, suggestionLimit);
     optionIndex = -1;
     field.removeAttribute('aria-activedescendant');
-    list.innerHTML = options.length ? options.map((c, i) =>
+    list.innerHTML = options.map((c, i) =>
       `<li role="presentation"><button type="button" id="opt-${i}" data-option="${i}" role="option" tabindex="-1" aria-selected="false">${esc(c.answer)}</button></li>`
-      ).join('') : `<li class="no-match" role="presentation">${matches.length ? 'You already tried the matching answers.' : 'No matching terms.'} Try another name.</li>`;
+      ).join('');
     list.hidden = false;
     list.scrollTop = 0;
     positionOptions();
     field.setAttribute('aria-expanded', 'true');
-    say(`${options.length} matching answers`);
+    if (!$('#form-error').textContent) {
+      $('#answer-hint').textContent = available.length > suggestionLimit ?
+        `Showing ${suggestionLimit} of ${available.length} matches. Keep typing to narrow the list.` : '';
+    }
+    if (available.length <= suggestionLimit) say(`${options.length} matching answers`);
   }
 
   function choose(index) {
@@ -563,7 +669,7 @@
   }
 
   function reopenSuggestions(field) {
-    if ($('#answer-list').hidden && field.value.trim() && !rounds.exact(field.value)) suggest();
+    if ($('#answer-list').hidden && !$('#form-error').textContent && field.value.trim() && !rounds.exact(field.value)) suggest();
   }
 
   function clearGuessError(field) {
@@ -573,6 +679,7 @@
   }
 
   function problem(message) {
+    $('#answer-hint').textContent = '';
     $('#form-error').textContent = message;
     const field = $('#answer-field');
     field.setAttribute('aria-invalid', 'true');
@@ -589,7 +696,7 @@
     if (!storageAvailable) return true;
     const saved = read();
     const round = page === 'play' ? saved.practice : saved.daily[today];
-    if ((page === 'play' || round) && JSON.stringify(round) !== JSON.stringify(current)) {
+    if ((page === 'play' || round) && !sameRound(round, current)) {
       state = saved;
       render();
       say('Progress updated from another tab. Review the round before continuing.');
@@ -601,19 +708,37 @@
     return true;
   }
 
+  function keepRoundControlsInView(start, end) {
+    const top = (window.visualViewport?.offsetTop ?? 0) + 12;
+    const bottom = top + (window.visualViewport?.height ?? window.innerHeight) - 24;
+    const first = start.getBoundingClientRect().top;
+    const last = end.getBoundingClientRect().bottom;
+    if (first < top || last > bottom) {
+      const offset = last - first > bottom - top || first < top ? first - top : last - bottom;
+      window.scrollTo(0, (window.scrollY || 0) + offset);
+    }
+  }
+
+  function focusDecision() {
+    $('#clinic-prompt').focus({ preventScroll: true });
+    keepRoundControlsInView($('.clinic-card.embedded'), $('.clinic-choices'));
+  }
+
   function act(id) {
     if (!syncRound()) return;
     if (!rounds.addAction(current, id)) return;
+    practiceNotice = '';
     save();
     render();
     if (rounds.done(current)) {
-      $('#result-heading').focus();
+      focusDecision();
       say(`${rounds.won(current) ? 'Correct.' : 'Answer revealed.'} Answer the follow-up to finish the round.`);
     } else {
-      const msg = id === null ? 'Clue skipped.' : 'That guess is incorrect.';
+      const msg = id === null ? 'Another clue revealed.' : 'That guess is incorrect.';
       const i = rounds.revealed(current);
       say(`${msg} ${puzzle.clues[i-1].text}`);
-      $('#current-clue').focus();
+      $('#current-clue').focus({ preventScroll: true });
+      keepRoundControlsInView($('.active-clue'), $('.skip-line'));
     }
   }
 
@@ -632,9 +757,9 @@
     const others = available.filter(c => c.id !== state.practice?.id);
     if (skipping && !others.length) {
       state.practice = null;
+      practiceNotice = 'Puzzle skipped. Choose another topic for a different puzzle.';
       save();
       go('practice');
-      say('Puzzle skipped. Choose another topic for a different puzzle.');
       return;
     }
     const eligible = others.length ? others : available;
@@ -654,11 +779,12 @@
     };
     if (!state.seen.includes(chosen.id)) state.seen.push(chosen.id);
     state.topic = topic;
+    practiceNotice = skipping ? 'Puzzle skipped. A new case is ready.' : '';
     save();
     go('play');
     window.scrollTo(0, 0);
     if (skipping) $('#case-title').focus({ preventScroll: true });
-    say(skipping ? 'Puzzle skipped. New practice round.' : 'New practice round.');
+    if (!skipping) say('New practice round.');
   }
 
   function dialog(title, contents) {
@@ -677,7 +803,7 @@
   function statistics() {
     const s = rounds.stats(state.daily, today);
     dialog('Your statistics',
-      `<p>Daily rounds on this device</p><div class="stat-grid">${[[s.played,'Played'],[s.won,'Solved'],[s.streak,'Day streak']].map(([n,t])=>`<div><strong>${n}</strong><small>${t}</small></div>`).join('')}</div><h3>Guesses to solve</h3><ol class="dist">${s.distribution.map((n,i)=>`<li><span>${i+1}</span><div><i style="width:${n/Math.max(1,...s.distribution)*100}%"></i></div><b>${n}</b></li>`).join('')}</ol><p class="modal-note">Practice rounds completed <b>${state.completedPractice}</b></p>`
+      `<p>Daily rounds on this device</p><div class="stat-grid">${[[s.played,'Played'],[s.won,'Solved'],[s.streak,'Day streak']].map(([n,t])=>`<div><strong>${n}</strong><small>${t}</small></div>`).join('')}</div><h3>Attempts to solve</h3><p>Wrong guesses and revealed clues each use an attempt.</p><ol class="dist">${s.distribution.map((n,i)=>`<li><span>${i+1}</span><div><i style="width:${n/Math.max(1,...s.distribution)*100}%"></i></div><b>${n}</b></li>`).join('')}</ol><p class="modal-note">Practice rounds completed <b>${state.completedPractice}</b></p>`
       );
   }
   async function copyResult() {
@@ -702,9 +828,12 @@
     const input = $('#answer-field'),
       hit = rounds.exact(input.value);
     if (!hit) {
-      const hasQuery = Boolean(input.value.trim());
-      problem(hasQuery ? 'Choose a matching term from the suggestions.' : 'Enter a name or abbreviation first.');
-      if (hasQuery && $('#answer-list').hidden) suggest();
+      if (!input.value.trim()) {
+        problem('Enter a name or abbreviation first.');
+      } else {
+        const message = $('#answer-list').hidden ? suggest() : '';
+        problem(message || 'Choose a matching term from the suggestions.');
+      }
       return;
     }
     if (current.actions.includes(hit.id)) {
@@ -720,11 +849,18 @@
       suggest();
     }
     if (e.target.id === 'source-q') showSources();
+    if (e.target.id === 'clinic-search') {
+      clinicListSize = clinicPageSize;
+      showClinicQuestions();
+    }
   });
   document.addEventListener('change', e => {
     if (e.target.id === 'source-filter') showSources();
     if (e.target.id === 'clinic-set') selectClinicSet(e.target.value);
-    if (e.target.id === 'clinic-jump') jumpClinic(e.target.value);
+    if (e.target.id === 'clinic-unanswered') {
+      clinicListSize = clinicPageSize;
+      showClinicQuestions();
+    }
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && siteMenu.open) {
@@ -780,6 +916,7 @@
   });
   let pendingTopic = '';
   let pendingPick;
+  let pendingSkip;
   document.addEventListener('click', e => {
     if (e.target.id === 'answer-field') reopenSuggestions(e.target);
     if (siteMenu.open) {
@@ -824,6 +961,20 @@
       return;
     }
     const action = e.target.closest('[data-action]')?.dataset.action;
+    if (action === 'clear-sources') {
+      $('#source-q').value = '';
+      $('#source-filter').value = 'All topics';
+      showSources();
+      $('#source-q').focus();
+    }
+    if (action === 'reload-clinic') loadClinicQuestions();
+    if (action === 'jump-clinic') jumpClinic(e.target.closest('[data-case]').dataset.case);
+    if (action === 'more-clinic') {
+      const firstNew = clinicListSize;
+      clinicListSize += clinicPageSize;
+      showClinicQuestions();
+      $(`#clinic-option-${firstNew}`)?.focus();
+    }
     if (action === 'next-clinic') nextClinic();
     if (action === 'retry-clinic') retryClinic(e.target.closest('[data-case]').dataset.case);
     if (action === 'help') help();
@@ -831,7 +982,10 @@
     if (action === 'about') dialog('About these cases',
       `<p>The family and clinic questions are fictional teaching scenarios. Each answer links to the guideline, assessment manual or pediatric service resource used to write it.</p><p>We chose everyday topics that pediatric services cover in their family resources, along with findings where the next step matters. A named local pathway applies to that setting.</p><div class="modal-note">Sources checked in December 2026. Independent review by a pediatric physiotherapist is pending.</div>`
       );
-    if (action === 'close') overlay.close();
+    if (action === 'close') {
+      pendingSkip = null;
+      overlay.close();
+    }
     if (action === 'skip') {
       if (current.actions.length === 4) dialog('Reveal the answer?',
         `<p>This uses your final attempt. You’ll see the explanation and answer a follow-up to finish the round.</p><div class="modal-actions"><button class="secondary" data-action="close">Keep playing</button><button class="primary" data-action="finish">Reveal answer</button></div>`
@@ -844,7 +998,18 @@
     }
     if (action === 'share' && current && rounds.complete(current)) copyResult();
     if (action === 'skip-puzzle' && page === 'play' && syncRound() && !rounds.complete(current)) {
-      drawPractice(state.topic, true);
+      if (!current.actions.length) drawPractice(state.topic, true);
+      else {
+        pendingSkip = current;
+        dialog('Skip this puzzle?',
+          '<p>Skipping discards your progress on this case. It won’t count as a completed round.</p><div class="modal-actions"><button type="button" class="secondary" data-action="close">Keep playing</button><button type="button" class="primary" data-action="confirm-skip-puzzle">Skip puzzle</button></div>');
+      }
+    }
+    if (action === 'confirm-skip-puzzle' && overlay.open) {
+      const expected = pendingSkip;
+      pendingSkip = null;
+      overlay.close();
+      if (page === 'play' && current === expected && syncRound()) drawPractice(state.topic, true);
     }
     if (action === 'open-practice' && current && rounds.complete(current)) go('practice');
     if (action === 'next-practice' && page === 'play' && syncRound() && rounds.complete(current)) startPractice(state.topic);
@@ -865,19 +1030,65 @@
   window.visualViewport?.addEventListener('resize', positionOptions);
   window.addEventListener('hashchange', () => {
     siteMenu.open = false;
+    pendingSkip = null;
+    if (overlay.open) overlay.close();
+    if (!['play', 'practice'].includes(route())) practiceNotice = '';
     render();
   });
+
+  function updateRoundStorage() {
+    const next = read();
+    const inGame = page === 'daily' || page === 'play';
+    const dailyChanged = !sameRound(state.daily[today], next.daily[today]);
+    const practiceChanged = !sameRound(state.practice, next.practice) || state.topic !== next.topic;
+    const nextRound = page === 'daily' ? next.daily[today] : next.practice;
+    const unchangedDaily = page === 'daily' && !nextRound && !current.actions.length &&
+      current.id === rounds.dailyCase(today).id;
+    const currentChanged = inGame && !unchangedDaily && !sameRound(current, nextRound);
+    const draft = currentChanged && nextRound?.id === current.id ? $('#answer-field')?.value : '';
+    const wasTyping = Boolean(draft && document.activeElement?.id === 'answer-field');
+    state = next;
+    if (inGame && !currentChanged) {
+      if (page === 'daily') state.daily[today] = current;
+      else state.practice = current;
+    }
+    if (currentChanged || (page === 'home' && dailyChanged) || (page === 'practice' && practiceChanged)) {
+      if (currentChanged && overlay.open) overlay.close();
+      if (currentChanged) pendingSkip = null;
+      render();
+      const field = $('#answer-field');
+      if (draft && field) {
+        field.value = draft;
+        if (wasTyping) field.focus();
+      } else if (currentChanged && (page === 'daily' || page === 'play') && current.followupAnswer === null) {
+        focusDecision();
+      }
+      say('Round progress updated from another tab.');
+    }
+  }
+
+  function updateClinicStorage() {
+    const item = page === 'questions' && clinicLoad === 'ready' ? activeQuestion() : null;
+    const previous = item && clinic.answers[item.id];
+    clinic.answers = readClinic().answers;
+    if (!item) return;
+    clinic.id = item.id;
+    if (previous !== clinic.answers[item.id]) {
+      const active = document.activeElement;
+      const panel = $('.clinic-card');
+      const focus = active?.closest('.clinic-card') === panel;
+      panel.outerHTML = choicesPanel(item);
+      if (focus) ($('#clinic-feedback') || $('#clinic-prompt')).focus();
+    }
+    const deck = questionPool();
+    const answered = deck.filter(c => Number.isInteger(clinic.answers[c.id])).length;
+    $('#clinic-progress').textContent = `${answered} of ${deck.length} answered`;
+    if ($('.picker').open && !document.activeElement?.closest('#clinic-results')) showClinicQuestions();
+  }
+
   window.addEventListener('storage', e => {
-    if (e.key === key) {
-      state = read();
-      render();
-      say('Progress updated.');
-    }
-    if (e.key === clinicKey) {
-      clinic = readClinic();
-      render();
-      say('Clinic questions updated.');
-    }
+    if (e.key === key || e.key === null) updateRoundStorage();
+    if (e.key === clinicKey || e.key === null) updateClinicStorage();
   });
 
   function rollover() {
