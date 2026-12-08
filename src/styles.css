@@ -164,7 +164,7 @@ input[aria-invalid="true"] { border-color: var(--rust); }
 }
 #answer-list [role="option"]:hover, #answer-list [aria-selected="true"] { background: #f4e5d6; }
 .form-error:not(:empty) { color: var(--rust); margin-top: 8px; }
-.skip-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding-top: 3px; }
+.skip-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding-top: 6px; }
 .text-btn {
   min-height: 44px; color: var(--action); padding: 8px 0; font-size: .95rem; font-weight: 650;
   text-align: left;
