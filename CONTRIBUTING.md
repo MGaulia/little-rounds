@@ -54,3 +54,9 @@ python3 scripts/build.py --check
 The build writes a local, self-contained `index.html`. Commit the sources. Pull requests build the page and run the gameplay checks. The Pages workflow builds the site from reviewed changes on `main`. For a clinical change, include the supporting reference in the pull request so a reviewer can check it alongside the wording.
 
 For the transition from branch publishing, a maintainer must select **Settings → Pages → Source → GitHub Actions** when adopting the Pages workflow. Its deployment job runs on `main`; draft question branches only build and test.
+
+## Review an interface change
+
+Use Impeccable when designing and evaluating every player-facing UI change. Follow the [UI review rules](AGENTS.md) and include the rendered critique results in your pull request.
+
+From the repository root, run `python3 scripts/check_ui.py` with Chrome or Chromium installed. Set `IMPECCABLE_BROWSER` to the browser executable if needed. The same command runs on pushes, pull requests and before Pages publishes the game. It scans the hosted HTML and all five main screens at phone and desktop sizes. A primary detector finding or a scan failure fails the check.

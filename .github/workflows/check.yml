@@ -18,3 +18,7 @@ jobs:
         run: python3 scripts/build.py --check
       - name: Run gameplay and content checks
         run: node --test tests/game.cjs
+      - name: Check the hosted UI with Impeccable
+        env:
+          IMPECCABLE_BROWSER: /usr/bin/google-chrome
+        run: python3 scripts/check_ui.py

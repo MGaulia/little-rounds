@@ -22,7 +22,10 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/build.py
       - run: node --test tests/game.cjs
-      - run: python3 scripts/build.py --hosted --output dist/index.html
+      - name: Check the hosted UI with Impeccable
+        env:
+          IMPECCABLE_BROWSER: /usr/bin/google-chrome
+        run: python3 scripts/check_ui.py
       - run: python3 scripts/build.py --hosted --check --output dist/index.html
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
