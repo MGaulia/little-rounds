@@ -1,0 +1,67 @@
+{
+  "id": "standing-block-test",
+  "answer": "Standing block test",
+  "aliases": [
+    "Block test",
+    "Leg length block test",
+    "Block method",
+    "Standing on blocks",
+    "Block testing",
+    "Block measurement",
+    "Standing block method"
+  ],
+  "topic": "Orthopedics",
+  "category": "Assessment",
+  "question": "A nine-year-old walks with a limp. One hip sits lower when she stands. Which hands-on test could her physiotherapist use to estimate a difference in leg length?",
+  "clues": [
+    {
+      "label": "Starting position",
+      "text": "She takes off her shoes and stands with both knees straight."
+    },
+    {
+      "label": "Landmarks",
+      "text": "The therapist feels the top of the pelvis on each side to compare their heights."
+    },
+    {
+      "label": "What changes",
+      "text": "The therapist raises the surface under the foot on the lower side. The other foot stays on the floor."
+    },
+    {
+      "label": "When to stop",
+      "text": "The therapist adjusts the height until the two sides of the pelvis feel level."
+    },
+    {
+      "label": "What to record",
+      "text": "The thin boards under her foot each have a known thickness. Their total height gives the estimate."
+    }
+  ],
+  "explanation": "In the standing block test, the therapist measures how much height under one foot levels the pelvis. The result estimates the difference when the child is standing. It cannot tell the family which bone accounts for it.",
+  "sources": [
+    {
+      "org": "American Academy of Orthopaedic Surgeons, OrthoInfo",
+      "title": "Lower Limb Length Discrepancy (2025) · Physical Examination, Measuring the discrepancy",
+      "url": "https://orthoinfo.aaos.org/en/diseases--conditions/limb-length-discrepancy/"
+    },
+    {
+      "org": "Pediatric Orthopaedic Society of North America",
+      "title": "Leg Length Discrepancy (LLD) · Clinical Findings, Soft Tissue and Imaging Studies",
+      "url": "https://posna.org/physician-education/study-guide/leg-length-discrepancy-(lld)"
+    },
+    {
+      "org": "Sophia Children’s Hospital, Rotterdam · Acta Orthopaedica Scandinavica",
+      "title": "Measurement of limb length inequality. Comparison of clinical methods with orthoradiography in 190 children (1996) · pp. 242–244",
+      "url": "https://actaorthop.org/actao/article/view/20986"
+    }
+  ],
+  "followup": {
+    "prompt": "A nine-year-old had a right shin fracture several years ago. Today her pelvis is level when she stands with boards under her right foot. What can the physiotherapist tell her family from this test alone?",
+    "options": [
+      "The board height measures how much shorter her right shinbone is.",
+      "The board height estimates the difference between her two legs in standing.",
+      "The board height predicts the difference between her legs when she finishes growing."
+    ],
+    "correct": 1,
+    "rationale": "The therapist measured the height needed to level her pelvis today. The old fracture makes the shin worth checking, but locating a difference in the bones requires separate measurements. Predicting the difference at maturity also requires information about growth.",
+    "source": 1
+  }
+}
