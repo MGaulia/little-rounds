@@ -6,7 +6,7 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Assessment",
-  "question": "Our four-year-old with cerebral palsy reaches for toys, but her arm moves differently on each side. Which play-based test looks at how she moves?",
+  "question": "My four-year-old with cerebral palsy reaches for toys differently with each arm. Which play-based assessment looks at how she uses her arms and hands?",
   "clues": [
     {
       "label": "Purpose",
@@ -18,11 +18,11 @@
     },
     {
       "label": "What it adds",
-      "text": "Picking up an object is only one part of the assessment."
+      "text": "The examiner watches how the child reaches for and grasps an object, as well as whether they can pick it up."
     },
     {
       "label": "Support",
-      "text": "The examiner also looks at how the child takes weight through the arms and uses them to protect themselves."
+      "text": "The examiner also looks at how the child supports their weight on their arms and puts their arms out to break a fall."
     },
     {
       "label": "Four domains",

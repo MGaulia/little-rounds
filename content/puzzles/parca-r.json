@@ -8,7 +8,7 @@
   ],
   "topic": "Motor development",
   "category": "Assessment",
-  "question": "At our two-year follow-up, can we tell the team what our toddler understands and says at home?",
+  "question": "At our toddler’s two-year visit, the team asks what our child understands and says at home. Which developmental questionnaire can we complete as parents?",
   "clues": [
     {
       "label": "Timing",
@@ -24,7 +24,7 @@
     },
     {
       "label": "Language detail",
-      "text": "Vocabulary and combining words both contribute to the language part."
+      "text": "The language section asks which words the child uses and whether they put words together."
     },
     {
       "label": "Profile",

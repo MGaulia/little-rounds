@@ -7,7 +7,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Injury",
-  "question": "Her finger bent backwards catching a pass. Why is the bruise on the palm side of the middle joint?",
+  "question": "A netball player’s finger bends backwards as she catches a pass. The middle joint swells and bruises. Which finger injury could this be?",
   "clues": [
     {
       "label": "Mechanism",
@@ -23,7 +23,7 @@
     },
     {
       "label": "Imaging",
-      "text": "A small chip can be pulled off the front edge of the middle phalanx; some X-rays show no fragment."
+      "text": "An X-ray may show a small fragment at the base of the middle phalanx, on the palm side of the injured finger. Sometimes no fragment is visible."
     },
     {
       "label": "Structure",

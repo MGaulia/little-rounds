@@ -7,7 +7,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "My child has trouble turning both palms up, even though neither elbow has ever been injured. What might explain that?",
+  "question": "My child struggles to turn either palm upward and has never injured an elbow. Which elbow condition could limit this movement on both sides?",
   "clues": [
     {
       "label": "Course",
@@ -19,15 +19,15 @@
     },
     {
       "label": "Contour",
-      "text": "A longstanding prominence is palpable on the outside of each elbow."
+      "text": "The clinician feels a longstanding bump on the outside of each elbow."
     },
     {
       "label": "Radiographs",
-      "text": "Both proximal radii have an elongated head, and the upper ulnae have increased convexity."
+      "text": "On X-ray, the heads of both radii look elongated, and the upper part of each ulna curves more than usual."
     },
     {
       "label": "Alignment",
-      "text": "The heads of both radii lie behind the capitella instead of meeting their joint surfaces."
+      "text": "At each elbow, the head of the radius sits behind the part of the humerus it should meet (the capitellum)."
     }
   ],
   "explanation": "Congenital radial head dislocation can be bilateral and remain unnoticed until later childhood. Developmental changes in the radial head and ulna help distinguish it from an acute traumatic dislocation.",

@@ -7,7 +7,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Injury",
-  "question": "Why does the top of his chest hurt when he tries to use his arm after that fall?",
+  "question": "My son fell and now says the top of his chest hurts when he lifts his arm. What injury could cause that pain?",
   "clues": [
     {
       "label": "Mechanism",
@@ -23,7 +23,7 @@
     },
     {
       "label": "Imaging",
-      "text": "The shoulder joint is in place, but a radiograph shows a break roughly halfway along that ridge."
+      "text": "The shoulder joint is in place. An X-ray shows a break roughly halfway along the tender bone."
     },
     {
       "label": "Landmarks",

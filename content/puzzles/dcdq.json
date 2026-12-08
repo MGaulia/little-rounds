@@ -11,7 +11,7 @@
   ],
   "topic": "Motor development",
   "category": "Assessment",
-  "question": "Our nine-year-old struggles to catch a ball and write at school. At the clinic in French-speaking Switzerland, which parent questionnaire can help us describe how he manages compared with other children his age?",
+  "question": "A nine-year-old in French-speaking Switzerland struggles with catching and handwriting. Which questionnaire asks parents how their child’s movement skills compare with those of other children the same age?",
   "clues": [
     {
       "label": "Source",
@@ -19,11 +19,11 @@
     },
     {
       "label": "Comparison",
-      "text": "The parent considers how the child performs relative to typically developing peers."
+      "text": "The parent compares the child’s movement skills with those of other children the same age."
     },
     {
       "label": "Setting",
-      "text": "The information can supplement the clinical evaluation of suspected motor coordination difficulties."
+      "text": "Clinicians can use the responses alongside other findings when assessing a child with possible coordination difficulties."
     },
     {
       "label": "Topics",

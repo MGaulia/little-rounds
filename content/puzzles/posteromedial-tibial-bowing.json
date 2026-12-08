@@ -8,7 +8,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "Our baby’s foot rests against the shin, and the lower leg itself looks curved. What connects those findings?",
+  "question": "Our newborn has a curved lower leg on one side, and the foot on that side bends up toward the shin. Which condition could explain this?",
   "clues": [
     {
       "label": "Onset",
@@ -20,7 +20,7 @@
     },
     {
       "label": "Ankle",
-      "text": "During examination the ankle does not point downward as far as the other side."
+      "text": "The clinician cannot point the affected foot down as far as the other foot."
     },
     {
       "label": "Skin",
@@ -28,7 +28,7 @@
     },
     {
       "label": "Direction",
-      "text": "Front and side radiographs show that both shin bones bow backward and toward the midline."
+      "text": "X-rays from the front and side show the bones of the affected lower leg bowing backward and toward the other leg."
     }
   ],
   "explanation": "Congenital posteromedial tibial bowing combines a characteristic direction of lower-leg curvature with a dorsiflexed foot. The bend often improves substantially with growth, while the tibia can continue to grow more slowly than the opposite side.",
@@ -48,6 +48,7 @@
     ],
     "correct": 1,
     "rationale": "Improvement in angulation does not guarantee equal tibial growth. Periodic length assessment can track a discrepancy even when the leg looks straighter.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "A child born with posteromedial bowing of the tibia returns for follow-up. The leg looks much straighter. What should the team continue to monitor as the child grows?"
   }
 }

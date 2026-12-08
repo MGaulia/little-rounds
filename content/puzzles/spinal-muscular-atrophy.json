@@ -9,7 +9,7 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Inherited motor neuron disorder",
-  "question": "She can turn the pages of her book while seated, but has always needed help getting into sitting. Which condition explains the pattern in her neuromuscular record?",
+  "question": "A girl needs help to get into a sitting position but can turn the pages of a book once seated. Which neuromuscular condition could explain this pattern of weakness?",
   "clues": [
     {
       "label": "History",
@@ -25,7 +25,7 @@
     },
     {
       "label": "Localization",
-      "text": "Her team explains that the weakness reflects loss of the nerve cells that send movement signals to skeletal muscle."
+      "text": "Her team explains that the nerve cells that normally signal the muscles to move are being lost."
     },
     {
       "label": "Genetics",

@@ -6,11 +6,11 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "Why does the same spot on my teenager’s shin ache most when they are in bed?",
+  "question": "My teenager has a persistent ache in one spot on their shin. Which bone condition could cause this pain?",
   "clues": [
     {
       "label": "History",
-      "text": "The ache has persisted in the same shin for months without an injury."
+      "text": "The same spot has hurt for months, and the teenager cannot recall an injury."
     },
     {
       "label": "Loading",
@@ -46,6 +46,7 @@
     ],
     "correct": 1,
     "rationale": "CT can delineate the nidus within the surrounding bone. MRI can be helpful for surrounding inflammation but may leave the central focus difficult to identify.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "A specialist suspects an osteoid osteoma. MRI shows changes in the surrounding bone, but the small central lesion is hard to see. What could a focused CT clarify?"
   }
 }

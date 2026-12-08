@@ -8,7 +8,7 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Intervention",
-  "question": "My daughter has a way to clear mucus without equipment. Why does she switch between three kinds of breathing?",
+  "question": "My daughter uses a sequence of breathing exercises to clear mucus from her chest without equipment. What is this technique called?",
   "clues": [
     {
       "label": "Independence",
@@ -43,7 +43,7 @@
     "prompt": "During the chest expansion part, a child takes a deep breath and then pushes the air out as hard as possible. What cue fits this part of the cycle?",
     "options": [
       "Take another small breath without letting air out",
-      "Keep the deep inspiration and let the breath out without forcing it",
+      "Breathe in deeply, then let the air out gently",
       "Turn every deep breath into a maximal cough"
     ],
     "correct": 1,

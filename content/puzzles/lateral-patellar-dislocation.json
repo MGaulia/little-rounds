@@ -8,7 +8,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Injury",
-  "question": "For a moment there was a lump on the outside of her knee. Where did it go?",
+  "question": "A teenager twists her knee. A teammate sees a bulge on the outside of the knee, but it disappears before she is examined. Which injury could explain that?",
   "clues": [
     {
       "label": "Mechanism",
@@ -20,7 +20,7 @@
     },
     {
       "label": "Later appearance",
-      "text": "The shape looks more familiar by the time she is examined, but the knee has a large effusion."
+      "text": "By the time she is examined, the bulge has gone, but fluid has built up inside the knee joint and the knee is swollen."
     },
     {
       "label": "Tenderness",
@@ -53,6 +53,7 @@
     ],
     "correct": 1,
     "rationale": "The bony part of an osteochondral fragment may be small even when the cartilage injury is substantial. Restored kneecap alignment does not exclude that injury.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "This is the first time her kneecap has slipped out. It is back in place, but the X-ray shows a tiny fleck of bone inside the joint. Why does the team want to look more closely?"
   }
 }

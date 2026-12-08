@@ -9,7 +9,7 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Neuromuscular condition",
-  "question": "He can squeeze the handle, but why do his fingers stay closed for a moment when he tries to let go?",
+  "question": "My teenage son can grip a handle, but his fingers take a moment to open when he tries to let go. Which muscle condition could explain that delay?",
   "clues": [
     {
       "label": "Everyday task",
@@ -17,7 +17,7 @@
     },
     {
       "label": "Face and ankles",
-      "text": "Distal leg weakness occurs along with weakness of the facial muscles."
+      "text": "The teenager has weakness in the lower legs and face as well as in the hands."
     },
     {
       "label": "Relaxation",
@@ -25,7 +25,7 @@
     },
     {
       "label": "Beyond muscle",
-      "text": "The clinic also monitors cardiac conduction; members of this family have developed early cataracts."
+      "text": "The clinic monitors how electrical signals travel through the heart. Some affected relatives developed cataracts at a young age."
     },
     {
       "label": "Genetics",
@@ -54,6 +54,7 @@
     ],
     "correct": 1,
     "rationale": "The pediatric DM1 consensus recommends screening for excessive daytime sleepiness, including falling asleep at school and prolonged naps. The team can assess sleep and possible causes rather than assuming a lack of effort.",
-    "source": 1
+    "source": 1,
+    "casePrompt": "A teenager with myotonic dystrophy type 1 often falls asleep in morning lessons and takes long naps. Which question should the care team discuss?"
   }
 }

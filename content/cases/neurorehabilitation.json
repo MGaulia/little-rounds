@@ -11,7 +11,7 @@
     ],
     "topic": "Neurorehabilitation",
     "category": "Intervention",
-    "question": "She can use her left hand, but the right one takes over every time. How can we give the left a chance to practice?",
+    "question": "A child can reach with the left hand but uses the right for nearly every task. Which therapy gives the left hand repeated practice?",
     "clues": [
       {
         "label": "Population",
@@ -19,7 +19,7 @@
       },
       {
         "label": "Goal",
-        "text": "Sessions give the more affected arm repeated chances to take the lead in practical tasks."
+        "text": "In each session, the child practices everyday tasks with the more affected arm."
       },
       {
         "label": "Program design",
@@ -68,7 +68,7 @@
     ],
     "topic": "Neurorehabilitation",
     "category": "Movement finding",
-    "question": "Why does his arm twist as he reaches for his cup, even though it looks relaxed a moment earlier?",
+    "question": "A child’s arm looks relaxed at rest but twists as the child reaches for a cup. Which movement disorder could cause that change in posture?",
     "clues": [
       {
         "label": "Context",
@@ -76,7 +76,7 @@
       },
       {
         "label": "Trigger",
-        "text": "Trying to make a purposeful movement may bring the unwanted movement on or make it more apparent."
+        "text": "Reaching or making another deliberate movement can bring on the unwanted movement or make it more obvious."
       },
       {
         "label": "Overflow",
@@ -125,15 +125,15 @@
     ],
     "topic": "Neurorehabilitation",
     "category": "Movement finding",
-    "question": "Why does my child push up on his thighs to get off the floor?",
+    "question": "A child uses both hands for support when getting up from the floor. Which clinical sign might the therapist see?",
     "clues": [
       {
         "label": "Observation",
-        "text": "Watch a child get up from the floor after playing. The way they get there matters as much as whether they reach standing."
+        "text": "A therapist watches how a child gets up from the floor after playing. The child can reach standing but uses the arms to get there."
       },
       {
         "label": "Location",
-        "text": "It points to weakness in muscles around the hips and upper legs."
+        "text": "Using the arms this way suggests weakness around the hips and thighs."
       },
       {
         "label": "Clinical setting",
@@ -183,7 +183,7 @@
     ],
     "topic": "Neurorehabilitation",
     "category": "Surveillance",
-    "question": "His hips don’t hurt. Why does the cerebral palsy team keep asking for pelvic X-rays?",
+    "question": "My child has cerebral palsy and no hip pain. What is the name of the program that checks the hips regularly with exams and pelvic X-rays?",
     "clues": [
       {
         "label": "Purpose",
@@ -216,6 +216,7 @@
     ],
     "followup": {
       "prompt": "A child with cerebral palsy has no hip pain. A standardized pelvic X-ray shows 35% migration. What does the AACPDM hip surveillance pathway recommend?",
+      "casePrompt": "The child has no hip pain. A pelvic X-ray shows a migration percentage of 35%. What does the AACPDM hip surveillance pathway recommend?",
       "options": [
         "Refer to a pediatric orthopedic surgeon",
         "Wait for pain before referring",
@@ -241,11 +242,11 @@
     ],
     "topic": "Neurorehabilitation",
     "category": "Rehabilitation plan",
-    "question": "My daughter is back at school after a concussion. What’s the name of the plan she’ll follow as she works toward playing a match again?",
+    "question": "A teenager is back at school after a concussion and wants to play matches again. What is the name of the plan for building up to competition?",
     "clues": [
       {
         "label": "Starting point",
-        "text": "A student athlete is back to usual daily activities and has medical approval to begin rebuilding sports participation."
+        "text": "The student athlete is back to usual daily activities and has medical approval to start training again."
       },
       {
         "label": "First session",

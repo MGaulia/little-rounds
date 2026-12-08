@@ -7,11 +7,11 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Condition",
-  "question": "The doctor found a murmur and said its cause might close on its own. What did the ultrasound show?",
+  "question": "A baby has a heart scan after the doctor hears a murmur. The scan shows a small opening that may close on its own. What is the name of this heart defect?",
   "clues": [
     {
       "label": "Discovery",
-      "text": "A small opening can be found because of the murmur while the child is growing well."
+      "text": "The baby is growing well. The murmur was the first sign of the heart problem."
     },
     {
       "label": "Size",
@@ -50,6 +50,7 @@
   ],
   "followup": {
     "prompt": "A cardiologist finds only a small restrictive defect, normal chamber size and pulmonary pressure, normal oxygen saturation, and no arrhythmia or symptoms. What school sports advice fits?",
+    "casePrompt": "A student has a small restrictive ventricular septal defect, normal heart chamber size, normal pulmonary pressure and oxygen saturation, and no arrhythmia or symptoms. What should the team advise about school sports?",
     "options": [
       "Limit the student to stretching until the defect closes",
       "Support participation in school sports after the reassuring clinical evaluation",

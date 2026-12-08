@@ -8,7 +8,7 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Condition",
-  "question": "Standing through school assembly makes me lightheaded and my heart race. Why did the clinic check my pulse lying down and standing up?",
+  "question": "A teenager feels lightheaded and notices their heart racing when they stand through school assembly. Which condition could explain these repeated episodes?",
   "clues": [
     {
       "label": "Pattern",
@@ -24,11 +24,11 @@
     },
     {
       "label": "Pressure",
-      "text": "Blood pressure does not show a sustained fall on standing."
+      "text": "Blood pressure measurements show no sustained drop when the teen stands up."
     },
     {
       "label": "Pulse",
-      "text": "An active stand test reproduces symptoms and shows a sustained heart rate increase meeting the adolescent diagnostic criterion."
+      "text": "Within 10 minutes of standing, the teen feels lightheaded again. Repeat pulse readings stay at least 40 beats per minute above the rate measured lying down."
     }
   ],
   "explanation": "Postural orthostatic tachycardia syndrome involves chronic orthostatic symptoms with excessive heart rate increase on standing after other causes have been considered.",

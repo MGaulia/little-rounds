@@ -7,7 +7,7 @@
     ],
     "topic": "Motor development",
     "category": "Assessment",
-    "question": "She’s getting stronger on her tummy, but sitting is still hard. How would you look at the whole picture?",
+    "question": "An infant can push up when lying on her tummy but still needs support to sit. Which assessment lets a therapist observe her movement skills across different positions?",
     "clues": [
       {
         "label": "Age range",
@@ -15,7 +15,7 @@
       },
       {
         "label": "Observation",
-        "text": "The examiner watches how the infant moves. The total can be plotted against age to find a percentile."
+        "text": "The examiner watches the infant move, then compares the total score with scores for other infants of the same age."
       },
       {
         "label": "Movement detail",
@@ -66,7 +66,7 @@
     ],
     "topic": "Neurorehabilitation",
     "category": "Assessment",
-    "question": "This baby can move a leg along the mat but can’t lift it yet. Which assessment will pick up that change?",
+    "question": "An infant with severe muscle weakness can slide a leg along the mat but cannot lift it. Which assessment can track small gains in movement?",
     "clues": [
       {
         "label": "Purpose",
@@ -123,15 +123,15 @@
     ],
     "topic": "Neurorehabilitation",
     "category": "Assessment",
-    "question": "He walks from the sofa to the table but uses his chair on a school trip. How do we put both on the form?",
+    "question": "A child with cerebral palsy walks around the house and uses a wheelchair on school trips. Which scale records how the child usually gets around over different distances?",
     "clues": [
       {
         "label": "Daily life",
-        "text": "A child with cerebral palsy may walk in the kitchen and use a wheelchair on an outing. This measure makes room for both."
+        "text": "A child may use different ways of getting around during the same day."
       },
       {
         "label": "Method",
-        "text": "Ask the child or a parent what they use on an ordinary day."
+        "text": "Ask the child or a parent how the child usually gets from place to place."
       },
       {
         "label": "Setting",
@@ -177,7 +177,7 @@
     ],
     "topic": "Neurorehabilitation",
     "category": "Classification",
-    "question": "She took a few steps in clinic but uses a walker at school. Which should count when we describe her mobility?",
+    "question": "A child with cerebral palsy takes a few steps in therapy and uses a walker at school. Which classification system describes the child’s usual mobility?",
     "clues": [
       {
         "label": "Purpose",
@@ -232,11 +232,11 @@
     ],
     "topic": "Neurorehabilitation",
     "category": "Assessment",
-    "question": "Getting up from the floor is easier now. How can we show that progress at the next visit?",
+    "question": "A child with cerebral palsy needs less help to stand up from the floor than at the last visit. Which assessment can measure changes in movement skills over time?",
     "clues": [
       {
         "label": "Purpose",
-        "text": "A child with cerebral palsy has been practicing getting up from the floor. The therapist wants to track what changes between visits."
+        "text": "The therapist records what the child can do at each visit so the scores can be compared over time."
       },
       {
         "label": "Method",
@@ -288,11 +288,11 @@
     ],
     "topic": "Neurorehabilitation",
     "category": "Assessment",
-    "question": "His arm feels stiff when I move it and twists when he reaches. Which assessment could help his therapist make sense of both?",
+    "question": "A therapist feels resistance when bending a child’s elbow. The arm also twists when the child reaches for a toy. Which assessment helps identify the types of increased muscle tone in that arm?",
     "clues": [
       {
         "label": "Purpose",
-        "text": "A clinician finds increased muscle tone and wants to describe which type is present."
+        "text": "Feeling how stiff the arm is does not tell the therapist which tone patterns are present."
       },
       {
         "label": "Population",
@@ -342,7 +342,7 @@
     ],
     "topic": "Motor development",
     "category": "Assessment",
-    "question": "At this infant’s follow-up, how can we document posture, movement and reflexes in a consistent way?",
+    "question": "At a follow-up visit, a clinician checks an infant’s posture, movement and reflexes. Which standardized neurological examination records these findings?",
     "clues": [
       {
         "label": "Purpose",
@@ -401,7 +401,7 @@
     ],
     "topic": "Neurorehabilitation",
     "category": "Assessment",
-    "question": "Our patient with Duchenne still walks. What can we track now that will be useful at his next visit?",
+    "question": "A boy with Duchenne muscular dystrophy can still walk. Which assessment can his therapist use to track his standing and walking skills over time?",
     "clues": [
       {
         "label": "Purpose",

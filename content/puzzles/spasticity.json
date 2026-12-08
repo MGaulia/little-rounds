@@ -7,7 +7,7 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Movement finding",
-  "question": "Why does her ankle catch when it is moved quickly but give more easily when the therapist slows down?",
+  "question": "As a therapist moves a child’s ankle through its range, the calf briefly resists the stretch. What type of increased muscle tone could cause that catch?",
   "clues": [
     {
       "label": "At school",
@@ -45,6 +45,7 @@
   ],
   "followup": {
     "prompt": "A teenager uses leg stiffness to support a standing transfer. Before a pump trial aimed at reducing tone, what should the PT and family discuss?",
+    "casePrompt": "A teenager relies on leg stiffness to help her stand during transfers. Her team is considering an intrathecal baclofen pump to reduce spasticity. What should they discuss with her and her family?",
     "options": [
       "How to eliminate all resistance before checking transfers again.",
       "Whether reducing tone could take away support she currently uses to transfer.",

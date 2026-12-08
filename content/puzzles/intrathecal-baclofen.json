@@ -9,7 +9,7 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Intervention",
-  "question": "Tablets and positioning have not met her comfort goals. Which proposed treatment is checked with a test dose before a long-term pump is considered?",
+  "question": "A child still has painful spasms when sitting, despite tablets and changes in position. Which treatment could the team try with a test dose?",
   "clues": [
     {
       "label": "Reason for discussion",
@@ -49,6 +49,7 @@
     ],
     "correct": 2,
     "rationale": "The team assesses the response in relation to the individual treatment goals, including pain, posture and function, and reviews possible adverse effects with the family.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "The child wants to sit through meals without painful spasms. After the test dose, which finding would best help the team decide whether to offer a pump?"
   }
 }

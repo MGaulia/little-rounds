@@ -9,15 +9,15 @@
   ],
   "topic": "Orthopedics",
   "category": "Assessment",
-  "question": "Our six-year-old can tell us her ankle hurts but finds number ratings confusing. Which set of faces could she point to herself?",
+  "question": "A six-year-old with ankle pain finds number ratings confusing. Which pain scale lets her point to a picture to show how much it hurts?",
   "clues": [
     {
       "label": "Reporter",
-      "text": "The child chooses the response."
+      "text": "The child gives her own rating."
     },
     {
       "label": "Construct",
-      "text": "The aim is to measure current pain intensity."
+      "text": "The scale asks how much she hurts right now."
     },
     {
       "label": "Appearance",

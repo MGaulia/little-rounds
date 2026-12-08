@@ -10,7 +10,7 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Cardiac circulation",
-  "question": "My teenager has one working pumping chamber. Which operation created the circulation she has after the last stage of treatment?",
+  "question": "A teenager had a series of heart operations because only one ventricle pumps effectively. What is the circulation after her final operation called?",
   "clues": [
     {
       "label": "History",
@@ -22,7 +22,7 @@
     },
     {
       "label": "Completion",
-      "text": "A later operation routed venous return from the lower body to the pulmonary arteries as well."
+      "text": "A later operation also directed blood returning from the lower body into the pulmonary arteries."
     },
     {
       "label": "Pump",

@@ -9,7 +9,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "One of my preschooler’s legs is getting more bowed as they grow. What could the X-ray show?",
+  "question": "My four-year-old’s left leg looks more bowed than it did last year. Which condition might explain why the bowing is getting worse?",
   "clues": [
     {
       "label": "Walking",
@@ -41,7 +41,7 @@
     }
   ],
   "followup": {
-    "prompt": "A family asks whether treatment experience with a toddler transfers directly to a teenager with newly diagnosed Blount disease. Which difference should the PT explain?",
+    "prompt": "A family asks whether a brace can help a teenager with newly diagnosed Blount disease as it might help a toddler. What should the therapist explain?",
     "options": [
       "The adolescent form usually straightens spontaneously as walking matures",
       "Bracing works better in the adolescent form because less growth remains",

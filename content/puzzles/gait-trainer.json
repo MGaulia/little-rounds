@@ -7,7 +7,7 @@
   ],
   "topic": "Motor development",
   "category": "Mobility aid",
-  "question": "She can make stepping movements if we support her body. Which device could let her practise moving across the room?",
+  "question": "A child can take steps if someone supports her trunk. Which mobility aid could help her practise stepping across the room to a friend?",
   "clues": [
     {
       "label": "Goal",
@@ -19,7 +19,7 @@
     },
     {
       "label": "Problem to solve",
-      "text": "Holding two handles alone gives her too little support to stay upright."
+      "text": "Holding on to two handles does not give her enough support to stay upright."
     },
     {
       "label": "Fitting",

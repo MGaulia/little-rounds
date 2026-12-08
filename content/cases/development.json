@@ -11,11 +11,11 @@
     ],
     "topic": "Motor development",
     "category": "Movement pattern",
-    "question": "My baby gets across the room sitting up. Does it matter if she skips crawling?",
+    "question": "My baby gets from one toy to the next while sitting upright on the floor. What is this way of moving called?",
     "clues": [
       {
         "label": "On the mat",
-        "text": "She gets to a toy without dropping onto her tummy."
+        "text": "The baby reaches a toy without getting onto her hands and knees."
       },
       {
         "label": "Favorite position",
@@ -69,7 +69,7 @@
     ],
     "topic": "Motor development",
     "category": "Movement finding",
-    "question": "When my baby sits and reaches for a toy, she topples over. What might the therapist find on examination that helps explain this?",
+    "question": "A baby sitting on the floor loses her balance when she reaches for a toy. What change in muscle tone might the therapist find on examination?",
     "clues": [
       {
         "label": "Function",
@@ -122,19 +122,19 @@
     ],
     "topic": "Motor development",
     "category": "Developmental concept",
-    "question": "Our baby came eight weeks early. Which age should we use when we talk about new movement skills?",
+    "question": "Our baby was born eight weeks early. What do clinicians call the age they use to judge when to expect skills like sitting?",
     "clues": [
       {
         "label": "Purpose",
-        "text": "A baby born early comes for follow-up. The date of birth tells only part of the story when you discuss new skills."
+        "text": "At a follow-up visit, the family wants to know when to expect new skills after a preterm birth."
       },
       {
         "label": "Population",
-        "text": "The American Academy of Pediatrics describes its use for developmental expectations during the first two years after a preterm birth."
+        "text": "The American Academy of Pediatrics uses this age when discussing developmental milestones in the first two years after a preterm birth."
       },
       {
         "label": "Dates",
-        "text": "It takes account of both the infant’s actual birthday and the estimated due date."
+        "text": "The calculation uses the baby’s date of birth and estimated due date."
       },
       {
         "label": "Worked example",
@@ -176,11 +176,11 @@
     ],
     "topic": "Motor development",
     "category": "Motor skill",
-    "question": "He can stand at the sofa. What movement might we see before his first solo steps?",
+    "question": "A baby holds on to the sofa and steps toward a toy on the next cushion. What is this way of walking called?",
     "clues": [
       {
         "label": "At the sofa",
-        "text": "A toy sits just beyond his reach on the cushion."
+        "text": "The baby is standing at the sofa. A toy sits just out of reach on the cushion."
       },
       {
         "label": "Balance",
@@ -235,7 +235,7 @@
     ],
     "topic": "Motor development",
     "category": "Condition",
-    "question": "He wants to catch a ball with his classmates. Why does it take so much practice when other children pick it up?",
+    "question": "A child still struggles to catch a ball at recess and use scissors in class, despite regular practice. Which developmental condition could make these skills hard to learn?",
     "clues": [
       {
         "label": "History",
@@ -294,7 +294,7 @@
     ],
     "topic": "Motor development",
     "category": "Assessment",
-    "question": "My 18-month-old still holds my hand to walk. What check should I ask the pediatrician about?",
+    "question": "At an 18-month checkup, a parent says their child can walk only with a hand to hold. What kind of assessment helps the pediatrician decide whether a fuller evaluation is needed?",
     "clues": [
       {
         "label": "At the visit",
@@ -359,7 +359,7 @@
     ],
     "topic": "Motor development",
     "category": "Movement finding",
-    "question": "My 9-month-old reaches across his body for every toy. Is that worth checking?",
+    "question": "A 9-month-old reaches across his body with the same hand for toys on either side. What is this pattern of hand use called?",
     "clues": [
       {
         "label": "Two toys",
@@ -420,7 +420,7 @@
     ],
     "topic": "Motor development",
     "category": "Developmental finding",
-    "question": "She used to sit on the rug to play. Why does it matter that she can't anymore?",
+    "question": "A child used to sit on the floor and play without support. Now she needs someone to hold her upright. What is this change in her motor skills called?",
     "clues": [
       {
         "label": "A home video",
@@ -474,7 +474,7 @@
     ],
     "topic": "Motor development",
     "category": "Condition",
-    "question": "One side of my baby's head looks flatter in photos. What do you look for?",
+    "question": "One side of the back of my baby’s head looks flatter in photos. Which condition could cause this uneven head shape?",
     "clues": [
       {
         "label": "At home",
@@ -535,7 +535,7 @@
     ],
     "topic": "Motor development",
     "category": "Intervention",
-    "question": "My newborn protests the minute I put her on her front. What would a manageable start look like?",
+    "question": "A parent wants to help their newborn practise lifting her head during awake, supervised play. What activity can they start with?",
     "clues": [
       {
         "label": "Setting",

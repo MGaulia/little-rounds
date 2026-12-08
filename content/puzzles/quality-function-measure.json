@@ -7,7 +7,7 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Assessment",
-  "question": "My eight-year-old with cerebral palsy still finishes the same standing and walking tasks, but looks steadier. Can we measure how she does them?",
+  "question": "My eight-year-old with cerebral palsy looks steadier doing the same standing and walking tasks. Which assessment measures how she moves during tasks she can already do?",
   "clues": [
     {
       "label": "Observation",
@@ -27,7 +27,7 @@
     },
     {
       "label": "Partner measure",
-      "text": "The recording comes from the standing and walking, running and jumping items of the GMFM."
+      "text": "The child is filmed during selected standing, walking, running and jumping tasks from the Gross Motor Function Measure (GMFM)."
     }
   ],
   "explanation": "The Quality Function Measure gives a separate result for each of five movement attributes during ambulatory GMFM tasks.",

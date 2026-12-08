@@ -9,7 +9,7 @@
   ],
   "topic": "Motor development",
   "category": "Movement skill",
-  "question": "How does she cross the pretend puddle without a run-up?",
+  "question": "A girl draws a puddle in chalk. She clears it in one movement from a standing start. What movement skill is she practicing?",
   "clues": [
     {
       "label": "Game",
@@ -42,6 +42,7 @@
   ],
   "followup": {
     "prompt": "She wants to clear a slightly wider puddle from the same standing start. She already bends her knees but holds both arms still. What could she try?",
+    "casePrompt": "The child wants to clear a wider chalk puddle from a standing start. She already bends her knees but keeps her arms still. What could she try?",
     "options": [
       "Lift her arms and hold them overhead throughout.",
       "Swing her arms back as she bends, then forwards as she pushes off.",

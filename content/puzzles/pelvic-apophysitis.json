@@ -8,7 +8,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Injury",
-  "question": "Her hip aches at the top of her shorts each time she runs. Why has it crept up over weeks?",
+  "question": "A young runner has had several weeks of pain along the top of her hip when she runs. Which overuse injury could explain it?",
   "clues": [
     {
       "label": "History",
@@ -24,7 +24,7 @@
     },
     {
       "label": "Imaging",
-      "text": "A plain film may look normal; in this case it shows no displaced fragment."
+      "text": "An X-ray can look normal. In this runner, it shows no piece of bone pulled away from the pelvis."
     },
     {
       "label": "Tissue",
@@ -53,6 +53,7 @@
     ],
     "correct": 1,
     "rationale": "Pain during the return to running is a cue to reduce the provoking load. Relative rest means continuing comfortable activities while allowing the attachment to settle.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "A runner recovering from pelvic apophysitis can walk comfortably, but faster running still brings on pain. How should she adjust her return to running?"
   }
 }

@@ -8,7 +8,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "Our baby’s knee has never quite straightened. What is the clinician feeling for beside the joint?",
+  "question": "My baby’s knee has stayed partly bent since birth. Which condition could keep the knee from straightening fully?",
   "clues": [
     {
       "label": "Onset",
@@ -20,7 +20,7 @@
     },
     {
       "label": "Extension",
-      "text": "The baby contracts the thigh muscle, but the knee lacks full extension."
+      "text": "The baby tightens the thigh muscle, but the knee still does not straighten fully."
     },
     {
       "label": "Landmark",

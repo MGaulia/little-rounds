@@ -7,7 +7,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Injury",
-  "question": "She stumbled while holding my hand. Why has she stopped using that arm?",
+  "question": "My toddler stumbled while holding my hand. Now she holds that arm by her side and won’t use it. Which elbow injury could explain this?",
   "clues": [
     {
       "label": "History",
@@ -57,6 +57,7 @@
     ],
     "correct": 0,
     "rationale": "Supporting her body avoids putting a pulling force through the wrist and elbow. Sharing that pull between both wrists still places traction on the arms.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "A toddler is comfortable and using her arm again after treatment for a pulled elbow. How should her grandparents lift her?"
   }
 }

@@ -10,7 +10,7 @@
   ],
   "topic": "Motor development",
   "category": "Assessment",
-  "question": "The follow-up clinic asked for a video of my three-month-old moving. Which assessment lets the specialist learn from the movements our baby makes without prompting?",
+  "question": "Our follow-up clinic wants a video of our three-month-old moving freely. Which assessment uses these movements to check early motor development?",
   "clues": [
     {
       "label": "Early infancy",
@@ -60,6 +60,7 @@
     ],
     "correct": 0,
     "rationale": "A suitable recording shows active spontaneous movement in supine without disturbance. Prompted reaching and turning capture responses to an external cue.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "The clinic asks the family to film the small, spontaneous movements called fidgety movements. Which recording will let the assessor see them clearly?"
   }
 }

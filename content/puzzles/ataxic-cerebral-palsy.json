@@ -6,7 +6,7 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Cerebral palsy subtype",
-  "question": "Why does balance remain hard and a reaching hand miss its target even though stiffness is not his main difficulty?",
+  "question": "A boy with cerebral palsy has had trouble keeping his balance since he learned to walk. Which type of cerebral palsy best fits his movement pattern?",
   "clues": [
     {
       "label": "Course",
@@ -43,11 +43,11 @@
     }
   ],
   "followup": {
-    "prompt": "His walking looks unsteady. Which additional classroom activity would best help the therapist observe the same coordination difficulty in an arm?",
+    "prompt": "A boy with cerebral palsy walks unsteadily. Which classroom task would let his therapist assess how well he coordinates his arm movements?",
     "options": [
       "Reach for small counters and place them on marked squares.",
-      "Hold her arm still while the therapist measures passive elbow extension.",
-      "Rest her forearm on the desk while someone else places the counters."
+      "Hold his arm still while the therapist measures passive elbow extension.",
+      "Rest his forearm on the desk while someone else places the counters."
     ],
     "correct": 0,
     "rationale": "Aiming the hand at a target requires the child to control the direction and extent of the movement. A passive joint measure answers a different question.",

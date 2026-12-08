@@ -7,7 +7,7 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Assessment",
-  "question": "Our daughter goes to school every day, but the noisy lunchroom keeps her on the sidelines. Which questionnaire would let us describe both parts of that?",
+  "question": "My daughter eats lunch with her classmates every day, but the noise makes it hard for her to join in. Which parent questionnaire asks about daily activities and what helps or gets in the way?",
   "clues": [
     {
       "label": "Perspective",
@@ -19,7 +19,7 @@
     },
     {
       "label": "Two questions",
-      "text": "Taking part often and being involved while there can yield quite different responses."
+      "text": "The parent rates how often the child attends an activity and how involved the child is once there."
     },
     {
       "label": "Priorities",

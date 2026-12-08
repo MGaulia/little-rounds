@@ -9,7 +9,7 @@
   ],
   "topic": "Motor development",
   "category": "Movement skill",
-  "question": "What is the traveling step her classmates use when they dance across the hall?",
+  "question": "During a class dance, a girl travels across the hall with a spring in each step. What is this rhythmic movement called?",
   "clues": [
     {
       "label": "Setting",
@@ -42,6 +42,7 @@
   ],
   "followup": {
     "prompt": "She can perform the sequence when she concentrates on her feet. Her goal is to keep its rhythm during the class dance. Which activity best practices that goal?",
+    "casePrompt": "The child can skip when she watches her feet. Which activity would help her keep time with her classmates during the dance?",
     "options": [
       "Practice the alternating step–hop to a drumbeat she can comfortably follow.",
       "See how far she can travel in a single hop on each foot.",

@@ -6,7 +6,7 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Assessment",
-  "question": "My teenager wants to carry his own lunch tray. Can he choose that goal and tell us whether therapy makes a difference to him?",
+  "question": "A teenager wants to carry his own lunch tray at school. Which assessment lets him choose that goal and rate his own progress?",
   "clues": [
     {
       "label": "Conversation",
@@ -22,11 +22,11 @@
     },
     {
       "label": "Two ratings",
-      "text": "For chosen activities, doing the task and being satisfied with how it goes receive separate ratings."
+      "text": "The teenager rates how well he can do each activity. He gives a separate rating for how satisfied he is with the way it goes."
     },
     {
       "label": "Reassessment",
-      "text": "The same person rates the problems addressed again so that change in each rating can be examined."
+      "text": "At a later visit, the teenager rates the same activities again. The therapist can then compare each rating with the earlier one."
     }
   ],
   "explanation": "The COPM records which daily occupations matter to the client and how the client perceives their own performance and satisfaction over time.",

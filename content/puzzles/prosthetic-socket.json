@@ -7,7 +7,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Prosthetic component",
-  "question": "My child is being measured for a new part of their prosthetic leg. Which part needs to match the shape of their residual limb?",
+  "question": "My child’s prosthetic leg feels loose as the swelling in the residual limb goes down. Which part of the prosthesis might need refitting?",
   "clues": [
     {
       "label": "Rehab visit",
@@ -19,7 +19,7 @@
     },
     {
       "label": "Location",
-      "text": "This part sits at the interface between the child and the rest of the prosthesis."
+      "text": "This part connects the end of the residual limb to the rest of the prosthetic leg."
     },
     {
       "label": "Job",

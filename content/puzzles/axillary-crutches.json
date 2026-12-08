@@ -8,7 +8,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Mobility aid",
-  "question": "Which walking aid is my teenager learning to fit after a leg injury?",
+  "question": "After a leg injury, my teenager is learning to walk with an aid in each hand. What type of walking aid is the therapist fitting?",
   "clues": [
     {
       "label": "Plan",
@@ -45,7 +45,7 @@
     }
   ],
   "followup": {
-    "prompt": "A teenager can follow the prescribed leg-loading pattern but rests their body weight on the top pads. What should the therapist practise with them?",
+    "prompt": "A teenager puts only the prescribed amount of weight on the injured leg but leans on the top pads of the crutches. What should the therapist practise with them?",
     "options": [
       "Raising the pads until they fit tightly into the armpits",
       "Taking weight through the handgrips with the pads clear of the armpits",
