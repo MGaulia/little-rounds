@@ -1,7 +1,8 @@
-"""Build the standalone Little Rounds game for GitHub Pages."""
+"""Build Little Rounds as a standalone page or a hosted site."""
 
 import argparse
 import base64
+import hashlib
 import json
 from datetime import date
 from pathlib import Path
@@ -12,6 +13,11 @@ SOURCE = ROOT / "src"
 CONTENT = ROOT / "content"
 OUTPUT = ROOT / "index.html"
 CATALOG_DAILY_FROM = "2026-12-08"
+FONTS = (
+    ("Hedvig Letters Serif", "hedvig-letters-serif", "400"),
+    ("Bricolage Grotesque", "bricolage-grotesque", "500 800"),
+    ("DM Sans", "dm-sans", "400 700"),
+)
 
 
 def asset_uri(name, mime):
@@ -66,32 +72,64 @@ def load_catalog():
     return {"banks": banks, "rotation": rotation, "puzzles": puzzles, "questions": questions}
 
 
-def build():
-    # Escape '<' so even a literal closing script tag in a case is safe to embed.
-    catalog = json.dumps(load_catalog(), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+def json_bytes(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").encode("utf-8")
+
+
+def build(hosted=False):
+    catalog = load_catalog()
+    assets = {}
+    if hosted:
+        questions = catalog.pop("questions")
+        question_file = json_bytes(questions)
+        name = f"clinic-questions.{hashlib.sha256(question_file).hexdigest()[:12]}.json"
+        assets[name] = question_file
+        catalog.update(questionFile=name, questionIds=[question["id"] for question in questions])
+
+    font_rules = []
+    for family, slug, weights in FONTS:
+        font_path = f"fonts/{slug}.woff2"
+        license_path = f"fonts/{slug}-OFL.txt"
+        if hosted:
+            for path in (font_path, license_path):
+                assets[path] = (SOURCE / "assets" / path).read_bytes()
+            url = font_path
+        else:
+            url = asset_uri(font_path, "font/woff2")
+        font_rules.append(
+            f'@font-face {{ font-family: "{family}"; src: url("{url}") format("woff2"); '
+            f'font-style: normal; font-weight: {weights}; font-display: swap; }}'
+        )
+
     template = Template((SOURCE / "index.html").read_text(encoding="utf-8"))
-    return template.substitute(
+    page = template.substitute(
         icon=asset_uri("mark.svg", "image/svg+xml"),
+        fonts="\n".join(font_rules),
         styles=(SOURCE / "styles.css").read_text(encoding="utf-8"),
-        catalog=catalog,
+        catalog=json_bytes(catalog).decode("utf-8"),
         engine=(SOURCE / "engine.js").read_text(encoding="utf-8"),
         app=(SOURCE / "app.js").read_text(encoding="utf-8"),
     )
+    return page.encode("utf-8"), assets
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="fail if the published file differs from the sources")
     parser.add_argument("--output", type=Path, default=OUTPUT, help="write to this file (default: repository index.html)")
+    parser.add_argument("--hosted", action="store_true", help="write shared fonts and standalone questions beside the HTML")
     args = parser.parse_args()
-    page = build().encode("utf-8")
+    page, assets = build(args.hosted)
+    files = {args.output: page, **{args.output.parent / name: data for name, data in assets.items()}}
     if args.check:
-        if not args.output.is_file() or args.output.read_bytes() != page:
-            parser.exit(1, "The published file is out of date. Run python3 scripts/build.py.\n")
-        print("Published file matches the sources.")
+        for path, data in files.items():
+            if not path.is_file() or path.read_bytes() != data:
+                parser.exit(1, f"{path} is out of date. Rebuild it without --check.\n")
+        print("Published files match the sources.")
     else:
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_bytes(page)
+        for path, data in files.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
 
 
 if __name__ == "__main__":

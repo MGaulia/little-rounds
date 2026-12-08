@@ -10,6 +10,7 @@
   <title>Little Rounds · Pediatric physiotherapy puzzles</title>
   <link rel="icon" href="$icon" type="image/svg+xml">
   <style>
+$fonts
 $styles
   </style>
 </head>
@@ -18,21 +19,24 @@ $styles
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="masthead st-mast">
     <div class="st-mast-inner">
-      <a class="brand st-brand" href="#home" data-nav="home" aria-label="Little Rounds home"><img src="$icon" width="36" height="36" alt=""><span>Little Rounds<small>Pediatric physiotherapy</small></span></a>
+      <div class="brand-group">
+        <a class="brand st-brand" href="#home" data-nav="home"><img src="$icon" width="36" height="36" alt="">Little Rounds</a>
+        <span class="brand-context">Pediatric physiotherapy</span>
+      </div>
       <nav class="st-nav" aria-label="Main navigation">
         <a href="#daily" data-nav="daily">Daily round</a>
         <a href="#practice" data-nav="practice">Practice</a>
         <a href="#questions" data-nav="questions">Clinic Q&amp;A</a>
         <a href="#sources" data-nav="sources">Sources</a>
+        <details id="site-menu">
+          <summary id="menu-toggle">Menu</summary>
+          <div class="menu-links">
+            <button type="button" data-action="help">How to play</button>
+            <button type="button" data-action="stats">Your statistics</button>
+            <button type="button" data-action="about">About the evidence</button>
+          </div>
+        </details>
       </nav>
-      <details id="site-menu">
-        <summary id="menu-toggle">Menu</summary>
-        <nav class="menu-links" aria-label="Help and statistics">
-          <button type="button" data-action="help">How to play</button>
-          <button type="button" data-action="stats">Your statistics</button>
-          <button type="button" data-action="about">About the evidence</button>
-        </nav>
-      </details>
     </div>
   </header>
   <main class="wrap" id="main" tabindex="-1"></main>
