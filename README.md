@@ -2,9 +2,9 @@
 
 # Little Rounds
 
-A daily five-clue puzzle for pediatric physiotherapists. A round starts with the kind of question a family might bring to an appointment. Read the case notes, name the condition, assessment or clinical concept, then answer a question about what you would do next.
+**Play at [playlittlerounds.com](https://playlittlerounds.com/).**
 
-**[Play Little Rounds](https://mgaulia.github.io/little-rounds/)** · [Clinic Q&A](https://mgaulia.github.io/little-rounds/#questions) · [Browse the sources](https://mgaulia.github.io/little-rounds/#sources)
+A daily five-clue puzzle for pediatric physiotherapists. A round starts with the kind of question a family might bring to an appointment. Read the case notes, name the condition, assessment or clinical concept, then answer a question about what you would do next.
 
 ## Playing a round
 
@@ -14,15 +14,15 @@ After you solve the case or reveal the answer, choose a response to the clinical
 
 | Mode | What to expect |
 | --- | --- |
-| Daily round | Everyone gets the same case for the same local date. The puzzle changes at midnight. |
-| Practice | Pick any published puzzle by its opening question, or draw a random case by topic. |
-| Clinic Q&A | Choose a next step, then read the rationale and its source. You can practice these questions independently of the daily puzzle. |
+| [Daily round](https://playlittlerounds.com/#daily) | Everyone gets the same case for the same local date. The puzzle changes at midnight. |
+| [Practice](https://playlittlerounds.com/#practice) | Pick any published puzzle by its opening question, or draw a random case by topic. |
+| [Clinic Q&A](https://playlittlerounds.com/#questions) | Choose a next step, then read the rationale and its source. You can practice these questions independently of the daily puzzle. |
 
 The first collection has **40 cases, 200 clues and 40 clinical questions**. Progress stays in the browser you use to play. The game runs without an account or backend.
 
 ## Clinical content
 
-Cases are fictional teaching scenarios. References include professional guidelines, assessment manuals, and family resources from organizations such as APTA Pediatrics, CanChild, NICE, and the Royal Children’s Hospital Melbourne. Each follow-up answer links to the specific source behind its rationale.
+Cases are fictional teaching scenarios. References include professional guidelines, assessment manuals, and family resources from organizations such as APTA Pediatrics, CanChild, NICE, and the Royal Children’s Hospital Melbourne. Each follow-up answer links to the specific source behind its rationale. [Browse the sources](https://playlittlerounds.com/#sources).
 
 Independent review by a pediatric physiotherapist is pending. The cases are for education. If a clue is ambiguous or guidance has changed, please [report a clinical correction](https://github.com/MGaulia/little-rounds/issues/new?template=clinical-correction.md).
 
