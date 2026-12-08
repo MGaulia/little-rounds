@@ -9,6 +9,10 @@ function submitGuess(game, answer) {
   game.submit();
 }
 
+function caseCopy(html) {
+  return html.replace(/<\/?span\b[^>]*>/g, '');
+}
+
 test('the published page embeds its scripts, styles and logo', () => {
   assert.doesNotMatch(html, /<script[^>]*src=|<link[^>]*href="(?!data:)|<img[^>]*src="(?!data:)/i);
   assert.match(html, /<img\b[^>]*src="data:image\/svg\+xml;base64,/);
@@ -21,7 +25,7 @@ test('the homepage previews the daily case and offers the appropriate action wit
   function checkHome(action) {
     const page = game.page();
     assert.deepEqual(game.currentNav(), ['home']);
-    assert(page.includes(item.question));
+    assert(caseCopy(page).includes(item.question));
     assert(page.includes(`href="#daily">${action}`));
     assert.doesNotMatch(page, /id="guess-form"|class="result-panel"/);
     for (const mode of ['practice', 'questions', 'sources']) {
@@ -179,9 +183,10 @@ test('a newly published puzzle is immediately selectable and joins the entire Da
   const data = JSON.stringify({ ...catalog, puzzles: [item, ...catalog.puzzles] });
   const date = '2026-12-08';
   const game = openGame(new Map(), '#practice', data, date);
-  assert(game.page().includes(`<option value="${item.id}">${item.question}</option>`));
-  game.element('#practice-case').value = item.id;
-  game.action('pick-practice');
+  game.input('practice-search', item.question);
+  assert(game.element('#practice-results').innerHTML.includes(item.question));
+  assert(game.element('#practice-results').innerHTML.includes(`data-case="${item.id}"`));
+  game.action('pick-practice', item.id);
   assert.equal(game.saved().practice.id, item.id);
   const ids = new Set();
   for (let offset = 0; offset < game.rounds.cases.length; offset++) {
@@ -194,7 +199,7 @@ test('a newly published puzzle is immediately selectable and joins the entire Da
   const saved = old.saved().daily[date];
   assert.notEqual(saved.id, game.rounds.dailyCase(date).id);
   const upgraded = openGame(old.storage, '#daily', data, date);
-  assert(upgraded.page().includes(upgraded.rounds.byId.get(saved.id).question));
+  assert(caseCopy(upgraded.page()).includes(upgraded.rounds.byId.get(saved.id).question));
   assert.match(upgraded.page(), /Clue 2 of 5/);
 });
 
@@ -529,14 +534,14 @@ test('the cough-machine case continues the family story while Clinic Q&A retains
   assert.match(prompt, /two brothers with Duchenne/i);
   game.change('clinic-set', 'all');
   game.action('jump-clinic', id);
-  assert(game.page().includes(prompt));
-  assert(!game.page().includes(casePrompt));
+  assert(caseCopy(game.page()).includes(prompt));
+  assert(!caseCopy(game.page()).includes(casePrompt));
   const standaloneChoice = (correct + 1) % item.followup.options.length;
   game.pick(id, standaloneChoice);
   game.navigate('play');
   submitGuess(game, item.answer);
-  assert(game.page().includes(casePrompt));
-  assert(!game.page().includes(prompt));
+  assert(caseCopy(game.page()).includes(casePrompt));
+  assert(!caseCopy(game.page()).includes(prompt));
   assert.doesNotMatch(game.page(), /id="clinic-feedback"/);
   assert.equal(game.saved().practice.followupAnswer, null);
   game.pick(id, correct);
@@ -780,7 +785,7 @@ test('standalone questions join their sets, retain mixed progress and stay out o
   game.pick(item.id, item.followup.correct);
   game = game.reload();
   assert.equal(game.answers().id, item.id);
-  assert(game.page().includes(item.followup.prompt));
+  assert(caseCopy(game.page()).includes(item.followup.prompt));
   assert.match(game.page(), /That’s right/);
   assert.deepEqual(game.answers().answers, { ...oldAnswers, [item.id]: item.followup.correct });
   game.action('retry-clinic', item.id);
@@ -802,7 +807,7 @@ test('completed daily and practice rounds from older saves keep their completion
   const reopened = game.reload();
   const beforeHome = new Map(reopened.storage);
   reopened.navigate('home');
-  assert(reopened.page().includes(legacy.question));
+  assert(caseCopy(reopened.page()).includes(legacy.question));
   assert.match(reopened.page(), /View today’s result/);
   assert.deepEqual(reopened.storage, beforeHome);
   reopened.navigate('daily');
