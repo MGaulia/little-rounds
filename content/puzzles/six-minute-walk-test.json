@@ -1,0 +1,59 @@
+{
+  "id": "six-minute-walk-test",
+  "answer": "Six-minute walk test",
+  "aliases": [
+    "6MWT",
+    "6 minute walk test",
+    "Six-minute walking test",
+    "6 minute walking test"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Assessment",
+  "question": "My ten-year-old with cerebral palsy walks between classrooms but tires on the way to the playing field. Which walking test could her physiotherapist use to measure endurance?",
+  "clues": [
+    {
+      "label": "School goal",
+      "text": "The therapist wants to see how far she can keep walking beyond the first few steps."
+    },
+    {
+      "label": "Setup",
+      "text": "She uses her usual walker on a flat indoor course with a turning point at each end."
+    },
+    {
+      "label": "Pace",
+      "text": "She chooses her walking pace. If she pauses briefly to rest, the clock keeps running."
+    },
+    {
+      "label": "Score",
+      "text": "The therapist adds up the full laps and the distance she covers on her last, unfinished lap."
+    },
+    {
+      "label": "Time limit",
+      "text": "She aims to walk as far as she can in six minutes, without running."
+    }
+  ],
+  "explanation": "The six-minute walk test measures the total distance a child can walk in a set time. It gives the therapist a measure of sustained walking capacity to follow over time.",
+  "sources": [
+    {
+      "org": "Great Ormond Street Hospital for Children NHS Foundation Trust",
+      "title": "Six minute walk test (6MWT)",
+      "url": "https://www.gosh.nhs.uk/conditions-and-treatments/procedures-and-treatments/six-minute-walk-test/"
+    },
+    {
+      "org": "Krasny, Jozwiak and Rodby-Bousquet, BMC Musculoskeletal Disorders",
+      "title": "Comparison of the six-minute walk test performed over a 15 and 30 m course by children with cerebral palsy",
+      "url": "https://doi.org/10.1186/s12891-022-05944-z"
+    }
+  ],
+  "followup": {
+    "prompt": "A ten-year-old with cerebral palsy completed a six-minute walk test on a 15-metre course using her usual walker. At follow-up, both that course and a 30-metre course are available. Which setup gives the clearest comparison with her first result?",
+    "options": [
+      "Use the 30-metre course with her usual walker so she spends less time turning",
+      "Repeat the 15-metre course with her usual walker and the same instructions",
+      "Repeat the 15-metre course and have her match the therapist’s walking pace"
+    ],
+    "correct": 1,
+    "rationale": "Course length can affect the distance covered. Repeating the original course with the same walking aid and instructions makes the scores easier to compare. The child sets her own pace.",
+    "source": 1
+  }
+}
