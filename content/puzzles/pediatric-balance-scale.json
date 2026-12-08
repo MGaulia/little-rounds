@@ -1,0 +1,57 @@
+{
+  "id": "pediatric-balance-scale",
+  "answer": "Pediatric Balance Scale",
+  "aliases": [
+    "PBS",
+    "Paediatric Balance Scale"
+  ],
+  "topic": "Motor development",
+  "category": "Assessment",
+  "question": "My eight-year-old can walk around the classroom, but she has to hold on to a desk to pick up a dropped pencil. Which assessment could her physiotherapist use to measure her balance during everyday tasks?",
+  "clues": [
+    {
+      "label": "Getting up",
+      "text": "The therapist starts by watching her stand up from a bench and sit back down."
+    },
+    {
+      "label": "Looking behind",
+      "text": "She follows a coloured object over each shoulder while keeping her feet in place."
+    },
+    {
+      "label": "At the stool",
+      "text": "She taps one foot and then the other on a low step while standing without support."
+    },
+    {
+      "label": "Score sheet",
+      "text": "Each of the 14 tasks earns up to four points, for a total out of 56."
+    },
+    {
+      "label": "Child adaptation",
+      "text": "This version of the Berg Balance Scale asks the child to stand unsupported for up to 30 seconds."
+    }
+  ],
+  "explanation": "The Pediatric Balance Scale measures how a child keeps their balance during tasks such as rising from a seat, turning and picking something up. The therapist can see which of those everyday actions still need support.",
+  "sources": [
+    {
+      "org": "Franjoine, Gunther and Taylor, Pediatric Physical Therapy",
+      "title": "Pediatric Balance Scale, original test form and instructions (2003), item 4: Standing Unsupported",
+      "url": "https://www.sralab.org/sites/default/files/2017-06/PediatricBalanceScale_3.pdf"
+    },
+    {
+      "org": "Shirley Ryan AbilityLab, Rehabilitation Measures Database",
+      "title": "Pediatric Balance Scale",
+      "url": "https://www.sralab.org/rehabilitation-measures/pediatric-balance-scale"
+    }
+  ],
+  "followup": {
+    "prompt": "During the unsupported standing task on the Pediatric Balance Scale, an eight-year-old shifts her weight with both feet flat on the floor. A moment later she lifts one foot and puts it straight back on its footprint. When should the physiotherapist stop timing this attempt?",
+    "options": [
+      "When she first shifts her weight",
+      "When she lifts her foot off the floor",
+      "When she puts a foot down outside its footprint"
+    ],
+    "correct": 1,
+    "rationale": "The scale allows weight shifts while both feet stay on the floor. Lifting a foot ends the timed attempt, even if the child puts it back in the same place.",
+    "source": 0
+  }
+}
