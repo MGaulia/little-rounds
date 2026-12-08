@@ -9,7 +9,7 @@
   ],
   "topic": "Motor development",
   "category": "Movement skill",
-  "question": "Which way of sending the ball to the wall target is the therapist watching?",
+  "question": "A child aims a soft ball at a mark on the wall. The therapist watches how he moves his arm and shifts his weight. What type of throw is he using?",
   "clues": [
     {
       "label": "Game",
@@ -17,7 +17,7 @@
     },
     {
       "label": "Stance",
-      "text": "He stands with his side towards the mark and his throwing hand farther from it."
+      "text": "He stands side-on to the wall, with his throwing hand farther from the target."
     },
     {
       "label": "Preparation",
@@ -49,6 +49,7 @@
     ],
     "correct": 1,
     "rationale": "Stepping towards the target with the foot opposite the throwing hand supports the back-to-front weight transfer. For this right-handed throw, that is his left foot.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "A child throws a ball with his right hand and keeps his feet side by side. Which step would help him shift his weight toward the target?"
   }
 }

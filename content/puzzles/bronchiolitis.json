@@ -7,7 +7,7 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Condition",
-  "question": "My six-month-old started with a runny nose. Why is breathing noisier a couple of days later?",
+  "question": "My six-month-old had a runny nose a few days ago. Now my baby is coughing and working harder to breathe. Which illness could explain this change?",
   "clues": [
     {
       "label": "Onset",
@@ -39,7 +39,7 @@
     }
   ],
   "followup": {
-    "prompt": "A baby has typical findings and a stable ward course. Intensive care is not being considered. How should the team use a chest X-ray?",
+    "prompt": "A baby with typical signs of bronchiolitis is stable on the ward. Intensive care is not being considered. Does the baby need a routine chest X-ray?",
     "options": [
       "Obtain a baseline film for every first episode of wheeze",
       "Use the clinical assessment without a routine chest film",

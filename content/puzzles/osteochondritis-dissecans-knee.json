@@ -9,7 +9,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "Why does her knee swell after sport when she cannot remember twisting it?",
+  "question": "A young athlete’s knee repeatedly becomes sore and swollen after sport. She can’t recall twisting it. Which condition could explain her symptoms?",
   "clues": [
     {
       "label": "Setting",
@@ -21,7 +21,7 @@
     },
     {
       "label": "Location",
-      "text": "An X-ray locates an abnormal area at the end of the thighbone within the knee."
+      "text": "An X-ray shows an abnormal area at the knee end of the thighbone."
     },
     {
       "label": "Tissue",
@@ -49,6 +49,7 @@
     ],
     "correct": 1,
     "rationale": "MRI shows cartilage and other soft tissues more clearly than plain X-ray. The team uses that information alongside symptoms, examination and skeletal maturity.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "An X-ray shows the size and location of an area of osteochondritis dissecans in a young athlete’s knee. What else can an MRI show the orthopaedic team?"
   }
 }

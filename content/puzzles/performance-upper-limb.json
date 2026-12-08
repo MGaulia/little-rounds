@@ -10,7 +10,7 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Assessment",
-  "question": "My teenager with Duchenne muscular dystrophy can still use a game controller but finds overhead reach difficult. Which assessment can show that pattern?",
+  "question": "My teenager with Duchenne muscular dystrophy can use a game controller but struggles to reach overhead. Which assessment tracks what they can do with their arms and hands?",
   "clues": [
     {
       "label": "Condition",
@@ -18,15 +18,15 @@
     },
     {
       "label": "Position",
-      "text": "The examiner observes the young person performing tasks in sitting."
+      "text": "The young person sits while the examiner watches them perform the tasks."
     },
     {
       "label": "Coverage",
-      "text": "The tasks span the shoulder, middle and distal parts of the upper limb."
+      "text": "Some tasks use the shoulder, others the elbow, and others the wrist and hand."
     },
     {
       "label": "Access",
-      "text": "An entry item guides which more demanding tasks are relevant."
+      "text": "An initial task tells the examiner which harder tasks the young person should attempt."
     },
     {
       "label": "Version",

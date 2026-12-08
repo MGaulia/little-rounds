@@ -100,8 +100,8 @@
       'Gait pattern', 'Pain phenomenon', 'Motor distribution'
     ],
     'Name the movement or activity': ['Movement pattern', 'Motor skill', 'Movement skill', 'Adapted sport'],
-    'Name the assessment or measure': ['Assessment', 'Classification', 'Developmental concept'],
-    'Name the treatment or procedure': ['Intervention', 'Surgical approach', 'Cardiac circulation'],
+    'Name the assessment or measure': ['Assessment', 'Classification'],
+    'Name the treatment or procedure': ['Intervention', 'Surgical approach'],
     'Name the approach to care': ['Rehabilitation plan', 'Rehabilitation approach', 'Surveillance'],
     'Name the equipment': ['Orthosis', 'Mobility aid', 'Device', 'Prosthetic component', 'Rehabilitation equipment']
   };

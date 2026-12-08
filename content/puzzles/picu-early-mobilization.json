@@ -10,7 +10,7 @@
   ],
   "topic": "Motor development",
   "category": "Rehabilitation approach",
-  "question": "My child is still in intensive care. What is the plan that starts with movement in bed?",
+  "question": "My child’s intensive care team has helped them start reaching and turning in bed. What is the name of this approach to rehabilitation?",
   "clues": [
     {
       "label": "Team",
@@ -18,7 +18,7 @@
     },
     {
       "label": "Starting point",
-      "text": "For this child it starts with reaching and turning in bed."
+      "text": "During the first session the child practices reaching and turning while still in bed."
     },
     {
       "label": "Progression",

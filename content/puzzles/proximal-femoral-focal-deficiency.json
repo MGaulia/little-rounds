@@ -8,7 +8,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "Our baby was born with one thigh much shorter than the other. What difference did the team find near the hip?",
+  "question": "Our baby was born with one thigh much shorter than the other. Which condition affecting the hip and thigh could explain the difference?",
   "clues": [
     {
       "label": "Onset",
@@ -20,7 +20,7 @@
     },
     {
       "label": "Position",
-      "text": "The shorter thigh rests flexed at the hip, turned outward and away from the other leg."
+      "text": "The shorter thigh rests bent at the hip, turned outward and away from the other leg."
     },
     {
       "label": "Joint",

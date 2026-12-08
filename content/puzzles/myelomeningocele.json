@@ -7,7 +7,7 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Neural tube defect",
-  "question": "A child’s family brings the newborn surgical record to a mobility visit. Which specific form of spina bifida does it describe?",
+  "question": "A newborn with spina bifida needs surgery to close an opening in her lower back. Which form of spina bifida is being repaired?",
   "clues": [
     {
       "label": "Development",
@@ -52,6 +52,7 @@
     ],
     "correct": 0,
     "rationale": "Neurologic level and motor impairment are major influences on mobility. Assessing what this child does in her own settings keeps expectations individual.",
-    "source": 1
+    "source": 1,
+    "casePrompt": "At age seven, her parents ask why a classmate with the same diagnosis gets around differently. What should the therapist assess to explain their daughter’s mobility?"
   }
 }

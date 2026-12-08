@@ -9,7 +9,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "Our child was born with a shorter lower leg and fewer toes on that foot. Why is the team also checking the knee?",
+  "question": "Our child was born with one lower leg shorter than the other and fewer toes on that foot. Which condition could explain these differences?",
   "clues": [
     {
       "label": "History",
@@ -21,7 +21,7 @@
     },
     {
       "label": "Foot",
-      "text": "The right ankle angles outward and the outermost toe ray is missing."
+      "text": "The right ankle angles outward. The outermost toe and its corresponding bone in the foot are missing."
     },
     {
       "label": "Knee",
@@ -42,6 +42,7 @@
   ],
   "followup": {
     "prompt": "Imaging shows that the ACL did not form, yet the child reports no giving way and manages everyday tasks. What should guide discussion of the knee with the team?",
+    "casePrompt": "Imaging shows that the anterior cruciate ligament (ACL) never formed. The child says the knee never gives way during everyday activities. What should guide the team’s discussion about the knee?",
     "options": [
       "Assume that the absent ligament requires reconstruction before ordinary walking",
       "Infer knee stability from the number of toe rays on the affected side",

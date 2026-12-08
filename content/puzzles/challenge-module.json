@@ -9,7 +9,7 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Assessment",
-  "question": "My ten-year-old with cerebral palsy walks independently and scores near the top of the GMFM. Can we see why playground games are still difficult?",
+  "question": "My ten-year-old with cerebral palsy walks independently but struggles with playground games. Which assessment looks at the more demanding movements those games require?",
   "clues": [
     {
       "label": "Setting",
@@ -17,7 +17,7 @@
     },
     {
       "label": "Starting point",
-      "text": "It extends assessment beyond the foundational skills of the GMFM."
+      "text": "The child already scores near the top of the Gross Motor Function Measure (GMFM). The team wants to assess skills beyond those items."
     },
     {
       "label": "Skills",

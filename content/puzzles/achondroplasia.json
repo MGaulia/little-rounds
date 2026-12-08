@@ -6,7 +6,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "My baby’s arms and legs are short compared with their trunk. What pattern is the specialist looking for?",
+  "question": "My baby’s arms and legs look short compared with their trunk. Which condition could explain those proportions?",
   "clues": [
     {
       "label": "Proportions",
@@ -48,7 +48,7 @@
     }
   ],
   "followup": {
-    "prompt": "At a routine visit, this infant is gaining skills but sits later than peers of average stature. Which approach should guide developmental review?",
+    "prompt": "An infant with achondroplasia is gaining skills but sits later than babies of average stature. How should the team assess the infant’s development?",
     "options": [
       "Use achondroplasia-specific developmental expectations and investigate delays relative to that pattern",
       "Use the general-population sitting age alone to decide whether the infant is delayed",

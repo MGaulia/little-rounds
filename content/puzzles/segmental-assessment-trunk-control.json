@@ -9,7 +9,7 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Assessment",
-  "question": "My son stays upright when I support his ribs, but supporting him at his hips is different. Can you assess where he needs that support?",
+  "question": "My son sits upright when I support his ribs but loses his balance when I lower my hands to his hips. Which assessment can pinpoint where he needs support?",
   "clues": [
     {
       "label": "Position",
@@ -25,7 +25,7 @@
     },
     {
       "label": "Different demands",
-      "text": "The assessment distinguishes quiet upright control, control during voluntary movement and recovery after a disturbance."
+      "text": "The therapist compares how the child sits at rest, during a voluntary movement and after an external push."
     },
     {
       "label": "Sequence",
@@ -42,6 +42,7 @@
   ],
   "followup": {
     "prompt": "With support at the same level, a child stays upright at rest and while turning their head, but loses alignment and does not recover after a brief standardized disturbance. Which component is affected?",
+    "casePrompt": "The therapist keeps their hands at the same level. The child sits upright at rest and when turning their head, but cannot regain an upright position after a brief push. Which component of trunk control is affected?",
     "options": [
       "Static control",
       "Active control",

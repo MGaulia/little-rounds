@@ -8,7 +8,7 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Intervention",
-  "question": "My child is in hospital with sickle cell pain. What is the clear breathing device with the moving marker for?",
+  "question": "My child is in hospital for a sickle cell pain crisis. The therapist uses a device with a moving marker to guide each breath. What is this breathing exercise called?",
   "clues": [
     {
       "label": "Context",
@@ -53,6 +53,7 @@
     ],
     "correct": 0,
     "rationale": "The panel encourages incentive spirometry while awake in children and adults hospitalized for a vaso-occlusive crisis to reduce the risk of acute chest syndrome.",
-    "source": 1
+    "source": 1,
+    "casePrompt": "The child has learned to use the device, has no breathing symptoms and has a clear chest X-ray. When does the NHLBI guideline encourage using it during this hospital stay?"
   }
 }

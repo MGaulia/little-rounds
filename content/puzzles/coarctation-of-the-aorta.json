@@ -8,11 +8,11 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Condition",
-  "question": "My child’s arm blood pressure is high, but the pulses in her legs are weak. How could one heart condition explain both?",
+  "question": "A child’s blood pressure is high when measured in her arm. The pulses in her legs are weak. Which cardiovascular condition could explain the difference?",
   "clues": [
     {
       "label": "Detection",
-      "text": "A less severe case may first come to light in an older child."
+      "text": "Milder cases can go unnoticed until later childhood."
     },
     {
       "label": "Distribution",
@@ -51,6 +51,7 @@
   ],
   "followup": {
     "prompt": "Years after repair, a teenager has normal arm blood pressure at rest and wants to compete in rowing. Which additional response is particularly relevant to the sports assessment?",
+    "casePrompt": "Years after repair, a teenager wants to row competitively. Arm blood pressure is normal at rest. What else should the clinical team assess?",
     "options": [
       "Whether resting oxygen saturation changes when the arms are raised",
       "Whether a deep breath temporarily lowers resting heart rate",

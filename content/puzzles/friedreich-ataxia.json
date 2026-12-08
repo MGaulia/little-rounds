@@ -8,7 +8,7 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Neurological condition",
-  "question": "Why is balance getting worse even though the school and family have kept her practice routine the same?",
+  "question": "A teenager is becoming less steady when she walks and less coordinated when she uses her arms. Which neurological condition could cause this gradual change?",
   "clues": [
     {
       "label": "Time course",
@@ -16,11 +16,11 @@
     },
     {
       "label": "Sensation",
-      "text": "Changes in leg sensation accompany the difficulty balancing; this is more than an isolated joint problem."
+      "text": "The teenager also has reduced sensation in her legs."
     },
     {
       "label": "Other findings",
-      "text": "Her spine is being monitored for scoliosis and the cardiology team follows an associated cardiomyopathy."
+      "text": "The team checks her spine for scoliosis. She also sees a cardiologist for a heart muscle condition called cardiomyopathy."
     },
     {
       "label": "Inheritance",

@@ -299,7 +299,9 @@ test('daily and practice ask for a name without giving away a narrow clinical ca
     ['motor-regression', 'Name the finding or pattern'],
     ['ankle-foot-orthosis', 'Name the equipment'],
     ['return-to-sport', 'Name the approach to care'],
-    ['fontan-circulation', 'Name the treatment or procedure']
+    ['mechanical-insufflation-exsufflation', 'Name the treatment or procedure'],
+    ['fontan-circulation', 'Name the clinical term'],
+    ['corrected-age', 'Name the clinical term']
   ];
   for (const [id, prompt] of examples) {
     const storage = new Map([['little-rounds-v1', JSON.stringify({ practice: { id, actions: [] } })]]);

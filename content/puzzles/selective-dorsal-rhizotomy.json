@@ -7,15 +7,15 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Intervention",
-  "question": "The team describes an operation intended to ease leg stiffness. Why would this choice require such careful discussion?",
+  "question": "A child with cerebral palsy has stiff legs that make walking difficult. Which operation is the team considering to reduce the spasticity?",
   "clues": [
     {
       "label": "Goal",
-      "text": "A child with spastic cerebral palsy is being assessed by a specialist team to improve walking ability."
+      "text": "The specialist team is assessing whether the operation could help this child walk more easily."
     },
     {
       "label": "Choice",
-      "text": "The team discusses whether the pattern of tone and the child’s mobility fit the intended benefits."
+      "text": "Before offering surgery, the team considers which muscles are affected and how the child gets around."
     },
     {
       "label": "Rehabilitation",

@@ -10,15 +10,15 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Intervention",
-  "question": "Why does my child’s handheld airway-clearance device flutter only when he blows out?",
+  "question": "My child blows into a handheld device to help clear mucus from his chest. What is the name of this airway clearance technique?",
   "clues": [
     {
       "label": "Purpose",
-      "text": "The device helps loosen mucus when the child uses it as instructed."
+      "text": "The child uses the device to loosen mucus so it is easier to clear."
     },
     {
       "label": "Interface",
-      "text": "The child holds a small device at the mouth rather than wearing equipment around the chest."
+      "text": "The child breathes through a mouthpiece held in one hand."
     },
     {
       "label": "Direction",
@@ -30,7 +30,7 @@
     },
     {
       "label": "Distinction",
-      "text": "The device combines back pressure on expiration with a flutter that a simple resistance mouthpiece does not provide."
+      "text": "As the child breathes out, the device both resists the airflow and makes it vibrate."
     }
   ],
   "explanation": "Oscillating positive expiratory pressure uses resistance and oscillation during exhalation to help mobilize airway mucus.",

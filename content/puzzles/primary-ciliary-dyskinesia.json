@@ -7,7 +7,7 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Condition",
-  "question": "My eight-year-old has a wet cough and a stuffy nose even between colds. He often asks me to repeat what I’ve said. What condition could explain these things together?",
+  "question": "My eight-year-old has a wet cough and a blocked nose that never quite clear, even between colds. Which condition could explain these persistent symptoms?",
   "clues": [
     {
       "label": "Timing",
@@ -19,7 +19,7 @@
     },
     {
       "label": "Ears",
-      "text": "At several visits, his doctor has found fluid behind his eardrums. This can make speech harder to hear."
+      "text": "His doctor has repeatedly found fluid behind his eardrums. It can muffle sounds, and he often asks people to repeat what they’ve said."
     },
     {
       "label": "Laterality",

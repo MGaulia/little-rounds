@@ -8,7 +8,7 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Condition",
-  "question": "I get through the run, then my chest feels tight and I start coughing. What is the lung test checking for?",
+  "question": "A teenage runner develops chest tightness and a cough just after finishing a run. Which breathing condition could an exercise test help identify?",
   "clues": [
     {
       "label": "History",
@@ -24,7 +24,7 @@
     },
     {
       "label": "Measurement",
-      "text": "The team compares forced expiratory volume before exertion and at intervals afterward."
+      "text": "The team measures how much air the athlete can blow out in one second, before exercise and at intervals afterward."
     },
     {
       "label": "Result",

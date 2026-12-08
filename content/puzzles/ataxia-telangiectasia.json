@@ -7,7 +7,7 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Inherited coordination disorder",
-  "question": "My daughter took her first steps at the usual age. Which condition could explain why her walking never grew steadier?",
+  "question": "My daughter took her first steps at the usual age, but her walking stayed unsteady as she grew. Which condition could explain that pattern?",
   "clues": [
     {
       "label": "Course",
@@ -44,7 +44,7 @@
     }
   ],
   "followup": {
-    "prompt": "Her parents ask whether the absence of visible eye vessels at her early motor assessment should have ruled out this diagnosis. What should the PT explain?",
+    "prompt": "A child with worsening balance had no prominent blood vessels on the whites of her eyes at her first assessment. Could she still have ataxia-telangiectasia?",
     "options": [
       "The eye vessels can appear later or never become visible, so their absence early does not exclude the condition.",
       "The characteristic eye vessels must appear before the walking difficulty for this diagnosis to fit.",

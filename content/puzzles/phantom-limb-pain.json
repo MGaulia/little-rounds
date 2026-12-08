@@ -7,11 +7,11 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Pain phenomenon",
-  "question": "After a below-knee amputation, how can my teenager feel painful cramping in toes that are no longer there?",
+  "question": "A teenager describes episodes of cramping pain after a below-knee amputation. What type of pain is the therapist trying to identify?",
   "clues": [
     {
       "label": "Recovery",
-      "text": "The teenager distinguishes this pain from tenderness around the healing incision."
+      "text": "The teenager describes pain that feels different from the tenderness around the healing incision."
     },
     {
       "label": "Timing",
@@ -19,7 +19,7 @@
     },
     {
       "label": "Quality",
-      "text": "The experience in this case is painful rather than a neutral sense of where the foot would be."
+      "text": "The teenager describes painful cramps. Simply sensing that the foot is still there would be a different experience."
     },
     {
       "label": "Location",

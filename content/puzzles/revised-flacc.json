@@ -10,7 +10,7 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Assessment",
-  "question": "My daughter cannot tell us her pain score after hip surgery. She gets very quiet when something hurts. Is there a scale where we can explain what to watch for?",
+  "question": "My daughter cannot tell us how much she hurts after hip surgery. I know she goes quiet when she is in pain. Which pain scale lets the team use observations like mine?",
   "clues": [
     {
       "label": "Setting",
@@ -48,6 +48,7 @@
   ],
   "followup": {
     "prompt": "The parent identifies a behaviour that is unusual for their child when comfortable and that regularly appears with pain. What should the team do with that observation on the revised FLACC?",
+    "casePrompt": "A parent explains that their child goes quiet when in pain and usually acts differently when comfortable. How should the team record and use this information on the revised FLACC?",
     "options": [
       "Use only the preprinted descriptors to keep the scale identical for every child",
       "Document the individual behaviour in the relevant category and use it during observation",

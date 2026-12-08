@@ -9,7 +9,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Assessment",
-  "question": "Since my ankle injury, it is hard to play at break and wear the shoes I like. Can I tell the clinic about both?",
+  "question": "Since hurting my ankle, I find it hard to play at school and wear my usual shoes. Which questionnaire can I use to tell my therapist how my ankle affects daily life?",
   "clues": [
     {
       "label": "Perspective",
@@ -17,11 +17,11 @@
     },
     {
       "label": "Other perspective",
-      "text": "There is a parent or caregiver proxy report as well."
+      "text": "A parent or caregiver can also complete a version of the questionnaire about the child."
     },
     {
       "label": "Activities",
-      "text": "School and play have their own domain alongside physical and emotional effects."
+      "text": "School and play make up one section. The other two ask about physical and emotional effects."
     },
     {
       "label": "Footwear",

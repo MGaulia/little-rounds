@@ -6,15 +6,15 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Assessment",
-  "question": "My seven-year-old with cerebral palsy needs me to bring food to his mouth. Can the team describe separately how he manages food once it gets there?",
+  "question": "My seven-year-old with cerebral palsy needs help bringing food to his mouth. Which classification describes how safely and efficiently he eats and drinks?",
   "clues": [
     {
       "label": "Mealtimes",
-      "text": "The classification describes usual performance for people with cerebral palsy."
+      "text": "It describes how a person with cerebral palsy usually manages at mealtimes."
     },
     {
       "label": "Two features",
-      "text": "One feature concerns safety. Another concerns how efficiently the person eats and drinks."
+      "text": "It considers both safety and how efficiently the person eats and drinks."
     },
     {
       "label": "Efficiency",

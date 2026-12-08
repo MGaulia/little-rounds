@@ -7,7 +7,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "Our baby’s foot points up and the sole bows outward. What could give it that shape?",
+  "question": "Our baby was born with the front of one foot pointing up and the middle of the sole bulging downward. What foot condition could cause this shape?",
   "clues": [
     {
       "label": "Onset",
@@ -19,7 +19,7 @@
     },
     {
       "label": "Sole",
-      "text": "With the foot off the examination table, the sole is still convex from heel toward toes."
+      "text": "Even when the foot is off the examination table, the middle of the sole bulges downward."
     },
     {
       "label": "Flexibility",

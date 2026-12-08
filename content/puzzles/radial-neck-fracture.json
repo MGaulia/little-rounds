@@ -7,7 +7,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Injury",
-  "question": "He fell on his hand. Why does turning a doorknob hurt near the outside of his elbow?",
+  "question": "A child fell onto his hand. Now the outside of his elbow hurts when he turns a doorknob. Which elbow injury could explain the pain?",
   "clues": [
     {
       "label": "Mechanism",
@@ -23,7 +23,7 @@
     },
     {
       "label": "Imaging",
-      "text": "Two views show the top of the radius still aligned with the capitellum but tilted relative to its shaft."
+      "text": "X-rays show the top of the radius still lines up with the outer part of the upper arm bone at the elbow, but sits at an angle to the shaft below."
     },
     {
       "label": "Bone",
@@ -47,6 +47,7 @@
     ],
     "correct": 0,
     "rationale": "Turning a key requires rotation of the forearm. Loss of pronation or supination is a common residual problem after this fracture.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "A child still has trouble turning a key after an uncomplicated radial neck fracture has healed. Which two movements would you measure?"
   }
 }

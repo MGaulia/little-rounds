@@ -6,7 +6,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "Why does my teenager keep turning an ankle on uneven paths?",
+  "question": "A 13-year-old keeps rolling an ankle on uneven paths and feels an ache below it after long walks. Which foot condition could explain both problems?",
   "clues": [
     {
       "label": "Activity",
@@ -39,6 +39,7 @@
   ],
   "followup": {
     "prompt": "The specialist suspects a fibrous bridge after plain films and CT fail to show a bony bar. Which study can show the tissue in question?",
+    "casePrompt": "X-rays and CT show no bony bridge between the two foot bones. The specialist still suspects a bridge made of fibrous tissue. Which imaging test could show it?",
     "options": [
       "A repeat standing X-ray to measure arch height",
       "MRI of the foot to examine the suspected bridge",

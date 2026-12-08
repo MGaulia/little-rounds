@@ -7,7 +7,7 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Condition",
-  "question": "My throat feels tight only at the hardest part of a race. What could explain the sound when I breathe in?",
+  "question": "At the hardest part of a race, a runner feels tightness in her throat and makes a harsh sound when breathing in. Which condition could cause this?",
   "clues": [
     {
       "label": "Pattern",
@@ -19,11 +19,11 @@
     },
     {
       "label": "Location",
-      "text": "The tightness feels high in the throat, with a harsh sound on inspiration."
+      "text": "The athlete feels tightness high in the throat. The harsh sound occurs when breathing in."
     },
     {
       "label": "Comparison",
-      "text": "Testing has reproduced the noise without showing a post-exercise fall in lung function."
+      "text": "The noise occurs during the exercise test, but lung function does not fall after exercise."
     },
     {
       "label": "View",

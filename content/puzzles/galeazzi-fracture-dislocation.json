@@ -7,7 +7,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Injury",
-  "question": "Why did his wrist joint shift when the X-ray shows a break farther up the forearm?",
+  "question": "After a teenager falls, an X-ray shows a forearm fracture and a joint out of place at the wrist. What is this combination of injuries called?",
   "clues": [
     {
       "label": "Mechanism",
@@ -40,6 +40,7 @@
   ],
   "followup": {
     "prompt": "In another child, the lower radial shaft is broken and the distal radioulnar joint is still aligned. What accompanying finding would make this the pediatric equivalent of the paired injury?",
+    "casePrompt": "Another child has a fracture of the lower radial shaft, but the joint between the radius and ulna at the wrist is still aligned. Which additional fracture would make this a pediatric Galeazzi-equivalent injury?",
     "options": [
       "A radial head dislocation at the elbow.",
       "A fracture through the distal ulnar growth plate.",

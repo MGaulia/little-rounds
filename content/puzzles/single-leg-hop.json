@@ -10,7 +10,7 @@
   ],
   "topic": "Motor development",
   "category": "Movement skill",
-  "question": "What movement lets him travel along the single squares on the playground?",
+  "question": "A boy makes his way along a line of chalk squares, lifting his left foot and pushing off with his right. What movement skill is he practicing?",
   "clues": [
     {
       "label": "Game",
@@ -43,6 +43,7 @@
   ],
   "followup": {
     "prompt": "He can balance on his right foot and manage one hop, but holds his free leg rigid when he tries several in a row. Which cue keeps the game on one foot?",
+    "casePrompt": "The boy can balance on his right foot and hop once. When he tries several hops, he holds his left leg stiff. Which cue could help him keep his balance?",
     "options": [
       "Put the left foot down between each square.",
       "Hold the arms against the body and keep the left leg still.",

@@ -9,7 +9,7 @@
     ],
     "topic": "Orthopedics",
     "category": "Condition",
-    "question": "One side of my teenager’s back sticks out when she ties her shoes. What are you looking for?",
+    "question": "A teenager bends to tie her shoes, and one side of her back looks higher than the other. Which spinal condition would you assess her for?",
     "clues": [
       {
         "label": "Timing",
@@ -29,7 +29,7 @@
       },
       {
         "label": "Classification",
-        "text": "The curve first appears from age ten to skeletal maturity and has no identified underlying cause."
+        "text": "The spinal curve develops between age ten and the end of growth. No underlying cause has been found."
       }
     ],
     "explanation": "Adolescent idiopathic scoliosis combines lateral curvature with vertebral rotation. A rib prominence on the forward bend test can prompt assessment. Radiographs allow the curve to be measured.",
@@ -65,7 +65,7 @@
     ],
     "topic": "Orthopedics",
     "category": "Condition",
-    "question": "Our baby’s foot looks straight after casting, and now she wears boots joined by a bar. What condition was the team treating?",
+    "question": "A baby was born with one foot turned inward. A series of casts gradually straightened it. Which foot condition was being treated?",
     "clues": [
       {
         "label": "Timing",
@@ -119,7 +119,7 @@
     ],
     "topic": "Orthopedics",
     "category": "Condition",
-    "question": "Why does my baby always turn to the same side in family photos?",
+    "question": "My baby almost always looks over the same shoulder, even when awake and playing. Which neck condition could explain that preference?",
     "clues": [
       {
         "label": "First observation",
@@ -131,11 +131,11 @@
       },
       {
         "label": "Posture",
-        "text": "At rest, one ear tends to sit closer to the shoulder on that side."
+        "text": "At rest, the baby’s head tilts toward one shoulder."
       },
       {
         "label": "Pattern",
-        "text": "The chin usually points away from the shoulder toward which the head tilts."
+        "text": "When the head tilts toward one shoulder, the chin usually points toward the opposite shoulder."
       },
       {
         "label": "Anatomy",
@@ -178,7 +178,7 @@
     ],
     "topic": "Orthopedics",
     "category": "Condition",
-    "question": "Our baby was breech and seems comfortable. Why did the doctor ask for a hip scan?",
+    "question": "Our baby was breech at birth and seems comfortable. Which hip condition is the doctor checking for?",
     "clues": [
       {
         "label": "History",
@@ -239,7 +239,7 @@
     ],
     "topic": "Orthopedics",
     "category": "Condition",
-    "question": "My child’s arches disappear when he stands. Do we need to buy special shoes?",
+    "question": "A child runs and plays comfortably, but the arches of both feet disappear when the child stands. What is this foot posture called?",
     "clues": [
       {
         "label": "Function",
@@ -292,7 +292,7 @@
     ],
     "topic": "Orthopedics",
     "category": "Gait pattern",
-    "question": "Why does my four-year-old walk with both heels off the ground?",
+    "question": "A four-year-old walks on the balls of both feet. Which gait pattern is the therapist assessing?",
     "clues": [
       {
         "label": "When it started",
@@ -353,11 +353,11 @@
     ],
     "topic": "Orthopedics",
     "category": "Developmental variant",
-    "question": "Why do my daughter's knees and feet both turn in when she runs?",
+    "question": "A six-year-old runs with both knees and feet pointing inward. Which variation in the shape of the thigh bones could explain this?",
     "clues": [
       {
         "label": "Age",
-        "text": "It's particularly noticeable now, at six. She runs without pain."
+        "text": "Her family notices the inward turn most when she runs. It causes no pain."
       },
       {
         "label": "Floor play",
@@ -411,11 +411,11 @@
     ],
     "topic": "Orthopedics",
     "category": "Developmental variant",
-    "question": "My toddler's feet point in when she walks. Is it her feet or her shins?",
+    "question": "A toddler’s toes point inward when she walks. Which variation in leg alignment could explain this?",
     "clues": [
       {
         "label": "First steps",
-        "text": "The family first spotted it when she began walking. Both feet turn in a little."
+        "text": "Her family first noticed the inward turn when she began to walk. Both feet turn in a little."
       },
       {
         "label": "Foot shape",
@@ -427,7 +427,7 @@
       },
       {
         "label": "On the plinth",
-        "text": "Lying on her tummy with her knees at right angles, her feet angle inward relative to her thighs."
+        "text": "The child lies on her tummy with her knees bent to right angles. Each foot angles inward relative to the thigh."
       },
       {
         "label": "Anatomy",
@@ -473,7 +473,7 @@
     ],
     "topic": "Orthopedics",
     "category": "Condition",
-    "question": "Why is getting down the stairs hardest first thing in the morning?",
+    "question": "A child’s knee feels stiff on the stairs each morning, but walking gets easier as the day goes on. Which joint condition would you consider?",
     "clues": [
       {
         "label": "At breakfast",
@@ -511,6 +511,7 @@
     ],
     "followup": {
       "prompt": "A child with juvenile idiopathic arthritis has started medication. Their family asks whether to keep the physiotherapy appointment. How does the ACR guidance frame this?",
+      "casePrompt": "The child starts medication for juvenile idiopathic arthritis. The family asks whether to keep the physiotherapy appointment. What does the American College of Rheumatology recommend?",
       "options": [
         "Physiotherapy and physical activity can be part of care alongside medication.",
         "Wait until medication has completely settled every joint.",
@@ -530,7 +531,7 @@
     ],
     "topic": "Orthopedics",
     "category": "Foot alignment",
-    "question": "Our newborn's foot curves inward. How can you tell whether it's clubfoot?",
+    "question": "A newborn’s foot curves inward. Which foot deformity is the therapist assessing?",
     "clues": [
       {
         "label": "At birth",
@@ -595,7 +596,7 @@
     ],
     "topic": "Orthopedics",
     "category": "Condition",
-    "question": "What could be causing the sore bump below my kneecap when I play basketball?",
+    "question": "A teenage basketball player has a tender spot just below the kneecap that hurts when jumping. Which condition could explain the pain?",
     "clues": [
       {
         "label": "Activity",
@@ -628,6 +629,7 @@
     ],
     "followup": {
       "prompt": "A basketball player with diagnosed Osgood-Schlatter disease has a mild ache that settles soon after practice. They move comfortably and have no limp. What advice fits?",
+      "casePrompt": "The player walks without a limp and has only a mild ache that settles soon after practice. What would you advise about playing basketball?",
       "options": [
         "Continue as tolerated and adjust if pain starts to affect play",
         "Wait until the bump disappears before playing again",
@@ -649,7 +651,7 @@
     ],
     "topic": "Orthopedics",
     "category": "Condition",
-    "question": "Why does my knee ache on the stairs after basketball?",
+    "question": "A teenager’s knee aches going downstairs after basketball, even though there was no injury during the game. Which knee condition could explain the ache?",
     "clues": [
       {
         "label": "History",
@@ -657,11 +659,11 @@
       },
       {
         "label": "At school",
-        "text": "Getting up after a whole lesson sitting with the knee bent brings on the same ache."
+        "text": "After sitting through a lesson with the knee bent, standing up brings on the same ache."
       },
       {
         "label": "In the gym",
-        "text": "Squatting and going downstairs both reproduce it."
+        "text": "Squats and walking downstairs both bring on the knee pain."
       },
       {
         "label": "Where it hurts",
@@ -687,6 +689,7 @@
     ],
     "followup": {
       "prompt": "A teen with assessed patellofemoral pain wants to stay fit. Jump drills hurt, but easy cycling feels fine. What would you suggest for this week?",
+      "casePrompt": "The teenager wants to stay fit. Jump drills bring on the knee pain, but easy cycling feels comfortable. How would you adapt training this week?",
       "options": [
         "Keep the jumping volume and add a longer warm-up.",
         "Swap painful drills for comfortable, low-resistance cycling.",
@@ -710,7 +713,7 @@
     ],
     "topic": "Orthopedics",
     "category": "Condition",
-    "question": "My seven-year-old points to his knee. Why are you checking his hip?",
+    "question": "A seven-year-old sometimes limps and says his knee hurts, but the knee examination is normal. Which hip condition could explain these symptoms?",
     "clues": [
       {
         "label": "Gait",
@@ -771,7 +774,7 @@
     ],
     "topic": "Orthopedics",
     "category": "Developmental variant",
-    "question": "My four-year-old's knees touch when she stands. Will her legs straighten?",
+    "question": "A four-year-old’s knees touch when she stands, and she plays comfortably. What is the name for this common alignment at her age?",
     "clues": [
       {
         "label": "Age",
@@ -779,7 +782,7 @@
       },
       {
         "label": "Growth",
-        "text": "As a toddler, her legs curved the other way. Now both sides have changed together."
+        "text": "As a toddler, she had a gap between her knees when standing with her ankles together. Both legs have gradually changed shape."
       },
       {
         "label": "Function",
@@ -833,7 +836,7 @@
     ],
     "topic": "Orthopedics",
     "category": "Developmental variant",
-    "question": "My 18-month-old's legs look curved. Is this how legs usually grow?",
+    "question": "An 18-month-old stands with both legs curved outward. What is this pattern called when it is part of normal growth?",
     "clues": [
       {
         "label": "At home",
@@ -892,15 +895,15 @@
     ],
     "topic": "Orthopedics",
     "category": "Condition",
-    "question": "He limps off the field with knee pain. What could we miss by examining only the knee?",
+    "question": "A 13-year-old limps off the field with knee pain but does not recall an injury. Which hip condition is important to consider?",
     "clues": [
       {
         "label": "At the door",
-        "text": "A 13-year-old comes in with a limp and points to one knee. There was no clear injury."
+        "text": "When asked where it hurts, the teenager points to the knee rather than the hip."
       },
       {
         "label": "Walking",
-        "text": "The foot on the painful side turns out. The knee itself does little to explain the limp."
+        "text": "The foot on the painful side turns outward. The knee examination does not explain the limp."
       },
       {
         "label": "Hip movement",
@@ -925,6 +928,7 @@
     ],
     "followup": {
       "prompt": "A limping teenager has knee pain and the thigh turns outward as the hip flexes. You suspect a slip at the hip growth plate. What happens next?",
+      "casePrompt": "The teenager’s thigh turns outward when you flex the hip. You suspect a slip at the hip growth plate. What should you do next?",
       "options": [
         "Arrange a routine hip X-ray and allow walking as tolerated.",
         "Keep the child off sport and reassess range next week.",
@@ -947,7 +951,7 @@
     ],
     "topic": "Orthopedics",
     "category": "Condition",
-    "question": "Why do my heels hurt after soccer practice, even when I haven’t landed awkwardly?",
+    "question": "A young soccer player’s heels hurt after practice, with no fall or awkward landing. Which condition could explain this heel pain?",
     "clues": [
       {
         "label": "Activity",

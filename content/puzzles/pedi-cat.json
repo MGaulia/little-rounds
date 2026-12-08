@@ -8,7 +8,7 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Assessment",
-  "question": "My child can do parts of getting ready for school, but I still keep track of everything. Can one assessment capture both of those things?",
+  "question": "My child can do some of the steps to get ready for school, but I still plan the routine. Which assessment records what a child can do and who manages the steps?",
   "clues": [
     {
       "label": "Informant",
@@ -24,7 +24,7 @@
     },
     {
       "label": "Management",
-      "text": "Another domain asks who takes responsibility for complex tasks that have several steps."
+      "text": "A separate section asks who plans a task with several steps and makes sure it gets done."
     },
     {
       "label": "Origin",

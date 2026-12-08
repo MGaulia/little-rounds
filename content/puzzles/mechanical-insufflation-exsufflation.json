@@ -10,11 +10,11 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Intervention",
-  "question": "My son with Duchenne muscular dystrophy can feel mucus but cannot cough it out. What machine is his respiratory therapist demonstrating?",
+  "question": "My son has Duchenne muscular dystrophy. His cough is too weak to clear the mucus in his chest. Which treatment uses a machine to help him cough?",
   "clues": [
     {
       "label": "Problem",
-      "text": "Weak breathing muscles can leave a cough too quiet to clear secretions."
+      "text": "Weak breathing muscles can make it hard to cough forcefully enough to clear mucus."
     },
     {
       "label": "Interface",
