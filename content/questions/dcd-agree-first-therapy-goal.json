@@ -1,0 +1,31 @@
+{
+  "id": "dcd-agree-first-therapy-goal",
+  "sets": [
+    "everyday",
+    "development"
+  ],
+  "question": "How do we choose a goal when a child and parent have different priorities?",
+  "followup": {
+    "prompt": "An eight-year-old with developmental coordination disorder wants help learning a dance her friends do at recess. Her dad would like her to learn to ride a bike for family outings. Both activities are realistic. How should the physiotherapist decide what to work on first?",
+    "options": [
+      "Start with the dance because the child chose it, then tell her dad how he can help.",
+      "Ask what each activity means to them and agree on a first goal with the child and her dad.",
+      "Start with cycling because the family can practise together, then revisit the dance at the next review."
+    ],
+    "correct": 1,
+    "rationale": "Ask the child what joining the dance would mean to her and listen to her dad’s hopes for family outings. That conversation helps them choose a first goal they can work towards together. Either activity could become that goal.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "APTA Academy of Pediatric Physical Therapy",
+      "title": "Developmental Coordination Disorder (DCD): Assessment: What Physical Therapists Should Know (2026), p. 3, Establish Meaningful Goals using Shared Decision-Making",
+      "url": "https://pediatricapta.org/sl_files/145BF3A7-FBF7-4457-A0884E354351E1C5.pdf#page=3"
+    },
+    {
+      "org": "European Academy of Childhood Disability",
+      "title": "International clinical practice recommendations on developmental coordination disorder (2019), section 5.1, recommendation 18",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6850610/#nlm-table-wrap-21"
+    }
+  ]
+}
