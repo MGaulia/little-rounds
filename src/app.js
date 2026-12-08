@@ -139,7 +139,7 @@
     let edition = `Daily round #${rounds.dailyNumber(today)}`;
     if (practice) edition = state.topic === 'Mixed practice' ? 'Mixed practice' : `Practice · ${esc(state.topic)}`;
     return `<header class="case-heading">
-      <div class="case-copy"><p class="edition-line">${edition}</p><h1 id="case-title">${esc(puzzle.question)}</h1></div>
+      <div class="case-copy"><p class="edition-line">${edition}</p><h1 id="case-title" tabindex="-1">${esc(puzzle.question)}</h1></div>
     </header>`;
   }
 
@@ -170,6 +170,8 @@
     return `<details class="recap round-recap"><summary>Review the round</summary><ol class="clue-recap">${rows}</ol></details>`;
   }
 
+  const skipPuzzleButton = '<button type="button" class="secondary" data-action="skip-puzzle">Skip this puzzle</button>';
+
   function answerPanel() {
     const count = rounds.revealed(current);
     return `${clueBoard(count)}
@@ -181,7 +183,8 @@
             <button class="primary" type="submit">Guess</button></div>
           <div id="form-error" class="form-error" role="status"></div>
         </form>
-        <div class="skip-line"><button type="button" class="text-btn" data-action="skip" aria-describedby="skip-cost">${count === puzzle.clues.length ? 'Reveal answer' : 'Skip this attempt'}</button><span class="sr" id="skip-cost">Uses one attempt.</span></div>
+        <div class="skip-line"><button type="button" class="text-btn" data-action="skip" aria-describedby="skip-cost">${count === puzzle.clues.length ? 'Reveal answer' : 'Next clue'}</button><span class="sr" id="skip-cost">Uses one attempt.</span>
+          ${page === 'play' ? skipPuzzleButton : ''}</div>
       </section>`;
   }
 
@@ -397,7 +400,7 @@
     const outcome = won ? `Solved in ${count} of 5` : 'Answer revealed';
     return `<section class="result-panel"><div class="result-kicker">${icon(won ? 'check' : 'flag', 16)}${complete ? 'Round complete · ' : ''}${outcome}</div>
       <h2 tabindex="-1" id="result-heading">${esc(puzzle.answer)}</h2><p class="explanation">${esc(puzzle.explanation)}</p>
-      ${choicesPanel(puzzle,true)}${actions}
+      ${choicesPanel(puzzle,true)}${actions}${page === 'play' && !complete ? skipPuzzleButton : ''}
       <details class="recap round-sources"><summary>References for the case</summary>${sourceLinks(puzzle)}</details>
       ${roundRecap()}${compareGuesses()}</section>`;
   }
@@ -570,7 +573,7 @@
     if (!storageAvailable) return true;
     const saved = read();
     const round = page === 'play' ? saved.practice : saved.daily[today];
-    if (round && JSON.stringify(round) !== JSON.stringify(current)) {
+    if ((page === 'play' || round) && JSON.stringify(round) !== JSON.stringify(current)) {
       state = saved;
       render();
       say('Progress updated from another tab. Review the round before continuing.');
@@ -604,12 +607,24 @@
       go('play');
       return;
     }
+    drawPractice(topic);
+  }
+
+  function drawPractice(topic, skipping = false) {
     const available = pool(topic);
-    let choices = available.filter(c => !state.seen.includes(c.id));
+    const others = available.filter(c => c.id !== state.practice?.id);
+    if (skipping && !others.length) {
+      state.practice = null;
+      save();
+      go('practice');
+      say('Puzzle skipped. Choose another topic for a different puzzle.');
+      return;
+    }
+    const eligible = others.length ? others : available;
+    let choices = eligible.filter(c => !state.seen.includes(c.id));
     if (!choices.length) {
       state.seen = state.seen.filter(id => !available.some(c => c.id === id));
-      choices = available.filter(c => c.id !== state.practice?.id);
-      if (!choices.length) choices = available;
+      choices = eligible;
     }
     if (!choices.length) return;
     const chosen = choices[Math.floor(Math.random() * choices.length)];
@@ -622,7 +637,8 @@
     save();
     go('play');
     window.scrollTo(0, 0);
-    say('New practice round.');
+    if (skipping) $('#case-title').focus({ preventScroll: true });
+    say(skipping ? 'Puzzle skipped. New practice round.' : 'New practice round.');
   }
 
   function dialog(title, contents) {
@@ -633,9 +649,9 @@
 
   function help() {
     dialog('How to play', `<ol class="rules"><li>Read the case and its first clue. The guess field tells you what to name, such as an injury or an assessment.</li>
-      <li>Enter a name or abbreviation and submit your guess. A wrong guess or a skip uses one attempt. You have five attempts in all.</li>
+      <li>Enter a name or abbreviation and submit your guess. A wrong guess or choosing Next clue uses one of your five attempts.</li>
       <li>After the reveal, choose an answer to the case follow-up to finish the round. Your five-clue score stays the same.</li></ol>
-      <p class="modal-note">A new Daily round starts at local midnight. Practice uses the same rules. In Clinic Q&amp;A, choose an answer to a clinical scenario.</p>`);
+      <p class="modal-note">A new Daily round starts at local midnight. In Practice, you can skip a whole puzzle and draw another. Only completed rounds count toward your statistics. In Clinic Q&amp;A, choose an answer to a clinical scenario.</p>`);
   }
 
   function statistics() {
@@ -802,6 +818,9 @@
       act(null);
     }
     if (action === 'share' && current && rounds.complete(current)) copyResult();
+    if (action === 'skip-puzzle' && page === 'play' && syncRound() && !rounds.complete(current)) {
+      drawPractice(state.topic, true);
+    }
     if (action === 'open-practice' && current && rounds.complete(current)) go('practice');
     if (action === 'next-practice' && page === 'play' && syncRound() && rounds.complete(current)) startPractice(state.topic);
     if (action === 'replace-practice') {

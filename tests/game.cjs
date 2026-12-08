@@ -429,6 +429,13 @@ for (const mode of ['daily', 'practice']) {
       assert.equal(game.saved().completedPractice, 0);
       assertFollowupLayout(game.page(), nextAction, false);
       assert.match(game.page(), /Choose an answer to finish the round/);
+      if (isDaily) {
+        assert.doesNotMatch(game.page(), /data-action="skip-puzzle"/);
+        const before = game.saved();
+        game.action('skip-puzzle');
+        assert.deepEqual(game.saved(), before);
+        assert.match(game.page(), /Choose an answer to finish the round/);
+      }
       const staleTab = game.reload();
       const correct = item.followup.correct;
       const wrong = (correct + 1) % item.followup.options.length;
@@ -513,6 +520,90 @@ test('practice excludes the daily answer, confirms revealing it and resumes its 
   assert.equal(game.saved().completedPractice, 1);
   game.action('next-practice');
   assert.notEqual(game.saved().practice.id, id);
+});
+
+test('skipping a practice puzzle starts an unseen case in the same topic without scoring the skipped case', () => {
+  const game = openGame(new Map(), '#daily');
+  assert.doesNotMatch(game.page(), /data-action="skip-puzzle"/);
+  game.action('skip');
+  const daily = game.saved().daily;
+  const todayId = daily[game.rounds.dayKey()].id;
+  const clinicBefore = game.storage.get('little-rounds-questions-v1');
+  game.navigate('practice');
+  game.practice('Orthopedics');
+
+  function skipPuzzle() {
+    const previous = game.saved();
+    assert.match(game.page(), /data-action="skip-puzzle"/);
+    game.action('skip-puzzle');
+    const next = game.saved();
+    assert.notEqual(next.practice.id, previous.practice.id);
+    assert(!previous.seen.includes(next.practice.id));
+    assert.notEqual(next.practice.id, todayId);
+    assert.equal(game.rounds.byId.get(next.practice.id).topic, 'Orthopedics');
+    assert.deepEqual(next.practice.actions, []);
+    assert.equal(next.completedPractice, 0);
+    assert.deepEqual(next.daily, daily);
+    assert.equal(game.storage.get('little-rounds-questions-v1'), clinicBefore);
+    assert.match(game.page(), /Clue 1 of 5/);
+  }
+  skipPuzzle();
+  const inProgress = game.saved().practice.id;
+  game.action('skip');
+  assert.deepEqual(game.saved().practice, { id: inProgress, actions: [null] });
+  skipPuzzle();
+  submitGuess(game, game.rounds.byId.get(game.saved().practice.id).answer);
+  assert.equal(game.saved().practice.followupAnswer, null);
+  skipPuzzle();
+});
+
+test('skipping an older saved puzzle cannot immediately draw it again at the end of a topic', () => {
+  const { rounds } = openGame();
+  const todayId = rounds.dailyCase(rounds.dayKey()).id;
+  const cases = rounds.cases.filter(item => item.topic === 'Orthopedics' && item.id !== todayId);
+  const [current, ...seen] = cases;
+  const storage = new Map([['little-rounds-v1', JSON.stringify({
+    topic: current.topic, practice: { id: current.id, actions: [null] },
+    seen: seen.map(item => item.id), completedPractice: 7
+  })]]);
+  const game = openGame(storage, '#play');
+  game.action('skip-puzzle');
+  const next = game.saved();
+  assert(seen.some(item => item.id === next.practice.id));
+  assert.deepEqual(next.practice.actions, []);
+  assert.equal(next.completedPractice, 7);
+});
+
+test('skipping the only practice puzzle in a topic returns to the picker without completion credit', () => {
+  const topic = 'Single-case topic';
+  const puzzles = catalog.puzzles.map((item, index) => index === 0 ? { ...item, topic } : item);
+  const game = openGame(new Map(), '#practice', JSON.stringify({ ...catalog, puzzles }));
+  game.practice(topic);
+  assert.equal(game.saved().practice.id, puzzles[0].id);
+  submitGuess(game, puzzles[0].answer);
+  assert.equal(game.saved().practice.followupAnswer, null);
+  game.action('skip-puzzle');
+  const reopened = game.reload();
+  assert.deepEqual(reopened.currentNav(), ['practice']);
+  assert.equal(reopened.saved().practice, null);
+  assert.equal(reopened.saved().completedPractice, 0);
+  assert.match(reopened.page(), /data-topic="Mixed practice"/);
+  assert.doesNotMatch(reopened.page(), /Resume follow-up/);
+});
+
+test('skipping in a stale tab preserves the newer practice puzzle and its attempts', () => {
+  const game = openGame(new Map(), '#practice');
+  game.practice();
+  const stale = game.reload();
+  const first = game.saved().practice.id;
+  game.action('skip-puzzle');
+  game.action('skip');
+  const newer = game.saved();
+  assert.notEqual(newer.practice.id, first);
+  assert.deepEqual(newer.practice.actions, [null]);
+  stale.action('skip-puzzle');
+  assert.deepEqual(stale.saved(), newer);
+  assert.equal(stale.page(), game.page());
 });
 
 test('Next puzzle in a stale tab resumes the newer practice round without discarding attempts', () => {

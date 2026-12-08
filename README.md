@@ -8,7 +8,7 @@ A daily five-clue puzzle for pediatric physiotherapists. A round starts with the
 
 ## Playing a round
 
-The first clue is open. Type a name or abbreviation and choose a matching term. A wrong guess or a skipped clue uses one of five attempts.
+The first clue is open. Type a name or abbreviation and choose a matching term. A wrong guess or choosing **Next clue** uses one of five attempts. In Practice, **Skip this puzzle** moves on to another case in the same topic. A skipped puzzle earns no completion credit.
 
 After you solve the case or reveal the answer, choose a response to the clinical follow-up to finish the Daily or Practice round. Even an incorrect choice completes the round and shows the rationale. Your five-clue score comes from your guesses and skips. You can also compare your guesses and open the references.
 
