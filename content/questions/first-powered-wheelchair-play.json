@@ -1,0 +1,31 @@
+{
+  "id": "first-powered-wheelchair-play",
+  "sets": [
+    "everyday",
+    "development"
+  ],
+  "question": "How should her first powered wheelchair practice start?",
+  "followup": {
+    "prompt": "A four-year-old with cerebral palsy wants to move around her preschool playroom by herself. Her physiotherapist has fitted a powered wheelchair for a supervised trial. She can reach the joystick and smiles when the chair moves, but she’s still discovering what a push in each direction does. How should they start practising?",
+    "options": [
+      "Set out a short trail of cones and coach her through the turns in order.",
+      "Join the group’s follow-the-leader game so she can copy where the other children go.",
+      "Make space in a quiet part of the playroom and stay beside her while she tries the joystick herself."
+    ],
+    "correct": 2,
+    "rationale": "Her first task is to discover how her own movements make the chair move. A familiar space, close supervision and time to experiment let her do that. A route or a game with other children becomes more useful once she can steer on purpose.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "APTA Academy of Pediatric Physical Therapy",
+      "title": "Power Mobility in Pediatrics Fact Sheet Series (August 2024), Implementing Power Mobility, pp. 22–23",
+      "url": "https://pediatricapta.org/sl_files/BB014E3A-0F54-1A3D-3C22B0FCC80D0E7F.pdf#page=22"
+    },
+    {
+      "org": "Josephine Durkin and Lisbeth Nilsson",
+      "title": "ALP – Assessment of Learning Powered Mobility Use: Facilitating Strategies, version 2 (January 2014), pp. 2–3",
+      "url": "https://www.lisbethnilsson.se/wp-content/uploads/2025/03/jrrd-2013-11-0237appn2.pdf#page=2"
+    }
+  ]
+}
