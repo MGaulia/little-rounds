@@ -699,3 +699,4 @@ body { background:var(--paper); }
   .cover-case {margin:.8rem 0 1rem;}
 }
 .clue-header h2 {color:var(--ink);}
+.cover-case .case-ask {line-height:1.32;}
