@@ -102,7 +102,11 @@ def build(hosted=False):
         )
 
     template = Template((SOURCE / "index.html").read_text(encoding="utf-8"))
+    cover = "cover.webp"
+    if hosted:
+        assets[cover] = (SOURCE / "assets" / cover).read_bytes()
     page = template.substitute(
+        cover=cover if hosted else asset_uri(cover, "image/webp"),
         icon=asset_uri("mark.svg", "image/svg+xml"),
         fonts="\n".join(font_rules),
         styles=(SOURCE / "styles.css").read_text(encoding="utf-8"),

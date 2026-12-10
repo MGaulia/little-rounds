@@ -188,13 +188,13 @@
     else if (daily?.actions.length) action = 'Resume the daily round';
 
     return `<div class="st-home">
-      <section class="st-today" aria-labelledby="st-home-title">
-        <p class="st-edition"><strong>Daily round</strong><span><time datetime="${today}">${esc(date)}</time></span></p>
-        <h1 id="st-home-title">${caseText(item.question)}</h1>
+      <section class="st-today" aria-labelledby="st-home-title"><div class="cover-art" aria-hidden="true"></div><div class="cover-copy">
+        <div class="edition-head"><h1 id="st-home-title">Daily round</h1><span><time datetime="${today}">${esc(date)}</time></span></div>
+        <p class="cover-case">${caseText(item.question)}</p>
         <div class="st-case-actions">
           <a class="st-launch" href="#daily">${action}${icon('arrow', 17)}</a>
           <p class="st-how">Up to five clues and one case decision.</p>
-        </div>
+        </div></div>
       </section>
       <nav class="st-dir-list" aria-label="More ways to use Little Rounds">
         <a class="st-dir-row" href="#practice"><strong>Practice</strong><span>Choose a topic or look up a specific case.</span>${icon('arrow', 18)}</a>
@@ -207,7 +207,8 @@
   function gameHeading(practice) {
     let edition = `Daily round #${rounds.dailyNumber(today)}`;
     if (practice) edition = state.topic === 'Mixed practice' ? 'Mixed practice' : `Practice · ${esc(state.topic)}`;
-    return `<header class="case-heading">
+    if (rounds.done(current)) return `<header class="case-heading solved-heading"><p class="edition-line">${edition}</p><h1 id="case-title" tabindex="-1">Case follow-up</h1><details class="recap"><summary>Review the original case</summary><p>${caseText(puzzle.question)}</p></details></header>`;
+return `<header class="case-heading">
       <p class="edition-line">${edition}</p><h1 id="case-title" tabindex="-1">${caseText(puzzle.question)}</h1>
     </header>`;
   }
@@ -589,7 +590,7 @@
     };
     puzzle = rounds.byId.get(current.id);
     const content = rounds.done(current) ? resultPanel() : answerPanel();
-    return `${gameHeading(practice)}${roundSteps()}${practice && practiceNotice ? `<p class="practice-notice" role="status">${esc(practiceNotice)}</p>` : ''}<div class="st-game-content">${content}</div>`;
+    return `<div class="case-layout">${gameHeading(practice)}<div class="case-work">${roundSteps()}${practice && practiceNotice ? `<p class="practice-notice" role="status">${esc(practiceNotice)}</p>` : ''}<div class="st-game-content">${content}</div></div></div>`;
   }
   function pool(topic) {
     return rounds.cases.filter(c => (topic === 'Mixed practice' || c.topic === topic) && c.id !== (state.daily[
