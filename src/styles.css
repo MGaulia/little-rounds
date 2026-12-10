@@ -664,3 +664,43 @@ body { background:var(--paper); }
 .takeaway {font-weight:720;}
 @media(min-width:930px){body[data-page="practice"] #main{max-width:930px}.topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.6rem}.topic-card.mixed{grid-column:1/-1}.page-heading{margin-bottom:1rem}}
 @media(max-width:700px){.st-today{display:flex;flex-direction:column;border-radius:15px 15px 40px 15px}.cover-art{order:-1;height:140px;min-height:0;background-position:center 48%}.edition-head {flex-direction:row;align-items:center;justify-content:space-between}.edition-head>span{order:2;font-size:.78rem}.st-today .edition-head h1{font-size:2.8rem}.st-dir-list{gap:.45rem}.st-dir-row{padding:.8rem 1rem}.st-dir-row strong{font-size:1.2rem}}
+
+:root {
+  --paper:#faf8ff; --ink:#27263e; --muted:#52516d; --action:#283f8f; --action-hover:#1e316e;
+  --case-ink:#27263e; --link:#303b91; --line:#c7bfd6; --surface:#eae4f8; --focus:#82285c;
+  --field-border:#77718a; --radius-field:4px; --radius-panel:5px; --radius-sheet:10px;
+}
+.st-mast-inner {border-bottom:0;}
+.st-today { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); background:#e7ddfa; border-radius:0; }
+.cover-art {grid-column:1; margin:1rem 0 1rem 1rem; min-height:330px; background-position:28% center; clip-path:polygon(0 0,100% 3%,98% 100%,1% 96%);}
+.cover-copy {grid-column:2;padding:clamp(1.6rem,3vw,3.1rem);}
+.edition-head {border-bottom:1px solid #9483ac;padding-bottom:.7rem;}
+.st-today .edition-head h1,.page-heading h1 {font-family:"Hedvig Letters Serif",Georgia,serif;font-weight:400;letter-spacing:-.055em;}
+.st-today .edition-head h1 {font-size:clamp(3.1rem,6vw,5.2rem);}
+.st-launch,.primary,.choice-letter {border-radius:4px;}
+.st-dir-list {gap:1.25rem;}
+.st-dir-row,.st-dir-row:nth-child(n) {background:transparent;border-radius:0;border-top:.45rem solid #c7b1e7;padding:.8rem 0;}
+.st-dir-row:nth-child(2){border-color:#81c6bc;} .st-dir-row:nth-child(3){border-color:#ffab73;}
+.case-heading {background:#e7ddfa;border-radius:0;border-left:.55rem solid #a890cd;}
+.clue-list > .active-clue {background:#fceadb;border-radius:0;border-left:.55rem solid #ef9e65;}
+.topic-card.mixed,.clinic-feedback {border-radius:0;background:#dbefeb;border-left:.45rem solid #76b9ae;}
+.page-heading {padding-left:1rem;border-left:.5rem solid #a890cd;}
+@media(min-width:960px) {
+  body:is([data-page="practice"],[data-page="sources"]) #main {max-width:1000px;display:grid;grid-template-columns:minmax(200px,.55fr) minmax(0,1fr);align-content:start;column-gap:3rem;}
+  body:is([data-page="practice"],[data-page="sources"]) #main > * {grid-column:2;}
+  body:is([data-page="practice"],[data-page="sources"]) #main > .page-heading {grid-column:1;grid-row:1/span 7;align-self:start;position:sticky;top:1rem;}
+  .topic-list {display:block;}
+}
+@media(max-width:700px){
+  .cover-art {margin:.6rem .6rem 0;height:clamp(130px,39vw,235px);min-height:0;background-position:50% center;}
+  .st-today .edition-head h1 {font-size:2.75rem;}
+  .st-dir-list {gap:.5rem;}
+}
+.st-mast-inner {padding-block:.65rem;}
+@media(min-width:960px) {
+  body:is([data-page="daily"],[data-page="play"]) #main {max-width:1000px;}
+  .case-heading {padding:1.1rem 1.6rem;}
+  .case-heading h1 {max-width:50ch;font-size:1.95rem;}
+  .case-heading h1 .case-context {font-size:1.12rem;}
+  .cover-art {background-position:11% center;}
+}
