@@ -664,3 +664,38 @@ body { background:var(--paper); }
 .takeaway {font-weight:720;}
 @media(min-width:930px){body[data-page="practice"] #main{max-width:930px}.topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.6rem}.topic-card.mixed{grid-column:1/-1}.page-heading{margin-bottom:1rem}}
 @media(max-width:700px){.st-today{display:flex;flex-direction:column;border-radius:15px 15px 40px 15px}.cover-art{order:-1;height:140px;min-height:0;background-position:center 48%}.edition-head {flex-direction:row;align-items:center;justify-content:space-between}.edition-head>span{order:2;font-size:.78rem}.st-today .edition-head h1{font-size:2.8rem}.st-dir-list{gap:.45rem}.st-dir-row{padding:.8rem 1rem}.st-dir-row strong{font-size:1.2rem}}
+
+:root {
+  --paper:#fffcff; --ink:#3e2442; --muted:#68516a; --action:#592253; --action-hover:#43143e;
+  --case-ink:#3e2442; --field-border:#997987; --link:#722b54; --surface:#fae9e3;
+}
+.st-today { display:grid; grid-template-columns:1fr; grid-template-rows:auto auto; border-radius:26px; background:#f9dad6; }
+.cover-art { grid-area:1/1; min-height:0; height:clamp(158px,18vw,245px); background-position:50% 62%; }
+.cover-copy { grid-area:2/1; display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:0 2rem; padding:1.55rem 2.25rem 1.8rem; }
+.edition-head { grid-column:1; grid-row:1/3; flex-direction:column; justify-content:center; }
+.edition-head > span {margin-top:.5rem;}
+.st-today .edition-head h1 {font-size:clamp(3rem,6.4vw,5.7rem); max-width:7ch; line-height:.9;}
+.cover-case {margin:0 0 .85rem;}
+.cover-case .case-ask {font-size:clamp(1.3rem,2.3vw,1.7rem);}
+.st-case-actions {grid-column:2;}
+.st-dir-row,.st-dir-row:nth-child(n) {border-radius:1rem; background:#ffe5a7;}
+.st-dir-row:nth-child(2) {background:#d5eefa;} .st-dir-row:nth-child(3) {background:#f0ddec;}
+.case-heading,.clue-list > .active-clue,.topic-card.mixed,.clinic-feedback { border-radius:1.2rem; }
+.case-heading,.topic-card.mixed {background:#f9dad6;}
+.clue-list > .active-clue {background:#dceff5;}
+.clinic-feedback {background:#e0f1df;}
+.page-heading {border-bottom:.4rem solid #f9dad6; padding-bottom:.9rem;}
+@media(min-width:960px) {
+  body:is([data-page="daily"],[data-page="play"]) #main {max-width:1080px;}
+  .case-layout {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:2rem;align-items:start;}
+  .case-heading h1 {font-size:2.12rem;}
+}
+@media(max-width:700px) {
+  .cover-art {height:clamp(110px,32vw,190px);}
+  .st-today .cover-copy {display:block;padding:1.15rem;}
+  .edition-head {flex-direction:row;justify-content:space-between;align-items:baseline;}
+  .edition-head > span {margin:0;}
+  .st-today .edition-head h1 {max-width:none;font-size:2.45rem;}
+  .cover-case {margin:.8rem 0 1rem;}
+}
+.clue-header h2 {color:var(--ink);}
