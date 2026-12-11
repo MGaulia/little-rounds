@@ -80,6 +80,7 @@ def build(hosted=False):
     catalog = load_catalog()
     assets = {}
     if hosted:
+        assets["little-rounds.jpg"] = (SOURCE / "assets" / "little-rounds.jpg").read_bytes()
         questions = catalog.pop("questions")
         question_file = json_bytes(questions)
         name = f"clinic-questions.{hashlib.sha256(question_file).hexdigest()[:12]}.json"
