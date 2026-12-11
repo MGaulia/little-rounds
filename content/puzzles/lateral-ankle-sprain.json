@@ -59,7 +59,7 @@
   ],
   "followup": {
     "prompt": "A doctor diagnosed a mild lateral ankle sprain in a 14-year-old. The ankle is stable and there’s no fracture. A few days later, the swelling is easing. She walks across a room with a mild ache but limps on longer walks even at a slow pace. How should she get back to walking between classes?",
-    "casePrompt": "The doctor confirms a mild sprain and a stable ankle. A few days later, the swelling is easing. She walks across a room with a mild ache but limps on longer walks. How should she get back to walking between classes?",
+    "casePrompt": "The doctor confirms a mild sprain and a stable ankle. A few days later, the swelling is easing. She walks across a room with a mild ache but limps on longer walks even at a slow pace. How should she get back to walking between classes?",
     "options": [
       "Keep weight off the ankle until all the swelling has gone.",
       "Start with short walks and build up as comfort allows, using crutches if needed.",
