@@ -1,0 +1,77 @@
+{
+  "id": "prone-pivoting",
+  "answer": "Prone pivoting",
+  "aliases": [
+    "Pivoting in prone",
+    "Prone pivot",
+    "Pivoting",
+    "Pivot",
+    "Belly pivot",
+    "Belly pivoting",
+    "Tummy pivot",
+    "Tummy pivoting",
+    "Pivoting on the tummy",
+    "Pivoting on the belly",
+    "Prone spinning"
+  ],
+  "topic": "Motor development",
+  "category": "Movement skill",
+  "question": "My baby turns to face whoever is playing with her, but she stays in the middle of the mat. What’s this movement called?",
+  "clues": [
+    {
+      "label": "Starting position",
+      "text": "She’s on her tummy, propped on her forearms and looking at me."
+    },
+    {
+      "label": "What catches her eye",
+      "text": "Her dad sits down to her right. She turns her head to look at him."
+    },
+    {
+      "label": "Arms",
+      "text": "She moves her hands sideways in little steps and her shoulders follow."
+    },
+    {
+      "label": "Feet",
+      "text": "As her shoulders move to the right, her feet slide to the left across the mat."
+    },
+    {
+      "label": "The turn",
+      "text": "Her whole body swings around to face Dad. Her tummy stays over the same spot on the mat."
+    }
+  ],
+  "explanation": "In prone pivoting, a baby turns in a circle or part of a circle on her tummy. She changes which way she faces while staying in roughly the same place.",
+  "sources": [
+    {
+      "org": "Pathways.org",
+      "title": "Tummy Time Abilities at 6 Months · Abilities at 6 months and older",
+      "url": "https://pathways.org/videos/tummy-time-abilities-at-6-months"
+    },
+    {
+      "org": "Pathways.org",
+      "title": "Why You Should Encourage Crawling — and How To Do It · Encouraging Crawling",
+      "url": "https://pathways.org/why-and-how-to-encourage-crawling"
+    },
+    {
+      "org": "University Hospitals Dorset NHS Foundation Trust, Acute Paediatric Physiotherapy Department",
+      "title": "Promoting Physical Development: Sitting to Crawling · To help your baby to crawl, p. 2",
+      "url": "https://www.uhd.nhs.uk/uploads/about/docs/our_publications/patient_information_leaflets/Childrens_therapy/Childrens_physiotherapy/Sitting-to-crawling-advice.pdf"
+    },
+    {
+      "org": "American Academy of Pediatrics",
+      "title": "Back to Sleep, Tummy to Play: Give Your Baby a Safe, Strong Start · How can I exercise my baby during tummy time?",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/back-to-sleep-tummy-to-play.aspx"
+    }
+  ],
+  "followup": {
+    "prompt": "A baby is awake and enjoying tummy time on the mat with her dad. She can grab the rattle beside her without turning. Where could he move it to encourage her to turn her whole body on her tummy?",
+    "casePrompt": "She’s awake and enjoying tummy time with Dad. She grabs the rattle beside her without turning. Where could he move it to encourage another pivot?",
+    "options": [
+      "To one side, just beyond her outstretched hand.",
+      "Straight ahead, just beyond both hands.",
+      "To her other side, within easy reach of that hand."
+    ],
+    "correct": 0,
+    "rationale": "A toy just out of reach to one side gives her a reason to turn her body. She can already grab a nearby toy by reaching alone. A toy straight ahead encourages forward movement.",
+    "source": 1
+  }
+}
