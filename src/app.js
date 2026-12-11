@@ -176,40 +176,65 @@
     return `<span class="case-context">${esc(question.slice(0, ask.index).trimEnd())}</span> <span class="case-ask">${esc(ask.segment.trim())}</span>`;
   }
 
+  function roundOutcome(round) {
+    return rounds.won(round) ? `Solved in ${round.actions.length} of 5` : 'Answer revealed';
+  }
+
   function home() {
-    const daily = state.daily[today];
-    const item = daily ? rounds.byId.get(daily.id) : rounds.dailyCase(today);
+    const daily = state.daily[today] || { id: rounds.dailyCase(today).id, actions: [] };
+    const item = rounds.byId.get(daily.id);
     const date = new Date(today + 'T12:00:00').toLocaleDateString('en-US', {
       weekday: 'long', month: 'long', day: 'numeric'
     });
     let action = 'Play the daily round';
-    if (daily && rounds.complete(daily)) action = 'View today’s result';
-    else if (daily && rounds.done(daily)) action = 'Continue to the follow-up';
-    else if (daily?.actions.length) action = 'Resume the daily round';
+    let progress = 'Up to five clues and one case decision.';
+    if (rounds.done(daily)) {
+      const complete = rounds.complete(daily);
+      action = complete ? 'View today’s result' : 'Continue to the follow-up';
+      progress = complete ? `Round complete · ${roundOutcome(daily)}` : roundOutcome(daily);
+    } else if (daily.actions.length || readDraft('daily', daily).trim()) {
+      action = 'Resume the daily round';
+      progress = `Clue ${rounds.revealed(daily)} of 5`;
+    }
 
-    return `<div class="st-home">
-      <section class="st-today" aria-labelledby="st-home-title"><div class="cover-art" aria-hidden="true"></div><div class="cover-copy">
-        <div class="edition-head"><h1 id="st-home-title">Daily round</h1><span><time datetime="${today}">${esc(date)}</time></span></div>
-        <p class="cover-case">${caseText(item.question)}</p>
-        <div class="st-case-actions">
-          <a class="st-launch" href="#daily">${action}${icon('arrow', 17)}</a>
-          <p class="st-how">Up to five clues and one case decision.</p>
-        </div></div>
+    return `<section class="st-today" aria-labelledby="st-home-title">
+        <div class="cover-art" aria-hidden="true"></div>
+        <div class="cover-copy">
+          <div class="edition-head">
+            <h1 id="st-home-title">Daily round</h1>
+            <time datetime="${today}">${esc(date)}</time>
+          </div>
+          <p class="cover-case">${caseText(item.question)}</p>
+          <div class="st-case-actions">
+            <a class="st-launch" href="#daily">${action}${icon('arrow', 17)}</a>
+            <p class="st-how">${progress}</p>
+          </div>
+        </div>
       </section>
       <nav class="st-dir-list" aria-label="More ways to use Little Rounds">
         <a class="st-dir-row" href="#practice"><strong>Practice</strong><span>Choose a topic or look up a specific case.</span>${icon('arrow', 18)}</a>
         <a class="st-dir-row" href="#questions"><strong>Clinic Q&amp;A</strong><span>Decide what you would do next in clinic.</span>${icon('arrow', 18)}</a>
         <a class="st-dir-row" href="#sources"><strong>Sources</strong><span>Find the guidance behind a puzzle.</span>${icon('arrow', 18)}</a>
-      </nav>
-    </div>`;
+      </nav>`;
   }
 
   function gameHeading(practice) {
     let edition = `Daily round #${rounds.dailyNumber(today)}`;
     if (practice) edition = state.topic === 'Mixed practice' ? 'Mixed practice' : `Practice · ${esc(state.topic)}`;
-    if (rounds.done(current)) return `<header class="case-heading solved-heading"><p class="edition-line">${edition}</p><h1 id="case-title" tabindex="-1">Case follow-up</h1><details class="recap"><summary>Review the original case</summary><p>${caseText(puzzle.question)}</p></details></header>`;
-return `<header class="case-heading">
-      <p class="edition-line">${edition}</p><h1 id="case-title" tabindex="-1">${caseText(puzzle.question)}</h1>
+    if (!rounds.done(current)) {
+      return `<header class="case-heading">
+        <p class="edition-line">${edition}</p>
+        <h1 id="case-title" tabindex="-1">${caseText(puzzle.question)}</h1>
+      </header>`;
+    }
+
+    const complete = rounds.complete(current);
+    return `<header class="case-heading round-outcome">
+      <p class="edition-line">${edition}</p>
+      <p class="result-kicker">${icon(rounds.won(current) ? 'check' : 'flag', 16)}${complete ? 'Round complete · ' : ''}${roundOutcome(current)}</p>
+      <h1 tabindex="-1" id="result-heading">${esc(puzzle.answer)}</h1>
+      ${complete ? `<p class="explanation">${esc(puzzle.explanation)}</p>` : ''}
+      <details class="recap"><summary>Review the original case</summary><p>${caseText(puzzle.question)}</p></details>
     </header>`;
   }
 
@@ -410,18 +435,23 @@ return `<header class="case-heading">
         <span class="choice-letter" aria-hidden="true">${String.fromCharCode(65 + index)}</span>
         <span class="choice-body">${esc(option)}${status ? `<strong>${status}</strong>` : ''}</span></button>`;
     }).join('');
-    const heading = inRound ? 'h3' : 'h2';
+    const label = inRound ? 'aria-label="Follow-up on this case"' : 'aria-labelledby="clinic-prompt"';
     const review = `<div class="clinic-choices" role="group" aria-labelledby="clinic-prompt">${choices}</div>`;
+    const missed = answered && picked !== q.correct;
     const feedback = answered ? `<div class="clinic-feedback" tabindex="-1" id="clinic-feedback">
-      <p class="decision-status">${picked === q.correct ? 'Your answer · Correct' : 'Correct answer'}</p>
-      <p class="takeaway">${esc(q.options[q.correct])}</p><p class="decision-reason">${esc(q.rationale)}</p>
-      ${sourceLinks(item, [source])}${picked !== q.correct ? `<p class="chosen-answer"><strong>Your answer · Incorrect</strong> ${esc(q.options[picked])}</p>` : ''}</div>` : '';
+      ${missed ? `<p class="chosen-answer"><strong>Your answer · Incorrect</strong> ${esc(q.options[picked])}</p>` : ''}
+      <div class="correct-answer">
+        <p class="decision-status">${missed ? 'Correct answer' : 'Your answer · Correct'}</p>
+        <p class="takeaway">${esc(q.options[q.correct])}</p>
+        <p class="decision-reason">${esc(q.rationale)}</p>
+        ${sourceLinks(item, [source])}
+      </div>
+    </div>` : '';
     const retry = !inRound && answered ? `<button type="button" class="text-btn" data-action="retry-clinic" data-case="${esc(item.id)}">Try again</button>` : '';
     const advance = inRound ? '' : `<button type="button" class="${answered ? 'primary' : 'text-btn'}" data-action="next-clinic">${answered ? 'Next question' : 'Skip this question'}</button>`;
-    return `<section class="clinic-card ${inRound ? 'embedded' : 'panel'}" aria-labelledby="clinic-prompt">
-      ${inRound ? '<h2 class="clinic-subtitle">Follow-up on this case</h2>' : ''}
+    return `<section class="clinic-card ${inRound ? 'embedded' : 'panel'}" ${label}>
       ${inRound && current.followupAnswer === null ? '<p class="followup-instruction">Choose an answer to finish the round.</p>' : ''}
-      <${heading} id="clinic-prompt" tabindex="-1">${caseText(inRound && q.casePrompt ? q.casePrompt : q.prompt)}</${heading}>
+      <h2 id="clinic-prompt" tabindex="-1">${caseText(inRound && q.casePrompt ? q.casePrompt : q.prompt)}</h2>
       ${answered ? `${feedback}<details class="recap answer-review"><summary>Review answer choices</summary>${review}</details>` : review}
       ${retry || advance ? `<div class="clinic-bottom">${retry}${advance}</div>` : ''}
       ${clinicStored ? '' : '<p class="source-count">Answers are saved for this visit only.</p>'}</section>`;
@@ -564,17 +594,11 @@ return `<header class="case-heading">
   }
 
   function resultPanel() {
-    const won = rounds.won(current);
-    const count = current.actions.length;
     const nextAction = page === 'play' ? 'next-practice' : 'open-practice';
     const complete = rounds.complete(current);
     const actions = complete ? `<div class="result-actions"><button class="primary" data-action="${nextAction}">${page === 'play' ? 'Next puzzle' : 'Play a practice round'}</button>
       <button class="secondary" data-action="share">${icon('copy',16)} Copy result</button></div><div id="share-state" role="status"></div>` : '';
-    const outcome = won ? `Solved in ${count} of 5` : 'Answer revealed';
     return `<section class="result-panel ${complete ? 'round-complete' : 'round-pending'}">
-      <div class="round-outcome"><p class="result-kicker">${icon(won ? 'check' : 'flag', 16)}${complete ? 'Round complete · ' : ''}${outcome}</p>
-        <h2 tabindex="-1" id="result-heading">${esc(puzzle.answer)}</h2>
-        ${complete ? `<p class="explanation">${esc(puzzle.explanation)}</p>` : ''}</div>
       ${choicesPanel(puzzle,true)}${actions}
       ${!complete ? `<details class="recap"><summary>About this answer</summary><p class="explanation">${esc(puzzle.explanation)}</p></details>` : ''}
       <details class="recap round-sources"><summary>References for the case</summary>${sourceLinks(puzzle)}</details>
@@ -590,7 +614,14 @@ return `<header class="case-heading">
     };
     puzzle = rounds.byId.get(current.id);
     const content = rounds.done(current) ? resultPanel() : answerPanel();
-    return `<div class="case-layout">${gameHeading(practice)}<div class="case-work">${roundSteps()}${practice && practiceNotice ? `<p class="practice-notice" role="status">${esc(practiceNotice)}</p>` : ''}<div class="st-game-content">${content}</div></div></div>`;
+    return `<div class="case-layout">
+      ${gameHeading(practice)}
+      <div class="case-work">
+        ${roundSteps()}
+        ${practice && practiceNotice ? `<p class="practice-notice" role="status">${esc(practiceNotice)}</p>` : ''}
+        ${content}
+      </div>
+    </div>`;
   }
   function pool(topic) {
     return rounds.cases.filter(c => (topic === 'Mixed practice' || c.topic === topic) && c.id !== (state.daily[
@@ -775,7 +806,7 @@ return `<header class="case-heading">
       $('#answer-hint').textContent = available.length > suggestionLimit ?
         `Showing ${suggestionLimit} of ${available.length} matches. Keep typing to narrow the list.` : '';
     }
-    if (available.length <= suggestionLimit) say(`${options.length} matching answers`);
+    if (available.length <= suggestionLimit) say(options.length === 1 ? '1 matching answer' : `${options.length} matching answers`);
   }
 
   function choose(index) {
@@ -1048,11 +1079,11 @@ return `<header class="case-heading">
   });
   document.addEventListener('focusout', e => {
     // A touch browser can blur the field without a focus target before the option's click.
-    if (e.target.id === 'answer-field' && e.relatedTarget && !e.relatedTarget.closest('.combo') && !e.relatedTarget.closest('.skip-line')) closeOptions();
+    if (e.target.id === 'answer-field' && e.relatedTarget && !e.relatedTarget.closest('.answer-panel')) closeOptions();
   });
   document.addEventListener('pointerdown', e => {
-    // Collapsing the list before pointerup would move the skip button out from under a tap.
-    if (!e.target.closest('.combo') && !e.target.closest('.skip-line')) closeOptions();
+    // Keep the space under the field until click, especially when Guess wraps below it.
+    if (!e.target.closest('.answer-panel')) closeOptions();
   });
   document.addEventListener('mousedown', e => {
     if (e.target.closest('[data-option]')) e.preventDefault();

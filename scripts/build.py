@@ -14,7 +14,6 @@ CONTENT = ROOT / "content"
 OUTPUT = ROOT / "index.html"
 CATALOG_DAILY_FROM = "2026-12-08"
 FONTS = (
-    ("Hedvig Letters Serif", "hedvig-letters-serif", "400"),
     ("Bricolage Grotesque", "bricolage-grotesque", "500 800"),
     ("DM Sans", "dm-sans", "400 700"),
 )

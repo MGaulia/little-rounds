@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T19:10:18Z",
+  "generatedAt": "2026-12-11T22:18:18Z",
   "title": "Design System for Little Rounds",
   "extensions": {
     "colorMeta": {
@@ -30,7 +30,7 @@
     "shadows": [
       {
         "name": "menu",
-        "value": "0 5px 20px rgb(72 47 28 / 13%)",
+        "value": "0 5px 20px rgb(62 36 66 / 13%)",
         "purpose": "Separate the open menu from the case."
       }
     ],
@@ -48,11 +48,15 @@
       },
       {
         "name": "home-stack",
-        "value": "740px"
+        "value": "42rem"
       },
       {
         "name": "compact-gutters",
         "value": "850px"
+      },
+      {
+        "name": "round-columns",
+        "value": "54rem"
       }
     ]
   },
@@ -63,7 +67,7 @@
       "refersTo": "button-primary",
       "description": "Advance the current task.",
       "html": "<button class=\"ds-primary\">Guess</button>",
-      "css": ".ds-primary{min-height:46px;padding:.62rem 1.15rem;border:1px solid var(--action,#a7432d);border-radius:var(--radius-field,5px);background:var(--action,#a7432d);color:var(--action-text,#fffbf6);font:650 1rem var(--body,sans-serif)}.ds-primary:hover{background:var(--action-hover,#843321)}.ds-primary:focus-visible{outline:3px solid var(--focus,#8b3d39);outline-offset:3px}"
+      "css": ".ds-primary{min-height:46px;padding:.62rem 1.35rem;border:1px solid var(--action,#592253);border-radius:var(--radius-action,999px);background:var(--action,#592253);color:var(--action-text,#fff7fc);font:650 1rem var(--body,sans-serif)}.ds-primary:hover{background:var(--action-hover,#43143e)}.ds-primary:focus-visible{outline:3px solid var(--focus,#6a2683);outline-offset:3px}"
     },
     {
       "name": "Secondary action",
@@ -71,7 +75,7 @@
       "refersTo": "button-secondary",
       "description": "Offer a parallel or reversible action.",
       "html": "<button class=\"ds-secondary\">Copy result</button>",
-      "css": ".ds-secondary{min-height:46px;padding:.62rem 1.15rem;border:1px solid var(--field-border,#897866);border-radius:var(--radius-field,5px);background:transparent;color:var(--ink,#302b26);font:650 1rem var(--body,sans-serif)}.ds-secondary:hover{background:var(--surface-hover,#f4e5d6)}.ds-secondary:focus-visible{outline:3px solid var(--focus,#8b3d39);outline-offset:3px}"
+      "css": ".ds-secondary{min-height:46px;padding:.62rem 1.15rem;border:1px solid var(--field-border,#90717f);border-radius:var(--radius-field,12px);background:transparent;color:var(--ink,#3e2442);font:650 1rem var(--body,sans-serif)}.ds-secondary:hover{background:var(--surface-hover,#f3e4f2)}.ds-secondary:focus-visible{outline:3px solid var(--focus,#6a2683);outline-offset:3px}"
     },
     {
       "name": "Guess field",
@@ -79,7 +83,7 @@
       "refersTo": "input-guess",
       "description": "Enter a clinical name or abbreviation.",
       "html": "<label class=\"ds-field-label\">Name the condition<input class=\"ds-field\" placeholder=\"Name or abbreviation\"></label>",
-      "css": ".ds-field-label{display:grid;gap:7px;font:680 1rem var(--display,sans-serif)}.ds-field{min-height:46px;padding:.65rem .8rem;border:1px solid var(--field-border,#897866);border-radius:var(--radius-field,5px);background:var(--field,#fffdf8);color:var(--ink,#302b26);font:400 1rem var(--body,sans-serif)}.ds-field:focus-visible{outline:3px solid var(--focus,#8b3d39);outline-offset:3px}"
+      "css": ".ds-field-label{display:grid;gap:7px;font:680 1rem var(--display,sans-serif)}.ds-field{min-height:46px;padding:.65rem .8rem;border:1px solid var(--field-border,#90717f);border-radius:var(--radius-field,12px);background:var(--field,#fffefc);color:var(--ink,#3e2442);font:400 1rem var(--body,sans-serif)}.ds-field:focus-visible{outline:3px solid var(--focus,#6a2683);outline-offset:3px}"
     },
     {
       "name": "Clinical choice",
@@ -87,22 +91,22 @@
       "refersTo": "choice",
       "description": "Present a next step with room for its full text.",
       "html": "<button class=\"ds-choice\"><span class=\"ds-letter\">A</span> Ask about the family’s goals</button>",
-      "css": ".ds-choice{display:flex;align-items:baseline;gap:.8rem;min-height:54px;padding:.85rem 1rem;text-align:start;border:1px solid var(--field-border,#897866);border-radius:var(--radius-field,5px);background:var(--choice-fill,#fffaf1);color:var(--ink,#302b26);font:400 1rem var(--body,sans-serif)}.ds-choice:hover{background:var(--surface-hover,#f4e5d6);border-color:var(--action,#a7432d)}.ds-choice:focus-visible{outline:3px solid var(--focus,#8b3d39);outline-offset:3px}.ds-letter{display:inline-grid;place-items:center;min-width:1.65rem;min-height:1.65rem;border:1px solid var(--field-border,#897866);border-radius:50%;font-weight:700}"
+      "css": ".ds-choice{display:flex;align-items:baseline;gap:.8rem;min-height:54px;padding:.85rem 1rem;text-align:start;border:1px solid var(--field-border,#90717f);border-radius:var(--radius-field,12px);background:var(--choice-fill,#fffdf9);color:var(--ink,#3e2442);font:400 1rem var(--body,sans-serif)}.ds-choice:hover{background:var(--surface-hover,#f3e4f2);border-color:var(--action,#592253)}.ds-choice:focus-visible{outline:3px solid var(--focus,#6a2683);outline-offset:3px}.ds-letter{display:inline-grid;place-items:center;min-width:1.65rem;min-height:1.65rem;border:1px solid var(--field-border,#90717f);border-radius:50%;background:var(--tint,#efdef3);font-weight:700}"
     },
     {
       "name": "Current clue",
       "kind": "card",
       "refersTo": "current-clue",
-      "description": "Set the current observation between two rules on the paper surface.",
+      "description": "Give the current observation a blue panel beside the case.",
       "html": "<article class=\"ds-clue\"><strong>Clue 1 of 5</strong><p>The family describes what happens during everyday play.</p></article>",
-      "css": ".ds-clue{padding:1rem .9rem;border-top:2px solid var(--case-ink,#283b32);border-bottom:1px solid var(--rule,#b8a795);background:var(--surface,#fff9ef);color:var(--ink,#302b26);font:400 1.0625rem/1.55 var(--body,sans-serif)}.ds-clue strong{color:var(--action,#a7432d);font:700 .875rem var(--display,sans-serif)}.ds-clue p{margin:.38rem 0 0}"
+      "css": ".ds-clue{padding:1.2rem;border-radius:var(--radius-panel,18px);background:var(--clue-fill,#dceff5);color:var(--ink,#3e2442);font:400 1.0625rem/1.55 var(--body,sans-serif)}.ds-clue strong{font:700 .875rem var(--display,sans-serif)}.ds-clue p{margin:.38rem 0 0}"
     }
   ],
   "narrative": {
-    "northStar": "A clinical case sheet",
+    "northStar": "Soft Blocks",
     "overview": "The family’s question starts the round. The clue, decision, and evidence each have a visible place in the reading order.",
     "keyCharacteristics": [
-      "A four-color mark on cream paper",
+      "Foam play equipment, plum controls and pastel case panels",
       "Readable case and decision typography",
       "One dominant action per step",
       "Chronological clues and cited feedback"
@@ -110,7 +114,7 @@
     "rules": [
       {
         "name": "Color for meaning",
-        "body": "Use rust for actions and green for confirmed outcomes. Pair color with a written state.",
+        "body": "Use peach for the case and blue for the current clue. Label outcomes in words and show the player’s choice before the rationale.",
         "section": "colors"
       }
     ],
