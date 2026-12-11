@@ -1,0 +1,35 @@
+{
+  "id": "swimming-progress-without-weight-loss",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Is swimming helping if my weight hasn’t changed?",
+  "followup": {
+    "prompt": "An eleven-year-old living with obesity and her dad agree to discuss her weight at a physio visit. She loves going to the pool with friends. She used to stop halfway down the pool. Now she can swim a full length. She asks, “I still weigh the same. Is swimming helping?” How would you respond?",
+    "options": [
+      "“Let’s follow your weight a little longer before we decide if dancing is helping.”",
+      "“Yes. You can swim a whole length now. What would you like to try next?”",
+      "“Let’s switch to a fitness class so we can track how hard you’re working.”"
+    ],
+    "correct": 1,
+    "rationale": "She can swim farther with her friends. That matters even when her weight stays the same. Encourage her to keep swimming and choose the next goal with her and her dad.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "NICE",
+      "title": "Overweight and obesity management · NG246, recommendations 1.15.5 to 1.15.7 on physical activity for children and young people",
+      "url": "https://www.nice.org.uk/guidance/ng246/chapter/Physical-activity-and-diet#physical-activity-approaches-for-children-and-young-people"
+    },
+    {
+      "org": "NICE",
+      "title": "Overweight and obesity management · NG246, recommendations 1.1.3, 1.1.5 and 1.2.3 on discussions with families",
+      "url": "https://www.nice.org.uk/guidance/ng246/chapter/General-principles-of-care"
+    },
+    {
+      "org": "CMAJ",
+      "title": "Managing obesity in children: a clinical practice guideline · Box 1, good practice statements on participation and health outcomes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12007946/"
+    }
+  ]
+}
