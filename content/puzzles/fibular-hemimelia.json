@@ -9,11 +9,11 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "Our child was born with one lower leg shorter than the other and fewer toes on that foot. Which condition could explain these differences?",
+  "question": "Our baby was born with one lower leg shorter than the other. Which condition could explain the difference?",
   "clues": [
     {
-      "label": "History",
-      "text": "The right lower limb was already shorter at birth."
+      "label": "Foot shape",
+      "text": "The baby has fewer toes on the right foot, the side with the shorter leg."
     },
     {
       "label": "Lower leg",
@@ -41,12 +41,12 @@
     }
   ],
   "followup": {
-    "prompt": "Imaging shows that the ACL did not form, yet the child reports no giving way and manages everyday tasks. What should guide discussion of the knee with the team?",
-    "casePrompt": "Imaging shows that the anterior cruciate ligament (ACL) never formed. The child says the knee never gives way during everyday activities. What should guide the team’s discussion about the knee?",
+    "prompt": "A child with fibular hemimelia was born without an anterior cruciate ligament (ACL). The child manages everyday activities without the knee giving way. What should guide the team’s discussion about the knee?",
+    "casePrompt": "Years later, imaging shows that the anterior cruciate ligament (ACL) never formed. The child says the knee never gives way during everyday activities. What should guide the team’s discussion about the knee?",
     "options": [
       "Assume that the absent ligament requires reconstruction before ordinary walking",
       "Infer knee stability from the number of toe rays on the affected side",
-      "Assess symptoms and functional stability because an absent ACL can be clinically well tolerated"
+      "Check for symptoms and assess how stable the knee is in daily life"
     ],
     "correct": 2,
     "rationale": "POSNA describes frequent cruciate absence but relatively uncommon instability requiring intervention. The child’s symptoms, examination and planned treatment matter alongside the scan.",

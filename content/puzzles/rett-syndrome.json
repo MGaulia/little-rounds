@@ -7,19 +7,19 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Neurodevelopmental condition",
-  "question": "My daughter used to reach for toys. She now does this less often and repeats the same hand movements instead. Which condition could explain this loss of skills?",
+  "question": "My daughter used to reach for toys. Now she often repeats the same hand movements instead. Which condition could explain this change?",
   "clues": [
     {
       "label": "Earlier development",
-      "text": "She learned to use her hands to play and developed early communication skills before losing some of those skills."
+      "text": "She has lost some of the communication skills she learned as a young child."
     },
     {
       "label": "Movement",
-      "text": "Her steps became difficult to plan and her walking was unsteady."
+      "text": "She has trouble planning her steps and walks unsteadily."
     },
     {
       "label": "Hands",
-      "text": "Repeated wringing and washing-like hand movements replaced many purposeful hand actions."
+      "text": "She often wrings her hands or rubs them together as if washing them."
     },
     {
       "label": "Communication",
@@ -27,7 +27,7 @@
     },
     {
       "label": "Genetics",
-      "text": "Testing found a pathogenic MECP2 variant in the setting of characteristic regression and hand stereotypies."
+      "text": "Genetic testing shows a disease-causing variant in the MECP2 gene."
     }
   ],
   "explanation": "Classic Rett syndrome combines regression, loss of purposeful hand use, characteristic stereotyped hand movements and gait abnormalities. Communication ability can be underestimated when speech and purposeful movement are limited.",
@@ -44,11 +44,11 @@
     }
   ],
   "followup": {
-    "prompt": "Her school team wants to stop mobility practice because her walking level has stayed the same this term. Which therapy goal is consistent with the Rett consensus guidance?",
+    "prompt": "A girl with Rett syndrome walks about as well as she did at the start of term. Her school team is considering stopping walking practice. Which goal fits the Rett consensus guidance?",
     "options": [
-      "Continue an individualized mobility goal if maintaining that skill supports her participation.",
-      "Keep therapy only for skills that improve on every termly test.",
-      "Replace mobility work with seated activities solely because she has Rett syndrome."
+      "Keep practising walking if it helps her take part at school.",
+      "Switch to skills she can improve each term and measure that progress.",
+      "Focus on seated activities because of her Rett diagnosis."
     ],
     "correct": 0,
     "rationale": "The Rett consensus guidance includes maintaining skills as well as recovering them. The team should consider whether a meaningful ability, such as getting around at school, is being sustained.",

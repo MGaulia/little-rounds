@@ -10,11 +10,11 @@
   ],
   "topic": "Motor development",
   "category": "Movement skill",
-  "question": "A boy makes his way along a line of chalk squares, lifting his left foot and pushing off with his right. What movement skill is he practicing?",
+  "question": "A boy moves along a line of chalk squares, keeping his left foot off the ground. What movement skill is he practicing?",
   "clues": [
     {
       "label": "Game",
-      "text": "A child follows a chalk path through a row of single squares."
+      "text": "He moves from one square to the next with a single push from his right foot."
     },
     {
       "label": "Preparation",
@@ -22,7 +22,7 @@
     },
     {
       "label": "Flight",
-      "text": "There is a short moment with both shoes clear of the surface."
+      "text": "For a moment, both feet are off the ground."
     },
     {
       "label": "Landing",
@@ -30,7 +30,7 @@
     },
     {
       "label": "Repetition",
-      "text": "The same foot springs and lands again in the next square without an intervening step."
+      "text": "He pushes off and lands on his right foot again in the next square, without taking a step."
     }
   ],
   "explanation": "Hopping means taking off and landing on the same foot. When hops repeat, the free leg and arms can contribute to balance and momentum.",
@@ -42,12 +42,12 @@
     }
   ],
   "followup": {
-    "prompt": "He can balance on his right foot and manage one hop, but holds his free leg rigid when he tries several in a row. Which cue keeps the game on one foot?",
+    "prompt": "A boy can balance on his right foot and hop once. When he tries several hops in a row, he holds his left leg stiff. Which cue could help him stay balanced while hopping?",
     "casePrompt": "The boy can balance on his right foot and hop once. When he tries several hops, he holds his left leg stiff. Which cue could help him keep his balance?",
     "options": [
-      "Put the left foot down between each square.",
-      "Hold the arms against the body and keep the left leg still.",
-      "Let the free leg and arms move to help him balance as he springs."
+      "Put your left foot down between squares.",
+      "Keep your arms by your sides and hold your left leg still.",
+      "Let your left leg and arms swing as you push off."
     ],
     "correct": 2,
     "rationale": "The non-hopping side can act as a counterbalance and help a series of hops flow. Putting the free foot down changes the one-foot sequence.",

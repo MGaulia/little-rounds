@@ -11,11 +11,11 @@
   "clues": [
     {
       "label": "Rehab visit",
-      "text": "The child already uses an artificial lower limb and returns for a fit review."
+      "text": "At a follow-up visit, the prosthetist checks how the leg fits after surgery."
     },
     {
       "label": "Changing fit",
-      "text": "As swelling changes after surgery, a previously well-fitting component can become loose."
+      "text": "As the swelling goes down, there is more room around the remaining limb."
     },
     {
       "label": "Location",
@@ -27,7 +27,7 @@
     },
     {
       "label": "Making it fit",
-      "text": "The prosthetist measures the residual limb to make this shaped receptacle."
+      "text": "The prosthetist takes measurements to shape this part around the residual limb."
     }
   ],
   "explanation": "The socket is fitted to the residual limb. St. Jude explains that a child may need several sockets while postoperative swelling changes.",
@@ -39,14 +39,14 @@
     }
   ],
   "followup": {
-    "prompt": "The prosthetic foot is undamaged. In the first months after surgery the limb has changed shape and the child feels movement inside the socket. What should the family arrange?",
+    "prompt": "A child’s residual limb has changed shape in the first few months after surgery. The child feels it moving inside the socket, and the prosthetic foot is undamaged. What should the family arrange?",
     "options": [
       "A socket-fit review with the prosthetist",
       "A different prosthetic foot of the same size",
       "A heavier shoe on the prosthetic side"
     ],
     "correct": 0,
-    "rationale": "The change is at the interface between the body and prosthesis. The prosthetist can assess whether an adjustment or another socket is needed.",
+    "rationale": "The fit has changed where the socket meets the residual limb. A prosthetist can assess whether to adjust or replace the socket.",
     "source": 0
   }
 }

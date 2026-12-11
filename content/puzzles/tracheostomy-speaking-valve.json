@@ -15,26 +15,26 @@
   "clues": [
     {
       "label": "Goal",
-      "text": "The team wants more of the child’s outgoing breath to reach the voice box."
+      "text": "The team wants more air to reach her voice box when she breathes out."
     },
     {
       "label": "Position",
-      "text": "The small attachment fits on the outside opening of the child’s tracheostomy tube."
+      "text": "The attachment fits over the outer end of her tracheostomy tube."
     },
     {
       "label": "Inspiration",
-      "text": "It opens when the child breathes in through the tube."
+      "text": "It opens as she breathes in through the tube."
     },
     {
       "label": "Expiration",
-      "text": "It closes when they breathe out, directing air around the tube and up toward the nose and mouth."
+      "text": "It closes as she breathes out, directing air around the tube and up toward her nose and mouth."
     },
     {
       "label": "Voice",
       "text": "Air moving past the vocal folds can produce sound while the tracheostomy stays in place."
     }
   ],
-  "explanation": "A one-way speaking valve redirects expired air through the upper airway. Children need an appropriate tracheostomy and an adequately patent route for exhalation.",
+  "explanation": "A one-way speaking valve redirects exhaled air through the upper airway. The child needs a suitable tracheostomy tube and enough space for air to pass around it and out through the upper airway.",
   "sources": [
     {
       "org": "American Thoracic Society",
@@ -48,14 +48,14 @@
     }
   ],
   "followup": {
-    "prompt": "A supervised first trial has been stopped because the child struggled to breathe out. Before considering another trial, what should the tracheostomy team investigate?",
+    "prompt": "A child has trouble breathing out during her first supervised trial of a tracheostomy speaking valve. The team stops the trial. What should they investigate before trying again?",
     "options": [
       "Whether a louder voice can be produced by taking a larger breath",
       "Whether a longer trial would give the child time to adjust",
-      "Whether air can pass adequately around the tube and through the upper airway"
+      "Whether enough air can pass around the tube and through the upper airway"
     ],
     "correct": 2,
-    "rationale": "Valve intolerance may indicate obstruction to expiration. The team assesses airway patency, tube fit and other factors before proceeding.",
+    "rationale": "Difficulty breathing out with the valve may signal a blockage. The team needs to check the upper airway, how the tube fits and other possible causes before another trial.",
     "source": 0
   }
 }

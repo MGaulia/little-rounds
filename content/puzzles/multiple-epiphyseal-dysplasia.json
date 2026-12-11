@@ -13,7 +13,7 @@
   "clues": [
     {
       "label": "Timing",
-      "text": "A school-aged child develops a change in gait along with aching hips and knees."
+      "text": "The limp began at school age, along with aching in both hips and knees."
     },
     {
       "label": "Movement",
@@ -21,7 +21,7 @@
     },
     {
       "label": "Distribution",
-      "text": "Both femoral heads look abnormal at about the same stage, while the spinal vertebrae appear normally formed."
+      "text": "X-rays show similar changes in both femoral heads at the same time. The vertebrae look normally formed."
     },
     {
       "label": "Other joints",
@@ -29,10 +29,10 @@
     },
     {
       "label": "Growth pattern",
-      "text": "Across several joints the epiphyses in this growing child are small and fragmented, while the neighboring shafts are relatively spared."
+      "text": "At several joints, the growing ends of the bones are small and fragmented. The shafts look relatively normal."
     }
   ],
-  "explanation": "Multiple epiphyseal dysplasia affects the developing ends of several bones. Lower-limb joint pain, synchronous bilateral hip abnormalities and irregular epiphyses beyond the hips point toward a skeletal dysplasia.",
+  "explanation": "Multiple epiphyseal dysplasia affects the growing ends of several bones. In this child, both hips show similar changes at the same time, and the knees are affected too.",
   "sources": [
     {
       "org": "Pediatric Orthopaedic Society of North America (POSNA)",
@@ -43,9 +43,9 @@
   "followup": {
     "prompt": "A child referred for a limp has changes in both hips that could be Perthes disease. Which finding in the orthopedic report suggests a bone growth disorder affecting joints beyond the hips?",
     "options": [
-      "Pain felt in the knee when the hip is moved",
-      "Irregular ossification centers at knees and wrists as well as at both hips",
-      "A limp that becomes more obvious after a long walk"
+      "Knee pain when the examiner moves the hip through its range",
+      "Irregular ossification centers at the hips, knees and wrists",
+      "A limp that becomes more pronounced after a long walk"
     ],
     "correct": 1,
     "rationale": "Irregular bone development at several joints supports a generalized skeletal disorder. Walking tolerance and movement at the knees as well as the hips help describe its effect on this child. A limp and referred knee pain can both occur with a hip condition alone.",

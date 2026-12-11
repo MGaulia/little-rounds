@@ -13,7 +13,7 @@
   "clues": [
     {
       "label": "Course",
-      "text": "On the way between classrooms he increasingly catches the front of a shoe during the swing phase of walking."
+      "text": "The problem has gradually become more noticeable as he walks between classrooms."
     },
     {
       "label": "Foot shape",
@@ -29,7 +29,7 @@
     },
     {
       "label": "Family history",
-      "text": "A parent has the same pattern; the neurology team describes an inherited peripheral neuropathy involving motor and sensory nerves."
+      "text": "A parent has the same difficulties. The neurology team describes an inherited disorder of the peripheral nerves that affects movement and sensation."
     }
   ],
   "explanation": "Charcot–Marie–Tooth disease is a group of inherited motor and sensory neuropathies. Distal weakness and sensory loss often affect walking before loss of hand strength and dexterity affects daily activities.",
@@ -50,7 +50,7 @@
     "options": [
       "Increase the distance he walks while wearing his usual footwear.",
       "Measure lower-leg strength again before changing his morning routine.",
-      "Try easier fastenings with occupational therapy and see whether he can use them himself."
+      "Work with occupational therapy to try fastenings he can use alone."
     ],
     "correct": 2,
     "rationale": "Loss of hand strength and fine movement can limit dressing. MDA gives easier fastenings as an example of how occupational therapy can preserve independence.",

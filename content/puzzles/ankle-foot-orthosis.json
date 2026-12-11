@@ -16,7 +16,7 @@
     },
     {
       "label": "Purpose",
-      "text": "The team wants support that controls the position of the foot relative to the lower leg."
+      "text": "The team wants to control the angle between her foot and lower leg."
     },
     {
       "label": "Shoes",
@@ -40,11 +40,11 @@
     }
   ],
   "followup": {
-    "prompt": "The brace has already been fitted. The family is buying school shoes. Which approach best checks whether the shoe and brace work together?",
+    "prompt": "A child has been fitted with an ankle-foot orthosis. How can her family check that new school shoes will work with the brace?",
     "options": [
       "Choose the same size as the previous school shoe without the brace present",
       "Choose an extra-long shoe and pack the toe with padding",
-      "Bring the brace and child to check space, fastening and fit together"
+      "Have her try the shoes on with the brace and check the fit and fastenings"
     ],
     "correct": 2,
     "rationale": "A shoe must accommodate the brace without bending or squeezing it and still hold the foot securely. Trying them together addresses both needs.",

@@ -13,26 +13,26 @@
   "clues": [
     {
       "label": "Setting",
-      "text": "During a movement game the group travels forwards to a lilting beat. There is no rope."
+      "text": "The class moves forward to the beat of the music. Nobody is using a rope."
     },
     {
       "label": "Weight transfer",
-      "text": "She moves her weight to one foot, lifts briefly into the air and lands."
+      "text": "She shifts her weight onto one foot and briefly springs into the air."
     },
     {
       "label": "Side change",
-      "text": "The next part begins on the opposite foot."
+      "text": "She starts the next part of the pattern on the opposite foot."
     },
     {
       "label": "Timing",
-      "text": "Each longer step has a smaller spring on the foot that just stepped."
+      "text": "After each long step, she makes a shorter spring on the same foot."
     },
     {
       "label": "Sequence",
-      "text": "Her feet make a repeating pattern of step right, spring on right, step left, spring on left."
+      "text": "She steps on her right foot, springs on the right, then repeats both movements on the left."
     }
   ],
-  "explanation": "In a skip, one foot steps and hops before the other foot takes its turn. A gallop keeps the same leading foot; successive skips alternate sides.",
+  "explanation": "Skipping alternates a step and a hop on one foot with a step and a hop on the other. In a gallop, the same foot leads each time.",
   "sources": [
     {
       "org": "Sport New Zealand (SPARC)",
@@ -41,10 +41,10 @@
     }
   ],
   "followup": {
-    "prompt": "She can perform the sequence when she concentrates on her feet. Her goal is to keep its rhythm during the class dance. Which activity best practices that goal?",
+    "prompt": "A girl can skip when she watches her feet. She wants to keep time with her classmates during a dance. Which activity would help her practice the rhythm?",
     "casePrompt": "The child can skip when she watches her feet. Which activity would help her keep time with her classmates during the dance?",
     "options": [
-      "Practice the alternating step–hop to a drumbeat she can comfortably follow.",
+      "Alternate step–hops to a drumbeat she can follow.",
       "See how far she can travel in a single hop on each foot.",
       "Travel sideways keeping the same foot in front throughout."
     ],

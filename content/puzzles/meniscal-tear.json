@@ -11,7 +11,7 @@
   "clues": [
     {
       "label": "Mechanism",
-      "text": "A teen changes direction on a planted foot with the knee partly bent."
+      "text": "His foot stayed planted as he changed direction with his knee partly bent."
     },
     {
       "label": "Examination",
@@ -44,11 +44,11 @@
     }
   ],
   "followup": {
-    "prompt": "His coach says the knee sometimes “locks.” Which description is most useful to pass to the orthopaedic team when considering a displaced tear?",
+    "prompt": "After a teenager twists his knee, his coach says the knee sometimes “locks.” Which detail would most concern the orthopedic team about a displaced meniscal tear?",
     "options": [
-      "The knee physically gets stuck before full extension, even after he stops moving.",
-      "It aches on the stairs but still reaches full extension.",
-      "The thigh feels tired near the end of practice."
+      "His knee stays stuck short of full extension even at rest.",
+      "His knee aches on stairs but he can fully straighten it.",
+      "His thigh feels tired toward the end of practice."
     ],
     "correct": 0,
     "rationale": "A true block to extension raises concern for a displaced piece of meniscus. Joint-line pain, weakness and pain-limited movement have different implications.",

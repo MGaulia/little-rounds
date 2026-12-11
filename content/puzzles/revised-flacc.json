@@ -14,11 +14,11 @@
   "clues": [
     {
       "label": "Setting",
-      "text": "A child with cognitive impairment is recovering from surgery and cannot give a reliable self-report."
+      "text": "She has a cognitive impairment and cannot reliably rate her own pain."
     },
     {
       "label": "Method",
-      "text": "The clinician observes behaviour to assess pain."
+      "text": "The clinician looks for changes in how she behaves."
     },
     {
       "label": "Personal cues",
@@ -47,15 +47,15 @@
     }
   ],
   "followup": {
-    "prompt": "The parent identifies a behaviour that is unusual for their child when comfortable and that regularly appears with pain. What should the team do with that observation on the revised FLACC?",
-    "casePrompt": "A parent explains that their child goes quiet when in pain and usually acts differently when comfortable. How should the team record and use this information on the revised FLACC?",
+    "prompt": "After surgery, a child with cognitive impairment cannot reliably rate her pain. Her parent says she often goes quiet when she hurts. How can the team use this observation on the revised FLACC pain scale?",
+    "casePrompt": "The parent says her daughter goes quiet when she is in pain. How should the team use this information on the revised FLACC?",
     "options": [
-      "Use only the preprinted descriptors to keep the scale identical for every child",
-      "Document the individual behaviour in the relevant category and use it during observation",
-      "Replace the observation with the parent’s single global pain rating"
+      "Use only the printed descriptions so the scale stays the same for every child",
+      "Record the behavior in the relevant category and watch for it during assessment",
+      "Use the parent’s overall pain rating in place of observing the child"
     ],
     "correct": 1,
-    "rationale": "The revised scale allows child-specific, caregiver-identified behaviours within its categories. That information helps clinicians recognize a child’s usual expression of pain.",
+    "rationale": "The revised FLACC lets clinicians add a child’s own signs of pain to the standard descriptions. A parent can help the team recognize those signs.",
     "source": 0
   }
 }

@@ -10,11 +10,11 @@
   "clues": [
     {
       "label": "Proportions",
-      "text": "The trunk is close to average length for age while the limbs are shorter."
+      "text": "The baby’s trunk is close to average length for their age."
     },
     {
-      "label": "Segments",
-      "text": "The upper arms and thighs are shorter relative to the forearms and shins."
+      "label": "Limb length",
+      "text": "The shortening is most pronounced in the upper arms and thighs."
     },
     {
       "label": "Face",
@@ -48,14 +48,14 @@
     }
   ],
   "followup": {
-    "prompt": "An infant with achondroplasia is gaining skills but sits later than babies of average stature. How should the team assess the infant’s development?",
+    "prompt": "An infant with achondroplasia is gaining motor skills but learned to sit later than most babies of average stature. How should the team assess development?",
     "options": [
-      "Use achondroplasia-specific developmental expectations and investigate delays relative to that pattern",
+      "Compare progress with milestones for children with achondroplasia and investigate any delays",
       "Use the general-population sitting age alone to decide whether the infant is delayed",
       "Wait until independent walking before assessing motor or early communication skills"
     ],
     "correct": 0,
-    "rationale": "International consensus recommends achondroplasia-specific screening of gross motor, fine motor and early communication skills. Monitoring against the appropriate pattern can identify a delay that merits further assessment.",
+    "rationale": "International consensus recommends screening gross motor, fine motor and early communication skills against milestones for children with achondroplasia. This helps the team spot delays that need further assessment.",
     "source": 1
   }
 }

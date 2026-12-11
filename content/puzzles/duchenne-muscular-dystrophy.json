@@ -20,7 +20,7 @@
     },
     {
       "label": "Floor transfer",
-      "text": "Rising from the floor, he uses his hands to push his trunk upright by pressing on his legs."
+      "text": "He presses his hands against his legs to push himself upright as he gets up from the floor."
     },
     {
       "label": "Calves",
@@ -45,11 +45,11 @@
     }
   ],
   "followup": {
-    "prompt": "A boy with Duchenne can do each part of a movement task once shown, but loses track of spoken instructions with several steps. His teacher notices the same difficulty. What should his physiotherapist discuss with the family?",
+    "prompt": "A boy with Duchenne muscular dystrophy can copy each part of an exercise but loses track of spoken instructions with several steps. His teacher has noticed the same difficulty. What should his physiotherapist suggest to his family and care team?",
     "options": [
       "Use his walking ability to decide whether he needs any learning support.",
       "Allow extra physical rest and defer discussion until his walking worsens.",
-      "Share the learning concerns with his family and team and discuss developmental or pediatric neuropsychological assessment."
+      "Discuss a developmental or pediatric neuropsychological assessment."
     ],
     "correct": 2,
     "rationale": "Duchenne can affect verbal learning and memory as well as strength. A developmental or neuropsychological assessment can help the family, school and physiotherapist find ways of teaching new tasks that work for this child.",

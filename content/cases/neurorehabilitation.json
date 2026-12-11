@@ -23,7 +23,7 @@
       },
       {
         "label": "Program design",
-        "text": "Some programs follow this one-handed practice with a separate phase of two-handed activities."
+        "text": "In some programs, a period of one-handed practice comes before a separate phase of two-handed activities."
       },
       {
         "label": "Equipment",
@@ -31,10 +31,10 @@
       },
       {
         "label": "Defining feature",
-        "text": "For part of the session, a mitt limits the less affected hand so the child can practice with the other."
+        "text": "A mitt temporarily limits use of the right hand so the child can practice with the left."
       }
     ],
-    "explanation": "CIMT pairs intensive practice of meaningful tasks with temporary restriction of the less affected limb. Bimanual training practices how the two hands work together and can follow CIMT.",
+    "explanation": "CIMT pairs intensive practice of meaningful tasks with a temporary restriction on the less affected arm or hand. Children may then practice using both hands together in bimanual training.",
     "sources": [
       {
         "org": "Cincinnati Children’s",
@@ -48,10 +48,10 @@
       }
     ],
     "followup": {
-      "prompt": "After a block of one-handed practice, a child’s goal is to open their lunchbox. Which task fits the bimanual phase of therapy?",
+      "prompt": "A child wants to open their lunchbox independently. After a block of one-handed practice, which task would you choose for the bimanual phase of therapy?",
       "options": [
         "Reach for the lunchbox with the more affected hand alone",
-        "Hold the box steady with one hand and work the latch with the other",
+        "Steady the box with one hand and open it with the other",
         "Have an adult stabilize the box while the child opens the latch"
       ],
       "correct": 1,
@@ -76,7 +76,7 @@
       },
       {
         "label": "Trigger",
-        "text": "Reaching or making another deliberate movement can bring on the unwanted movement or make it more obvious."
+        "text": "The twisting can start or become more obvious when the child makes a deliberate movement."
       },
       {
         "label": "Overflow",
@@ -100,10 +100,10 @@
       }
     ],
     "followup": {
-      "prompt": "A child with cerebral palsy has intermittent twisting postures that are hard to see at rest. What observation would best capture their effect on dressing?",
+      "prompt": "A child with cerebral palsy has involuntary arm twisting during movement. The arm looks relaxed at rest. How would you assess the effect on dressing?",
       "options": [
         "Measure passive elbow range while the child rests",
-        "Test resistance to a quick passive stretch in lying",
+        "Check resistance to a quick passive stretch while the child lies down",
         "Watch the child reach into a sleeve and note which muscles activate"
       ],
       "correct": 2,
@@ -125,11 +125,11 @@
     ],
     "topic": "Neurorehabilitation",
     "category": "Movement finding",
-    "question": "A child uses both hands for support when getting up from the floor. Which clinical sign might the therapist see?",
+    "question": "A child pushes with both hands to get up from the floor after playing. Which clinical sign would you look for?",
     "clues": [
       {
         "label": "Observation",
-        "text": "A therapist watches how a child gets up from the floor after playing. The child can reach standing but uses the arms to get there."
+        "text": "The child can stand without another person’s help but relies on both arms to get there."
       },
       {
         "label": "Location",
@@ -140,15 +140,15 @@
         "text": "The finding is associated with Duchenne muscular dystrophy and can occur in other conditions that cause proximal weakness."
       },
       {
-        "label": "Task",
-        "text": "The therapist watches how the child moves from the floor to standing and where they place their hands."
+        "label": "Hand placement",
+        "text": "Watch where the child puts their hands as the trunk comes upright."
       },
       {
         "label": "Movement pattern",
         "text": "The child pushes with their hands against their own legs to bring the trunk upright."
       }
     ],
-    "explanation": "Gowers sign describes using the arms to help overcome proximal lower-limb weakness when rising. It identifies a movement pattern with several possible causes.",
+    "explanation": "Gowers sign describes how a child uses their hands to push up along their legs when rising from the floor. Several conditions can cause the underlying weakness around the hips and thighs.",
     "sources": [
       {
         "org": "National Library of Medicine",
@@ -165,11 +165,11 @@
       "prompt": "A child rises from the floor by pushing on their thighs with both hands. What does that observation most directly suggest?",
       "options": [
         "Restricted ankle dorsiflexion is the main barrier",
-        "The arms are helping compensate for weakness around the hips and thighs",
+        "The arms compensate for hip and thigh weakness",
         "The child has weaker handgrip than expected"
       ],
       "correct": 1,
-      "rationale": "Using the hands on the legs helps the child bring the trunk upright. This finding can occur with more than one cause of proximal weakness, so the cause needs its own assessment.",
+      "rationale": "Pushing on the thighs helps the child lift the trunk when the hip and thigh muscles are weak. The sign alone cannot tell you what caused the weakness.",
       "source": 0
     }
   },
@@ -183,11 +183,11 @@
     ],
     "topic": "Neurorehabilitation",
     "category": "Surveillance",
-    "question": "My child has cerebral palsy and no hip pain. What is the name of the program that checks the hips regularly with exams and pelvic X-rays?",
+    "question": "My child has cerebral palsy. Even though her hips don’t hurt, she has regular hip exams and pelvic X-rays. What is this program called?",
     "clues": [
       {
         "label": "Purpose",
-        "text": "A child with cerebral palsy returns for regular checks even though sitting is comfortable and the family reports no pain."
+        "text": "These checks can detect a change in hip position before the child feels pain."
       },
       {
         "label": "Timing",
@@ -195,7 +195,7 @@
       },
       {
         "label": "Examination",
-        "text": "At a visit, the team asks about pain and measures how far each thigh can move away from the midline."
+        "text": "The team asks about pain and measures how far each hip can move out to the side."
       },
       {
         "label": "Imaging",
@@ -216,7 +216,7 @@
     ],
     "followup": {
       "prompt": "A child with cerebral palsy has no hip pain. A standardized pelvic X-ray shows 35% migration. What does the AACPDM hip surveillance pathway recommend?",
-      "casePrompt": "The child has no hip pain. A pelvic X-ray shows a migration percentage of 35%. What does the AACPDM hip surveillance pathway recommend?",
+      "casePrompt": "The child still has no hip pain. A standardized pelvic X-ray shows a migration percentage of 35%. What does the AACPDM hip surveillance pathway recommend?",
       "options": [
         "Refer to a pediatric orthopedic surgeon",
         "Wait for pain before referring",
@@ -258,7 +258,7 @@
       },
       {
         "label": "Pacing",
-        "text": "In the CDC progression each step usually takes at least 24 hours. The team checks for returning or new symptoms."
+        "text": "In the CDC progression, each step usually takes at least 24 hours. The team watches for new symptoms or the return of earlier ones."
       },
       {
         "label": "Finish",
@@ -274,14 +274,14 @@
       }
     ],
     "followup": {
-      "prompt": "A teen’s concussion headache returns during non-contact drills in the CDC return-to-sport progression. What should the coach do now?",
+      "prompt": "A teenager’s headache returns during non-contact drills after a concussion. Under the CDC return-to-sport plan, what should the coach do now?",
       "options": [
         "Repeat the drill at the same pace to see if the headache settles.",
         "Stop the activity and contact the athlete’s healthcare provider.",
         "Finish practice without contact and advance if tomorrow is symptom-free."
       ],
       "correct": 1,
-      "rationale": "Returning symptoms are a reason to stop and check in. Once symptoms have settled and the provider advises it, the athlete can resume at the previous step.",
+      "rationale": "If symptoms return, stop the activity and contact the athlete’s healthcare provider. Once the symptoms settle and the provider advises it, the athlete can resume at the previous step.",
       "source": 0
     }
   }

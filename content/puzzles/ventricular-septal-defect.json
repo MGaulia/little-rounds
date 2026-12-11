@@ -49,15 +49,15 @@
     }
   ],
   "followup": {
-    "prompt": "A cardiologist finds only a small restrictive defect, normal chamber size and pulmonary pressure, normal oxygen saturation, and no arrhythmia or symptoms. What school sports advice fits?",
-    "casePrompt": "A student has a small restrictive ventricular septal defect, normal heart chamber size, normal pulmonary pressure and oxygen saturation, and no arrhythmia or symptoms. What should the team advise about school sports?",
+    "prompt": "A student has a small restrictive ventricular septal defect. Heart chamber size, pulmonary pressure and oxygen saturation are normal. There are no symptoms or arrhythmias. What should the team advise about school sports?",
+    "casePrompt": "At school age, the child still has a small restrictive defect. Heart chamber size, pulmonary pressure and oxygen saturation are normal. There are no symptoms or arrhythmias. What should the team advise about school sports?",
     "options": [
       "Limit the student to stretching until the defect closes",
-      "Support participation in school sports after the reassuring clinical evaluation",
+      "Support school sports given these reassuring findings",
       "Exclude sports that involve running until surgical closure"
     ],
     "correct": 1,
-    "rationale": "A small, hemodynamically insignificant shunt without concerning findings permits sports participation after appropriate assessment.",
+    "rationale": "After an appropriate assessment, a child with this small shunt and no concerning findings can take part in school sports.",
     "source": 1
   }
 }

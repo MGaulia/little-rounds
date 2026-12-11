@@ -6,27 +6,27 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Assessment",
-  "question": "My four-year-old with cerebral palsy reaches for toys differently with each arm. Which play-based assessment looks at how she uses her arms and hands?",
+  "question": "My four-year-old has cerebral palsy. She reaches for toys differently with each arm. Which assessment could show how she uses her arms and hands?",
   "clues": [
     {
       "label": "Purpose",
-      "text": "The examiner observes upper-limb movement patterns in a young child with cerebral palsy."
+      "text": "The examiner looks at the quality of her arm movements, even when she can complete a task."
     },
     {
       "label": "Context",
-      "text": "Play gives the child opportunities to show these movements."
+      "text": "The examiner uses play to see how she moves."
     },
     {
-      "label": "What it adds",
-      "text": "The examiner watches how the child reaches for and grasps an object, as well as whether they can pick it up."
+      "label": "Reaching",
+      "text": "The examiner watches how she reaches for a toy and grasps it."
     },
     {
       "label": "Support",
-      "text": "The examiner also looks at how the child supports their weight on their arms and puts their arms out to break a fall."
+      "text": "The examiner also checks how she takes weight through her arms and puts them out to break a fall."
     },
     {
       "label": "Four domains",
-      "text": "Dissociated movement, grasp, weight bearing and protective extension each have a place in this test."
+      "text": "The test covers dissociated movement, grasp, weight bearing and protective extension."
     }
   ],
   "explanation": "QUEST evaluates the quality of upper-extremity function in four domains during play. It was validated in young children with cerebral palsy.",
@@ -45,7 +45,7 @@
       "Use the percentage to assign a level of independence in daily self-care"
     ],
     "correct": 1,
-    "rationale": "QUEST items describe quality of movement. The developers explicitly distinguish the items from chronological-age milestones.",
+    "rationale": "QUEST describes how a child moves. Its items are not age milestones, so the score cannot tell the family their child’s developmental age.",
     "source": 0
   }
 }

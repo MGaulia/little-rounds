@@ -39,14 +39,14 @@
     }
   ],
   "followup": {
-    "prompt": "A teenager with persistent elbow pain asks whether an operation is likely to restore forearm rotation. Which expectation matches the available guidance?",
+    "prompt": "A teenager with congenital radial head dislocation and persistent elbow pain asks whether surgery will improve forearm rotation. What can the therapist explain?",
     "options": [
       "Pain may improve, but a large increase in range of motion is unlikely",
       "Forearm rotation usually normalizes even when the pain persists",
       "Pain relief and restoration of rotation are equally predictable"
     ],
     "correct": 0,
-    "rationale": "POSNA describes surgery as potentially helpful for pain. It has not shown a significant improvement in motion, so the two goals should be discussed separately.",
+    "rationale": "POSNA reports that surgery may ease pain, but studies haven’t shown a significant improvement in motion. It helps to discuss these goals separately.",
     "source": 0
   }
 }

@@ -13,7 +13,7 @@
   "clues": [
     {
       "label": "Everyday task",
-      "text": "An adolescent has progressive weakness affecting hand use, and several family members have a similar condition."
+      "text": "His hands have grown weaker over time. Several relatives have similar problems."
     },
     {
       "label": "Face and ankles",
@@ -46,15 +46,15 @@
     }
   ],
   "followup": {
-    "prompt": "His teacher says he repeatedly falls asleep in morning lessons and takes long naps. Which question best guides the next team discussion?",
+    "prompt": "A teenager with myotonic dystrophy type 1 often falls asleep in morning lessons and takes long naps. Which question should the care team discuss?",
     "options": [
       "Does a firmer pencil grip keep him alert through class?",
-      "Could this be excessive daytime sleepiness that needs assessment in its own right?",
+      "Does he need assessment for excessive daytime sleepiness?",
       "Does sleepiness prove that his hand muscles have become weaker?"
     ],
     "correct": 1,
-    "rationale": "The pediatric DM1 consensus recommends screening for excessive daytime sleepiness, including falling asleep at school and prolonged naps. The team can assess sleep and possible causes rather than assuming a lack of effort.",
+    "rationale": "Pediatric guidance for myotonic dystrophy type 1 recommends screening for excessive daytime sleepiness. Falling asleep in class and taking long naps are both reasons to ask about sleep and explore possible causes.",
     "source": 1,
-    "casePrompt": "A teenager with myotonic dystrophy type 1 often falls asleep in morning lessons and takes long naps. Which question should the care team discuss?"
+    "casePrompt": "His teacher says he keeps falling asleep in morning lessons. His family also reports long naps. Which question should the team discuss?"
   }
 }

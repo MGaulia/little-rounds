@@ -13,8 +13,8 @@
   "question": "My son has Duchenne muscular dystrophy. His cough is too weak to clear the mucus in his chest. Which treatment uses a machine to help him cough?",
   "clues": [
     {
-      "label": "Problem",
-      "text": "Weak breathing muscles can make it hard to cough forcefully enough to clear mucus."
+      "label": "Cough strength",
+      "text": "Weak breathing muscles limit how forcefully he can push air out."
     },
     {
       "label": "Interface",
@@ -30,10 +30,10 @@
     },
     {
       "label": "Purpose",
-      "text": "The rapid change produces an expiratory flow like the one a stronger cough would generate."
+      "text": "Air rushes out as it would during a stronger cough, helping to move mucus."
     }
   ],
-  "explanation": "Mechanical insufflation-exsufflation augments cough by first supporting inspiration and then producing rapid expiratory flow. The cough-support goal differs from sustaining ventilation overnight.",
+  "explanation": "Mechanical insufflation-exsufflation helps the child take a deeper breath, then rapidly draws air out to simulate a cough. The aim is to clear mucus.",
   "sources": [
     {
       "org": "DMD Care UK Respiratory Working Group",
@@ -47,15 +47,15 @@
     }
   ],
   "followup": {
-    "prompt": "Two brothers with Duchenne receive the same model of cough machine. How should the new user’s program be set up?",
+    "prompt": "Two brothers with Duchenne muscular dystrophy have the same model of cough machine. One has used it for some time. How should the respiratory team set up the other boy’s new machine?",
     "casePrompt": "His brother also has Duchenne and already uses the same model of cough machine. How should the respiratory team set up this boy’s new machine?",
     "options": [
       "Copy the other brother’s settings because the diagnosis and model match",
-      "Have an experienced team individually assess settings, interface fit and a plan for review",
+      "Have an experienced team fit his mask, choose his settings and plan a review",
       "Use the machine’s highest pressures as the usual starting program for a weak cough"
     ],
     "correct": 1,
-    "rationale": "The UK respiratory guidance specifies individual settings, a suitable interface, expert setup and review. Matching diagnoses and devices do not establish identical needs.",
+    "rationale": "UK guidance calls for an experienced team to fit the interface, tailor the settings and arrange a review for each child. The brothers may need different settings.",
     "source": 0
   }
 }

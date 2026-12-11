@@ -7,11 +7,11 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Assessment",
-  "question": "My eight-year-old with cerebral palsy looks steadier doing the same standing and walking tasks. Which assessment measures how she moves during tasks she can already do?",
+  "question": "My eight-year-old has cerebral palsy. She looks steadier when she stands and walks. Which assessment could track that change?",
   "clues": [
     {
       "label": "Observation",
-      "text": "The therapist is interested in how the child moves during skills they can already perform."
+      "text": "She can still do the same tasks. Her therapist wants to measure how she performs them."
     },
     {
       "label": "Walking ability",
@@ -19,18 +19,18 @@
     },
     {
       "label": "Recording",
-      "text": "A trained examiner reviews video of selected gross motor tasks."
+      "text": "A trained examiner scores the child’s movements from a video."
     },
     {
       "label": "Attributes",
-      "text": "Alignment, coordination, dissociated movement, stability and weight shift each have a score."
+      "text": "The examiner scores alignment, coordination, dissociated movement, stability and weight shift separately."
     },
     {
       "label": "Partner measure",
       "text": "The child is filmed during selected standing, walking, running and jumping tasks from the Gross Motor Function Measure (GMFM)."
     }
   ],
-  "explanation": "The Quality Function Measure gives a separate result for each of five movement attributes during ambulatory GMFM tasks.",
+  "explanation": "The Quality Function Measure scores five aspects of how a child moves during selected GMFM tasks. These include standing, walking, running and jumping.",
   "sources": [
     {
       "org": "Holland Bloorview Kids Rehabilitation Hospital",
@@ -44,11 +44,11 @@
     }
   ],
   "followup": {
-    "prompt": "The therapist sees more stable movement but little change in alignment. How should they summarize the Quality FM?",
+    "prompt": "A therapist repeats the Quality Function Measure (Quality FM) with a child whose stability has improved but whose alignment has changed little. How should the therapist report the results?",
     "options": [
-      "Report the GMFM completion score as the change in quality",
+      "Report the Gross Motor Function Measure (GMFM) score as the change in quality",
       "Average stability and alignment into a global change score",
-      "Report each quality attribute’s score, including stability and alignment"
+      "Report the five scores separately, including stability and alignment"
     ],
     "correct": 2,
     "rationale": "The Quality FM gives each attribute its own final score. Those scores show where a child’s movement has changed and where it has stayed similar.",

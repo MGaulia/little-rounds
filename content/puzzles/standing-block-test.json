@@ -20,7 +20,7 @@
     },
     {
       "label": "Landmarks",
-      "text": "The therapist feels the top of the pelvis on each side to compare their heights."
+      "text": "The therapist feels along the top of the pelvis to see which side is lower."
     },
     {
       "label": "What changes",
@@ -35,7 +35,7 @@
       "text": "The thin boards under her foot each have a known thickness. Their total height gives the estimate."
     }
   ],
-  "explanation": "In the standing block test, the therapist measures how much height under one foot levels the pelvis. The result estimates the difference when the child is standing. It cannot tell the family which bone accounts for it.",
+  "explanation": "The standing block test estimates the difference in leg length by measuring how much lift under one foot levels the pelvis. It cannot identify which bone accounts for the difference.",
   "sources": [
     {
       "org": "American Academy of Orthopaedic Surgeons, OrthoInfo",

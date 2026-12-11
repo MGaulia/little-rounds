@@ -7,15 +7,15 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Condition",
-  "question": "My six-month-old had a runny nose a few days ago. Now my baby is coughing and working harder to breathe. Which illness could explain this change?",
+  "question": "My six-month-old has started coughing and is working harder to breathe. Which illness could explain this change?",
   "clues": [
     {
       "label": "Onset",
-      "text": "A cold-like illness preceded the cough."
+      "text": "The baby had a runny nose for a few days before the cough started."
     },
     {
       "label": "Effort",
-      "text": "The baby now breathes faster and the chest draws in."
+      "text": "The baby is breathing faster and the chest wall draws in with each breath."
     },
     {
       "label": "Feeding",
@@ -30,7 +30,7 @@
       "text": "This is the baby’s first episode, with a pattern typical of a viral illness affecting the smallest airways in infancy."
     }
   ],
-  "explanation": "Bronchiolitis commonly follows an upper respiratory prodrome in infancy. Persistent cough, increased work of breathing and wheeze or crackles support a clinical diagnosis.",
+  "explanation": "Bronchiolitis often starts with cold symptoms in a baby. A persistent cough, increased effort to breathe and wheeze or crackles support the clinical diagnosis.",
   "sources": [
     {
       "org": "National Institute for Health and Care Excellence",

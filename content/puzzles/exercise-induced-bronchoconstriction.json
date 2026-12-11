@@ -40,11 +40,11 @@
     }
   ],
   "followup": {
-    "prompt": "A teen with confirmed EIB has a medication plan in place. Which addition to a practice warm-up does the ATS specifically recommend?",
+    "prompt": "A teenage runner with confirmed exercise-induced bronchoconstriction (EIB) has a medication plan. What does the American Thoracic Society recommend for warming up before training?",
     "options": [
       "Use flexibility exercises alone before the conditioning set",
       "Start the full conditioning set without a warm-up on symptom-free days",
-      "Include intervals or a combination warm-up before planned exercise"
+      "Use an interval or combination warm-up before training"
     ],
     "correct": 2,
     "rationale": "The ATS recommends interval or combination warm-up exercise for people with EIB. This complements the individual medication and activity plan.",

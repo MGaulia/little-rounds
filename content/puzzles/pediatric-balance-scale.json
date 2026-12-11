@@ -7,7 +7,7 @@
   ],
   "topic": "Motor development",
   "category": "Assessment",
-  "question": "My eight-year-old can walk around the classroom, but she has to hold on to a desk to pick up a dropped pencil. Which assessment could her physiotherapist use to measure her balance during everyday tasks?",
+  "question": "My eight-year-old walks around the classroom but holds on to a desk to pick up a dropped pencil. Which assessment measures her balance during everyday tasks?",
   "clues": [
     {
       "label": "Getting up",
@@ -18,8 +18,8 @@
       "text": "She follows a coloured object over each shoulder while keeping her feet in place."
     },
     {
-      "label": "At the stool",
-      "text": "She taps one foot and then the other on a low step while standing without support."
+      "label": "Step taps",
+      "text": "Standing without support, she taps a low step with one foot and then the other."
     },
     {
       "label": "Score sheet",

@@ -22,14 +22,14 @@
     },
     {
       "label": "Response",
-      "text": "The family noticed that a dose of ibuprofen taken for the pain usually helped considerably."
+      "text": "The family says ibuprofen usually eased the pain considerably."
     },
     {
       "label": "Scan",
       "text": "Imaging shows thickened bone around a tiny central focus in the tibia. The radiologist calls that focus a nidus."
     }
   ],
-  "explanation": "An osteoid osteoma is a small benign bone tumor. A history of focal pain at rest that becomes more intense at night is worth sharing with the medical team when a teenager presents with shin pain. Imaging can identify the small central focus, called a nidus.",
+  "explanation": "An osteoid osteoma is a small, benign bone tumor. Persistent pain in one spot at rest that worsens at night is worth mentioning to the medical team. Imaging can show the tiny central focus, called a nidus.",
   "sources": [
     {
       "org": "American Academy of Orthopaedic Surgeons, OrthoInfo",
@@ -38,11 +38,11 @@
     }
   ],
   "followup": {
-    "prompt": "A teenager’s shin pain persists at night after a break from training. MRI shows a reaction in the surrounding bone, but the center of the lesion is hard to see. What could a focused CT clarify for the specialist?",
+    "prompt": "A teenager’s shin still hurts at night despite a break from training. MRI shows changes in the surrounding bone, but the center of the lesion is hard to see. Which question could a focused CT answer?",
     "options": [
       "How well can the teen bear weight through the whole leg?",
       "Where is the small central focus within the reactive bone?",
-      "What is the intensity of the inflammation in the surrounding soft tissues?"
+      "How severe is the inflammation in the surrounding soft tissues?"
     ],
     "correct": 1,
     "rationale": "A walking assessment records how pain affects loading and function. CT can locate the small nidus within the thickened bone, even when MRI mainly shows the surrounding reaction.",

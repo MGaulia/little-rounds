@@ -11,11 +11,11 @@
   "clues": [
     {
       "label": "Setting",
-      "text": "A teen athlete is tackled with the upper arm stretched away from the body."
+      "text": "His upper arm was away from his body when he was tackled."
     },
     {
       "label": "Mechanism",
-      "text": "The arm is forced outwards while it is raised and he immediately stops using it."
+      "text": "The tackle forced his raised arm outward."
     },
     {
       "label": "Contour",
@@ -23,7 +23,7 @@
     },
     {
       "label": "Palpation",
-      "text": "Instead there is a new rounded fullness towards the front of the shoulder."
+      "text": "The clinician can feel a new, rounded bulge at the front of his shoulder."
     },
     {
       "label": "Radiograph",
@@ -44,7 +44,7 @@
     }
   ],
   "followup": {
-    "prompt": "A teen has been assessed after his first traumatic shoulder dislocation. He mentions a numb patch over the outer shoulder. Which nerve’s sensory area should be documented?",
+    "prompt": "After his first traumatic shoulder dislocation, a teenager reports a patch of numb skin over the outside of his shoulder. Which nerve supplies sensation to that area?",
     "options": [
       "Median nerve at the index fingertip.",
       "Axillary nerve over the deltoid.",

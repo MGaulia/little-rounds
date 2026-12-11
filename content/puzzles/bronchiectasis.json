@@ -8,11 +8,11 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Condition",
-  "question": "My daughter has a wet cough most days, even between flare-ups. Which lung condition is her team checking for with a chest CT?",
+  "question": "My daughter has a persistent wet cough. Which lung condition is her team checking for with a chest CT?",
   "clues": [
     {
       "label": "History",
-      "text": "She has a wet cough on most days, even between pronounced flare-ups."
+      "text": "Her cough sounds wet most days, even between flare-ups."
     },
     {
       "label": "Flare-ups",
@@ -24,7 +24,7 @@
     },
     {
       "label": "Imaging",
-      "text": "On CT, affected airways are wider than expected compared with their accompanying arteries."
+      "text": "On CT, the affected airways are wider than expected for the size of the arteries beside them."
     },
     {
       "label": "Anatomy",
@@ -45,7 +45,7 @@
     }
   ],
   "followup": {
-    "prompt": "A family has been told that their child’s newly diagnosed airway changes can never improve. What can the therapist say?",
+    "prompt": "A child has just been diagnosed with bronchiectasis. The family has been told the widened airways on the CT scan will never improve. What can the physiotherapist explain?",
     "options": [
       "The CT changes can improve in some children given early, effective care",
       "Every child’s CT returns to normal once the first infection is treated",

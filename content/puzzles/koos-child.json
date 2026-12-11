@@ -24,11 +24,11 @@
     },
     {
       "label": "Beyond activity",
-      "text": "Knee-related quality of life has a place alongside pain and other symptoms."
+      "text": "The questionnaire also asks about pain, other symptoms and how the knee affects the child’s quality of life."
     },
     {
       "label": "Profile",
-      "text": "The final child version has 39 items organized into five separately interpreted subscales."
+      "text": "The children’s version has 39 questions and gives a separate score for each of five areas."
     }
   ],
   "explanation": "KOOS-Child provides a profile of symptoms, pain, daily activities, sport or play and knee-related quality of life.",
@@ -57,7 +57,7 @@
       "Report the individual subscales so the sport limitation remains visible"
     ],
     "correct": 2,
-    "rationale": "KOOS-Child uses separate subscales and does not recommend an aggregate score. The profile preserves a difference that matters to the young person.",
+    "rationale": "KOOS-Child scores each area separately. A single average could hide the difficulty this teenager has with sport.",
     "source": 0
   }
 }

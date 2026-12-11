@@ -18,7 +18,7 @@
     },
     {
       "label": "Whole body",
-      "text": "The changing sequence of arms, legs, neck and trunk matters."
+      "text": "The assessor watches how the baby moves the arms, legs, neck and trunk together and how that pattern changes."
     },
     {
       "label": "Observation",
@@ -52,14 +52,14 @@
     }
   ],
   "followup": {
-    "prompt": "The clinic requests a fidgety-period video. Which recording best shows the movement the assessor needs to see?",
+    "prompt": "A clinic asks parents to film their three-month-old for a General Movements Assessment during the fidgety period. Which recording should they send?",
     "options": [
       "The awake, content baby moving on their back, whole body visible, without prompting",
       "The baby reaching for a toy while a parent repeatedly moves it across their view",
       "The baby turning toward a parent who alternates calling from each side"
     ],
     "correct": 0,
-    "rationale": "A suitable recording shows active spontaneous movement in supine without disturbance. Prompted reaching and turning capture responses to an external cue.",
+    "rationale": "The assessor needs to see how the baby moves spontaneously while lying on their back. A toy or a parent’s voice may prompt reaching or turning instead.",
     "source": 0,
     "casePrompt": "The clinic asks the family to film the small, spontaneous movements called fidgety movements. Which recording will let the assessor see them clearly?"
   }

@@ -11,7 +11,7 @@
   "clues": [
     {
       "label": "History",
-      "text": "A toddler suddenly starts crying during a stumble and holds one arm by her side."
+      "text": "She cried out as she stumbled and stopped using her arm straight away."
     },
     {
       "label": "Appearance",
@@ -49,7 +49,7 @@
     }
   ],
   "followup": {
-    "prompt": "After her toddler is comfortable and using the arm again, a parent asks how grandparents should pick her up. What would you show them?",
+    "prompt": "A toddler is comfortable and using her arm again after treatment for a pulled elbow. How should her grandparents lift her?",
     "options": [
       "Lift her under the arms, supporting her body.",
       "Lift by both wrists so the load is shared.",
@@ -58,6 +58,6 @@
     "correct": 0,
     "rationale": "Supporting her body avoids putting a pulling force through the wrist and elbow. Sharing that pull between both wrists still places traction on the arms.",
     "source": 0,
-    "casePrompt": "A toddler is comfortable and using her arm again after treatment for a pulled elbow. How should her grandparents lift her?"
+    "casePrompt": "After treatment, she is comfortable and using her arm again. Her grandparents ask how to pick her up. What would you show them?"
   }
 }

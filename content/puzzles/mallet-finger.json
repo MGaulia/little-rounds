@@ -11,7 +11,7 @@
   "clues": [
     {
       "label": "History",
-      "text": "A ball strikes the end of a straight finger and suddenly forces the tip to bend."
+      "text": "Her finger was straight when the ball forced the tip to bend suddenly."
     },
     {
       "label": "Location",
@@ -23,7 +23,7 @@
     },
     {
       "label": "Comparison",
-      "text": "The clinician can support the fingertip straight although she cannot hold it there herself."
+      "text": "The clinician can straighten the fingertip for her, but she cannot hold it there."
     },
     {
       "label": "Structure",
@@ -44,7 +44,7 @@
     }
   ],
   "followup": {
-    "prompt": "A teen with a closed, aligned injury is following the hand team’s continuous splint plan. When the team demonstrates how to clean the skin, which detail protects the healing tendon?",
+    "prompt": "A teenager with a closed, well-aligned mallet finger wears a splint continuously. When the hand team shows her how to clean the skin, which step protects the healing tendon?",
     "options": [
       "Bend the fingertip briefly to check that it has not stiffened.",
       "Keep the middle joint straight and let the fingertip relax.",

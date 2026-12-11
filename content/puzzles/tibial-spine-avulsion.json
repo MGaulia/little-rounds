@@ -8,27 +8,27 @@
   ],
   "topic": "Orthopedics",
   "category": "Injury",
-  "question": "A young soccer player twists his knee over a planted foot. The knee swells and he cannot straighten it fully. Which bony injury could explain this?",
+  "question": "A young soccer player injures his knee and can no longer straighten it fully. Which bony injury could explain this?",
   "clues": [
     {
       "label": "Mechanism",
-      "text": "A school-age player’s planted knee twists suddenly, followed by swelling."
+      "text": "He twisted his knee while his foot was planted. The knee then swelled."
     },
     {
       "label": "Posture",
-      "text": "He holds the knee bent and cannot regain full extension."
+      "text": "He holds the knee bent and cannot fully extend it."
     },
     {
       "label": "Comparison",
-      "text": "The injury produces instability that can resemble a tear of the ligament controlling forward motion of the shin."
+      "text": "The instability can resemble a tear of the ligament that keeps the shin from sliding too far forward."
     },
     {
-      "label": "Film",
-      "text": "A side view shows a fragment projecting up from the middle of the tibial plateau into the femoral notch."
+      "label": "X-ray",
+      "text": "On a side-view X-ray, a fragment of bone sticks up from the middle of the tibial plateau into the femoral notch."
     },
     {
       "label": "Attachment",
-      "text": "The anterior cruciate ligament remains attached to the lifted bony eminence at its insertion."
+      "text": "The anterior cruciate ligament is still attached to the fragment that has lifted away from the tibia."
     }
   ],
   "explanation": "In a growing knee the ACL can pull a fragment off its tibial attachment. A displaced fragment can physically obstruct extension.",
@@ -44,7 +44,7 @@
     "options": [
       "It measures the strength of the quadriceps contraction.",
       "It excludes all meniscal injuries if the joint space looks normal.",
-      "It may reveal the lifted tibial fragment that was hidden on the front view."
+      "It may show a raised tibial fragment missed on the front view."
     ],
     "correct": 2,
     "rationale": "A fragment lifted into the femoral notch can physically block straightening. It can be missed on the front view and seen on the side view. The bent-knee posture and lost extension are useful findings to communicate to the orthopedic team.",

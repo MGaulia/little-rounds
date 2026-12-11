@@ -42,11 +42,11 @@
     }
   ],
   "followup": {
-    "prompt": "A medically stable child has been cleared by the PICU team for supported play in bed. The family wonders why the first session is reaching for a toy. Which goal fits that session?",
+    "prompt": "A medically stable child in intensive care has been cleared by the team for supported play in bed. The family asks why therapy starts with reaching for a toy. What is the goal?",
     "options": [
-      "Practise an achievable active movement at the level the team has assessed",
-      "Prove that the child can walk before beginning rehabilitation",
-      "Measure the furthest distance the child can walk after discharge"
+      "Practice an active movement the child can manage with support",
+      "Check whether the child can walk before starting rehabilitation",
+      "Estimate how far the child will be able to walk after discharge"
     ],
     "correct": 0,
     "rationale": "Play can support active movement at the child’s present level. The team reviews goals as abilities and medical needs change.",

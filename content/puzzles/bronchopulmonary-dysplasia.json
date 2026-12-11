@@ -8,11 +8,11 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Condition",
-  "question": "My baby was born very early and still needed help breathing around her due date. Which long-term lung condition is the neonatal team describing?",
+  "question": "My premature baby still needed help breathing around her due date. Which long-term lung condition is the neonatal team describing?",
   "clues": [
     {
       "label": "Beginning",
-      "text": "Her lungs were still developing when she was born very prematurely."
+      "text": "She was born very early, while her lungs were still developing."
     },
     {
       "label": "Hospital course",
@@ -45,11 +45,11 @@
     }
   ],
   "followup": {
-    "prompt": "At follow-up for chronic lung disease after a very preterm birth, parents tell the physiotherapist that their baby repeatedly coughs during bottle feeds. The team also records persistent drops in oxygen saturation during feeds. Which assessment does the ATS suggest discussing with the team?",
+    "prompt": "A baby with chronic lung disease after very preterm birth repeatedly coughs during bottle feeds. The team also records persistent drops in oxygen saturation during feeds. Which assessment does the American Thoracic Society suggest in this situation?",
     "options": [
       "A routine exercise challenge to identify airway narrowing",
       "An overnight sleep study as the only evaluation of the feed-related events",
-      "A swallow evaluation using a videofluoroscopic swallow study"
+      "A videofluoroscopic swallow study"
     ],
     "correct": 2,
     "rationale": "The ATS conditionally suggests a swallow evaluation in orally feeding children with post-prematurity respiratory disease who cough or have persistent desaturation during feeds.",

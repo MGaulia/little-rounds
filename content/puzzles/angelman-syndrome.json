@@ -10,7 +10,7 @@
   "clues": [
     {
       "label": "Early development",
-      "text": "Global developmental delay was noticed in infancy. The family describes progress, though motor and communication skills have taken longer to emerge."
+      "text": "The family noticed delays in several areas in infancy. The child continues to gain skills."
     },
     {
       "label": "Communication",
@@ -18,7 +18,7 @@
     },
     {
       "label": "Balance",
-      "text": "The team observes an unsteady gait with poorly coordinated movements. Seizures are also part of the history."
+      "text": "The child has trouble coordinating movements when walking and has a history of seizures."
     },
     {
       "label": "Behaviour",
@@ -43,14 +43,15 @@
     }
   ],
   "followup": {
-    "prompt": "A previously comfortable walker suddenly avoids one leg and sits down during play. The family wonders whether this is just the usual unsteady gait. What should the therapist consider first?",
+    "prompt": "A child with Angelman syndrome who uses few words usually walks with an unsteady gait. Today the child avoids putting weight on one leg and sits down during play. What should the therapist do first?",
     "options": [
-      "Assume this is the usual lifelong gait pattern and use the previous plan unchanged.",
+      "Continue the usual plan because the child has always walked unsteadily.",
       "Increase walking practice to find out how long the limp lasts.",
-      "Look for pain or another new problem and coordinate an assessment of the change."
+      "Check for pain or a new problem and arrange an assessment."
     ],
     "correct": 2,
     "rationale": "A change from the child’s usual gait deserves assessment, including for pain. Limited speech can make a change in movement an important clue to discomfort.",
-    "source": 1
+    "source": 1,
+    "casePrompt": "At a later visit, the family says the child had been walking comfortably despite an unsteady gait. Today the child avoids putting weight on one leg and sits down during play. What should the therapist do first?"
   }
 }

@@ -21,7 +21,7 @@
     },
     {
       "label": "Support",
-      "text": "The therapist changes the height of external support and watches the unsupported region above it."
+      "text": "The therapist changes the height of the support and watches how the child controls the trunk above it."
     },
     {
       "label": "Different demands",
@@ -29,7 +29,7 @@
     },
     {
       "label": "Sequence",
-      "text": "Support moves through thoracic and lumbar levels toward the pelvis and then unsupported sitting."
+      "text": "The therapist lowers the support from the chest to the lower back, then to the pelvis, before checking sitting without support."
     }
   ],
   "explanation": "SATCo identifies the trunk levels at which a child demonstrates static, active and reactive control in sitting.",
@@ -41,7 +41,7 @@
     }
   ],
   "followup": {
-    "prompt": "With support at the same level, a child stays upright at rest and while turning their head, but loses alignment and does not recover after a brief standardized disturbance. Which component is affected?",
+    "prompt": "During a trunk control assessment, a child sits upright at rest and while turning their head. With the same support, they cannot regain an upright position after a brief push. Which component of trunk control is affected?",
     "casePrompt": "The therapist keeps their hands at the same level. The child sits upright at rest and when turning their head, but cannot regain an upright position after a brief push. Which component of trunk control is affected?",
     "options": [
       "Static control",

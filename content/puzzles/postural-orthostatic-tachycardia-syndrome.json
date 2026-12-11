@@ -16,7 +16,7 @@
     },
     {
       "label": "Activity",
-      "text": "Standing in one place brings on palpitations and lightheadedness."
+      "text": "Symptoms come on when the teenager stands still, even without exertion."
     },
     {
       "label": "Evaluation",
@@ -45,11 +45,11 @@
     }
   ],
   "followup": {
-    "prompt": "A medically assessed teen is ready to try conditioning but becomes lightheaded with standing exercise. Reclined activity is tolerated and there is no delayed symptom flare. Where can the therapist begin?",
+    "prompt": "After medical assessment, a teenager with POTS is ready to start conditioning. Standing exercise causes lightheadedness, but the teen tolerates reclined activity without a delayed flare. How could the therapist begin?",
     "options": [
-      "With a tolerable recumbent cycling session, adjusting activity to the teen’s response",
-      "With upright stationary running until the dizziness subsides",
-      "With a fixed standing schedule that advances regardless of symptoms"
+      "Try recumbent cycling at a tolerable level and adjust to the teen’s response",
+      "Have the teen run in place until the dizziness settles",
+      "Follow a fixed standing program and increase the time regardless of symptoms"
     ],
     "correct": 0,
     "rationale": "Starting in a recumbent position can reduce orthostatic stress. Build a personalized program around the child’s actual response.",

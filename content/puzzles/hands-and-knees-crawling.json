@@ -13,7 +13,7 @@
   "clues": [
     {
       "label": "Setting",
-      "text": "On a clear floor, a baby moves towards a toy without standing up."
+      "text": "He moves across the floor toward a toy without standing up."
     },
     {
       "label": "Base",
@@ -29,10 +29,10 @@
     },
     {
       "label": "Pattern",
-      "text": "He repeats the diagonal movement on the other side rather than dragging himself along on his belly."
+      "text": "Next, the other hand and knee move forward together. The two pairs alternate."
     }
   ],
-  "explanation": "Many families call this pattern crawling, and some therapists call it creeping. The observable features are weight through hands and knees, tummy clear, and alternating opposite arm and leg.",
+  "explanation": "The baby supports his weight on his hands and knees, keeps his tummy off the floor and moves each hand with the opposite knee. Some therapists call this pattern creeping.",
   "sources": [
     {
       "org": "Pathways.org",
@@ -51,14 +51,14 @@
     }
   ],
   "followup": {
-    "prompt": "He gets onto hands and knees and can move a short way. Which toy placement gives him a reason to try a little forward travel in that position?",
+    "prompt": "A baby can move a short distance on his hands and knees. Where could a parent put a toy to encourage him to keep moving forward on all fours?",
     "options": [
       "Put the toy straight into the hand that is supporting his weight.",
       "Place it a short way in front of him on the clear floor.",
       "Hold it up on the sofa where he would have to stand to reach it."
     ],
     "correct": 1,
-    "rationale": "A toy just ahead makes moving forwards useful to him. Keeping it on the floor matches the movement he is practicing.",
+    "rationale": "A toy just ahead on the floor gives him a reason to move forward while staying on his hands and knees.",
     "source": 0
   }
 }

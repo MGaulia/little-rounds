@@ -8,11 +8,11 @@
   ],
   "topic": "Motor development",
   "category": "Movement skill",
-  "question": "A baby keeps reaching with the same hand as a block moves to the other side of his body. What is this movement skill called?",
+  "question": "A baby reaches for a block as it moves across his body. What is this reaching skill called?",
   "clues": [
     {
       "label": "Setting",
-      "text": "A baby who can sit steadily plays with a block directly in front of him."
+      "text": "He sits steadily on the floor with the block directly in front of him."
     },
     {
       "label": "Change",
@@ -28,7 +28,7 @@
     },
     {
       "label": "Observation",
-      "text": "The hand controlling the reach ends up on the opposite side of the imaginary line dividing the body into left and right."
+      "text": "His right hand reaches the block on the left side of the imaginary line that divides his body into left and right halves."
     }
   ],
   "explanation": "Crossing the midline means moving a limb into the opposite half of the body’s space. In this example it describes the path of one reach; it does not establish hand preference.",
@@ -45,9 +45,9 @@
     }
   ],
   "followup": {
-    "prompt": "He sits comfortably and reaches with either hand. Which setup most clearly gives him a chance to practice a cross-body reach?",
+    "prompt": "A baby sits comfortably and reaches with either hand. How could you give him a chance to practise reaching across his body?",
     "options": [
-      "Let him start reaching towards a toy at center, then move it slightly towards the opposite side.",
+      "As he reaches forward, move the toy a little across his body.",
       "Offer a separate toy beside each hand and keep both toys there.",
       "Put a toy between his palms and have him hold it still at his chest."
     ],

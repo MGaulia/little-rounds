@@ -27,7 +27,7 @@
     },
     {
       "label": "Surroundings",
-      "text": "Within each setting, families describe which demands help or hinder participation and which resources they can use."
+      "text": "For each setting, families describe what helps their child take part, what gets in the way and what resources are available."
     }
   ],
   "explanation": "The PEM-CY brings a parent’s account of participation together with the supports and barriers in each setting.",
@@ -39,14 +39,14 @@
     }
   ],
   "followup": {
-    "prompt": "A parent reports daily attendance at lunch and would like their child to be more involved there. Which next discussion follows from this profile?",
+    "prompt": "A parent says their child eats lunch with classmates every day but rarely joins in. They want their child to feel more involved. What should the therapist discuss with the family?",
     "options": [
-      "Choose a goal of increasing the number of lunch periods attended",
-      "Treat daily attendance as evidence that the lunch goal is met",
-      "Explore what helps or hinders involvement during lunch"
+      "How to get the child to attend lunch more often",
+      "Whether to mark the goal as met because the child attends every day",
+      "What helps the child join in at lunch and what gets in the way"
     ],
     "correct": 2,
-    "rationale": "Frequency and involvement are separate parts of the profile. The parent has identified a desired change in involvement, so the team can explore the setting with the family.",
+    "rationale": "Being there every day tells us how often the child attends. To understand how involved the child feels, ask the family what happens at lunchtime.",
     "source": 0
   }
 }

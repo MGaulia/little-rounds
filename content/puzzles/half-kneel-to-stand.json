@@ -8,11 +8,11 @@
   ],
   "topic": "Motor development",
   "category": "Movement skill",
-  "question": "My baby starts on her knees at the sofa and plants one foot before she stands. What is this way of standing up called?",
+  "question": "My baby pulls herself up at the sofa. She starts on both knees and brings one foot forward. What is this way of standing up called?",
   "clues": [
     {
       "label": "Setting",
-      "text": "A baby kneels at a stable sofa and reaches up towards a toy on the cushion."
+      "text": "She reaches for a toy on the sofa cushion and steadies herself against the sofa."
     },
     {
       "label": "Base of support",
@@ -20,7 +20,7 @@
     },
     {
       "label": "Position",
-      "text": "Her other knee stays down for a moment, so her legs are in different positions."
+      "text": "For a moment, one knee stays on the floor while the opposite foot is flat."
     },
     {
       "label": "Weight shift",
@@ -40,14 +40,14 @@
     }
   ],
   "followup": {
-    "prompt": "She can bring one foot forward at the sofa but stays back over the kneeling leg. How can the parent help her practice the next part?",
+    "prompt": "A baby trying to stand at the sofa brings one foot forward but keeps her weight over the knee on the floor. How can her parent help her push up?",
     "options": [
-      "Support her hips and help her shift forwards over the planted foot, then let her push.",
+      "Support her hips as she shifts over the front foot, then let her push.",
       "Bring the front foot back beside the other knee before each attempt.",
       "Lift her to standing as soon as she places the front foot."
     ],
     "correct": 0,
-    "rationale": "Moving her weight over the foot in front gives that leg the chance to push. Support just the part she needs and leave the effort of rising to her.",
+    "rationale": "Once her weight shifts onto the front foot, she can use that leg to push herself up. Her parent can help with the shift and let her do the pushing.",
     "source": 0
   }
 }

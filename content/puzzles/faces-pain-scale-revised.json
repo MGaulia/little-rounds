@@ -13,11 +13,11 @@
   "clues": [
     {
       "label": "Reporter",
-      "text": "The child gives her own rating."
+      "text": "The child rates her own pain."
     },
     {
-      "label": "Construct",
-      "text": "The scale asks how much she hurts right now."
+      "label": "Timing",
+      "text": "She rates how much it hurts right now."
     },
     {
       "label": "Appearance",
@@ -25,7 +25,7 @@
     },
     {
       "label": "Range",
-      "text": "Responses progress from no pain to very much pain and map onto a 0-to-10 scale."
+      "text": "The pictures range from no pain to very much pain. The clinician records the response on a scale from 0 to 10."
     },
     {
       "label": "Format",
@@ -41,14 +41,14 @@
     }
   ],
   "followup": {
-    "prompt": "The child smiles while talking to the therapist, then points to a face indicating substantial pain. Which response should be recorded on the FPS-R?",
+    "prompt": "A six-year-old smiles while talking to the therapist, then points to a face showing considerable pain on the Faces Pain Scale – Revised (FPS-R). What should the therapist record?",
     "options": [
       "The face the child selected to describe how much they hurt",
       "The face that looks most like the child’s current expression",
       "A midpoint between the therapist’s observation and the child’s selection"
     ],
     "correct": 0,
-    "rationale": "This is the child’s self-report. The face illustrates felt pain intensity, so a smile during the conversation does not replace the response the child selected.",
+    "rationale": "The scale measures how much pain the child says she feels. Record the face she chose, even if she was smiling as she answered.",
     "source": 0
   }
 }

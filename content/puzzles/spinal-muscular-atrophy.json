@@ -17,7 +17,7 @@
     },
     {
       "label": "Distribution",
-      "text": "The muscles nearer her hips and shoulders are weaker than those in her hands."
+      "text": "The muscles around her hips and shoulders are weaker than those in her hands."
     },
     {
       "label": "Hands",
@@ -25,7 +25,7 @@
     },
     {
       "label": "Localization",
-      "text": "Her team explains that the nerve cells that normally signal the muscles to move are being lost."
+      "text": "She is losing the nerve cells that tell her muscles to move."
     },
     {
       "label": "Genetics",
@@ -46,11 +46,11 @@
     }
   ],
   "followup": {
-    "prompt": "At follow-up her trunk now leans to one side in several seats, even when her pelvis is repositioned. Which issue should the PT specifically assess with her neuromuscular team?",
+    "prompt": "A girl with spinal muscular atrophy has started leaning to one side in several different chairs. She still leans after her physiotherapist repositions her pelvis. What should the therapist assess with her neuromuscular team?",
     "options": [
-      "A change in finger strength that has reduced her ability to grip the chair.",
-      "An emerging spinal curve affecting her sitting alignment and comfort.",
-      "A fault in her classroom chair as the sole explanation for the change."
+      "Whether weaker fingers make it harder for her to grip the chair.",
+      "Whether a spinal curve affects her sitting position and comfort.",
+      "Whether a fault in her classroom chair alone explains the change."
     ],
     "correct": 1,
     "rationale": "Children with trunk weakness can develop scoliosis as they grow. A persistent change across seating arrangements warrants assessment of spinal alignment alongside seating and function.",

@@ -8,7 +8,7 @@
   ],
   "topic": "Motor development",
   "category": "Assessment",
-  "question": "At a preterm follow-up visit, the therapist watches how a two-year-old walks. Which parent questionnaire can the team use alongside the movement assessment to learn about thinking and language at home?",
+  "question": "At a follow-up visit for a two-year-old born preterm, the therapist checks how the child walks. Which parent questionnaire could also tell the team about thinking and language at home?",
   "clues": [
     {
       "label": "Timing",
@@ -20,7 +20,7 @@
     },
     {
       "label": "Scope",
-      "text": "It addresses language and non-verbal thinking. Walking and balance need a different assessment."
+      "text": "It asks about language and nonverbal thinking. The team assesses walking and balance separately."
     },
     {
       "label": "Language detail",
@@ -45,7 +45,7 @@
     }
   ],
   "followup": {
-    "prompt": "A toddler has an age-appropriate non-verbal cognition score and a substantially lower language score. How does the manual recommend describing the result?",
+    "prompt": "A toddler’s PARCA-R score for nonverbal thinking is typical for their age, but their language score is much lower. How does the manual recommend reporting these results?",
     "options": [
       "Average the two standard scores to classify both domains",
       "Use the stronger domain as the overall developmental classification",

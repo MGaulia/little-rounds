@@ -11,7 +11,7 @@
   "clues": [
     {
       "label": "At school",
-      "text": "A child with cerebral palsy notices stiffness in her calves when moving between positions."
+      "text": "The child has cerebral palsy. She notices that her calves feel stiff when she changes position at school."
     },
     {
       "label": "Examination",
@@ -44,11 +44,11 @@
     }
   ],
   "followup": {
-    "prompt": "A teenager uses leg stiffness to support a standing transfer. Before a pump trial aimed at reducing tone, what should the PT and family discuss?",
-    "casePrompt": "A teenager relies on leg stiffness to help her stand during transfers. Her team is considering an intrathecal baclofen pump to reduce spasticity. What should they discuss with her and her family?",
+    "prompt": "A teenager relies on leg stiffness to stand during transfers. Her team is considering a trial of intrathecal baclofen to reduce spasticity. What should they discuss with her and her family first?",
+    "casePrompt": "The child relies on leg stiffness to stand during transfers. Before a trial of intrathecal baclofen to reduce spasticity, what should the team discuss with her and her family?",
     "options": [
       "How to eliminate all resistance before checking transfers again.",
-      "Whether reducing tone could take away support she currently uses to transfer.",
+      "Whether less tone could make it harder to stand for transfers.",
       "Whether an easier passive stretch guarantees an easier transfer."
     ],
     "correct": 1,

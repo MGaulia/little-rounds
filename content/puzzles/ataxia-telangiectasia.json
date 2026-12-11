@@ -15,11 +15,11 @@
     },
     {
       "label": "Hand use",
-      "text": "She now finds guiding a pencil and bringing utensils to her mouth difficult."
+      "text": "She now struggles to guide a pencil or bring a fork to her mouth."
     },
     {
       "label": "Gaze",
-      "text": "Shifting her gaze quickly from one target to another is difficult, even though she can see each target."
+      "text": "She can see two targets clearly but struggles to shift her gaze quickly between them."
     },
     {
       "label": "Other systems",
@@ -51,12 +51,13 @@
   "followup": {
     "prompt": "A physiotherapist notices that a girl who used to walk across the gym unaided now holds the wall. Her parents ask whether the absence of prominent blood vessels in her eyes rules out ataxia-telangiectasia. What should the therapist explain?",
     "options": [
-      "The eye vessels can appear later or never become visible, so their absence early does not exclude the condition.",
+      "The eye signs can appear later or never develop, so their absence early on doesn’t rule out the condition.",
       "The characteristic eye vessels must appear before the walking difficulty for this diagnosis to fit.",
       "The absence of the eye vessels at the first visit distinguishes an acquired coordination problem from an inherited one."
     ],
     "correct": 0,
     "rationale": "Walking can deteriorate before the characteristic eye findings appear, and some people never develop them. A therapist who sees a child lose a previously acquired walking skill should report the change to the medical team.",
-    "source": 1
+    "source": 1,
+    "casePrompt": "Her parents ask if the condition could have been ruled out when she first became unsteady, before the blood vessels on her eyes became prominent. What should the therapist explain?"
   }
 }

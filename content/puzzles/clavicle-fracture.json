@@ -11,7 +11,7 @@
   "clues": [
     {
       "label": "Mechanism",
-      "text": "A schoolchild lands on an outstretched hand and then avoids moving the shoulder."
+      "text": "He landed on an outstretched hand and has avoided moving his shoulder since the fall."
     },
     {
       "label": "Location",
@@ -19,7 +19,7 @@
     },
     {
       "label": "Examination",
-      "text": "One spot along the narrow bony ridge is tender and has a change in contour."
+      "text": "The clinician feels a change in the shape of the bone at one tender spot."
     },
     {
       "label": "Imaging",
@@ -44,11 +44,11 @@
     }
   ],
   "followup": {
-    "prompt": "His confirmed uncomplicated collarbone fracture is healing, his arm use is improving and the lump at the break is painless. How would you explain that lump?",
+    "prompt": "A boy is using his arm more as an uncomplicated collarbone fracture heals. His family has noticed a painless lump at the break. How would you explain it?",
     "options": [
-      "It is the shoulder joint moving out of position.",
-      "Healing bone can leave a bump that often becomes less prominent as he grows.",
-      "A palpable lump means the ends have failed to unite."
+      "The bump shows the shoulder joint has slipped out of place.",
+      "Healing bone can leave a bump that often fades as he grows.",
+      "The bump means the broken ends of the bone haven’t joined."
     ],
     "correct": 1,
     "rationale": "A callus forms around the healing fracture. A painless bump with steadily improving function is common, and its shape may change with remodeling.",

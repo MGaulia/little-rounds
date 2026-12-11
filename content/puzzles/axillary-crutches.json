@@ -12,7 +12,7 @@
   "clues": [
     {
       "label": "Plan",
-      "text": "The team has given the teenager a weight-bearing plan and is teaching them to walk with a pair of aids."
+      "text": "The team has told the teenager how much weight to put on the injured leg."
     },
     {
       "label": "Fit check",
@@ -45,11 +45,11 @@
     }
   ],
   "followup": {
-    "prompt": "A teenager puts only the prescribed amount of weight on the injured leg but leans on the top pads of the crutches. What should the therapist practise with them?",
+    "prompt": "A teenager using axillary crutches follows the prescribed weight-bearing limit but leans on the top pads. What should the therapist practise with them?",
     "options": [
       "Raising the pads until they fit tightly into the armpits",
-      "Taking weight through the handgrips with the pads clear of the armpits",
-      "Holding the handgrips loosely and resting between steps on the pads"
+      "Taking weight through the grips with pads clear of the armpits",
+      "Holding the grips lightly and resting on the pads between steps"
     ],
     "correct": 1,
     "rationale": "Pressure in the armpits can compress nerves. The crutches should fit so the hands support weight and the top pads remain clear of the armpits.",

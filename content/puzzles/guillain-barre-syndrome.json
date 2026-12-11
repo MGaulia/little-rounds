@@ -12,11 +12,11 @@
   "clues": [
     {
       "label": "Background",
-      "text": "A short time before the weakness began, the teenager had recovered from a gastrointestinal infection."
+      "text": "The teenager had recently recovered from a gastrointestinal infection."
     },
     {
       "label": "First symptoms",
-      "text": "Tingling began in the feet and walking became difficult over several days."
+      "text": "Within days of the first tingling, the teenager struggled to walk."
     },
     {
       "label": "Distribution",
@@ -45,14 +45,14 @@
     }
   ],
   "followup": {
-    "prompt": "The acute illness has stabilized after immunotherapy. The teen still needs help to stand and asks what physiotherapy is for now. Which explanation best answers?",
+    "prompt": "A teenager with Guillain–Barré syndrome is stable after immunotherapy but still needs help to stand. How would you explain the role of physiotherapy at this stage?",
     "options": [
-      "Physiotherapy treats the immune attack directly, taking over the role of immunotherapy.",
-      "Rehabilitation can help rebuild movement and function while weakness persists after the acute illness.",
-      "Rehabilitation is mainly for permanent deficits, so it starts once the final amount of recovery is known."
+      "Physiotherapy takes over from immunotherapy to treat the immune attack.",
+      "Rehabilitation can help you regain movement and everyday skills while you’re still weak.",
+      "Rehabilitation is for lasting difficulties, so it starts once we know how much you’ll recover."
     ],
     "correct": 1,
-    "rationale": "Acute immune treatment and rehabilitation address different needs. Persistent weakness can be addressed during recovery, including through PT directed at movement goals.",
+    "rationale": "Immunotherapy targets the immune attack. During recovery, physiotherapy can help the teenager work toward goals such as standing independently.",
     "source": 0
   }
 }

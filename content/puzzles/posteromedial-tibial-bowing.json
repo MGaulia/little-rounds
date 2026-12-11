@@ -40,15 +40,15 @@
     }
   ],
   "followup": {
-    "prompt": "At follow-up the leg looks much straighter. What still warrants monitoring during growth?",
+    "prompt": "A child born with posteromedial bowing of the tibia returns for follow-up. The leg looks much straighter. What should the team keep monitoring as the child grows?",
     "options": [
-      "The original skin dimple as a measure of growth remaining",
+      "The depth of the original skin dimple as a measure of remaining growth",
       "The difference in limb lengths as the affected tibia grows",
-      "Whether the improving bow is now bending in the opposite direction in every child"
+      "Whether the leg starts to bow in the opposite direction"
     ],
     "correct": 1,
     "rationale": "Improvement in angulation does not guarantee equal tibial growth. Periodic length assessment can track a discrepancy even when the leg looks straighter.",
     "source": 0,
-    "casePrompt": "A child born with posteromedial bowing of the tibia returns for follow-up. The leg looks much straighter. What should the team continue to monitor as the child grows?"
+    "casePrompt": "At follow-up, the leg looks much straighter. What should the team continue to monitor as the child grows?"
   }
 }

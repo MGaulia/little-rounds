@@ -18,11 +18,11 @@
     },
     {
       "label": "Importance",
-      "text": "The person receiving services chooses which problems matter most."
+      "text": "The teenager chooses which daily tasks matter most to him."
     },
     {
       "label": "Two ratings",
-      "text": "The teenager rates how well he can do each activity. He gives a separate rating for how satisfied he is with the way it goes."
+      "text": "He rates how well he does each task and how satisfied he is with his performance."
     },
     {
       "label": "Reassessment",
@@ -43,14 +43,14 @@
     }
   ],
   "followup": {
-    "prompt": "The teenager has finished working on carrying a tray and now wants to learn to cook. How can the therapist capture change on the original goal?",
+    "prompt": "A teenager used the Canadian Occupational Performance Measure (COPM) to rate how he carried his lunch tray. After working on that goal he wants to learn to cook. How should the therapist measure progress on the original goal?",
     "options": [
       "Ask the therapist to replace the teenager’s original ratings with observed performance",
       "Ask the teenager to rate performance and satisfaction with carrying the tray again",
       "Compare the first tray-carrying rating with the teenager’s current cooking rating"
     ],
     "correct": 1,
-    "rationale": "Change scores compare the client’s ratings of the same occupational performance problem. Cooking can be discussed as a new priority.",
+    "rationale": "To see what changed, compare the teenager’s own ratings of the same task over time. Cooking can be discussed as a new goal.",
     "source": 0
   }
 }

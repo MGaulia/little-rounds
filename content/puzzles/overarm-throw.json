@@ -13,7 +13,7 @@
   "clues": [
     {
       "label": "Game",
-      "text": "A child takes a small, soft ball in one hand and aims at a mark on the wall."
+      "text": "He holds the small ball in one hand as he lines up his throw."
     },
     {
       "label": "Stance",
@@ -29,7 +29,7 @@
     },
     {
       "label": "Finish",
-      "text": "His empty throwing hand continues forwards after the ball has left it."
+      "text": "His throwing arm continues forward after he releases the ball."
     }
   ],
   "explanation": "An overarm throw takes the ball back and brings it forward over the shoulder with one hand. The weight shift and follow-through link the movement of the arm to the rest of the body.",
@@ -41,15 +41,15 @@
     }
   ],
   "followup": {
-    "prompt": "On the next turn he throws right-handed but keeps his feet side by side. Which step would help him transfer his weight towards the target?",
+    "prompt": "A child throws a ball overarm with his right hand and keeps his feet side by side. Which step would help him shift his weight toward the target?",
     "options": [
-      "Step forwards with his right foot as he brings his right hand forwards.",
-      "Step forwards with his left foot as he brings his right hand forwards.",
-      "Step back with his left foot as he brings his right hand forwards."
+      "Step forward with his right foot as his right arm swings forward.",
+      "Step with his left foot as his right arm swings forward.",
+      "Step back with his left foot as his right arm swings forward."
     ],
     "correct": 1,
     "rationale": "Stepping towards the target with the foot opposite the throwing hand supports the back-to-front weight transfer. For this right-handed throw, that is his left foot.",
     "source": 0,
-    "casePrompt": "A child throws a ball with his right hand and keeps his feet side by side. Which step would help him shift his weight toward the target?"
+    "casePrompt": "On his next throw, he uses his right hand but keeps his feet side by side. Which step would help him shift his weight toward the target?"
   }
 }

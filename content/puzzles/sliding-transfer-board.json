@@ -10,7 +10,7 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Rehabilitation equipment",
-  "question": "A 12-year-old with a spinal cord injury wants to help with the move from her bed to her wheelchair. She can sit up and use her arms but cannot stand. What piece of equipment is her physiotherapist teaching her to use?",
+  "question": "A 12-year-old with a spinal cord injury can sit up and use her arms but cannot stand. What equipment could help her move from bed to wheelchair?",
   "clues": [
     {
       "label": "Getting ready",
@@ -21,7 +21,7 @@
       "text": "Her therapist removes the armrest on the side next to the bed so she can move sideways into the seat."
     },
     {
-      "label": "Her part",
+      "label": "Weight shift",
       "text": "She pushes through her hands to shift her weight a little at a time, staying seated throughout the move."
     },
     {
@@ -47,10 +47,10 @@
     }
   ],
   "followup": {
-    "prompt": "A child has reduced sensation in her thighs. She is practising a sliding board transfer from bed to wheelchair with her therapist. Her shorts leave the backs of her thighs bare. What change in setup would best protect that skin from rubbing on the board?",
+    "prompt": "A child with reduced sensation in her thighs is practising a sliding board transfer from bed to wheelchair with her therapist. Her shorts leave the backs of her thighs bare. How could the therapist prevent the board from rubbing her skin?",
     "options": [
       "Put a soft pad on the wheelchair seat where she will finish",
-      "Cover the exposed skin with clothing or use a transfer sheet under her hips and thighs",
+      "Cover her hips and thighs with clothing or a transfer sheet",
       "Put grip socks on her feet before she starts moving"
     ],
     "correct": 1,

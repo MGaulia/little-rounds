@@ -13,7 +13,7 @@
     "clues": [
       {
         "label": "Timing",
-        "text": "The change may first become noticeable during a pubertal growth spurt, often without pain."
+        "text": "The family may first notice the change during a growth spurt at puberty. The teenager often has no pain."
       },
       {
         "label": "Alignment",
@@ -29,7 +29,7 @@
       },
       {
         "label": "Classification",
-        "text": "The spinal curve develops between age ten and the end of growth. No underlying cause has been found."
+        "text": "The curve first appears between age ten and the end of growth. The team finds no underlying cause."
       }
     ],
     "explanation": "Adolescent idiopathic scoliosis combines lateral curvature with vertebral rotation. A rib prominence on the forward bend test can prompt assessment. Radiographs allow the curve to be measured.",
@@ -41,7 +41,7 @@
       }
     ],
     "followup": {
-      "prompt": "A teenager bends forward during a scoliosis screen. Which finding gives the examiner a reason to investigate further?",
+      "prompt": "During a scoliosis screen, a teenager bends forward. Which finding warrants further assessment?",
       "options": [
         "Their fingertips stop above their shoes",
         "The ribs are more prominent on one side",
@@ -69,7 +69,7 @@
     "clues": [
       {
         "label": "Timing",
-        "text": "This lower-limb condition is present at birth and can sometimes be seen on prenatal ultrasound."
+        "text": "The change in foot position can sometimes be seen on a prenatal ultrasound."
       },
       {
         "label": "Symmetry",
@@ -77,11 +77,11 @@
       },
       {
         "label": "Appearance",
-        "text": "Before casting, the foot turned inward. A deep crease across the sole is common."
+        "text": "Before casting, a deep crease may be visible across the sole."
       },
       {
         "label": "Correction",
-        "text": "A common approach gradually changes the foot position with a series of long-leg casts."
+        "text": "The casts extend above the knee. Each one gradually changes the position of the foot."
       },
       {
         "label": "Follow-up",
@@ -97,7 +97,7 @@
       }
     ],
     "followup": {
-      "prompt": "After Ponseti casting, a baby’s foot looks well corrected. What are the prescribed boots and bar for?",
+      "prompt": "A baby’s foot is straight after Ponseti casting. Why does the baby still need the prescribed boots and bar?",
       "options": [
         "Holding the correction as the foot grows",
         "Strengthening the calf before the first steps",
@@ -122,12 +122,12 @@
     "question": "My baby almost always looks over the same shoulder, even when awake and playing. Which neck condition could explain that preference?",
     "clues": [
       {
-        "label": "First observation",
-        "text": "In the first weeks of life, a baby may consistently prefer to look over the same shoulder."
+        "label": "Timing",
+        "text": "The family noticed the preference in the first weeks after birth."
       },
       {
         "label": "Movement",
-        "text": "The therapist compares how far the baby can turn the head in each direction, both independently and with help."
+        "text": "The therapist compares how far the baby can turn the head to each side, both independently and with help."
       },
       {
         "label": "Posture",
@@ -158,8 +158,8 @@
     "followup": {
       "prompt": "A baby referred for a head tilt also has trouble following a face with their eyes. What should the physiotherapist do next?",
       "options": [
-        "Increase time spent practicing neck rotation",
-        "Discuss the visual finding with the baby’s primary care clinician",
+        "Add more neck rotation practice to the home program",
+        "Discuss tracking with the baby’s primary care clinician",
         "Recheck vision once neck movement is symmetrical"
       ],
       "correct": 1,
@@ -271,14 +271,14 @@
       }
     ],
     "followup": {
-      "prompt": "A child’s arches return on tiptoe. Both feet are comfortable, and the child keeps up at play. What would you tell the family?",
+      "prompt": "A child’s arches flatten in standing and return on tiptoe. Both feet are comfortable, and the child keeps up at play. What would you tell the family?",
       "options": [
         "Painless flexible flatfoot usually needs no treatment",
         "Order custom inserts now to help form the arches",
         "Start heel-cord stretches solely to change the foot shape"
       ],
       "correct": 0,
-      "rationale": "An arch that reappears on tiptoe is typical of a flexible foot. Whether the child has pain or difficulty with activity matters more for treatment than the standing footprint.",
+      "rationale": "The arch returns on tiptoe, which suggests the foot is flexible. Pain and difficulty with activity matter more when deciding on treatment than how the arch looks in standing.",
       "source": 0
     }
   },
@@ -304,7 +304,7 @@
       },
       {
         "label": "In the hallway",
-        "text": "Asked to walk with heels down, the child can. A few steps later, they're back on the balls of their feet."
+        "text": "The child can walk with heels down when asked, but soon rises onto the balls of both feet again."
       },
       {
         "label": "Exam",
@@ -312,10 +312,10 @@
       },
       {
         "label": "Naming the pattern",
-        "text": "A developmental history and musculoskeletal and neurological exams turn up no underlying cause."
+        "text": "The developmental history and the musculoskeletal and neurological exams reveal no underlying cause."
       }
     ],
-    "explanation": "Walking high on both forefeet describes what you see. The word idiopathic comes after an assessment has looked for an underlying cause. A child who can bring their heels down still needs that history and exam.",
+    "explanation": "Toe walking describes how the child walks. The term idiopathic applies when assessment finds no underlying cause. Being able to lower the heels on request is only one part of that assessment.",
     "sources": [
       {
         "org": "British Society for Children's Orthopaedic Surgery",
@@ -329,11 +329,12 @@
       }
     ],
     "followup": {
-      "prompt": "A child walks on the left toes only. You also find brisker reflexes in that leg. What should happen next?",
+      "prompt": "A child walks on tiptoe on the left but puts the right heel down. Reflexes are brisker in the left leg. What should you do next?",
+      "casePrompt": "Suppose instead that the child walks on tiptoe only on the left and has brisker reflexes in that leg. What should you do next?",
       "options": [
-        "Try gait cues and recheck in six months",
-        "Arrange specialist assessment of the neurological findings",
-        "Measure calf length and start stretching"
+        "Try gait cues and repeat the examination in six months",
+        "Arrange a specialist neurological assessment",
+        "Measure calf length and start a stretching program"
       ],
       "correct": 1,
       "rationale": "The asymmetry on neurological examination warrants specialist assessment. Being able to put the heel down on request would still leave that finding unexplained.",
@@ -356,8 +357,8 @@
     "question": "A six-year-old runs with both knees and feet pointing inward. Which variation in the shape of the thigh bones could explain this?",
     "clues": [
       {
-        "label": "Age",
-        "text": "Her family notices the inward turn most when she runs. It causes no pain."
+        "label": "Running",
+        "text": "The inward turn is most noticeable when she runs. She has no pain."
       },
       {
         "label": "Floor play",
@@ -390,14 +391,14 @@
       }
     ],
     "followup": {
-      "prompt": "A child runs with both knees and feet turned inward. Which part of your examination best checks for a hip contribution?",
+      "prompt": "A child runs with both knees and feet turned inward. Which part of your exam best checks whether the inward turn comes from the hips?",
       "options": [
         "Compare inward and outward hip rotation with the pelvis steady",
         "Measure the thigh-foot angle with both knees bent",
         "Trace a line from the middle of the heel toward the toes"
       ],
       "correct": 0,
-      "rationale": "Hip rotation tests the suspected level. The thigh-foot angle helps assess tibial rotation, and the heel-bisector line helps assess the shape of the forefoot.",
+      "rationale": "An excess of inward over outward hip rotation can help explain why the knees and feet turn in. The thigh-foot angle assesses tibial rotation, and the heel-bisector line helps assess the shape of the forefoot.",
       "source": 1
     }
   },
@@ -453,14 +454,14 @@
       }
     ],
     "followup": {
-      "prompt": "The family asks whether corrective shoes will straighten their two-year-old's shins. She runs comfortably. What would you tell them?",
+      "prompt": "A two-year-old with internal tibial torsion runs comfortably. Her parents ask if corrective shoes will straighten her shins. What would you tell them?",
       "options": [
         "An insole can gradually rotate each shin outward",
         "A night splint will correct the twist as she sleeps",
-        "Ordinary shoes are fine. The rotation usually improves with growth."
+        "Use regular shoes. The twist usually eases with growth."
       ],
       "correct": 2,
-      "rationale": "Most toddlers grow out of internal tibial torsion. Corrective shoes and splints have shown no benefit for this developmental twist.",
+      "rationale": "Internal tibial torsion usually improves as toddlers grow. Corrective shoes and splints have shown no benefit.",
       "source": 2
     }
   },
@@ -477,7 +478,7 @@
     "clues": [
       {
         "label": "At breakfast",
-        "text": "A child limps on the way to the kitchen. By lunchtime, walking looks easier."
+        "text": "The child limps on the way to breakfast. By lunchtime, walking looks easier."
       },
       {
         "label": "After a rest",
@@ -510,15 +511,15 @@
       }
     ],
     "followup": {
-      "prompt": "A child with juvenile idiopathic arthritis has started medication. Their family asks whether to keep the physiotherapy appointment. How does the ACR guidance frame this?",
+      "prompt": "A child with juvenile idiopathic arthritis has started medication. The family asks whether to keep the physiotherapy appointment. What does the American College of Rheumatology recommend?",
       "casePrompt": "The child starts medication for juvenile idiopathic arthritis. The family asks whether to keep the physiotherapy appointment. What does the American College of Rheumatology recommend?",
       "options": [
-        "Physiotherapy and physical activity can be part of care alongside medication.",
-        "Wait until medication has completely settled every joint.",
+        "Physiotherapy and exercise can complement medication.",
+        "Delay physiotherapy until the medication settles all joint symptoms.",
         "Use physiotherapy only if medication cannot be given."
       ],
       "correct": 0,
-      "rationale": "The ACR conditionally recommends PT, OT and physical activity regardless of whether a child is taking medication. The team can tailor activity to the child and their symptoms.",
+      "rationale": "The American College of Rheumatology conditionally recommends physiotherapy, occupational therapy and physical activity whether or not a child takes medication. The team can tailor activity to the child’s symptoms.",
       "source": 1
     }
   },
@@ -531,11 +532,11 @@
     ],
     "topic": "Orthopedics",
     "category": "Foot alignment",
-    "question": "A newborn’s foot curves inward. Which foot deformity is the therapist assessing?",
+    "question": "A newborn’s foot curves inward. What is the name of this change in foot alignment?",
     "clues": [
       {
         "label": "At birth",
-        "text": "The curve was visible before the baby ever put weight on the foot."
+        "text": "The family noticed the curve at birth, before the baby put weight on the foot."
       },
       {
         "label": "From below",
@@ -547,7 +548,7 @@
       },
       {
         "label": "Flexibility",
-        "text": "Supporting the heel, the examiner can gently bring the front of this baby's foot back to straight."
+        "text": "The examiner holds the heel steady and can gently straighten the front of this baby’s foot."
       },
       {
         "label": "Where it turns",
@@ -576,7 +577,7 @@
       "prompt": "Which additional finding would point toward clubfoot in a newborn with an inward-curving forefoot?",
       "options": [
         "A curved outer border to the forefoot",
-        "A heel tilted inward with the ankle fixed pointing down",
+        "An inward tilt of the heel with the ankle fixed in plantar flexion",
         "A mild curve that straightens with gentle pressure"
       ],
       "correct": 1,
@@ -604,7 +605,7 @@
       },
       {
         "label": "Symptoms",
-        "text": "The symptoms can affect both knees. Kneeling can bring out the tenderness."
+        "text": "Both knees can hurt. Kneeling can bring on the pain."
       },
       {
         "label": "Landmark",
@@ -612,7 +613,7 @@
       },
       {
         "label": "Loading",
-        "text": "As the quadriceps contracts, the patellar tendon pulls on this growing attachment."
+        "text": "When the quadriceps contracts, the patellar tendon pulls on the growing bone at this spot."
       },
       {
         "label": "Tissue",
@@ -628,10 +629,10 @@
       }
     ],
     "followup": {
-      "prompt": "A basketball player with diagnosed Osgood-Schlatter disease has a mild ache that settles soon after practice. They move comfortably and have no limp. What advice fits?",
+      "prompt": "A basketball player with Osgood-Schlatter disease has a mild ache that settles soon after practice. They move comfortably without a limp. What would you advise about playing?",
       "casePrompt": "The player walks without a limp and has only a mild ache that settles soon after practice. What would you advise about playing basketball?",
       "options": [
-        "Continue as tolerated and adjust if pain starts to affect play",
+        "Play as tolerated and adjust if pain limits play",
         "Wait until the bump disappears before playing again",
         "Avoid running and jumping until the growth plate closes"
       ],
@@ -659,7 +660,7 @@
       },
       {
         "label": "At school",
-        "text": "After sitting through a lesson with the knee bent, standing up brings on the same ache."
+        "text": "The teenager feels the same ache when getting up after sitting through a lesson with the knee bent."
       },
       {
         "label": "In the gym",
@@ -671,10 +672,10 @@
       },
       {
         "label": "Assessment",
-        "text": "Other causes of anterior knee pain have been assessed. Loading the joint between the kneecap and thigh bone brings on the familiar pain."
+        "text": "The clinician has assessed other causes of anterior knee pain. Loading the joint between the kneecap and thigh bone reproduces the ache."
       }
     ],
-    "explanation": "The location and the activities that bring the pain on belong together. Stairs, squats and prolonged sitting with a bent knee are familiar triggers. A tender tibial tubercle would point the examination in a different direction.",
+    "explanation": "Pain around or behind the kneecap during squats, on stairs and after prolonged sitting fits patellofemoral pain. Tenderness over the tibial tubercle would suggest a different source of pain.",
     "sources": [
       {
         "org": "Pediatric Orthopaedic Society of North America",
@@ -688,7 +689,7 @@
       }
     ],
     "followup": {
-      "prompt": "A teen with assessed patellofemoral pain wants to stay fit. Jump drills hurt, but easy cycling feels fine. What would you suggest for this week?",
+      "prompt": "A teenage basketball player with patellofemoral pain wants to stay fit. Jump drills hurt, but easy cycling feels fine. How would you adapt training this week?",
       "casePrompt": "The teenager wants to stay fit. Jump drills bring on the knee pain, but easy cycling feels comfortable. How would you adapt training this week?",
       "options": [
         "Keep the jumping volume and add a longer warm-up.",
@@ -750,14 +751,14 @@
       }
     ],
     "followup": {
-      "prompt": "A seven-year-old has an intermittent limp and knee pain. The knee exam is unremarkable. Which movement check is especially useful when considering Perthes disease?",
+      "prompt": "A seven-year-old limps intermittently and reports knee pain. The knee exam is normal. Which movements would you check if you suspect Perthes disease?",
       "options": [
         "Knee extension and patellar mobility",
         "Ankle dorsiflexion with the knee bent and straight",
         "Hip internal rotation and abduction"
       ],
       "correct": 2,
-      "rationale": "Hip conditions can be felt at the knee. Perthes disease commonly restricts turning the thigh inward and moving it out to the side. These findings help direct further assessment.",
+      "rationale": "Hip pain can be felt at the knee. Perthes disease commonly limits hip internal rotation and abduction, so checking these movements can help guide further assessment.",
       "source": 0
     }
   },
@@ -794,7 +795,7 @@
       },
       {
         "label": "Measurement",
-        "text": "The intermalleolar distance records the size of that space."
+        "text": "The examiner measures this gap between the ankles and records it as the intermalleolar distance."
       }
     ],
     "explanation": "Mild, symmetrical knock knees are common in preschoolers. For most children the angle decreases as they grow, usually by around age eight.",
@@ -813,9 +814,9 @@
     "followup": {
       "prompt": "A four-year-old stands with knees touching and ankles apart. You want to track the alignment over time. Which measurement will you record?",
       "options": [
-        "The gap between the knees with the ankles touching",
+        "Distance between the knees with the ankles together",
         "The angle of the feet during walking",
-        "The gap between the inner ankle bones with the knees touching"
+        "Distance between the inner ankles with knees together"
       ],
       "correct": 2,
       "rationale": "Record the intermalleolar distance in standing. Using the same position each time makes it easier to see whether the knee angle is improving.",
@@ -856,7 +857,7 @@
       },
       {
         "label": "Measurement",
-        "text": "The gap to record is the distance between the inner femoral condyles."
+        "text": "The examiner measures the gap between the inner edges of the knees at the medial femoral condyles."
       }
     ],
     "explanation": "Symmetrical bowing often becomes easier to see as toddlers start to walk. It usually improves by age two or three. Checking how each leg changes with growth is more useful than a single photograph.",
@@ -899,7 +900,7 @@
     "clues": [
       {
         "label": "At the door",
-        "text": "When asked where it hurts, the teenager points to the knee rather than the hip."
+        "text": "When asked where it hurts, the teenager points only to the knee."
       },
       {
         "label": "Walking",
@@ -911,7 +912,7 @@
       },
       {
         "label": "Referral",
-        "text": "The team suspects a hip disorder that needs urgent orthopedic assessment. The child is kept off their feet."
+        "text": "The team keeps the teenager off their feet while arranging urgent orthopedic assessment for a suspected hip disorder."
       },
       {
         "label": "Imaging",
@@ -927,7 +928,7 @@
       }
     ],
     "followup": {
-      "prompt": "A limping teenager has knee pain and the thigh turns outward as the hip flexes. You suspect a slip at the hip growth plate. What happens next?",
+      "prompt": "A teenager limps and has knee pain. The thigh turns outward as you flex the hip. You suspect a slip at the hip growth plate. What should you do next?",
       "casePrompt": "The teenager’s thigh turns outward when you flex the hip. You suspect a slip at the hip growth plate. What should you do next?",
       "options": [
         "Arrange a routine hip X-ray and allow walking as tolerated.",
@@ -983,14 +984,14 @@
       }
     ],
     "followup": {
-      "prompt": "A parent asks whether an X-ray will prove that their runner’s heel pain is Sever disease. What is the most accurate answer?",
+      "prompt": "A young soccer player has heel pain after practice. A parent asks whether an X-ray can confirm Sever disease. What would you tell them?",
       "options": [
         "Matching changes in both heels establish the diagnosis",
-        "The heel can look similar in children with and without pain",
+        "Heels can look the same on X-rays with or without pain",
         "A visible growth plate confirms the source of the pain"
       ],
       "correct": 1,
-      "rationale": "The history and heel examination matter. An X-ray can help investigate another cause, such as a fracture, when the presentation calls for it.",
+      "rationale": "The heel can look much the same on X-rays with or without symptoms. The history and examination guide the diagnosis. If you suspect another cause, such as a fracture, an X-ray can help investigate it.",
       "source": 0
     }
   }

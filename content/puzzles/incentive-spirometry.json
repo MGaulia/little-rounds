@@ -24,11 +24,11 @@
     },
     {
       "label": "Feedback",
-      "text": "On this model, a piston rises as the inspired volume increases and a second indicator gives feedback about speed."
+      "text": "On this device, a piston shows how much air the child draws in. A second marker shows how fast they inhale."
     },
     {
       "label": "Goal",
-      "text": "A visible target helps the child practise slow, deep inspirations to expand the lungs."
+      "text": "The child aims for a target on the device while taking slow, deep breaths to expand the lungs."
     }
   ],
   "explanation": "Incentive spirometry provides visual feedback while a child takes slow, deep breaths. For a child hospitalized with a sickle cell pain crisis, it is one component of preventing pulmonary complications.",
@@ -45,9 +45,9 @@
     }
   ],
   "followup": {
-    "prompt": "A cooperative school-age child is admitted for a vaso-occlusive pain crisis, without respiratory symptoms or infiltrates. When does the NHLBI panel encourage use of the learned technique?",
+    "prompt": "A school-age child hospitalized for a sickle cell pain crisis can use an incentive spirometer. The child has no breathing symptoms or lung infiltrates. When does the NHLBI panel encourage using the device?",
     "options": [
-      "During waking hours as part of prevention while the child is hospitalized",
+      "During waking hours throughout the hospital stay",
       "Only after a new pulmonary infiltrate is confirmed",
       "Only as an admission lung-function measurement before analgesia starts"
     ],

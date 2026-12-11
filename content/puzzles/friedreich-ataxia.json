@@ -8,15 +8,15 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Neurological condition",
-  "question": "A teenager is becoming less steady when she walks and less coordinated when she uses her arms. Which neurological condition could cause this gradual change?",
+  "question": "A teenager is becoming less steady on her feet. Which neurological condition could explain this gradual change?",
   "clues": [
     {
-      "label": "Time course",
-      "text": "An adolescent has become progressively less coordinated in walking and using her arms."
+      "label": "Coordination",
+      "text": "She is also finding it harder to coordinate movements of her arms."
     },
     {
       "label": "Sensation",
-      "text": "The teenager also has reduced sensation in her legs."
+      "text": "On examination, sensation is reduced in her legs."
     },
     {
       "label": "Other findings",
@@ -24,7 +24,7 @@
     },
     {
       "label": "Inheritance",
-      "text": "The diagnosis under discussion is an autosomal recessive neurodegenerative ataxia."
+      "text": "The team suspects a progressive, inherited form of ataxia that follows an autosomal recessive pattern."
     },
     {
       "label": "Gene",

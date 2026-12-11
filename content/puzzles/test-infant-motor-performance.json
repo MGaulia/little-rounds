@@ -6,23 +6,23 @@
   ],
   "topic": "Motor development",
   "category": "Assessment",
-  "question": "Our baby was born early. Which assessment looks at how our baby moves spontaneously and how they respond when the therapist changes their position?",
+  "question": "Our baby was born early. Which assessment looks at how babies move on their own and how they respond to a change in position?",
   "clues": [
     {
       "label": "Age",
-      "text": "This assessment follows early motor function in the first months after birth, including infants born preterm."
+      "text": "The test assesses motor skills in the first months of life, including in babies born preterm."
     },
     {
       "label": "Daily movement",
-      "text": "Its developers studied the postural demands babies experience during caregiving."
+      "text": "The developers studied how babies control their posture during everyday care."
     },
     {
       "label": "Assessment",
-      "text": "Some movements occur spontaneously. Others are elicited during standardized handling or positioning."
+      "text": "The examiner watches for spontaneous movements and uses specific positions and handling techniques to prompt other movements."
     },
     {
       "label": "Comparison",
-      "text": "The full test has age-referenced scores and a separate, shorter screening version."
+      "text": "The examiner compares the baby’s scores with those of babies the same age. A shorter screening version is also available."
     },
     {
       "label": "Format",
@@ -38,7 +38,7 @@
     }
   ],
   "followup": {
-    "prompt": "The clinician has watched the baby’s spontaneous movements and wants a score on the full TIMP. What else is needed?",
+    "prompt": "A clinician has observed a baby’s spontaneous movements. What else must the clinician assess to score the full Test of Infant Motor Performance (TIMP)?",
     "options": [
       "A parent’s estimate of the infant’s movement in positions not observed",
       "The infant’s responses to the standardized elicited items",

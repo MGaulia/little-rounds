@@ -13,7 +13,7 @@
   "clues": [
     {
       "label": "School goal",
-      "text": "The therapist wants to see how far she can keep walking beyond the first few steps."
+      "text": "Her therapist wants to measure the distance she can cover over several minutes."
     },
     {
       "label": "Setup",
@@ -25,14 +25,14 @@
     },
     {
       "label": "Score",
-      "text": "The therapist adds up the full laps and the distance she covers on her last, unfinished lap."
+      "text": "The therapist counts her full laps and measures how far she gets on her last, unfinished lap."
     },
     {
       "label": "Time limit",
       "text": "She aims to walk as far as she can in six minutes, without running."
     }
   ],
-  "explanation": "The six-minute walk test measures the total distance a child can walk in a set time. It gives the therapist a measure of sustained walking capacity to follow over time.",
+  "explanation": "The six-minute walk test records the total distance a child walks in six minutes. Repeating the test helps track changes in walking endurance.",
   "sources": [
     {
       "org": "Great Ormond Street Hospital for Children NHS Foundation Trust",

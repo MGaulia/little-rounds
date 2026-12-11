@@ -7,11 +7,11 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Condition",
-  "question": "My child has repeated chest infections and takes digestive enzymes with meals. The physiotherapist is teaching us how to clear thick mucus. Which condition links these needs?",
+  "question": "My child keeps getting chest infections and takes digestive enzymes with meals. Which condition could explain both?",
   "clues": [
     {
       "label": "Chest",
-      "text": "Thick mucus can be hard to clear, and lung infections may keep coming back."
+      "text": "The physiotherapist is teaching the family how to clear thick mucus from the child’s airways."
     },
     {
       "label": "Digestion",
@@ -46,7 +46,7 @@
   "followup": {
     "prompt": "At a routine cystic fibrosis visit, a preschooler feels well but cannot spit out sputum after airway clearance. The team needs a sample for microbiology. What can the physiotherapist arrange with the CF team?",
     "options": [
-      "Wait for a productive infection before collecting any sample",
+      "Wait until the child has an infection and can cough up sputum",
       "Collect a cough swab according to local protocol",
       "Arrange routine bronchoscopy solely because the child cannot spit sputum"
     ],

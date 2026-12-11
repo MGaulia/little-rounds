@@ -38,9 +38,9 @@
     }
   ],
   "followup": {
-    "prompt": "A child uses speech with siblings and an electronic device with other people. Which exchanges should inform the CFCS classification?",
+    "prompt": "A child with cerebral palsy uses speech with siblings and an electronic device with other people. Which conversations should count when assigning a Communication Function Classification System (CFCS) level?",
     "options": [
-      "Usual exchanges using either method with familiar and unfamiliar partners",
+      "Both methods in everyday use with familiar and unfamiliar people",
       "Only spoken exchanges, because a device changes speech intelligibility",
       "Only exchanges with the examiner, to standardize the partner"
     ],

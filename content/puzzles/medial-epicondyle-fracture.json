@@ -11,7 +11,7 @@
   "clues": [
     {
       "label": "Setting",
-      "text": "An adolescent gymnast lands awkwardly with a sideways force on the elbow."
+      "text": "The force of landing pushed her elbow sideways."
     },
     {
       "label": "Examination",
@@ -19,7 +19,7 @@
     },
     {
       "label": "Associated injury",
-      "text": "This break can accompany an elbow dislocation even after the joint has been put back into place."
+      "text": "The elbow can also dislocate. Putting it back in place does not rule out this fracture."
     },
     {
       "label": "Imaging",
@@ -44,10 +44,10 @@
     }
   ],
   "followup": {
-    "prompt": "An adolescent’s elbow dislocation has been reduced and the clinician knows the inner bony prominence fractured. What should be checked on the post-reduction films?",
+    "prompt": "A teenager dislocated her elbow and fractured the medial epicondyle. The team has put the elbow back in place. What should they check on the new X-rays?",
     "options": [
       "Whether the wrist growth plates are still open.",
-      "Whether the detached fragment is caught between the elbow joint surfaces.",
+      "Whether the fragment is trapped in the elbow joint.",
       "Whether the opposite elbow has a similar carrying angle."
     ],
     "correct": 1,

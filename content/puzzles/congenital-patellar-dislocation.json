@@ -8,11 +8,11 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "My baby’s knee has stayed partly bent since birth. Which condition could keep the knee from straightening fully?",
+  "question": "My baby’s knee always rests in a slightly bent position. Which condition could stop the knee from straightening fully?",
   "clues": [
     {
       "label": "Onset",
-      "text": "The knee has rested partly bent since birth."
+      "text": "The family noticed this knee position at birth."
     },
     {
       "label": "Alignment",
@@ -24,11 +24,11 @@
     },
     {
       "label": "Landmark",
-      "text": "The clinician feels a small rounded structure beside the outer femoral condyle, with an empty groove at the front of the knee."
+      "text": "The clinician feels a small, rounded structure beside the lateral femoral condyle. The groove at the front of the knee feels empty."
     },
     {
       "label": "Tracking",
-      "text": "Ultrasound shows the developing kneecap fixed outside the groove on the lateral side. It does not move into the groove with gentle examination."
+      "text": "Ultrasound shows the kneecap fixed to the outside of the groove. It stays there when the clinician gently examines the knee."
     }
   ],
   "explanation": "In congenital patellar dislocation, the patella lies lateral to the trochlear groove from birth. A small, unossified patella and subtle early signs can make the abnormal alignment easy to miss.",
