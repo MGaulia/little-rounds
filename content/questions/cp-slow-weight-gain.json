@@ -1,0 +1,31 @@
+{
+  "id": "cp-slow-weight-gain",
+  "sets": [
+    "assessment",
+    "referrals"
+  ],
+  "question": "How can we check her growth when it’s hard to measure her height?",
+  "followup": {
+    "prompt": "At a wheelchair review, the parents of an eight-year-old with cerebral palsy ask if she’s growing well. Her weight gain has slowed over several visits and her parents are concerned she isn’t eating enough. Scoliosis makes her height hard to measure accurately. What should the physiotherapist suggest?",
+    "options": [
+      "Use her last reliable height to calculate today’s BMI and decide on referral.",
+      "Keep weighing her and involve a dietitian if she starts losing weight.",
+      "Arrange a dietitian’s assessment and consider tracking knee height."
+    ],
+    "correct": 2,
+    "rationale": "Slower weight gain can raise concern even before a child loses weight. A dietitian can review her growth and food intake with the family. Measuring from knee to heel over time can help the team follow growth when standing height is unreliable.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Cerebral palsy in under 25s: assessment and management (NG62) · 1.10.1–1.10.2 and Anthropometric measurements",
+      "url": "https://www.nice.org.uk/guidance/ng62/chapter/recommendations#ng62-1_10_1"
+    },
+    {
+      "org": "Trivić and Hojsak, Pediatric Gastroenterology, Hepatology & Nutrition",
+      "title": "Evaluation and Treatment of Malnutrition and Associated Gastrointestinal Complications in Children with Cerebral Palsy (2019) · Nutritional assessment and Anthropometrics",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6416384/"
+    }
+  ]
+}
