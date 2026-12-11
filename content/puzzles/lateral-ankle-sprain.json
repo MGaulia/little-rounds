@@ -1,0 +1,72 @@
+{
+  "id": "lateral-ankle-sprain",
+  "answer": "Lateral ankle sprain",
+  "aliases": [
+    "Inversion ankle sprain",
+    "Inversion sprain",
+    "Lateral ankle ligament sprain",
+    "Lateral ankle ligament injury",
+    "ATFL sprain",
+    "ATFL injury",
+    "Anterior talofibular ligament sprain",
+    "Anterior talofibular ligament injury",
+    "Lateral ligament sprain",
+    "Ankle inversion sprain",
+    "Lateral ankle injury"
+  ],
+  "topic": "Orthopedics",
+  "category": "Injury",
+  "question": "A 14-year-old twists her ankle as she lands after a rebound in basketball. The doctor rules out a fracture. Which ankle injury fits the findings?",
+  "clues": [
+    {
+      "label": "First steps",
+      "text": "She managed a few steps off the court, but it hurt to put weight on that foot."
+    },
+    {
+      "label": "Swelling",
+      "text": "Swelling appeared around the bony bump on the outside of her ankle."
+    },
+    {
+      "label": "Landing",
+      "text": "She landed on the outer edge of her foot with the sole turned inward."
+    },
+    {
+      "label": "Tender spot",
+      "text": "She was most tender just in front of the outer ankle bone. There was no tenderness above the ankle joint."
+    },
+    {
+      "label": "Ligament",
+      "text": "The doctor found a stretch injury to the anterior talofibular ligament. The ankle was stable."
+    }
+  ],
+  "explanation": "A lateral ankle sprain affects the ligaments on the outside of the ankle. The anterior talofibular ligament is the one most often injured when the foot rolls inward. A high ankle sprain involves the ligaments between the shin bones above the ankle.",
+  "sources": [
+    {
+      "org": "The Royal Children’s Hospital Melbourne",
+      "title": "Ankle Sprains – Emergency Department · Sections 1–4 and 9–12",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Ankle_Sprains_-_Emergency_Department/"
+    },
+    {
+      "org": "American Academy of Pediatrics",
+      "title": "Ankle Sprain Treatment (2019) · Phases I–II and IV–V",
+      "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/sports-injuries/Pages/Ankle-Sprain-Treatment.aspx"
+    },
+    {
+      "org": "Gill and Klingele · Orthopedic Research and Reviews",
+      "title": "Management of foot and ankle injuries in pediatric and adolescent athletes (2018) · Lateral ankle sprains and Treatment of acute ankle sprains",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6209353/"
+    }
+  ],
+  "followup": {
+    "prompt": "A doctor diagnosed a mild lateral ankle sprain in a 14-year-old. The ankle is stable and there’s no fracture. A few days later, the swelling is easing. She walks across a room with a mild ache but limps on longer walks even at a slow pace. How should she get back to walking between classes?",
+    "casePrompt": "The doctor confirms a mild sprain and a stable ankle. A few days later, the swelling is easing. She walks across a room with a mild ache but limps on longer walks. How should she get back to walking between classes?",
+    "options": [
+      "Keep weight off the ankle until all the swelling has gone.",
+      "Start with short walks and build up as comfort allows, using crutches if needed.",
+      "Keep the full distance between classes and allow more time to walk slowly."
+    ],
+    "correct": 1,
+    "rationale": "After a mild, stable sprain, she can put weight on the foot as tolerated while swelling settles. If she starts to limp, shorten the walk or use support. Running and jumping come later in rehab.",
+    "source": 0
+  }
+}
