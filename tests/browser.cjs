@@ -45,8 +45,10 @@ function openGame(storage = new Map(), hash = '', catalogText = catalog, today =
     closest(selector) {
       if (selector === '[data-option]' && this.dataset.option !== undefined) return this;
       if (selector === '[data-action]' && this.dataset.action !== undefined) return this;
-      if (selector === '.skip-line' && ['skip', 'skip-puzzle'].includes(this.dataset.action)) return element('.skip-line');
-      if (selector === '.combo' && (this.id === 'answer-field' || this.dataset.option !== undefined)) return element('.combo');
+      const inCombo = this.id === 'answer-field' || this.dataset.option !== undefined;
+      if (selector === '.combo' && inCombo) return element('.combo');
+      if (selector === '.answer-panel' && (inCombo || this.id === 'guess-form button' ||
+          ['skip', 'skip-puzzle'].includes(this.dataset.action))) return element('.answer-panel');
       return null;
     }
   }

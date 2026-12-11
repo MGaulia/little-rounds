@@ -35,24 +35,27 @@ test('the homepage previews the daily case and offers the appropriate action wit
   checkHome('Play the daily round');
   assert.equal(game.storage.size, 0);
 
-  function revisit(action) {
+  function revisit(action, progress) {
     const before = new Map(game.storage);
     game.navigate('home');
     checkHome(action);
+    assert(game.page().includes(`<p class="st-how">${progress}</p>`));
     assert.deepEqual(game.storage, before);
     game.navigate('daily');
   }
   game.navigate('daily');
   assert.deepEqual(game.currentNav(), ['daily']);
   assert.match(game.page(), /Clue 1 of 5/);
+  game.input('answer-field', 'draft guess');
+  revisit('Resume the daily round', 'Clue 1 of 5');
   game.action('skip');
-  revisit('Resume the daily round');
+  revisit('Resume the daily round', 'Clue 2 of 5');
   assert.match(game.page(), /Clue 2 of 5/);
   submitGuess(game, item.answer);
-  revisit('Continue to the follow-up');
+  revisit('Continue to the follow-up', 'Solved in 2 of 5');
   assert.match(game.page(), /Choose an answer to finish the round/);
   game.pick(item.id, item.followup.correct);
-  revisit('View today’s result');
+  revisit('View today’s result', 'Round complete · Solved in 2 of 5');
   assert.match(game.page(), /Round complete/);
 });
 
@@ -333,6 +336,22 @@ test('suggestions fit above the keyboard and follow changes to the visible viewp
   assert.equal(combo.style.marginBottom, '');
 });
 
+test('Guess stays in place while tapping below open suggestions', () => {
+  const game = openGame(new Map(), '#daily');
+  const guess = game.element('#guess-form button');
+  const combo = game.element('.combo');
+  const item = game.rounds.dailyCase(game.rounds.dayKey());
+  game.input('answer-field', item.answer);
+  const reserved = combo.style.marginBottom;
+  assert(Number.parseFloat(reserved) > 0);
+  game.pointerDown(guess);
+  game.blurAnswer(guess);
+  assert.equal(combo.style.marginBottom, reserved);
+  game.clickElement(guess);
+  game.submit();
+  assert.match(game.page(), /Choose an answer to finish the round/);
+});
+
 test('a tap on Next clue keeps the control in place until the click advances the round', () => {
   const game = openGame(new Map(), '#daily');
   const next = game.element('[data-action="skip"]');
@@ -508,6 +527,9 @@ for (const mode of ['daily', 'practice']) {
       const choice = solve ? wrong : correct;
       game.pick(item.id, choice);
       assert.match(game.page(), choice === correct ? /class="decision-status">Your answer · Correct/ : /class="chosen-answer"><strong>Your answer · Incorrect/);
+      if (choice !== correct) {
+        assert(game.page().indexOf('Your answer · Incorrect') < game.page().indexOf('class="correct-answer"'));
+      }
       assert.equal(current().followupAnswer, choice);
       assert.equal(game.answers().answers[item.id], choice);
       assert.equal(game.rounds.complete(current()), true);

@@ -14,7 +14,6 @@ CONTENT = ROOT / "content"
 OUTPUT = ROOT / "index.html"
 CATALOG_DAILY_FROM = "2026-12-08"
 FONTS = (
-    ("Hedvig Letters Serif", "hedvig-letters-serif", "400"),
     ("Bricolage Grotesque", "bricolage-grotesque", "500 800"),
     ("DM Sans", "dm-sans", "400 700"),
 )
@@ -103,7 +102,11 @@ def build(hosted=False):
         )
 
     template = Template((SOURCE / "index.html").read_text(encoding="utf-8"))
+    cover = "cover.webp"
+    if hosted:
+        assets[cover] = (SOURCE / "assets" / cover).read_bytes()
     page = template.substitute(
+        cover=cover if hosted else asset_uri(cover, "image/webp"),
         icon=asset_uri("mark.svg", "image/svg+xml"),
         fonts="\n".join(font_rules),
         styles=(SOURCE / "styles.css").read_text(encoding="utf-8"),
