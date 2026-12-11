@@ -187,7 +187,7 @@
       weekday: 'long', month: 'long', day: 'numeric'
     });
     let action = 'Play the daily round';
-    let progress = 'Up to five clues and one case decision.';
+    let progress = 'Up to five clues, then a question about this case.';
     if (rounds.done(daily)) {
       const complete = rounds.complete(daily);
       action = complete ? 'View today’s result' : 'Continue to the follow-up';
@@ -212,8 +212,8 @@
         </div>
       </section>
       <nav class="st-dir-list" aria-label="More ways to use Little Rounds">
-        <a class="st-dir-row" href="#practice"><strong>Practice</strong><span>Choose a topic or look up a specific case.</span>${icon('arrow', 18)}</a>
-        <a class="st-dir-row" href="#questions"><strong>Clinic Q&amp;A</strong><span>Decide what you would do next in clinic.</span>${icon('arrow', 18)}</a>
+        <a class="st-dir-row" href="#practice"><strong>Practice</strong><span>Play another five-clue case by topic.</span>${icon('arrow', 18)}</a>
+        <a class="st-dir-row" href="#questions"><strong>Clinic Q&amp;A</strong><span>Go straight to a clinical question.</span>${icon('arrow', 18)}</a>
         <a class="st-dir-row" href="#sources"><strong>Sources</strong><span>Find the guidance behind a puzzle.</span>${icon('arrow', 18)}</a>
       </nav>`;
   }
@@ -242,7 +242,7 @@
     const identified = rounds.done(current);
     const complete = rounds.complete(current);
     return `<ol class="round-steps" role="list" aria-label="Round steps">
-      <li ${identified ? 'class="step-complete"' : 'aria-current="step"'}><span aria-hidden="true">${identified ? icon('check', 14) : '1'}</span>Identify the answer${identified ? '<span class="sr"> (complete)</span>' : ''}</li>
+      <li ${identified ? 'class="step-complete"' : 'aria-current="step"'}><span aria-hidden="true">${identified ? icon('check', 14) : '1'}</span>Solve the puzzle${identified ? '<span class="sr"> (complete)</span>' : ''}</li>
       <li ${complete ? 'class="step-complete"' : identified ? 'aria-current="step"' : ''}><span aria-hidden="true">${complete ? icon('check', 14) : '2'}</span>Case follow-up${complete ? '<span class="sr"> (complete)</span>' : ''}</li>
     </ol>`;
   }
@@ -299,7 +299,7 @@
             <small id="skip-cost">${count === puzzle.clues.length ? 'Uses your last attempt.' : 'Uses one attempt.'}</small>
           </span>
           ${page === 'play' ? skipPuzzleButton : ''}</div>
-        ${count === 1 ? '<div class="round-help"><p>Wrong guesses use an attempt. Finish with the case decision.</p><button type="button" class="text-btn" data-action="help">How to play</button></div>' : ''}
+        ${count === 1 ? '<div class="round-help"><p>A wrong guess uses one of your five attempts.</p><button type="button" class="text-btn" data-action="help">How to play</button></div>' : ''}
       </section>`;
   }
 
@@ -329,9 +329,9 @@
   const questionSets = {
     everyday: 'Everyday questions',
     referrals: 'When to refer',
-    gait: 'Walking, legs and feet',
-    development: 'Early development',
-    assessment: 'Assessment tools',
+    gait: 'Orthopedics and gait',
+    development: 'Child development',
+    assessment: 'Assessment',
     all: 'All clinic questions'
   };
 
@@ -462,7 +462,7 @@
       const error = clinicLoad === 'error';
       return `<header class="page-heading"><h1>Clinic Q&amp;A</h1></header>
         <section id="clinic-load" class="empty-state" tabindex="-1" aria-label="Question catalog">
-          <p role="status">${error ? 'The question catalog couldn’t load. Check your connection and try again.' : 'Loading clinic questions…'}</p>
+          <p role="status">${error ? 'We couldn’t load the questions. Check your connection and try again.' : 'Loading clinic questions…'}</p>
           ${error ? '<button type="button" class="secondary" data-action="reload-clinic">Try again</button>' : ''}
         </section>`;
     }
@@ -472,11 +472,11 @@
     const sets = Object.entries(questionSets).map(([id, name]) =>
       `<option value="${esc(id)}" ${clinic.set === id ? 'selected' : ''}>${esc(name)}</option>`).join('');
     return `<header class="page-heading"><h1>Clinic Q&amp;A</h1>
-      <p>Decide what you would do next, then read the rationale and its source.</p></header>
+      <p>Choose an answer to see the reasoning and the source.</p></header>
       <details class="picker clinic-navigation"><summary><span>${esc(questionSets[clinic.set])}<small id="clinic-progress">${answered} of ${deck.length} answered</small></span><span class="browse-label">Browse questions</span></summary>
         <div class="picker-fields">
           <label for="clinic-set">Question set<select id="clinic-set">${sets}</select></label>
-          <p class="source-count">Set totals include case follow-ups.</p>
+          <p class="source-count">This list includes follow-up questions from the puzzles.</p>
           <label for="clinic-search">Search questions<input id="clinic-search" type="search" value="${esc(clinicSearch)}" placeholder="Search cases and decisions"></label>
           <label class="check-filter"><input type="checkbox" id="clinic-unanswered" ${unansweredOnly ? 'checked' : ''}> Unanswered only</label>
           <p id="clinic-count" class="source-count" role="status"></p>
@@ -649,9 +649,12 @@
     const resume = state.practice && !rounds.complete(state.practice) ? `<div class="resume">
       <div><strong>Round in progress</strong><p class="resume-case">${esc(opening.trim())}</p><span>${esc(state.topic)} · ${pending ? 'Case follow-up' : `${rounds.revealed(state.practice)} of 5 clues revealed`}</span></div>
       <button type="button" class="secondary" data-action="resume">${pending ? 'Resume follow-up' : 'Resume round'}</button></div>` : '';
-    return `<header class="page-heading"><h1>Practice</h1><p>Identify a clinical concept in up to five clues, then answer a follow-up on the case.</p></header>
+    const instruction = pending
+      ? 'Resume to answer the follow-up or skip this puzzle.'
+      : 'Pick a topic for a random five-clue puzzle, or search for a specific case.';
+    return `<header class="page-heading"><h1>Practice</h1><p>${instruction}</p></header>
       ${practiceNotice ? `<p class="practice-notice" role="status">${esc(practiceNotice)}</p>` : ''}
-      ${resume}${pending ? '' : `${picker}<div class="topic-list">${cards.join('')}</div><p class="source-count">Random practice leaves out today’s Daily round. The case finder includes it.</p>`}`;
+      ${resume}${pending ? '' : `${picker}<div class="topic-list">${cards.join('')}</div><p class="source-count">Random puzzles exclude today’s Daily round. You can still find it by searching.</p>`}`;
   }
 
   function showPracticeCases() {
@@ -788,7 +791,7 @@
     const available = matches.filter(item => !current.actions.includes(item.id));
     if (!available.length) {
       closeOptions();
-      const message = matches.length ? 'You already tried the matching answers.' : 'No matching terms. Try another name or abbreviation.';
+      const message = matches.length ? 'You’ve already tried all the matches. Try a different term.' : 'No matching terms. Try another name or abbreviation.';
       if (!$('#form-error').textContent) $('#answer-hint').textContent = message;
       return message;
     }
@@ -955,16 +958,16 @@
   }
 
   function help() {
-    dialog('How to play', `<ol class="rules"><li>Read the case and its first clue. The guess field tells you what to name, such as an injury or an assessment.</li>
-      <li>Enter a name or abbreviation and submit your guess. A wrong guess or choosing Next clue uses one of your five attempts.</li>
-      <li>After the reveal, choose an answer to the case follow-up to finish the round. Your five-clue score stays the same.</li></ol>
-      <p class="modal-note">A new Daily round starts at local midnight. In Practice, you can skip a whole puzzle and draw another. Only completed rounds count toward your statistics. In Clinic Q&amp;A, choose an answer to a clinical scenario.</p>`);
+    dialog('How to play', `<ol class="rules"><li>Read the case and the first clue. The label above the box tells you what to name.</li>
+      <li>Type a name or abbreviation, then select <strong>Guess</strong>. You have five attempts. Each guess costs one, and so does <strong>Next clue</strong>.</li>
+      <li>Once you solve the puzzle or see the answer, finish with a question about the same case. Your choice won’t change your puzzle score.</li></ol>
+      <p class="modal-note">The Daily round changes at midnight in your time zone. In Practice, <strong>Skip this puzzle</strong> gives you a new case. Only finished rounds count toward your statistics. Clinic Q&amp;A takes you straight to the questions.</p>`);
   }
 
   function statistics() {
     const s = rounds.stats(state.daily, today);
     dialog('Your statistics',
-      `<p>Daily rounds on this device</p><div class="stat-grid">${[[s.played,'Played'],[s.won,'Solved'],[s.streak,'Day streak']].map(([n,t])=>`<div><strong>${n}</strong><small>${t}</small></div>`).join('')}</div><h3>Attempts to solve</h3><p>Wrong guesses and revealed clues each use an attempt.</p><ol class="dist">${s.distribution.map((n,i)=>`<li><span>${i+1}</span><div><i style="width:${n/Math.max(1,...s.distribution)*100}%"></i></div><b>${n}</b></li>`).join('')}</ol><p class="modal-note">Practice rounds completed <b>${state.completedPractice}</b></p>`
+      `<p>Daily rounds on this device</p><div class="stat-grid">${[[s.played,'Played'],[s.won,'Solved'],[s.streak,'Day streak']].map(([n,t])=>`<div><strong>${n}</strong><small>${t}</small></div>`).join('')}</div><h3>Attempts to solve</h3><p>Each guess counts as one attempt. So does choosing <strong>Next clue</strong>.</p><ol class="dist">${s.distribution.map((n,i)=>`<li><span>${i+1}</span><div><i style="width:${n/Math.max(1,...s.distribution)*100}%"></i></div><b>${n}</b></li>`).join('')}</ol><p class="modal-note">Practice rounds completed <b>${state.completedPractice}</b></p>`
       );
   }
   async function copyResult() {
@@ -1172,7 +1175,7 @@
     if (action === 'help') help();
     if (action === 'stats') statistics();
     if (action === 'about') dialog('About these cases',
-      `<p>The family and clinic questions are fictional teaching scenarios. Each answer links to the guideline, assessment manual or pediatric service resource used to write it.</p><p>We chose everyday topics that pediatric services cover in their family resources, along with findings where the next step matters. A named local pathway applies to that setting.</p><div class="modal-note">Sources checked in December 2026. Independent review by a pediatric physiotherapist is pending.</div>`
+      `<p>The cases are fictional. Each answer links to the guidance, research or assessment manual behind it.</p><p>When a question names a local service or guideline, use its recommendations for that case. Practice may differ where you work.</p><div class="modal-note">Sources checked in December 2026. Independent review by a pediatric physiotherapist is pending.</div>`
       );
     if (action === 'close') {
       pendingSkip = null;
@@ -1180,7 +1183,7 @@
     }
     if (action === 'skip') {
       if (current.actions.length === 4) dialog('Reveal the answer?',
-        `<p>This uses your final attempt. You’ll see the explanation and answer a follow-up to finish the round.</p><div class="modal-actions"><button class="secondary" data-action="close">Keep playing</button><button class="primary" data-action="finish">Reveal answer</button></div>`
+        `<p>This uses your last attempt and reveals the answer. You’ll still have a follow-up question to finish the round.</p><div class="modal-actions"><button class="secondary" data-action="close">Keep playing</button><button class="primary" data-action="finish">Reveal answer</button></div>`
         );
       else act(null);
     }
