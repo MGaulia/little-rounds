@@ -4,9 +4,9 @@
     "everyday",
     "development"
   ],
-  "question": "Why practise movements her arm cannot make yet?",
+  "question": "Why move a baby’s arm for her after a brachial plexus birth injury?",
   "followup": {
-    "prompt": "A baby with a brachial plexus birth injury is already under specialist care. Her therapist has shown the family a gentle range-of-motion programme for the affected arm. Her father asks what these movements do while she cannot lift the arm herself. How should you explain their purpose?",
+    "prompt": "A baby with a brachial plexus birth injury can’t yet lift her arm. Her specialist therapist has shown the family how to gently move the affected joints. Her father asks how this helps. What would you tell him?",
     "options": [
       "They test how much force she can generate without help.",
       "They help keep the joints mobile while the affected muscles are weak.",

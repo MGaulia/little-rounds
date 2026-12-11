@@ -5,14 +5,14 @@
   ],
   "question": "Does starting therapy mean a gymnast can restart training?",
   "followup": {
-    "prompt": "A 14-year-old gymnast has a new MRI-confirmed active lumbar pars stress injury. She has no leg numbness or tingling and her sports physician has paused gymnastics and referred her for rehabilitation. Her parent thinks that a break from sport means waiting for all back pain to stop before starting therapy. Which plan fits the pediatric trial evidence?",
+    "prompt": "A 14-year-old gymnast has an active lumbar pars stress injury confirmed by MRI. She has no leg numbness or tingling. Her sports physician has paused gymnastics and referred her for rehabilitation. Her parent asks whether to wait until the pain has gone. Which plan fits the trial evidence for adolescent athletes?",
     "options": [
-      "Begin individualized supervised therapy now, guided by pain and function, while she remains out of gymnastics",
-      "Wait for all pain to resolve before beginning any exercises with the physiotherapist",
-      "Replace therapy with modified gymnastics practice as long as she leaves out her hardest skills"
+      "Start supervised therapy now, guided by pain and function, while staying out of gymnastics",
+      "Wait until she has no back pain before starting supervised rehabilitation",
+      "Resume modified gymnastics in place of therapy, leaving out her hardest skills"
     ],
     "correct": 0,
-    "rationale": "In a trial of adolescent athletes with active spondylolysis, those who started supervised rehabilitation early had better early pain and function outcomes. Both groups paused sport. Progressing a tailored exercise program and returning to gymnastics are separate decisions.",
+    "rationale": "In a trial of adolescent athletes with active spondylolysis, those who started supervised therapy right away had better early pain and function scores than those who rested first. Both groups took a break from sport.",
     "source": 0
   },
   "sources": [

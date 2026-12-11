@@ -4,16 +4,16 @@
     "assessment",
     "everyday"
   ],
-  "question": "What does a low motor-test score leave unanswered?",
+  "question": "How do motor difficulties affect this child’s daily life?",
   "followup": {
-    "prompt": "An eight-year-old referred for possible developmental coordination disorder scores well below expectations on a standardized motor test. Before sending her report, the physiotherapist wants to know whether the motor difficulties interfere with everyday life. What would give the team the most useful evidence?",
+    "prompt": "An eight-year-old being assessed for developmental coordination disorder scores well below expectations on a standardized motor test. What would best show whether her motor difficulties interfere with daily life?",
     "options": [
-      "The time she took to finish the hardest item on the same test.",
-      "Examples from the child, family and teacher of tasks she misses or needs help with at home, school and play.",
-      "Her best score when she can repeat the balance section several times."
+      "How long she took to finish the hardest item on the motor test.",
+      "Which tasks she avoids or needs help with at home and at school.",
+      "How her balance scores change when she repeats the same test items."
     ],
     "correct": 1,
-    "rationale": "The motor test describes performance on selected tasks. Examples from ordinary settings show whether the difficulties persist and affect what she needs or wants to do.",
+    "rationale": "The motor test describes performance on selected tasks. Ask the child, family and teacher for examples of tasks she avoids or needs help with. These show how the difficulties affect her day.",
     "source": 0
   },
   "sources": [

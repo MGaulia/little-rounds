@@ -5,10 +5,10 @@
   ],
   "question": "How can he take part in karate club with his friends?",
   "followup": {
-    "prompt": "An eleven-year-old with hemophilia A wants to join his school’s karate club. He has no current joint pain or bleeding. His hemophilia team supports non-contact exercise and hasn’t assessed him for contact training. The instructor teaches movement sequences that pupils practise on their own, then offers partner sparring. What should his physiotherapist suggest?",
+    "prompt": "An 11-year-old with hemophilia A wants to join his school’s karate club. He has no joint pain or bleeding. His hemophilia team supports non-contact exercise and hasn’t yet assessed him for contact training. The class practices solo movement sequences, then offers partner sparring. What should his physiotherapist suggest?",
     "options": [
       "Try partner sparring with protective pads and increase contact if he has no bruising afterward.",
-      "Join his friends for the solo sequences and keep partner sparring out of his current plan.",
+      "Join the solo sequences with his friends and skip sparring for now.",
       "Choose a different club because some pupils in this one take part in sparring."
     ],
     "correct": 1,

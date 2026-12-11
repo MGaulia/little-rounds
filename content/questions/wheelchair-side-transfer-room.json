@@ -3,16 +3,16 @@
   "sets": [
     "assessment"
   ],
-  "question": "Which way round should we set up the treatment space?",
+  "question": "How should we position the treatment table for a wheelchair transfer?",
   "followup": {
-    "prompt": "A teenager returns to a U.S. outpatient PT clinic. She transfers independently from her wheelchair in one direction only and shows you which side of the treatment table she needs to approach. That side is against the wall. The table can be repositioned in the room and there is ample floor space. What change would let her use her usual transfer?",
+    "prompt": "A teenager at a U.S. outpatient clinic can transfer independently from her wheelchair in only one direction. She shows you which side of the treatment table she needs, but that side is against a wall. There’s room to move the table. How can you support her usual transfer?",
     "options": [
-      "Lower the table further but keep it against the same wall.",
-      "Move the table so she can bring her wheelchair alongside the side she identified.",
-      "Park her chair on the open side and have a helper direct her transfer the other way."
+      "Lower the table and keep it against the wall.",
+      "Move the table so she can approach from her usual side.",
+      "Have someone guide her transfer from the open side."
     ],
     "correct": 1,
-    "rationale": "Table height and the approach space both matter. Making the needed side accessible lets the teenager use the transfer she already manages. People differ in the direction from which they can transfer.",
+    "rationale": "She already knows how to transfer independently. She needs enough space to position her chair on the side that works for her.",
     "source": 0
   },
   "sources": [

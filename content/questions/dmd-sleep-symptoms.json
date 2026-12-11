@@ -4,9 +4,9 @@
     "assessment",
     "referrals"
   ],
-  "question": "What do new morning headaches tell us about breathing in Duchenne?",
+  "question": "Could morning headaches be linked to breathing during sleep?",
   "followup": {
-    "prompt": "At a UK neuromuscular clinic, a fifteen-year-old with Duchenne muscular dystrophy reports waking with headaches and falling asleep in class despite going to bed on time. His daytime oxygen saturation is in his usual range. Which next step best addresses the breathing concern?",
+    "prompt": "At a UK neuromuscular clinic, a 15-year-old with Duchenne muscular dystrophy reports waking with headaches and falling asleep in class despite going to bed on time. His daytime oxygen saturation is in his usual range. What should the team do next?",
     "options": [
       "Reassure him that the daytime reading rules out a breathing problem during sleep.",
       "Wait for a fall in his forced vital capacity before discussing the symptoms with the respiratory team.",

@@ -6,7 +6,7 @@
   ],
   "question": "Which measure tells us how strongly he can cough?",
   "followup": {
-    "prompt": "At a respiratory review, a fourteen-year-old with Duchenne muscular dystrophy who uses a wheelchair has completed seated spirometry. His dad says it takes several coughs to bring up mucus during colds. Which additional measurement most directly checks how forcefully he can cough?",
+    "prompt": "A 14-year-old with Duchenne muscular dystrophy uses a wheelchair and has just completed seated spirometry. His dad says he needs several coughs to clear mucus during colds. Which additional measurement most directly assesses cough strength?",
     "options": [
       "Repeat the forced vital capacity and use the exhaled volume as his cough strength.",
       "Measure peak cough flow during a coached cough.",

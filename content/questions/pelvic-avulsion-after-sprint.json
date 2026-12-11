@@ -6,14 +6,14 @@
   ],
   "question": "What changes the plan for a young sprinter with sitting-bone pain?",
   "followup": {
-    "prompt": "A 15-year-old sprinter has had an occasional ache near the sitting bone after training. Today he felt a sudden crack and sharp pain there as he accelerated. He stopped immediately and now limps, with tenderness directly over the bone. Which next step best addresses the change?",
+    "prompt": "A 15-year-old sprinter sometimes feels an ache over his sitting bone after training. Today, as he accelerated, he felt a crack and sharp pain in the same spot. He stopped immediately and now limps. The bone is tender to touch. What should you do next?",
     "options": [
-      "Restart his previous hamstring program at a lower load once he can walk to class",
-      "Arrange prompt medical assessment and pelvic radiographs for a possible apophyseal avulsion",
-      "Use a hamstring flexibility test to decide whether he can return to sprint drills"
+      "Resume his hamstring exercises at a lower load once he can walk to class",
+      "Arrange prompt medical assessment and pelvic X-rays for a possible avulsion",
+      "Test his hamstring flexibility to decide when he can resume sprint drills"
     ],
     "correct": 1,
-    "rationale": "A growing athlete can pull a fragment from a pelvic muscle attachment during a forceful contraction. The abrupt crack and new focal pain during acceleration change the picture from an exercise-related ache. A pelvic X-ray can help identify an avulsion.",
+    "rationale": "In a growing athlete, a forceful muscle contraction can pull a fragment of bone away from the attachment site. The sudden crack, limp and focal tenderness suggest an apophyseal avulsion. A pelvic X-ray can help identify it.",
     "source": 0
   },
   "sources": [

@@ -5,11 +5,11 @@
   ],
   "question": "How can we change his nappy without pulling on his legs?",
   "followup": {
-    "prompt": "Before their newborn with osteogenesis imperfecta goes home, his parents practise nappy changes with the specialist physiotherapist. He is comfortable and has no known current fracture. They need just enough room to slide a clean nappy underneath him. Where should they support him?",
+    "prompt": "The parents of a newborn with osteogenesis imperfecta are practising nappy changes with his specialist physiotherapist before going home. He is comfortable and has no known current fracture. How should they lift him just enough to slide a clean nappy underneath?",
     "options": [
-      "With a broad hand underneath his bottom to lift it gently.",
-      "At both ankles together, lifting them only as far as the nappy needs.",
-      "Behind his knees, using his thighs to raise his bottom."
+      "Gently lift his bottom with a broad hand underneath it.",
+      "Hold both ankles together and lift them slightly.",
+      "Support him behind the knees and lift his thighs."
     ],
     "correct": 0,
     "rationale": "Supporting his bottom spreads the load. Lifting by the ankles or using the legs as levers puts force through fragile bones. Practise the handling plan that the specialist team has shown for this baby.",

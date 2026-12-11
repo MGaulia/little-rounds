@@ -4,7 +4,7 @@
     "referrals",
     "development"
   ],
-  "question": "His elbow still does not move at a month. Should we keep watching?",
+  "question": "What if a baby still can’t move his elbow at one month?",
   "followup": {
     "prompt": "At one month, a baby in Canada with a diagnosed brachial plexus birth injury still has no active elbow flexion or extension on examination. Some finger movement has returned. What does the Canadian Paediatric Society recommend next?",
     "options": [
@@ -13,7 +13,7 @@
       "Refer immediately to a multidisciplinary brachial plexus team."
     ],
     "correct": 2,
-    "rationale": "Incomplete recovery at one month triggers specialist team assessment in this pathway. Return of finger movement does not cancel the persistent elbow deficit. Referral gives the family access to specialist assessment and continuing rehabilitation.",
+    "rationale": "The Canadian Paediatric Society recommends immediate referral when recovery is incomplete at one month. Some finger movement has returned, but the baby still can’t bend or straighten his elbow on his own.",
     "source": 0
   },
   "sources": [

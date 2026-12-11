@@ -4,7 +4,7 @@
     "referrals",
     "gait"
   ],
-  "question": "When does a new limp need emergency reassessment?",
+  "question": "A child’s limp has worsened since yesterday. Can he wait for physiotherapy?",
   "followup": {
     "prompt": "Yesterday a six-year-old had a slight limp after a recent cold. Initial blood tests were reassuring. Today he has a fever, refuses to stand and cries when his hip is moved. His family asks whether to keep tomorrow’s physiotherapy appointment. What should you advise?",
     "options": [

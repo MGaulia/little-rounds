@@ -8,11 +8,11 @@
     "prompt": "A teenager with Friedreich ataxia walks indoors without an aid but now avoids the school hall because she fears losing her balance. She hasn't fallen. She asks about a walking aid. What is the most appropriate next step?",
     "options": [
       "Wait until she has a documented fall before considering an aid.",
-      "Assess her walking in that setting and trial the support she needs to join in.",
-      "Choose the most restrictive support available on the basis of her diagnosis."
+      "Assess her walking in the hall and try an aid with her.",
+      "Choose a walking aid based on her diagnosis alone."
     ],
     "correct": 1,
-    "rationale": "Fear of falling can limit participation before a fall occurs. Consider a gait aid and assess the fit with her needs, balancing support with the movement and balance she can still use.",
+    "rationale": "Fear of falling is already keeping her out of the hall. Trying an aid there can help her and the team judge how much support she needs while making use of her own balance and movement.",
     "source": 0
   },
   "sources": [

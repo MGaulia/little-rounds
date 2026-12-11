@@ -5,14 +5,14 @@
   ],
   "question": "Can two classmates copy the same scoliosis exercises?",
   "followup": {
-    "prompt": "Two growing teenagers with idiopathic scoliosis join a supervised scoliosis-specific exercise group. Their curves bend in different directions. One asks if she should copy her friend’s correction during practice at home. How should their physiotherapist set them up?",
+    "prompt": "Two teenagers with idiopathic scoliosis are still growing. They attend the same supervised exercise group, but their curves bend in different directions. One asks if she should copy her friend’s correction at home. What should their physiotherapist teach them?",
     "options": [
-      "Prescribe the same correction to everyone who is the same age.",
-      "Teach each teen the correction for her own curve and treatment plan, even if they practice in a group.",
-      "Let each choose the friend’s correction or its reverse according to which feels easier."
+      "Use the same correction for everyone in their age group.",
+      "Practice the correction tailored to each girl’s curve and treatment plan.",
+      "Try the correction and its mirror image, then use whichever feels easier."
     ],
     "correct": 1,
-    "rationale": "A scoliosis-specific programme accounts for the individual curve and treatment phase. Group practice is possible once each teen knows the correction intended for her.",
+    "rationale": "Each teen’s curve and stage of treatment guide the choice of exercises. They can practice together once each knows her own correction.",
     "source": 0
   },
   "sources": [

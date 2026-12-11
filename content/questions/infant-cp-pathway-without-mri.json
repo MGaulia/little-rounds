@@ -4,16 +4,16 @@
     "assessment",
     "development"
   ],
-  "question": "What can the team assess while MRI is unavailable?",
+  "question": "How can we assess an infant’s risk of cerebral palsy without MRI?",
   "followup": {
-    "prompt": "A nine-month-old in neonatal follow-up has persistent movement difficulties after neonatal encephalopathy. MRI is unavailable locally. The clinic can arrange a scored neurological examination and collect a structured account of motor development. Which pair does the AACPDM early-detection pathway identify for this situation?",
+    "prompt": "A nine-month-old has persistent movement difficulties after neonatal encephalopathy. The team is assessing the baby’s risk of cerebral palsy, but MRI is unavailable locally. Which pair of assessments does the AACPDM early detection pathway suggest in this situation?",
     "options": [
       "A newborn Apgar score and a current parent diary of play",
       "A General Movements Assessment for fidgety movements and a newborn reflex screen",
       "The Hammersmith Infant Neurological Examination and the Developmental Assessment of Young Children"
     ],
     "correct": 2,
-    "rationale": "When MRI cannot be obtained, the pathway includes the HINE for neurological findings and the DAYC to quantify developmental delay. The team can use the available assessments and clinical history to evaluate risk and plan follow-up.",
+    "rationale": "When MRI is unavailable, the pathway includes the Hammersmith Infant Neurological Examination to assess neurological signs and the Developmental Assessment of Young Children to measure developmental delay. Together with the baby’s history, these findings help the team assess risk and plan follow-up.",
     "source": 0
   },
   "sources": [

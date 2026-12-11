@@ -6,11 +6,11 @@
   ],
   "question": "Does this typical flat spot need a scan?",
   "followup": {
-    "prompt": "A four-month-old developed flattening on one side of the back of her head after birth. From above, the clinician sees a parallelogram outline and the ear on the flat side is slightly forward. The history and examination are typical of positional plagiocephaly, with no features suggesting a fused suture. Her parent asks how the team confirms the diagnosis. What would you explain?",
+    "prompt": "A four-month-old developed a flat spot at the back of her head on one side after birth. From above, her head has a parallelogram shape and the ear on the flat side sits slightly forward. There are no signs of a fused suture. How can the team confirm positional plagiocephaly?",
     "options": [
-      "A skull X-ray is needed even when the history and examination are typical.",
-      "The clinical history and examination are enough in this situation.",
-      "A CT scan is needed to measure how much the forehead has moved."
+      "A skull X-ray is needed to check the sutures.",
+      "The history and examination are enough here.",
+      "A CT scan is needed to measure forehead asymmetry."
     ],
     "correct": 1,
     "rationale": "Typical positional plagiocephaly is diagnosed clinically. If findings instead raise suspicion of craniosynostosis, the child needs a different assessment pathway.",

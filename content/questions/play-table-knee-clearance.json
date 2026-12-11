@@ -5,14 +5,14 @@
   ],
   "question": "Can I pull up to the water table with my class?",
   "followup": {
-    "prompt": "An eight-year-old wants to use both hands to build a water channel straight in front of him. He can reach the pieces when his wheelchair fits under a table. At the school play table his knees meet a solid front panel before he can get close. Which feature should his physio and teacher look for in another table?",
+    "prompt": "An eight-year-old wants to build a channel at the class water table using both hands. In his wheelchair he can reach the pieces straight ahead at other tables. Here his knees hit a solid panel before he gets close enough. What should the teacher and physiotherapist look for in a replacement?",
     "options": [
-      "A wider path to a table with the same solid panel.",
-      "A clear space beside the table so he can approach it side-on.",
-      "An open space underneath that fits his knees and chair so he can reach the play surface head-on."
+      "A wider path leading up to a table with a solid front panel.",
+      "Enough space beside the table to approach it sideways.",
+      "Space under the table for his knees and wheelchair."
     ],
     "correct": 2,
-    "rationale": "Room under the table lets him bring his seated position close to the activity. A side approach can work for some games, but here he wants to use both hands in front of him.",
+    "rationale": "He needs to get close enough to reach forward with both hands. A side approach may work for other games but would make this task harder.",
     "source": 0
   },
   "sources": [

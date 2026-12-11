@@ -5,14 +5,14 @@
   ],
   "question": "Who should interpret the discussion about his rehabilitation plan?",
   "followup": {
-    "prompt": "At a scheduled U.S. pediatric PT visit, a deaf parent wants to discuss her son's goals, ask questions, and learn a new home programme. She uses American Sign Language and says short written notes will not let her follow this discussion. Her hearing twelve-year-old daughter offers to interpret. The clinic can provide a qualified ASL interpreter. How should the therapist arrange the conversation?",
+    "prompt": "At a scheduled U.S. physiotherapy visit, a deaf parent wants to discuss her son’s goals and learn his home program. She uses American Sign Language (ASL) and says written notes won’t cover the discussion. Her hearing 12-year-old daughter offers to interpret. The clinic has a qualified ASL interpreter available. What should the therapist do?",
     "options": [
       "Ask the daughter to interpret because she knows the family’s routines.",
-      "Demonstrate the programme and send a written summary in place of discussion.",
-      "Arrange the qualified interpreter so the parent can take part and ask questions."
+      "Demonstrate the home program and give the parent a written summary.",
+      "Arrange for the qualified ASL interpreter to join the discussion."
     ],
     "correct": 2,
-    "rationale": "Effective communication includes a parent involved in the child’s care. The meeting is planned and complex, the parent has identified her communication needs, and a qualified interpreter is available. A minor sibling is not the interpreter for this visit.",
+    "rationale": "The parent needs to be able to ask questions and take part in planning her son’s care. For this scheduled, complex discussion, the clinic can meet that need with a qualified interpreter. Her daughter should not have to interpret.",
     "source": 0
   },
   "sources": [

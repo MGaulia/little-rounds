@@ -7,12 +7,12 @@
   "followup": {
     "prompt": "A newborn screen led to a confirmed diagnosis of 5q spinal muscular atrophy. The neuromuscular team is arranging treatment and knows the baby’s SMN2 copy number. The parents have not noticed weakness. What should the physiotherapist contribute at this first visit?",
     "options": [
-      "Assign a motor level from the copy number without examining the baby.",
-      "Document current motor function with a standardized assessment appropriate for the infant.",
-      "Delay the baseline motor assessment until the family sees a missed milestone."
+      "Estimate the baby’s motor function from the SMN2 copy number.",
+      "Record a baseline with a standardized infant motor assessment.",
+      "Wait until the family reports a missed milestone to assess movement."
     ],
     "correct": 1,
-    "rationale": "The genetic information and the baby’s actual movement answer different questions. A qualified assessment records what the baby can do now and gives the team a starting point for following changes.",
+    "rationale": "The genetic test confirms the condition. A motor assessment shows what the baby can do now and gives the team a baseline for tracking change.",
     "source": 0
   },
   "sources": [

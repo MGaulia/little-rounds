@@ -5,10 +5,10 @@
   ],
   "question": "How should the after-school fitness club adapt his exercise?",
   "followup": {
-    "prompt": "A boy with Duchenne muscular dystrophy walks independently. His neuromuscular team has cleared him for comfortable aerobic activity and he likes cycling. The school asks which option fits that plan.",
+    "prompt": "A boy with Duchenne muscular dystrophy walks independently and enjoys cycling. His neuromuscular team has cleared him for comfortable aerobic activity. Which activity should his after-school club offer?",
     "options": [
-      "A low-resistance cycle ride at his own pace, with breaks when he needs them.",
-      "Repeated slow step-downs to build strength by braking on each descent.",
+      "Cycling at his own pace with low resistance and breaks as needed.",
+      "Repeated slow step-downs, controlling the descent to build strength.",
       "A short high-resistance cycle race to finish before he gets tired."
     ],
     "correct": 0,

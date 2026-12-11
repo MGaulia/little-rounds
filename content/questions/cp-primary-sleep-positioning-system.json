@@ -5,10 +5,10 @@
   ],
   "question": "Would a positioning system help a toddler whose only problem is falling asleep?",
   "followup": {
-    "prompt": "A twenty-month-old with cerebral palsy has been assessed for difficulty settling to sleep. The team has found no pain, disordered breathing or night-time postural care need. The family asks to try a sleep positioning system just to get him off to sleep. What does NICE advise?",
+    "prompt": "A 20-month-old with cerebral palsy has trouble falling asleep. Assessment found no pain, disordered breathing or need for postural support at night. His family asks about a positioning system to help him fall asleep. What does NICE advise?",
     "options": [
       "Offer the system as a short trial before discussing the bedtime routine.",
-      "Do not offer a positioning system for this purpose; work with the family on the sleep routine.",
+      "Do not offer the system for this purpose. Review his bedtime routine instead.",
       "Offer the system if the child’s daytime seating already provides good support."
     ],
     "correct": 1,

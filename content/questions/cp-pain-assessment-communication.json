@@ -3,7 +3,7 @@
   "sets": [
     "assessment"
   ],
-  "question": "How can we tell how much pain she might be in?",
+  "question": "How can we assess pain when a child can’t use a rating scale?",
   "followup": {
     "prompt": "An eight-year-old with cerebral palsy and severe learning and physical disabilities is uncomfortable during transfers. She cannot reliably rate her pain with numbers, faces or her communication board. Her father recognises changes from her usual behaviour. Which tool could the team use with him to help assess her pain?",
     "options": [

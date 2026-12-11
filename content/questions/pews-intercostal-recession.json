@@ -5,14 +5,14 @@
   ],
   "question": "Why look at the ribs when the oxygen reading is normal?",
   "followup": {
-    "prompt": "In an emergency department in England, you're assessing a seven-year-old breathing room air. Their oxygen saturation is in the usual range. The only sign of extra effort is that the skin between the ribs draws in with each breath. What goes in the respiratory distress box on the national paediatric early warning chart for ages 5 to 12?",
+    "prompt": "In an emergency department in England, a seven-year-old has normal oxygen saturation on room air. The skin between the ribs draws in with each breath. This is the only sign of increased effort. How should you rate respiratory distress on the national paediatric early warning chart for ages 5 to 12?",
     "options": [
       "Mild respiratory distress",
       "Moderate respiratory distress",
       "Severe respiratory distress"
     ],
     "correct": 1,
-    "rationale": "Skin pulling in between the ribs is intercostal recession. This chart lists that sign under moderate respiratory distress. Oxygen saturation has its own box and does not tell you how hard the child is working to breathe.",
+    "rationale": "Skin pulling in between the ribs is intercostal recession. This chart lists that sign under moderate respiratory distress. Record oxygen saturation separately. A child can have a normal reading while working hard to breathe.",
     "source": 0
   },
   "sources": [

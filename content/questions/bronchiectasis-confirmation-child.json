@@ -3,16 +3,16 @@
   "sets": [
     "assessment"
   ],
-  "question": "Why is the specialist discussing a CT scan for a persistent wet cough?",
+  "question": "How can the team confirm bronchiectasis in a child?",
   "followup": {
-    "prompt": "A seven-year-old has had a daily wet cough for months and repeated chest infections. A paediatric respiratory specialist suspects bronchiectasis. The family asks the physiotherapist what can confirm the structural airway change the specialist is looking for. Which answer fits?",
+    "prompt": "A seven-year-old has had a daily wet cough for months and repeated chest infections. A pediatric respiratory specialist suspects bronchiectasis. Which test can show whether the child’s airways are abnormally widened?",
     "options": [
-      "A single sputum culture showing which bacteria are present.",
-      "A chest CT interpreted using criteria appropriate for children, alongside the clinical picture.",
-      "Spirometry showing that the child can blow air out more slowly than expected."
+      "A sputum culture to identify bacteria in the child’s airways.",
+      "A chest CT interpreted using pediatric criteria alongside the clinical findings.",
+      "Spirometry to measure how quickly the child can blow air out."
     ],
     "correct": 1,
-    "rationale": "CT can show abnormal bronchial dilatation. Paediatric criteria and the history matter when interpreting it. A culture can guide antimicrobial decisions and spirometry can measure function, but neither shows the shape of the bronchi.",
+    "rationale": "A chest CT can show abnormal widening of the bronchi. The specialist interprets it alongside the child’s symptoms using criteria for children. A culture identifies bacteria and spirometry measures lung function. Neither shows the shape of the bronchi.",
     "source": 0
   },
   "sources": [

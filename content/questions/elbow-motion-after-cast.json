@@ -5,10 +5,10 @@
   ],
   "question": "Does a stiff elbow after cast removal need formal therapy?",
   "followup": {
-    "prompt": "An eight-year-old has just had the cast removed after an uncomplicated, undisplaced supracondylar humerus fracture. The fracture clinic is happy with healing and has allowed elbow movement. She bends her elbow to eat, but cannot quite straighten it. What would you suggest to her parent?",
+    "prompt": "An eight-year-old’s cast has just come off after an uncomplicated, undisplaced supracondylar fracture of the humerus. The fracture clinic says healing is going well and she can move her elbow. She can bend it to eat but can’t quite straighten it. What would you suggest?",
     "options": [
       "Keep her elbow still in the sling until it straightens fully",
-      "Encourage comfortable movement in everyday tasks, following the clinic’s activity restrictions",
+      "Use the elbow comfortably in daily tasks within the clinic’s restrictions",
       "Book a course of supervised stretching straight away to restore the final degrees of extension"
     ],
     "correct": 1,

@@ -5,10 +5,10 @@
   ],
   "question": "Could this new back pain be more than a seating problem?",
   "followup": {
-    "prompt": "A boy with Duchenne muscular dystrophy who takes long-term glucocorticoids reports new mid-back pain at physiotherapy. He has had no recent fall. The family wonders if his chair is to blame. What should the physio do with this finding?",
+    "prompt": "A boy with Duchenne muscular dystrophy takes long-term glucocorticoids. At physiotherapy he reports new mid-back pain. He hasn’t fallen recently, and his family wonders if his chair is the cause. What should you do?",
     "options": [
       "Arrange assessment for a possible vertebral fracture through his medical team.",
-      "Adjust his back support and wait for a fall before considering a fracture.",
+      "Adjust his back support and reassess the pain at his next physiotherapy visit.",
       "Use his recent bone density result alone to decide whether a fracture is possible."
     ],
     "correct": 0,

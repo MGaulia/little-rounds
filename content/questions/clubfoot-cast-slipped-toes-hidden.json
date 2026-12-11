@@ -4,13 +4,13 @@
     "referrals",
     "gait"
   ],
-  "question": "His toes have disappeared inside the clubfoot cast. Can it wait?",
+  "question": "A baby’s toes have slipped out of sight inside a clubfoot cast. Can it wait?",
   "followup": {
-    "prompt": "A family following the University of Iowa Ponseti casting instructions phones after a new long-leg cast for clubfoot. The baby’s toes were visible at fitting, but they have now disappeared inside the cast. The next routine cast change is several days away. What do the Iowa instructions say to do?",
+    "prompt": "A baby has a new long-leg cast for clubfoot. The toes were visible at fitting but have disappeared inside the cast. The next cast change is several days away. According to the University of Iowa’s Ponseti casting instructions, what should the family do?",
     "options": [
-      "Call the treating doctor immediately because the cast may have slipped.",
+      "Call the treating doctor immediately.",
       "Wait for the next cast change if the baby is calm.",
-      "Measure the leg above the cast each day to see whether the foot has moved."
+      "Check the toe position again after the baby’s next nap."
     ],
     "correct": 0,
     "rationale": "Toes that are no longer visible can mean the cast has slipped and is no longer holding the correction. The treating team needs to advise the family now.",

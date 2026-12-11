@@ -3,16 +3,16 @@
   "sets": [
     "everyday"
   ],
-  "question": "How can a teenager take more ownership of airway clearance?",
+  "question": "Could she manage airway clearance on her own after school?",
   "followup": {
-    "prompt": "A fourteen-year-old with cystic fibrosis usually relies on a parent to help with airway clearance. After-school timetables have changed and sessions are being missed. She asks about a technique she could do on her own. What should the physiotherapist do at this review?",
+    "prompt": "A 14-year-old with cystic fibrosis relies on a parent for airway clearance. A change in her after-school schedule means she’s missing sessions. She asks about a technique she can use on her own. What should her physiotherapist do?",
     "options": [
-      "Keep the existing technique until she can complete every scheduled session with a parent.",
-      "Assess how well she clears mucus, try suitable options with her and agree on one she can carry out and review.",
-      "Choose the most elaborate device available because independent techniques are always less effective."
+      "Keep her current technique and ask the family to reschedule all sessions around a parent.",
+      "Assess her clearance needs, try options together and agree on a technique to review.",
+      "Choose a device based on how quickly she can complete a session without help."
     ],
     "correct": 1,
-    "rationale": "An effective plan has to fit both her clearance needs and her life. NICE asks the team to consider her preferences and barriers to carrying it out, then reassess how the chosen technique works.",
+    "rationale": "The technique needs to clear mucus effectively and fit her daily life. NICE asks the team to consider her preferences and what gets in the way, then check how well the chosen technique works.",
     "source": 0
   },
   "sources": [

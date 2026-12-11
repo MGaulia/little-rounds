@@ -5,11 +5,11 @@
   ],
   "question": "What can we track now that I use a wheelchair full time?",
   "followup": {
-    "prompt": "A 16-year-old with Friedreich ataxia no longer walks and uses a wheelchair throughout the day. Her goal is to keep getting between her wheelchair and bed with as much independence as possible. Which observation would be most useful to repeat at mobility reviews?",
+    "prompt": "A 16-year-old with Friedreich ataxia no longer walks and uses a wheelchair throughout the day. She wants to move between her wheelchair and bed as independently as possible. What should the team reassess at each mobility review?",
     "options": [
-      "How she transfers between the two surfaces, including the setup and help she needs.",
-      "How fast she used to walk before becoming a full-time wheelchair user.",
-      "Her lower-limb strength in isolation, without observing a transfer."
+      "How she transfers, including the setup and help she needs.",
+      "Her speed on the last walking test she completed before she stopped walking.",
+      "Her lower-limb strength without observing the transfer."
     ],
     "correct": 0,
     "rationale": "Ongoing mobility assessment includes transfers. Observing the task in its usual setup captures changes in assistance, sitting balance and environment that a strength score alone might miss.",

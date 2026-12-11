@@ -5,14 +5,14 @@
   ],
   "question": "How should we record weakness that predates the cord injury?",
   "followup": {
-    "prompt": "A 16-year-old with a thoracic spinal cord injury has a documented old left radial nerve injury. On the current ISNCSCI exam, left wrist extension can be tested and scores 2. The team agrees this is entirely his previous peripheral nerve weakness. What should the examiner enter for left wrist extension?",
+    "prompt": "A 16-year-old with a thoracic spinal cord injury also has an old left radial nerve injury. On the ISNCSCI exam his left wrist extension scores 2. The team agrees the weakness is entirely due to the old injury. How should you record wrist extension?",
     "options": [
-      "5, because the thoracic lesion does not explain the weakness",
-      "NT, because the peripheral nerve injury makes the finding separate",
-      "2 with an asterisk, explaining the cause and how to handle it in classification"
+      "Record 5 because the spinal injury doesn’t explain the weakness",
+      "Record NT (not testable) because the weakness has a separate cause",
+      "Record 2* and explain the cause and classification in the comments"
     ],
     "correct": 2,
-    "rationale": "Keep the observed score. The asterisk flags a condition separate from the spinal cord injury. In the comments, record the cause and the assumption used for classification; here the unrelated deficit is above the thoracic injury.",
+    "rationale": "Record the strength you observed. The asterisk marks a finding affected by a condition other than the spinal cord injury. In the comments, explain the cause and the assumption used for classification.",
     "source": 0
   },
   "sources": [

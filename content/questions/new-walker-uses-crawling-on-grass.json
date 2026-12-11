@@ -4,16 +4,16 @@
     "development",
     "everyday"
   ],
-  "question": "Does crawling on the grass mean he has lost his walk?",
+  "question": "Why does my toddler walk indoors but crawl on grass?",
   "followup": {
-    "prompt": "A fifteen-month-old who recently began walking crosses the clinic floor on foot. His dad says he still walks across the living room every day, but on unfamiliar grass he often drops to his hands and knees to get to a toy. He is comfortable and uses both sides equally. How would you explain that change?",
+    "prompt": "A 15-month-old has just started walking. He walks across the clinic floor and at home, but crawls to reach a toy on unfamiliar grass. He seems comfortable and uses both sides equally. His dad asks if he’s losing a skill. What would you say?",
     "options": [
-      "He may switch to crawling on a surface where it feels easier while still using his new walking skill elsewhere.",
-      "Returning to crawling on the grass shows he has lost the ability to walk.",
-      "He should stay on the indoor floor until he can walk everywhere without switching."
+      "He may find it easier to crawl on grass while he’s learning to walk.",
+      "Going back to crawling on grass means he’s lost the ability to walk.",
+      "He should practise indoors until he can walk on every surface."
     ],
     "correct": 0,
-    "rationale": "New walkers can use different ways of moving on different surfaces. His continuing use of walking on familiar ground matters when interpreting what Dad saw.",
+    "rationale": "New walkers can switch between walking and crawling as the surface changes. He still walks on familiar ground, which is reassuring.",
     "source": 0
   },
   "sources": [

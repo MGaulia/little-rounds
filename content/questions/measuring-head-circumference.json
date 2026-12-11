@@ -6,14 +6,14 @@
   ],
   "question": "Which head circumference should the therapist record at this visit?",
   "followup": {
-    "prompt": "At a child development clinic in England, you are assessing a five-month-old with an unusual head shape. The child health team needs a head circumference for the growth chart. The disposable paper tape gives slightly different readings as you position it around the forehead and back of the head. Which circumference should you plot?",
+    "prompt": "At a child development clinic in England, you’re assessing a five-month-old with an unusual head shape. You measure head circumference three times in a row with a disposable paper tape. The readings differ slightly. Which value does NICE advise plotting on the growth chart?",
     "options": [
-      "The average of the readings taken at different tape positions",
-      "The measurement around the widest part of the head",
-      "The reading at the level where the baby's hat brim usually sits"
+      "The average of the three measurements",
+      "The largest of the three measurements",
+      "The middle value of the three measurements"
     ],
     "correct": 1,
-    "rationale": "NICE advises taking three consecutive measurements at the same appointment and plotting the longest on the growth chart. Position the tape around the greatest circumference so the team can follow head growth over time.",
+    "rationale": "NICE advises taking three consecutive measurements at the same appointment and plotting the longest on the growth chart. Position the tape around the widest part of the head each time.",
     "source": 1
   },
   "sources": [

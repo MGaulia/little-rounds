@@ -6,11 +6,11 @@
   ],
   "question": "How do we get a resting breathing rate when a toddler is crying?",
   "followup": {
-    "prompt": "A physiotherapist needs a resting breathing rate for a two-year-old with a cough. The child is alert and comfortable on their dad’s lap, then cries and wriggles when you approach. Which observation would you record as the resting rate?",
+    "prompt": "You need a resting respiratory rate for a two-year-old with a cough. The child is alert and comfortable on Dad’s lap but starts crying and wriggling as you approach. How should you measure the rate?",
     "options": [
-      "Count chest or belly movements for a full minute once the child is calm and still.",
-      "Count for a full minute while the child cries so the observation takes place at the scheduled time.",
-      "Count for half a minute while crying and half a minute after settling to average out the variation."
+      "Count chest or belly movements for a full minute once the child settles.",
+      "Count for a full minute while the child cries to keep the scheduled time.",
+      "Count for 30 seconds while the child cries and 30 more once settled."
     ],
     "correct": 0,
     "rationale": "Watch the chest or abdomen for a full minute while the child is calm. Crying and movement change the breathing pattern and make individual breaths harder to count.",

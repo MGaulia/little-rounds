@@ -5,11 +5,11 @@
   ],
   "question": "Does a healing buckle fracture need another X-ray?",
   "followup": {
-    "prompt": "An English emergency department confirmed an uncomplicated torus fracture of a nine-year-old’s distal radius and sent her home with a removable support. Her pain is easing. Her brother had repeat X-rays for a different wrist fracture. What follow-up should this family usually expect?",
+    "prompt": "An emergency department in England confirmed an uncomplicated buckle (torus) fracture of a nine-year-old’s distal radius. She went home with a removable support and her pain is easing. Her brother had repeat X-rays for a different wrist fracture. What follow-up should her family usually expect?",
     "options": [
-      "A fracture-clinic X-ray before the support can be removed",
-      "A routine check for displacement even if recovery follows the discharge advice",
-      "Home care following the discharge advice, with reassessment if recovery raises concerns"
+      "A repeat X-ray at the fracture clinic before removing the support",
+      "A routine check for displacement even if recovery is going well",
+      "Home care as advised, with review if concerns arise"
     ],
     "correct": 2,
     "rationale": "A torus, or buckle, fracture is stable. Once the diagnosis is secure, routine fracture-clinic review and repeat X-rays are usually unnecessary. Ongoing pain or difficulty using the wrist is a reason to contact the treating team.",

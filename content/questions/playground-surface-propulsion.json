@@ -5,14 +5,14 @@
   ],
   "question": "Why has this short stretch become harder to wheel across?",
   "followup": {
-    "prompt": "A child who pushes his own wheelchair now needs help at a bend on the wood-fiber route to the playground swings. He still manages the rest of his school routes as usual. The chair rolls normally on the path up to the bend. What would you look at with him and the school first?",
+    "prompt": "A child who pushes his own wheelchair now needs help at one bend on the wood-fibre path to the school swings. His chair rolls normally up to the bend, and he manages his other routes as usual. What would you check first?",
     "options": [
-      "How the wood-fiber surface lies at the bend and how his wheels move through it as he turns.",
-      "How long he can keep pushing on the level gym floor before he needs a break.",
-      "Whether the swings have the same type of seat as the ones he uses at the park."
+      "How the surface shifts under his wheels as he turns at the bend.",
+      "How long he can push on the gym floor before he needs a break.",
+      "Whether his chair also slows on a straight, level path elsewhere."
     ],
     "correct": 0,
-    "rationale": "Wood fiber can shift as people use the playground. A surface that was easy to cross can become harder to roll or turn on. Looking at the spot with the child helps the school see what has changed.",
+    "rationale": "Wood fibre can shift with use. Watching him turn at the bend can show where the wheels sink or catch and help the school identify what has changed.",
     "source": 0
   },
   "sources": [

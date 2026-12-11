@@ -5,14 +5,14 @@
   ],
   "question": "When should her family plan rehabilitation after surgery?",
   "followup": {
-    "prompt": "A thirteen-year-old with cerebral palsy is considering multilevel orthopaedic surgery. She and her mum understand the proposed procedure but live far from the surgical centre and do not know where she would do rehabilitation. What should the team agree with them before they decide?",
+    "prompt": "A 13-year-old with cerebral palsy is considering multilevel orthopaedic surgery. She and her mum live far from the centre and are unsure where she could have rehabilitation. What should the team agree with them before they decide?",
     "options": [
-      "Their goals, what rehabilitation will involve, and how and where it can be delivered.",
-      "A surgery date first, with the first rehabilitation discussion at discharge.",
-      "A plan to restart her current home exercises unchanged once she returns to school."
+      "Her goals, what rehab involves and where and how she could have it.",
+      "A surgery date, leaving the first discussion about rehab until discharge.",
+      "A plan to resume her current home exercises unchanged on return to school."
     ],
     "correct": 0,
-    "rationale": "The rehabilitation plan is part of the decision about surgery. Discussing the goals, planned supports and delivery arrangements before the operation lets the family weigh what recovery will involve.",
+    "rationale": "The family needs to know what recovery will involve to make an informed decision about surgery. That includes how they’ll get the support she needs.",
     "source": 0
   },
   "sources": [

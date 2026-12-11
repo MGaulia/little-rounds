@@ -5,14 +5,14 @@
   ],
   "question": "Can football practice replace this child’s airway clearance session?",
   "followup": {
-    "prompt": "A twelve-year-old with cystic fibrosis and daily sputum production enjoys football. His CF team has prescribed regular airway clearance. He asks whether a training session automatically counts as his clearance session on football days. What advice fits the CF Foundation guideline?",
+    "prompt": "A 12-year-old with cystic fibrosis brings up sputum daily. His CF team has prescribed regular airway clearance. On football days, he asks if training can take the place of that session. What does the CF Foundation recommend?",
     "options": [
-      "Keep football as a helpful addition and discuss how to fit his prescribed clearance into those days.",
+      "Keep football and plan how to fit in prescribed airway clearance too.",
       "Count training as the full session whenever exercise makes him cough.",
       "Replace football with an extra clearance session to keep his lung treatment consistent."
     ],
     "correct": 0,
-    "rationale": "Aerobic exercise supports fitness and can help move mucus. The CF Foundation recommends it as an adjunct to airway clearance. The team and family can work out a schedule that fits school and sport.",
+    "rationale": "Aerobic exercise supports fitness and can help move mucus. The CF Foundation recommends it alongside prescribed airway clearance. The team can help his family fit both into his week.",
     "source": 0
   },
   "sources": [

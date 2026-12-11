@@ -7,12 +7,12 @@
   "followup": {
     "prompt": "A teenager wants to use a cable station from her wheelchair at the community gym. She has used this type of station comfortably with her physio and wants to stay in her own seat. There is a wide aisle to the machine. What else should they check together?",
     "options": [
-      "Can she position her chair at the attachment and work the handle from that position?",
+      "Can she line up her chair and use the handle while seated?",
       "Is there enough floor space beside the fixed bench to transfer onto it?",
       "Can her chair turn around in the aisle behind the machine?"
     ],
     "correct": 0,
-    "rationale": "The aisle gets her to the station. The working space has to let her line up with the handle and use it from her chair. Space beside a fixed seat may serve a different goal, such as transferring.",
+    "rationale": "The aisle gets her to the machine. She also needs room to position her wheelchair so she can reach and use the handle from her seat.",
     "source": 0
   },
   "sources": [

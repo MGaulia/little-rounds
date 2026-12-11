@@ -5,14 +5,14 @@
   ],
   "question": "What would you ask the person who saw this cough begin?",
   "followup": {
-    "prompt": "A three-year-old who was well this morning developed a sudden cough at nursery. In hospital the team hears wheeze mainly on the right. A nursery worker who was with the child is on the phone. Which question would best help the team assess the possibility of an inhaled object?",
+    "prompt": "A previously well three-year-old suddenly started coughing at nursery. In hospital the team hears wheezing mainly on the right. You’re speaking to a nursery worker who saw it happen. Which question would best help assess whether the child inhaled an object?",
     "options": [
-      "“Does anyone in the family have eczema or asthma?”",
-      "“Did the coughing start with a choking episode while the child was eating or playing?”",
-      "“Has this cough been waking the child night after night?”"
+      "“Does anyone in the child’s family have eczema or asthma?”",
+      "“Did the cough start with choking during a meal or play?”",
+      "“Has the child been waking up coughing over the last few nights?”"
     ],
     "correct": 1,
-    "rationale": "The timing of a witnessed choking episode can connect abrupt symptoms with possible inhalation. Focal wheeze adds to that concern. The witness’s account belongs in the handover even if nobody saw an object enter the airway.",
+    "rationale": "Sudden coughing followed by one-sided wheezing raises concern about an inhaled object. Tell the team about any choking at the time, even if no one saw an object enter the airway.",
     "source": 0
   },
   "sources": [

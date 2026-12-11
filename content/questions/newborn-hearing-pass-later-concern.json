@@ -4,16 +4,16 @@
     "assessment",
     "development"
   ],
-  "question": "She turns towards a toy she can see but often misses its sound. What should the physiotherapist share?",
+  "question": "What if a baby passes the newborn hearing screen but later misses familiar sounds?",
   "followup": {
-    "prompt": "At physiotherapy, a ten-month-old turns either way to follow a toy she can see but often misses a familiar voice behind her. Her dad notices the same at home. He asks what to make of this since she passed her newborn hearing screen. What should the physiotherapist tell him?",
+    "prompt": "A 10-month-old turns both ways to follow a toy she can see but often doesn’t turn to a familiar voice behind her. Her dad has noticed this at home, too. She passed her newborn hearing screen. What would you tell him?",
     "options": [
-      "Passing the screen rules out hearing difficulties until she begins talking.",
-      "The screen checked hearing at birth. Tell her healthcare team about what you are seeing now.",
-      "These behaviours establish that she has lost hearing in both ears."
+      "Passing the screen rules out hearing difficulties until she starts talking.",
+      "Tell her healthcare team what you’ve noticed, even though she passed.",
+      "Her responses show that she has lost hearing in both ears."
     ],
     "correct": 1,
-    "rationale": "A newborn screen describes the result at that time. Some hearing difficulties show up later or are mild enough to be missed. The family’s observations belong in the assessment; they cannot identify the type or degree of any hearing loss.",
+    "rationale": "Some hearing difficulties develop after birth or are too mild for newborn screening to pick up. What the family has noticed can guide assessment, but it can’t tell us the type or extent of hearing loss.",
     "source": 0
   },
   "sources": [

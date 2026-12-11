@@ -6,11 +6,11 @@
   ],
   "question": "Can we score the two-year questionnaire at this late visit?",
   "followup": {
-    "prompt": "A child in England returns late for the two-year developmental assessment after preterm birth. Even allowing for prematurity, the child is over thirty months old. The parents are here and happy to describe everyday abilities. What should the team use for the parent-questionnaire part of the assessment?",
+    "prompt": "In England, a child born preterm returns late for the two-year developmental assessment. The child’s corrected age is now over 30 months. The parents can describe what their child does each day. Which parent questionnaire should the team use?",
     "options": [
-      "A suitable alternative parent questionnaire for the child’s current age.",
+      "An alternative questionnaire suitable for the child’s current age.",
       "The PARCA-R scored against the oldest age band in its tables.",
-      "The PARCA-R scored using the age the child would have been at the missed visit."
+      "The PARCA-R scored for the age at the missed visit."
     ],
     "correct": 0,
     "rationale": "The child’s age today is outside the PARCA-R scoring range. NICE advises using a suitable alternative parent questionnaire if PARCA-R is unsuitable. The rest of the developmental assessment remains important.",

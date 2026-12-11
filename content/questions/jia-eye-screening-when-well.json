@@ -5,9 +5,9 @@
   ],
   "question": "Why keep the eye appointment when her eyes feel fine?",
   "followup": {
-    "prompt": "During physiotherapy, the parent of a child with juvenile idiopathic arthritis says the rheumatology team has classified her as high risk for chronic anterior uveitis. She sees well, her eyes look normal, and an eye screening visit is booked. What would you tell the family?",
+    "prompt": "A child with juvenile idiopathic arthritis sees well and has no redness or eye pain. Her rheumatology team has identified a high risk of chronic anterior uveitis. During physiotherapy, her parent asks whether to keep a scheduled eye screening appointment. What would you advise?",
     "options": [
-      "Keep the planned ophthalmology screening because this type of eye inflammation can be quiet.",
+      "Keep the ophthalmology appointment because inflammation can develop without symptoms.",
       "Have her vision checked at school and keep the eye appointment only if she cannot read the chart.",
       "Wait until eye pain or redness develops to book the specialist visit."
     ],

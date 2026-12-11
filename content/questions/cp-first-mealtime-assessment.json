@@ -8,12 +8,12 @@
   "followup": {
     "prompt": "At a seating review for a two-year-old with cerebral palsy, the parents describe long, stressful meals and coughing with drinks. They ask whether a chair adjustment will be enough. The child is well today and has never had a swallowing assessment. What should the physiotherapist arrange with the team?",
     "options": [
-      "Videofluoroscopy first so the team can decide whether a mealtime history is needed.",
-      "A diary of meal duration alone, to see whether the problem persists across several weeks.",
-      "A clinical history and observation of a usual meal by a speech and language therapist trained in dysphagia."
+      "Videofluoroscopy before taking a history or observing how the child eats and drinks.",
+      "A diary of how long meals take, with a review in several weeks if coughing continues.",
+      "A history and mealtime observation by a speech and language therapist trained in dysphagia."
     ],
     "correct": 2,
-    "rationale": "The first assessment looks at safety, efficiency and enjoyment. It includes a history, including any previous chest infections, and skilled observation in a normal mealtime setting. The specialist team can then decide whether an instrumental study would answer a remaining question.",
+    "rationale": "The first assessment looks at safety, efficiency and enjoyment. It includes a history of any chest infections and observation during a usual meal. The specialist team can then decide whether an instrumental study would answer a remaining question.",
     "source": 0
   },
   "sources": [

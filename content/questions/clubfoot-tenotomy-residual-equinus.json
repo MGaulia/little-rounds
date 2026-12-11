@@ -4,16 +4,16 @@
     "gait",
     "everyday"
   ],
-  "question": "The front of her foot looks straighter. Why discuss the heel cord?",
+  "question": "Why might a baby need a tenotomy after clubfoot casting?",
   "followup": {
-    "prompt": "After serial Ponseti casts, a baby’s forefoot position has improved. At the next visit the orthopaedic team explains that a tight Achilles tendon still prevents the ankle from coming up adequately and proposes a tenotomy. The parents ask which part of the remaining problem this addresses. What would you tell them?",
+    "prompt": "After a series of Ponseti casts for clubfoot, a baby’s forefoot is straighter, but the ankle still won’t bend far enough to bring the toes toward the shin. The orthopedic team recommends an Achilles tenotomy. How would you explain its purpose to the parents?",
     "options": [
-      "It is primarily to turn the forefoot outward by lengthening the inside of the foot.",
-      "It strengthens the smaller calf as the baby works against the final cast.",
-      "It releases the tight heel cord so the ankle can come up into the corrected position."
+      "It turns the forefoot outward by lengthening the inside of the foot.",
+      "It strengthens the calf as the baby pushes against the final cast.",
+      "It releases the tight heel cord so the foot can bend up toward the shin."
     ],
     "correct": 2,
-    "rationale": "Forefoot correction and ankle dorsiflexion are different parts of the correction. A heel-cord tenotomy addresses residual tightness at the ankle; the treating team then holds the corrected position in a final cast.",
+    "rationale": "Straightening the forefoot doesn’t always restore ankle dorsiflexion. A tenotomy releases the tight Achilles tendon. A final cast then holds the foot in the corrected position.",
     "source": 0
   },
   "sources": [

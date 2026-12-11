@@ -3,16 +3,16 @@
   "sets": [
     "everyday"
   ],
-  "question": "His ankles still move fully. When should we learn the home routine?",
+  "question": "When should a family start a home stretching routine for Duchenne?",
   "followup": {
-    "prompt": "A family attends their first neuromuscular physiotherapy visit after their son’s Duchenne muscular dystrophy diagnosis. He still walks and has full passive ankle movement. His parents ask when to begin learning a home mobility routine. What fits the care considerations?",
+    "prompt": "A boy recently diagnosed with Duchenne muscular dystrophy still walks and has full passive ankle movement. At his first neuromuscular physiotherapy visit, his parents ask when to start a home stretching routine. What do the Duchenne care guidelines advise?",
     "options": [
       "Wait for the first measurable loss of ankle range before teaching the family.",
-      "Begin an individualized preventive stretching routine with the therapist while range is still available.",
+      "Start a tailored routine with his therapist while he still has full range.",
       "Wait until ankle stiffness changes the way he walks at school."
     ],
     "correct": 1,
-    "rationale": "The care considerations advise starting preventive stretching before passive range is lost. The therapist can show the family which areas to work on and review how the routine fits daily life as his needs change.",
+    "rationale": "The guidelines advise starting preventive stretching before a child loses passive range of motion. His therapist can show the family which areas to stretch and adapt the routine as his needs change.",
     "source": 0
   },
   "sources": [
