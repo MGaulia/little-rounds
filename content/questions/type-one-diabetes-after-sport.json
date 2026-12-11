@@ -1,0 +1,30 @@
+{
+  "id": "type-one-diabetes-after-sport",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Why keep checking glucose after an afternoon ride?",
+  "followup": {
+    "prompt": "A teenager with type 1 diabetes is back to cycling after a knee injury. After a long afternoon ride, her glucose is in range. She asks her physio why her diabetes team’s plan still includes checks that evening. What should the physio explain?",
+    "options": [
+      "A low later on is mainly a concern if her glucose was already low during the ride.",
+      "Her glucose can fall several hours after the ride, even if it’s in range at the finish.",
+      "Late lows are a concern after intense sprints, but steady cycling carries little risk."
+    ],
+    "correct": 1,
+    "rationale": "Low blood glucose can develop hours after prolonged exercise, sometimes overnight. The reading at the end of the ride tells her where she is now. The later checks in her plan help her spot a drop.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Diabetes (type 1 and type 2) in children and young people: diagnosis and management (NG18, updated 2023) · Exercise, 1.2.47–1.2.52",
+      "url": "https://www.nice.org.uk/guidance/ng18/chapter/recommendations#exercise"
+    },
+    {
+      "org": "International Society for Pediatric and Adolescent Diabetes",
+      "title": "ISPAD Clinical Practice Consensus Guidelines 2022: Exercise in children and adolescents with diabetes · Section 4.3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10107219/"
+    }
+  ]
+}
