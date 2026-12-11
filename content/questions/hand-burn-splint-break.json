@@ -1,0 +1,35 @@
+{
+  "id": "hand-burn-splint-break",
+  "sets": [
+    "everyday"
+  ],
+  "question": "How could a break from a hand splint help at breakfast?",
+  "followup": {
+    "prompt": "A six-year-old’s right hand has healed after a burn. Her burn team allows a short break from her splint for everyday tasks at any time in the morning. She wants to feed herself with her right hand again. She can scoop yogurt comfortably but slowly, so Dad usually feeds her. How could they use the break?",
+    "options": [
+      "Have her practice with an empty spoon before breakfast, then feed her as usual.",
+      "Have her steady the bowl with her right hand and use the spoon with her left.",
+      "Let her scoop her yogurt with her right hand at breakfast, helping as needed."
+    ],
+    "correct": 2,
+    "rationale": "She can already manage the spoon. Timing the break for breakfast lets her practice feeding herself with her right hand. Put the splint back on when the planned break ends, even if she’s still eating. Keep her prescribed exercises the same.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "NSW Agency for Clinical Innovation · Statewide Burn Injury Service",
+      "title": "Burn physiotherapy and occupational therapy (2nd edition, January 2025) · Splinting and positioning, pp. 16–18, especially Paediatrics on p. 18",
+      "url": "https://aci.health.nsw.gov.au/__data/assets/pdf_file/0018/236151/ACI-Burn-physiotherapy-and-occupational-therapy-guide.pdf"
+    },
+    {
+      "org": "Children’s Hospital of Philadelphia",
+      "title": "Preventing Scars and Contractures after a Burn · Promoting independence",
+      "url": "https://www.chop.edu/conditions-diseases/preventing-scars-and-contractures-after-burn"
+    },
+    {
+      "org": "Fiona Procter · Indian Journal of Plastic Surgery",
+      "title": "Rehabilitation of the burn patient (2010) · Stretching and early mobilisation and Scar management, Splinting",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3038404/"
+    }
+  ]
+}
