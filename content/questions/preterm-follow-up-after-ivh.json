@@ -1,0 +1,31 @@
+{
+  "id": "preterm-follow-up-after-ivh",
+  "sets": [
+    "development",
+    "referrals"
+  ],
+  "question": "Does this baby still need extra developmental checks after a brain bleed?",
+  "followup": {
+    "prompt": "A baby born at 32 weeks in England had a grade 3 intraventricular haemorrhage. She’s ready to go home and her movements look reassuring. Her parents ask the physiotherapist what follow-up she needs. Which plan does NICE recommend?",
+    "options": [
+      "Arrange one physiotherapy review and continue if movement concerns emerge.",
+      "Provide enhanced developmental support and regular checks with a multidisciplinary team.",
+      "Rely on routine health visitor checks and refer if she misses a milestone."
+    ],
+    "correct": 1,
+    "rationale": "A grade 3 bleed raises the risk of later developmental difficulties even when movement looks reassuring today. NICE recommends team support and checks up to two years of corrected age. These cover more than movement, including feeding and communication.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Developmental follow-up of children and young people born preterm (NG72) · 1.3.1, 1.3.6 to 1.3.8 and 1.4.3",
+      "url": "https://www.nice.org.uk/guidance/ng72/chapter/recommendations#ng72-1_3_1"
+    },
+    {
+      "org": "Canadian Paediatric Society, Fetus and Newborn Committee",
+      "title": "Routine imaging of the preterm neonatal brain · US and MRI as predictive tools",
+      "url": "https://cps.ca/en/documents/position/routine-imaging-of-preterm-neonatal-brain"
+    }
+  ]
+}
