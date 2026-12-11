@@ -21,7 +21,7 @@
     },
     {
       "label": "Structure",
-      "text": "Each task contributes to one of three domains and to a total."
+      "text": "Each task counts toward one of three domain scores and the overall score."
     },
     {
       "label": "Domains",
@@ -32,7 +32,7 @@
       "text": "The original long form has 32 items. A shorter version was developed for younger children."
     }
   ],
-  "explanation": "The MFM-32 profiles motor function across three domains in neuromuscular disease. Continuing to measure seated and distal abilities is possible as walking ability changes.",
+  "explanation": "The MFM-32 measures three aspects of motor function in people with neuromuscular disease. Seated tasks and hand movements can still be assessed when walking becomes difficult.",
   "sources": [
     {
       "org": "Motor Function Measure study group",
@@ -41,14 +41,14 @@
     }
   ],
   "followup": {
-    "prompt": "At review, the team wants to describe change specifically in distal motor function. Which result should they examine?",
+    "prompt": "A teenager with muscular dystrophy finds it harder to move his fingers. Which MFM-32 score would the therapist check to track this change?",
     "options": [
-      "The D3 domain score",
-      "The D1 standing and transfers score",
-      "The D2 axial and proximal score"
+      "D3, distal motor function",
+      "D1, standing and transfers",
+      "D2, axial and proximal motor function"
     ],
     "correct": 0,
-    "rationale": "The developers define D3 as distal motor function. The other two domains address different functions and can change differently.",
+    "rationale": "Finger movements are part of distal motor function, measured by D3. The other domains assess standing and transfers or movements of the trunk and the parts of the limbs closest to it.",
     "source": 0
   }
 }

@@ -5,14 +5,14 @@
   ],
   "question": "Which ankle brace could the team trial for this walking pattern?",
   "followup": {
-    "prompt": "An eight-year-old with spastic cerebral palsy walks on his toes. His ankle can be brought to neutral, and examination shows good active control of hip and knee extension. The equinus is interfering with walking. Which ankle–foot orthosis does NICE link to this degree of hip and knee control?",
+    "prompt": "An eight-year-old with spastic cerebral palsy walks on his toes. The equinus makes walking difficult, but you can bring his ankle to neutral. He has good active control of hip and knee extension. Which ankle–foot orthosis does NICE suggest considering for his gait?",
     "options": [
       "A solid ankle–foot orthosis.",
       "A night stretching splint to use as his walking brace.",
       "A hinged ankle–foot orthosis."
     ],
     "correct": 2,
-    "rationale": "NICE links the choice for gait-limiting equinus to control higher up the leg. Good hip or knee extension control supports considering a hinged ankle–foot orthosis. The team still needs to check his gait, comfort and function in it.",
+    "rationale": "For equinus that limits walking, NICE advises considering a hinged ankle–foot orthosis when the child has good control of hip or knee extension. The team still needs to check gait, comfort and function with the brace.",
     "source": 0
   },
   "sources": [

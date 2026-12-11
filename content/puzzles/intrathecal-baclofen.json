@@ -12,12 +12,12 @@
   "question": "A child still has painful spasms when sitting, despite tablets and changes in position. Which treatment could the team try with a test dose?",
   "clues": [
     {
-      "label": "Reason for discussion",
-      "text": "Despite non-invasive management, a child with bilateral spasticity has painful spasms and difficulty being comfortably positioned."
+      "label": "Sitting",
+      "text": "She has spasticity on both sides of her body. Her family struggles to find a comfortable sitting position for her."
     },
     {
       "label": "Assessment",
-      "text": "Before committing to the implanted device, the team compares her response with agreed goals."
+      "text": "Before offering an implant, the team compares her response to the test dose with the goals she and her family chose."
     },
     {
       "label": "Delivery system",
@@ -41,11 +41,11 @@
     }
   ],
   "followup": {
-    "prompt": "Her main goal is to sit without painful spasms during meals. Which result most directly informs the decision after a pump test?",
+    "prompt": "A child with spasticity wants to sit through meals without painful spasms. After a test dose of intrathecal baclofen, which findings would best help the team decide whether to offer a pump?",
     "options": [
-      "A lower tone score without any information about comfort or sitting.",
-      "A different child at the service reached a similar goal.",
-      "Her pain and sitting during the test, alongside the changes in tone and any adverse effects."
+      "A drop in muscle tone, with no record of her comfort while sitting.",
+      "A similar child’s ability to sit through meals after treatment.",
+      "Her sitting comfort, pain, changes in tone and any side effects."
     ],
     "correct": 2,
     "rationale": "The team assesses the response in relation to the individual treatment goals, including pain, posture and function, and reviews possible adverse effects with the family.",

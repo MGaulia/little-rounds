@@ -6,14 +6,14 @@
   ],
   "question": "Can preschool staff help put a brace back on?",
   "followup": {
-    "prompt": "In a U.S. private, nonreligious preschool, a four-year-old needs help putting her prescribed ankle brace back on after changing clothes. Her PT and family have shown the staff the routine. It takes a moment, needs no licensed clinician, and another adult stays with the group. The director asks who should help during the day. What would you recommend?",
+    "prompt": "At a private, nonreligious U.S. preschool, a four-year-old needs help putting her ankle brace back on after changing clothes. Her physiotherapist and family have shown staff how. It takes a moment, requires no licensed clinician and leaves another adult with the group. What should the director arrange?",
     "options": [
-      "Have her parent come back whenever the brace needs to go on.",
-      "Arrange for a preschool staff member to help with the routine.",
+      "Call a parent back each time the brace needs to go on.",
+      "Have a staff member help her put the brace back on.",
       "Bring the brace to appointments and leave it off throughout preschool."
     ],
     "correct": 1,
-    "rationale": "The Department of Justice specifically lists routine help taking leg or foot braces off and putting them on as a reasonable modification when it can be done without leaving other children unattended or needing a licensed professional.",
+    "rationale": "The U.S. Department of Justice lists routine help with leg or foot braces as a reasonable modification when it requires no licensed professional and staff can still supervise the other children.",
     "source": 0
   },
   "sources": [

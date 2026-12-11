@@ -6,14 +6,14 @@
   ],
   "question": "Should motor intervention wait for a definite CP diagnosis?",
   "followup": {
-    "prompt": "The developmental team has given a six-month-old an interim diagnosis of high risk of cerebral palsy. Their motor examination is abnormal and imaging shows an injury affecting movement. The family would like help now with reaching in play. While diagnostic follow-up continues, what does the early-intervention guideline recommend?",
+    "prompt": "A six-month-old has abnormal findings on a motor examination and imaging shows an injury affecting movement. The developmental team gives the baby an interim diagnosis of high risk of cerebral palsy (CP). The family wants help with reaching during play. What does the early-intervention guideline recommend while follow-up continues?",
     "options": [
       "Give general developmental information and wait until the motor subtype is certain.",
       "Begin age-appropriate, CP-specific intervention using the family’s goals.",
       "Monitor until independent sitting is due, then decide whether therapy should start."
     ],
     "correct": 1,
-    "rationale": "An interim high-risk diagnosis is enough to begin targeted intervention. The family and team can start work on a meaningful skill and revise the plan as the child’s abilities and diagnosis become clearer.",
+    "rationale": "The team can begin targeted intervention as soon as the baby is identified as being at high risk of CP. They can work with the family on reaching during play and adapt the plan as they learn more about the baby’s abilities.",
     "source": 0
   },
   "sources": [

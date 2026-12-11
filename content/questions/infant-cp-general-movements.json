@@ -6,7 +6,7 @@
   ],
   "question": "Which assessment would capture her spontaneous movements at this age?",
   "followup": {
-    "prompt": "A baby born at term is now eleven weeks old. After neonatal encephalopathy she is having follow-up for possible cerebral palsy. The team wants a trained observer to assess the quality of her spontaneous movements, including fidgety movements. Which assessment fits that question?",
+    "prompt": "An 11-week-old baby born at term had neonatal encephalopathy. The team is assessing her risk of cerebral palsy. Which assessment lets a trained observer judge the quality of her spontaneous movements, including fidgety movements?",
     "options": [
       "Prechtl General Movements Assessment",
       "Alberta Infant Motor Scale",

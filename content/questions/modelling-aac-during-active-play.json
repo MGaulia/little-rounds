@@ -3,12 +3,12 @@
   "sets": [
     "everyday"
   ],
-  "question": "How do I show him that he can lead the game?",
+  "question": "How can a child ask for another turn using a picture board?",
   "followup": {
-    "prompt": "A preschooler is learning to use a picture board in physiotherapy. He enjoys rolling a ball with his brother. His parent wants to show him how the board can start another turn. What could the parent do on their own turn?",
+    "prompt": "A preschooler is learning to use a picture board in physiotherapy. He likes rolling a ball with his brother. How could his parent show him, during the game, how to ask for another turn on the board?",
     "options": [
       "Ask him to find the ‘again’ picture before rolling the ball.",
-      "Point to ‘again’ while saying it, roll the ball, then pause to let him join in.",
+      "Point to ‘again’, say it, roll the ball and wait for him to respond.",
       "Say ‘again’ as they roll, then show him the picture after the game."
     ],
     "correct": 1,

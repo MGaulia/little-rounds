@@ -15,11 +15,11 @@
     "clues": [
       {
         "label": "On the mat",
-        "text": "The baby reaches a toy without getting onto her hands and knees."
+        "text": "She gets all the way to the toy without going onto her hands and knees."
       },
       {
-        "label": "Favorite position",
-        "text": "She starts from sitting and keeps her trunk upright as she travels."
+        "label": "Posture",
+        "text": "She stays upright as she moves across the floor."
       },
       {
         "label": "Hands",
@@ -27,11 +27,11 @@
       },
       {
         "label": "Legs",
-        "text": "Both heels can pull her forward together. Some babies use one arm and one leg."
+        "text": "She can pull herself forward with both heels at once. Other babies use one arm and one leg."
       },
       {
-        "label": "Watch the seat",
-        "text": "Her bottom slides or bounces across the floor between pushes."
+        "label": "Between pushes",
+        "text": "Her bottom slides or bounces across the floor."
       }
     ],
     "explanation": "Some babies travel on their bottoms before they walk. Ask how the child uses each side during other activities, including reaching for toys and standing with support.",
@@ -48,11 +48,11 @@
       }
     ],
     "followup": {
-      "prompt": "A baby travels on her bottom and is otherwise well. Which observation calls for a closer developmental assessment?",
+      "prompt": "A baby moves across the floor on her bottom. Which observation during play calls for a closer developmental assessment?",
       "options": [
-        "She uses both legs together to scoot.",
-        "She sometimes bounces to move faster.",
-        "She uses her left arm much less during play, too."
+        "She pushes with both legs together to move forward.",
+        "She bounces on her bottom to move faster.",
+        "She rarely uses her left arm to play with toys."
       ],
       "correct": 2,
       "rationale": "A consistent difference between sides during other activities deserves assessment. The legs can work together or bounce during ordinary bottom shuffling.",
@@ -73,11 +73,11 @@
     "clues": [
       {
         "label": "Function",
-        "text": "An infant with this finding may have difficulty getting into sitting or maintaining a position to reach for a toy."
+        "text": "She may also struggle to get into sitting on her own."
       },
       {
         "label": "Distribution",
-        "text": "It may affect the neck, trunk and limbs together, or be more noticeable in particular body regions."
+        "text": "The change can affect the neck, trunk and limbs together or be more noticeable in one area."
       },
       {
         "label": "Associated findings",
@@ -89,7 +89,7 @@
       },
       {
         "label": "Localization",
-        "text": "The full term specifies that the low tone arises from dysfunction within the central nervous system."
+        "text": "The term describes both low tone and its origin in the central nervous system."
       }
     ],
     "explanation": "Central hypotonia describes low muscle tone of central nervous system origin. Passive movement helps assess tone, while observing activities such as reaching or sitting shows how the child’s movement is affected.",
@@ -101,11 +101,11 @@
       }
     ],
     "followup": {
-      "prompt": "An infant with central hypotonia wants a toy but loses balance when reaching in sitting. Which setup best encourages active practice?",
+      "prompt": "A baby with central hypotonia loses her balance when she reaches for a toy while sitting. How can you help her practice reaching on her own?",
       "options": [
-        "Support the trunk enough for the infant to reach for the toy",
-        "Guide the infant’s hand through every reach",
-        "Delay reaching games until the infant sits independently"
+        "Support her trunk just enough for her to reach",
+        "Guide her hand to the toy on every attempt",
+        "Wait until she can sit without help to try reaching"
       ],
       "correct": 0,
       "rationale": "A stable base frees the infant to try the movement. The AACPDM pathway encourages child-initiated play with enough support for the child to take part.",
@@ -122,11 +122,11 @@
     ],
     "topic": "Motor development",
     "category": "Developmental concept",
-    "question": "Our baby was born eight weeks early. What do clinicians call the age they use to judge when to expect skills like sitting?",
+    "question": "Our baby was born eight weeks early. What do you call the age you use to estimate when she might learn to sit?",
     "clues": [
       {
         "label": "Purpose",
-        "text": "At a follow-up visit, the family wants to know when to expect new skills after a preterm birth."
+        "text": "At follow-up, the clinician takes the baby’s prematurity into account when discussing new skills."
       },
       {
         "label": "Population",
@@ -138,7 +138,7 @@
       },
       {
         "label": "Worked example",
-        "text": "At 20 weeks after birth, this baby who arrived eight weeks early is compared with a 12-week-old born at term."
+        "text": "When she’s 20 weeks old, the family can compare her milestones with those of a 12-week-old born at term."
       },
       {
         "label": "Calculation",
@@ -154,7 +154,7 @@
       }
     ],
     "followup": {
-      "prompt": "An infant born at 32 weeks of gestation is now 24 weeks past birth. Which age gives the family a starting point for discussing motor milestones?",
+      "prompt": "A baby born at 32 weeks’ gestation is now 24 weeks old. Which age would you use to discuss motor milestones with the family?",
       "options": [
         "16 weeks",
         "24 weeks",
@@ -176,11 +176,11 @@
     ],
     "topic": "Motor development",
     "category": "Motor skill",
-    "question": "A baby holds on to the sofa and steps toward a toy on the next cushion. What is this way of walking called?",
+    "question": "My baby can get from one end of the sofa to the other while holding on. What is this way of walking called?",
     "clues": [
       {
         "label": "At the sofa",
-        "text": "The baby is standing at the sofa. A toy sits just out of reach on the cushion."
+        "text": "He stands at the sofa with a toy just out of reach on the next cushion."
       },
       {
         "label": "Balance",
@@ -196,7 +196,7 @@
       },
       {
         "label": "Support",
-        "text": "The furniture provides balance through a whole run of steps. He hasn't let go to cross the room."
+        "text": "He uses the sofa for balance with every step. He hasn’t started walking across the room on his own."
       }
     ],
     "explanation": "Cruising means stepping while holding a support. A child might first move sideways with both hands on the sofa, then turn more toward the direction of travel and use one hand.",
@@ -213,11 +213,11 @@
       }
     ],
     "followup": {
-      "prompt": "A toddler can step sideways along the sofa with ease. Which game lets him practice moving between supports?",
+      "prompt": "A toddler walks sideways along the sofa with ease. Which game lets him practice moving between two supports?",
       "options": [
-        "Put a toy on a stable low table within reach of the sofa.",
-        "Move the toy farther along the same cushion.",
-        "Offer a toy above his head while he stays at the sofa."
+        "Place a toy on a stable low table within reach of the sofa.",
+        "Move a toy farther along the sofa so he has to sidestep.",
+        "Hold a toy overhead so he has to reach up at the sofa."
       ],
       "correct": 0,
       "rationale": "Start with two stable surfaces close enough to reach between. As stepping across gets easier, a slightly wider gap asks more of his balance.",
@@ -243,11 +243,11 @@
       },
       {
         "label": "Participation",
-        "text": "These difficulties persist and interfere with everyday activities such as schoolwork or playground games."
+        "text": "The difficulty persists. It affects schoolwork as well as playground games."
       },
       {
         "label": "Examples",
-        "text": "Catching a ball, learning to ride a bicycle or using scissors may take unusual effort despite chances to practice."
+        "text": "Learning to ride a bike can also take much longer than expected, even with regular practice."
       },
       {
         "label": "Assessment",
@@ -255,7 +255,7 @@
       },
       {
         "label": "Defining feature",
-        "text": "Learning and carrying out coordinated movements falls well below expectations for the child’s age and opportunity to learn."
+        "text": "The child’s coordination is well below what you’d expect for their age and opportunities to practice."
       }
     ],
     "explanation": "DCD affects how children learn and perform motor skills. Assessment brings together early history, daily impact and motor testing, and checks whether another condition better explains the difficulties.",
@@ -272,14 +272,14 @@
       }
     ],
     "followup": {
-      "prompt": "A child with developmental coordination disorder wants to join a catching game at recess. What is the most direct first therapy activity for that goal?",
+      "prompt": "A child with developmental coordination disorder wants to join a catching game at recess. Which activity would you start with to work toward that goal?",
       "options": [
-        "Start with general grip strengthening",
-        "Work through a sequence of balance exercises",
-        "Practice catching with a partner at a manageable distance"
+        "Squeeze a soft ball to build grip strength",
+        "Practice balancing on different surfaces",
+        "Catch a ball with a partner close by"
       ],
       "correct": 2,
-      "rationale": "The Canadian Paediatric Society favors task-specific practice. Starting with a catch the child can nearly manage lets them work on the game they want to join.",
+      "rationale": "The Canadian Paediatric Society favors task-specific practice. Start close enough for the child to have a chance of catching the ball and build from there.",
       "source": 0
     }
   },
@@ -310,7 +310,7 @@
       },
       {
         "label": "What it tells you",
-        "text": "The result helps decide whether the child needs a fuller evaluation."
+        "text": "The result helps the pediatrician decide whether to investigate the child’s development in more detail."
       },
       {
         "label": "In U.S. well-child care",
@@ -336,11 +336,11 @@
       }
     ],
     "followup": {
-      "prompt": "In the U.S., the parents of an 18-month-old who is still unable to walk alone are waiting for a specialist. When can they request an early-intervention evaluation?",
+      "prompt": "In the U.S., an 18-month-old who can’t yet walk alone is waiting to see a specialist. When can the parents request an early intervention evaluation?",
       "options": [
         "Once the specialist names a diagnosis",
         "After a physician sends a written referral",
-        "Now, by contacting their state's early-intervention program"
+        "Now, through their state’s early intervention program"
       ],
       "correct": 2,
       "rationale": "Families with a child under three can contact their state's early-intervention program directly. The program evaluates whether the child qualifies for services.",
@@ -359,7 +359,7 @@
     ],
     "topic": "Motor development",
     "category": "Movement finding",
-    "question": "A 9-month-old reaches across his body with the same hand for toys on either side. What is this pattern of hand use called?",
+    "question": "A 9-month-old uses the same hand to reach for toys on either side of his body. What is this pattern called?",
     "clues": [
       {
         "label": "Two toys",
@@ -371,7 +371,7 @@
       },
       {
         "label": "Across the body",
-        "text": "Move the toy to his left and he still reaches with his right."
+        "text": "When you offer a toy on his left, he reaches across his body with his right hand."
       },
       {
         "label": "History",
@@ -396,11 +396,11 @@
       }
     ],
     "followup": {
-      "prompt": "The baby is 9 months corrected age and consistently favors one hand. What does NICE recommend?",
+      "prompt": "A baby consistently favors one hand when reaching for toys at 9 months’ corrected age. What does NICE recommend?",
       "options": [
-        "Refer to child development and consider PT or OT.",
-        "Review hand use only if walking is also delayed.",
-        "Recheck once the child starts drawing with crayons."
+        "Refer to a child development service and consider physiotherapy or occupational therapy.",
+        "Review hand use if a later assessment also shows a delay in walking.",
+        "Reassess hand use when the child is old enough to draw with crayons."
       ],
       "correct": 0,
       "rationale": "NICE includes a clear hand preference before 12 months corrected age among its reasons for referral. The child can be meeting other milestones.",
@@ -420,23 +420,23 @@
     ],
     "topic": "Motor development",
     "category": "Developmental finding",
-    "question": "A child used to sit on the floor and play without support. Now she needs someone to hold her upright. What is this change in her motor skills called?",
+    "question": "A child now needs help to sit upright during play. She used to sit on her own. What is the term for this change in motor skills?",
     "clues": [
       {
         "label": "A home video",
-        "text": "Two months ago she could sit without someone holding her."
+        "text": "In a video from two months ago, the child sits on the floor without support."
       },
       {
         "label": "Previous ability",
-        "text": "The family remembers her doing this every day, long enough to play with both hands."
+        "text": "Her family says she used to sit like this every day, long enough to play with both hands."
       },
       {
         "label": "What changed",
-        "text": "Over several weeks she has come to need help staying in the same position."
+        "text": "Over several weeks, she has needed more and more support to stay upright."
       },
       {
         "label": "Check again",
-        "text": "At home and in the clinic, she now needs someone behind her to keep her upright."
+        "text": "She now needs someone to steady her both at home and in the clinic."
       },
       {
         "label": "Time course",
@@ -454,9 +454,9 @@
     "followup": {
       "prompt": "A child who used to sit unaided has gradually lost that skill over several weeks. Which referral does NICE recommend?",
       "options": [
-        "Routine orthopedic review",
+        "A routine referral to pediatric orthopedics",
         "Pediatric neurology or a neurodevelopmental service",
-        "A seating clinic as the sole referral"
+        "A seating clinic to review sitting support only"
       ],
       "correct": 1,
       "rationale": "NICE directs children who lose motor skills to pediatric neurology or a neurodevelopmental service. The local pathway determines which service receives the referral.",
@@ -511,7 +511,7 @@
       }
     ],
     "followup": {
-      "prompt": "The flat spot is on the right. During awake play on the baby's back, where would you hold a toy to encourage a turn away from it?",
+      "prompt": "The back of a baby’s head is flatter on the right. The baby is awake and lying on their back. Where would you hold a toy to encourage a turn away from the flat spot?",
       "options": [
         "At the right shoulder",
         "On the baby's left",
@@ -535,7 +535,7 @@
     ],
     "topic": "Motor development",
     "category": "Intervention",
-    "question": "A parent wants to help their newborn practise lifting her head during awake, supervised play. What activity can they start with?",
+    "question": "A parent wants to help their newborn practice lifting her head while she’s awake and supervised. What activity can they try?",
     "clues": [
       {
         "label": "Setting",
@@ -543,11 +543,11 @@
       },
       {
         "label": "Engagement",
-        "text": "A familiar face or a toy to reach for can help the infant engage in the activity."
+        "text": "A familiar face or a toy can hold the baby’s attention."
       },
       {
         "label": "Movement",
-        "text": "It gives an infant practice using muscles involved in rolling and crawling."
+        "text": "The baby practices using muscles that will later help her roll and crawl."
       },
       {
         "label": "Safety",
@@ -567,14 +567,14 @@
       }
     ],
     "followup": {
-      "prompt": "A healthy newborn tolerates only a short spell of play on their tummy. How can the family start?",
+      "prompt": "A healthy newborn tolerates only a few moments of tummy time. How can the family help her get used to it?",
       "options": [
         "Wait for steady head control before trying again",
         "Save up the day’s practice for one long session",
-        "Try brief supervised spells while awake, with a familiar face nearby"
+        "Try short sessions while she’s awake and watch her closely"
       ],
       "correct": 2,
-      "rationale": "A few short opportunities, such as after a diaper change, are a workable starting point. Build up as the baby gets comfortable and place them on their back for sleep.",
+      "rationale": "Try brief sessions after a diaper change, with a familiar face nearby. Build up gradually as the baby gets comfortable. Place the baby on her back for sleep.",
       "source": 0
     }
   }

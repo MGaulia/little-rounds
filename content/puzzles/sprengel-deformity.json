@@ -8,15 +8,15 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "My child’s left shoulder has looked higher than the right since toddlerhood. Reaching a high shelf is harder on that side. Which shoulder condition could explain this?",
+  "question": "My child’s left shoulder sits higher than the right. Which shoulder condition could explain this?",
   "clues": [
     {
       "label": "History",
-      "text": "An old toddler photo shows the same shoulder asymmetry. There was no injury."
+      "text": "The difference is visible in photos from toddlerhood. There was no injury."
     },
     {
       "label": "Function",
-      "text": "When reaching for objects on a high shelf, the left arm does not rise as far as the right."
+      "text": "The child can reach a high shelf with the right hand but struggles to reach it with the left."
     },
     {
       "label": "Contour",
@@ -28,7 +28,7 @@
     },
     {
       "label": "Connection",
-      "text": "In this child a bony bar also connects the elevated shoulder blade to the cervical spine."
+      "text": "In this child, a bony bar connects the raised shoulder blade to the cervical spine."
     }
   ],
   "explanation": "Sprengel deformity results when the scapula does not descend normally before birth. An elevated, dysplastic scapula can limit shoulder movement, and some children have an additional connection to the cervical spine.",
@@ -40,11 +40,11 @@
     }
   ],
   "followup": {
-    "prompt": "The orthopaedic team recommends nonsurgical care for a child with a mild deformity. What outcome can the family reasonably expect PT to work toward?",
+    "prompt": "The orthopaedic team recommends nonsurgical care for a child with mild Sprengel deformity. What can the family reasonably expect physiotherapy to achieve?",
     "options": [
-      "Permanently lower the resting scapula into its usual bony position",
+      "Lower the shoulder blade permanently to its usual resting position",
       "Remove the connection between the scapula and spine through stretching",
-      "Improve useful shoulder motion, strength and reach within the child’s anatomy"
+      "Improve shoulder movement, strength and reach during everyday activities"
     ],
     "correct": 2,
     "rationale": "PT can maximize shoulder strength, motion and function. Nonsurgical management does not correct the underlying bony deformity.",

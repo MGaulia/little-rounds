@@ -11,11 +11,11 @@
   "clues": [
     {
       "label": "Mechanism",
-      "text": "A teenager falls on an outstretched hand as the forearm rotates."
+      "text": "The teenager’s forearm twisted during the fall."
     },
     {
       "label": "Symptoms",
-      "text": "The distal forearm swells and both wrist and forearm movement hurt."
+      "text": "The forearm swells near the wrist. Moving the wrist or turning the forearm hurts."
     },
     {
       "label": "Location",
@@ -44,7 +44,8 @@
     }
   ],
   "followup": {
-    "prompt": "A child is regaining forearm rotation after a lower radial shaft fracture. The joint between the radius and ulna at the wrist stayed aligned. Which associated injury makes this a pediatric Galeazzi-equivalent fracture and explains why the clinic will monitor wrist growth?",
+    "prompt": "A child has a fracture in the lower third of the radial shaft. The distal radioulnar joint stayed aligned. Which additional injury would make this a Galeazzi-equivalent fracture and prompt the team to monitor wrist growth?",
+    "casePrompt": "Another child has a similar radial fracture, but the distal radioulnar joint stayed aligned. Which additional injury would make this a Galeazzi-equivalent fracture and prompt the team to monitor wrist growth?",
     "options": [
       "A radial head dislocation at the elbow.",
       "A fracture through the distal ulnar growth plate.",

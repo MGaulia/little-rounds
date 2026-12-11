@@ -3,11 +3,11 @@
   "sets": ["everyday"],
   "question": "How can I check the skin I can’t see when I’m getting ready for school?",
   "followup": {
-    "prompt": "A teenager with spina bifida wants more privacy when getting dressed. She uses a wheelchair and has little feeling over her buttocks. She already shifts her weight during the school day. She can turn safely on her bed, but her mum usually checks the skin she can’t see. What could her physiotherapist help her practise?",
+    "prompt": "A teenager with spina bifida wants more privacy when dressing. She uses a wheelchair, has little feeling over her buttocks and can turn safely in bed. Her mum usually checks the skin she can’t see. What could she practise doing herself?",
     "options": [
-      "Checking her cushion each day and asking her mum to look at her skin if the cushion shows wear.",
-      "Using a hand mirror to inspect those areas as part of dressing, with help for any spots she still can’t see.",
-      "Feeling the area with her hand to check for warmth or roughness, and asking for a visual check if it feels different."
+      "Inspect her cushion each day and ask for a skin check when it shows wear.",
+      "Use a hand mirror and ask for help checking any areas she still can’t see.",
+      "Feel for warmth or roughness and check the skin visually only if it feels different."
     ],
     "correct": 1,
     "rationale": "A mirror lets her see changes in skin colour or a blister in an area that may never feel sore. Looking and feeling can go together. She can decide who helps with any area she can’t inspect reliably herself.",

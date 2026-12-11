@@ -15,7 +15,7 @@
   "clues": [
     {
       "label": "Footwear",
-      "text": "The discomfort is mainly in closed shoes with a narrow forefoot."
+      "text": "The bumps hurt most in closed shoes that are narrow across the toes."
     },
     {
       "label": "Family",
@@ -43,14 +43,14 @@
     }
   ],
   "followup": {
-    "prompt": "Pain occurs only where narrow shoes press on the prominences. What is the most directly targeted first step?",
+    "prompt": "A teenager with hallux valgus has pain only where narrow shoes rub against the bumps at the base of the big toes. The joints move comfortably with shoes off. What would you try first?",
     "options": [
       "Check the fit and trial shoes with adequate room across the forefoot",
       "Choose a shoe one size longer without checking its width at the metatarsal heads",
       "Use a rigid sole to limit big-toe motion while keeping the same narrow toe box"
     ],
     "correct": 0,
-    "rationale": "Assessing shoe fit and reducing pressure at the medial prominence directly address the reported symptoms. Comfortable joint motion makes a stiff sole aimed at painful joint movement a less relevant first change.",
+    "rationale": "A wider toe box takes pressure off the bumps. A stiff sole limits big-toe movement, but that movement is comfortable for this teenager.",
     "source": 0
   }
 }

@@ -6,11 +6,11 @@
   ],
   "question": "Should we get a scan before the craniofacial referral?",
   "followup": {
-    "prompt": "At a clinic in Victoria, Australia, a two-month-old has a long, narrow skull that has become more noticeable since birth and a ridge along the sagittal suture. The examining clinician suspects craniosynostosis. The team asks whether to wait for local imaging before referring. Which plan follows the Royal Children’s Hospital guideline?",
+    "prompt": "In Victoria, Australia, a two-month-old has a long, narrow head shape that has become more pronounced since birth. The clinician feels a ridge along the sagittal suture and suspects craniosynostosis. What does the Royal Children’s Hospital recommend?",
     "options": [
-      "Arrange local skull X-rays first and send the referral after the report arrives.",
-      "Refer urgently to the craniofacial service and let that team decide which imaging is needed.",
-      "Try a course of repositioning first and refer if the shape persists."
+      "Arrange local skull X-rays and refer once the report arrives.",
+      "Refer urgently to the craniofacial team, who will decide on imaging.",
+      "Try repositioning first and refer if the head shape persists."
     ],
     "correct": 1,
     "rationale": "When craniosynostosis is suspected, the craniofacial team should assess the infant promptly and choose the diagnostic imaging. Waiting for local imaging or a repositioning trial can delay that assessment.",

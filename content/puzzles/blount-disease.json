@@ -9,7 +9,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "My four-year-old’s left leg looks more bowed than it did last year. Which condition might explain why the bowing is getting worse?",
+  "question": "My four-year-old’s left leg looks bowed. Which condition could explain the shape of the leg?",
   "clues": [
     {
       "label": "Walking",
@@ -17,11 +17,11 @@
     },
     {
       "label": "Course",
-      "text": "At four years old the left leg is more bowed than it was a year ago."
+      "text": "The bowing has become more pronounced over the past year."
     },
     {
       "label": "Standing",
-      "text": "The gap around the knees is most apparent while standing or walking, and the left leg accounts for most of it."
+      "text": "When the child stands or walks, the knees stay apart. Most of the bowing is on the left."
     },
     {
       "label": "Location",
@@ -32,7 +32,7 @@
       "text": "The standing radiograph shows an abnormal growth plate at the top of the affected tibia."
     }
   ],
-  "explanation": "Infantile Blount disease causes progressive bowing related to abnormal growth at the proximal tibial growth plate. The trajectory and localized radiographic change help distinguish it from ordinary developmental bowing.",
+  "explanation": "In infantile Blount disease, abnormal growth at the top of the tibia causes progressive bowing. Worsening bowing and a localized growth plate change on X-ray help distinguish it from typical developmental bowing.",
   "sources": [
     {
       "org": "American Academy of Orthopaedic Surgeons, OrthoInfo",
@@ -45,10 +45,11 @@
     "options": [
       "The adolescent form usually straightens spontaneously as walking matures",
       "Bracing works better in the adolescent form because less growth remains",
-      "Bracing may benefit toddlers, while AAOS describes it as ineffective for adolescents with Blount disease"
+      "AAOS says bracing may help toddlers but is ineffective in adolescents"
     ],
     "correct": 2,
     "rationale": "Age of presentation matters. The orthopaedic team plans management for the adolescent form separately from infantile disease.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "The family has heard that a brace may help a toddler with Blount disease. Would bracing also help a teenager newly diagnosed with the adolescent form?"
   }
 }

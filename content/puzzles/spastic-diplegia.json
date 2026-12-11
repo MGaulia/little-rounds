@@ -32,7 +32,7 @@
       "text": "The term describes spastic cerebral palsy predominantly affecting both legs, with the arms less involved."
     }
   ],
-  "explanation": "Spastic diplegia describes spastic cerebral palsy predominantly affecting both legs. It describes distribution, while the child’s everyday performance must be assessed separately.",
+  "explanation": "In spastic diplegia, both legs are more affected than the arms. The therapist still needs to assess how the child manages everyday tasks.",
   "sources": [
     {
       "org": "Centers for Disease Control and Prevention",
@@ -41,11 +41,11 @@
     }
   ],
   "followup": {
-    "prompt": "His report says “diplegia.” What can a new therapist infer about arm function from that description alone?",
+    "prompt": "A boy’s report describes his cerebral palsy as spastic diplegia. What does that term tell his new therapist about his arms?",
     "options": [
-      "The arms must be entirely unaffected.",
-      "There must be weakness of one arm and the leg on that side.",
-      "The arms are relatively less affected; assess his actual hand use for each task."
+      "Both arms must be unaffected, so hand testing is unnecessary.",
+      "One arm and the leg on the same side must both be weak.",
+      "His arms are less affected than his legs. Assess hand use separately."
     ],
     "correct": 2,
     "rationale": "Spastic diplegia can involve the arms to a lesser degree or spare them. The distribution label cannot tell the therapist how well he handles a particular activity.",

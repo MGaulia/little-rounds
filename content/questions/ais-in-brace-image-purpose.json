@@ -3,16 +3,16 @@
   "sets": [
     "assessment"
   ],
-  "question": "Does a straighter spine in the new brace mean treatment is finished?",
+  "question": "What does an X-ray taken in a scoliosis brace tell us?",
   "followup": {
-    "prompt": "A growing teenager with idiopathic scoliosis has an X-ray while wearing her new brace. Her curve measures smaller than on the X-ray taken without it. She asks if that means the curve will now stay smaller when she takes the brace off. How would you explain the result?",
+    "prompt": "A teenager with idiopathic scoliosis is still growing. Her spinal curve measures smaller on an X-ray taken in her new brace than it did without the brace. She asks if the change will last when she takes it off. What does the X-ray show?",
     "options": [
-      "It shows how much her curve has permanently changed since fitting.",
-      "It shows how many hours she wore the brace last week.",
-      "It helps the team judge the correction this brace provides while she wears it."
+      "How much the curve has permanently changed since fitting.",
+      "How consistently she’s worn the brace since fitting.",
+      "How much the brace corrects the curve while she wears it."
     ],
     "correct": 2,
-    "rationale": "The image shows the spine with the brace acting on it. That helps the team judge the brace at fitting. How the curve behaves without the brace is a different question that the team follows over time.",
+    "rationale": "The X-ray helps the team check how well the brace works at fitting. They’ll need to follow her curve over time to see how it changes out of the brace.",
     "source": 0
   },
   "sources": [

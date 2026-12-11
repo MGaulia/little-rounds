@@ -10,7 +10,7 @@
   "clues": [
     {
       "label": "Course",
-      "text": "His coordination difficulties have been present since he was learning to sit and walk; he has not lost previously acquired skills."
+      "text": "He struggled with coordination even when learning to sit. He has kept the skills he gained."
     },
     {
       "label": "Walking",
@@ -18,15 +18,15 @@
     },
     {
       "label": "Speed",
-      "text": "A classroom game requiring quick, controlled changes of movement is particularly difficult."
+      "text": "He struggles with classroom games that require quick, controlled changes in movement."
     },
     {
       "label": "Reaching",
-      "text": "His hand does not reliably arrive where he intends when he reaches for a small object."
+      "text": "When he reaches for a small object, his hand often misses the target."
     },
     {
       "label": "Pattern",
-      "text": "In this motor subtype of cerebral palsy, impaired balance and coordination predominate."
+      "text": "Difficulty with balance and coordination is the main feature of this type of cerebral palsy."
     }
   ],
   "explanation": "Ataxic cerebral palsy principally affects balance and coordination. Difficulties may be apparent in walking and in movements requiring accurate control of an arm or hand.",

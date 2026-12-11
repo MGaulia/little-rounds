@@ -13,7 +13,7 @@
   "clues": [
     {
       "label": "Setting",
-      "text": "The ball is resting on the ground between a child and a partner."
+      "text": "She and her friend face each other with the ball on the ground between them."
     },
     {
       "label": "Approach",
@@ -41,14 +41,14 @@
     }
   ],
   "followup": {
-    "prompt": "She usually pokes the ball with the tip of her shoe and it pops up. Her partner wants a short pass along the ground. What contact could she try?",
+    "prompt": "A child tries to make a short soccer pass, but the ball pops up when she strikes it with her toe. How could she keep the pass on the ground?",
     "options": [
       "Slide the tip of her shoe under the ball to lift it.",
       "Drop the ball from her hands and strike it before it lands.",
-      "Turn her foot out and meet the ball with the inside of her shoe."
+      "Turn her foot out and strike with the inside of her shoe."
     ],
     "correct": 2,
-    "rationale": "Using the inside of the foot offers a broad contact surface for a ground pass. Getting the tip under the ball or striking it from the air does not match her partner’s request.",
+    "rationale": "The inside of the foot gives her a broad surface to strike the ball. Getting her toe underneath it tends to lift it.",
     "source": 0
   }
 }

@@ -16,7 +16,7 @@
   "clues": [
     {
       "label": "Onset",
-      "text": "The child’s face and arm weakened on one side during class, after a normal morning."
+      "text": "The weakness affected the face and arm on the same side. The child had been well that morning."
     },
     {
       "label": "Communication",
@@ -24,11 +24,11 @@
     },
     {
       "label": "Initial assessment",
-      "text": "The emergency team found focal neurologic signs and arranged urgent brain and vessel imaging."
+      "text": "The emergency team arranged urgent imaging of the brain and its blood vessels."
     },
     {
       "label": "Imaging",
-      "text": "MRI showed a new area of brain infarction in one vascular territory, without an acute bleed."
+      "text": "MRI showed a recent infarct in the area supplied by one blood vessel. There was no acute bleeding."
     },
     {
       "label": "Blood supply",
@@ -49,11 +49,11 @@
     }
   ],
   "followup": {
-    "prompt": "The child is medically stable, enjoys practising with peers and wants to run during playground games. Several children in the service share this goal. What format should the team consider?",
+    "prompt": "A medically stable child in rehabilitation after a stroke enjoys practising with peers and wants to run during playground games. Several other children share this goal. How could the team organize therapy?",
     "options": [
       "Replace all individual rehabilitation with the peer group because the children share a goal.",
       "Use individual sessions exclusively until the child can run without other children present.",
-      "Consider a group for shared running skills alongside individual rehabilitation."
+      "Consider group running practice alongside individual rehabilitation."
     ],
     "correct": 2,
     "rationale": "The childhood stroke guideline supports considering a group alongside individual therapy when several children are working on a common physical skill such as running.",

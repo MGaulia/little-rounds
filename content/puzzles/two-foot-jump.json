@@ -9,11 +9,11 @@
   ],
   "topic": "Motor development",
   "category": "Movement skill",
-  "question": "A girl draws a puddle in chalk. She clears it in one movement from a standing start. What movement skill is she practicing?",
+  "question": "A girl draws a puddle in chalk and clears it in one movement. What movement skill is she practicing?",
   "clues": [
     {
       "label": "Game",
-      "text": "A child and her classmates draw a puddle on the playground and take turns crossing it."
+      "text": "She and her classmates take turns trying to cross from a standing start."
     },
     {
       "label": "Start",
@@ -21,18 +21,18 @@
     },
     {
       "label": "Preparation",
-      "text": "She bends both knees, then straightens her legs to send herself forwards."
+      "text": "She bends both knees, then straightens her legs to push herself forward."
     },
     {
       "label": "Flight",
-      "text": "Both feet leave the ground together. For a moment neither is touching the chalk."
+      "text": "Both feet leave the ground at the same time."
     },
     {
       "label": "Landing",
       "text": "She lands beyond the far edge on both feet and bends her knees."
     }
   ],
-  "explanation": "This is a standing jump for distance. The simultaneous two-foot take-off and landing distinguish this version from springing from one foot to the other in a leap.",
+  "explanation": "In a standing two-foot jump, both feet leave the ground together and land together. In a leap, the child takes off from one foot and lands on the other.",
   "sources": [
     {
       "org": "Sport New Zealand (SPARC)",
@@ -41,11 +41,11 @@
     }
   ],
   "followup": {
-    "prompt": "She wants to clear a slightly wider puddle from the same standing start. She already bends her knees but holds both arms still. What could she try?",
+    "prompt": "A girl wants to jump farther from a standing start and land on both feet. She bends her knees but keeps her arms still. What could she try?",
     "casePrompt": "The child wants to clear a wider chalk puddle from a standing start. She already bends her knees but keeps her arms still. What could she try?",
     "options": [
       "Lift her arms and hold them overhead throughout.",
-      "Swing her arms back as she bends, then forwards as she pushes off.",
+      "Swing her arms back as she bends and forward at takeoff.",
       "Swing her arms forwards only after she has landed."
     ],
     "correct": 1,

@@ -7,27 +7,27 @@
   ],
   "topic": "Orthopedics",
   "category": "Injury",
-  "question": "A netball player’s finger bends backwards as she catches a pass. The middle joint swells and bruises. Which finger injury could this be?",
+  "question": "A school netball player jams her finger catching a pass. A joint swells and bruises. Which injury could explain this?",
   "clues": [
     {
       "label": "Mechanism",
-      "text": "A school netball player catches the ball awkwardly and the finger bends back too far."
+      "text": "The ball forced her finger backwards."
     },
     {
       "label": "Site",
-      "text": "Swelling and tenderness are greatest at the middle joint of the finger."
+      "text": "The swelling and tenderness are greatest at the middle joint of the finger."
     },
     {
       "label": "Surface",
-      "text": "The sorest point is on the palm side rather than over the back of the fingertip."
+      "text": "The joint is most tender on the palm side."
     },
     {
       "label": "Imaging",
-      "text": "An X-ray may show a small fragment at the base of the middle phalanx, on the palm side of the injured finger. Sometimes no fragment is visible."
+      "text": "An X-ray may show a small fragment of bone on the palm side of the base of the middle phalanx."
     },
     {
       "label": "Structure",
-      "text": "The strong band on the underside of the joint normally stops it extending too far."
+      "text": "The injured band of tissue normally stops the joint from bending too far backwards."
     }
   ],
   "explanation": "The volar plate reinforces the palm side of the proximal interphalangeal joint. Hyperextension can tear it or pull off a small fragment at its attachment.",
@@ -49,9 +49,9 @@
     }
   ],
   "followup": {
-    "prompt": "The hand clinic has prescribed a dorsal blocking splint for this child’s injured middle finger joint. What movement is the block intended to limit?",
+    "prompt": "A child has a volar plate injury at the middle joint of a finger. The hand clinic prescribes a dorsal blocking splint. Which movement is the splint designed to limit?",
     "options": [
-      "Bending that joint backwards past straight.",
+      "Bending the joint back past straight.",
       "Bending the fingertip to touch the palm.",
       "Turning the forearm palm-up."
     ],

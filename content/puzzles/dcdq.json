@@ -11,19 +11,19 @@
   ],
   "topic": "Motor development",
   "category": "Assessment",
-  "question": "A nine-year-old in French-speaking Switzerland struggles with catching and handwriting. Which questionnaire asks parents how their child’s movement skills compare with those of other children the same age?",
+  "question": "A nine-year-old in French-speaking Switzerland struggles with catching and handwriting. Which parent questionnaire could help the team assess the child’s coordination?",
   "clues": [
     {
       "label": "Source",
-      "text": "A parent reports everyday motor performance."
+      "text": "The questions focus on how the child manages movement in everyday life."
     },
     {
       "label": "Comparison",
-      "text": "The parent compares the child’s movement skills with those of other children the same age."
+      "text": "Each rating compares the child with others of the same age."
     },
     {
       "label": "Setting",
-      "text": "Clinicians can use the responses alongside other findings when assessing a child with possible coordination difficulties."
+      "text": "The clinician considers the answers alongside other assessment findings."
     },
     {
       "label": "Topics",
@@ -48,14 +48,14 @@
     }
   ],
   "followup": {
-    "prompt": "A school proposes giving the DCDQ to every pupil and ruling out a coordination disorder in everyone who screens negative. How does the international guideline describe its role?",
+    "prompt": "A school plans to use the Developmental Coordination Disorder Questionnaire (DCDQ) with every pupil. Staff would rule out the disorder for anyone who screens negative. How do international guidelines suggest using the questionnaire?",
     "options": [
-      "Use it as supplementary information in a clinical evaluation where concerns have arisen",
+      "Use it alongside clinical findings when coordination concerns arise",
       "Use a negative score to rule out DCD across the general school population",
       "Use the questionnaire score alone to confirm or exclude a diagnosis in clinic"
     ],
     "correct": 0,
-    "rationale": "The guideline suggests the DCDQ-R as an adjunct in clinical assessment. Its sensitivity in the general population is insufficient for the proposed population-wide screening use.",
+    "rationale": "The guideline suggests using the revised questionnaire (DCDQ-R) alongside other clinical findings. It can miss children with coordination difficulties when used to screen the general school population.",
     "source": 0
   }
 }

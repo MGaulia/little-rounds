@@ -9,27 +9,27 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Condition",
-  "question": "My nine-year-old stops playing tag because she coughs and wheezes. She sometimes wakes with the same cough but feels well between episodes. Which condition could explain this pattern?",
+  "question": "My nine-year-old has to stop playing tag because she coughs and wheezes. She feels well between episodes. Which condition could explain this pattern?",
   "clues": [
     {
       "label": "Timing",
-      "text": "The nine-year-old has episodes of wheeze, cough and chest tightness that vary over time."
+      "text": "Her symptoms vary over time. Sometimes her chest also feels tight."
     },
     {
       "label": "Pattern",
-      "text": "Symptoms sometimes wake him at night and also occur at other times of day."
+      "text": "The cough sometimes wakes her at night."
     },
     {
       "label": "Background",
-      "text": "Eczema and a family history of allergic disease add context to his history."
+      "text": "She has eczema, and allergies run in her family."
     },
     {
       "label": "Between episodes",
-      "text": "A normal chest examination on a well day does not settle the diagnosis."
+      "text": "Her chest examination can be normal when she feels well."
     },
     {
       "label": "Testing",
-      "text": "With this suggestive history, spirometry shows airway obstruction that improves significantly after a bronchodilator."
+      "text": "Spirometry shows airflow obstruction that improves significantly after a bronchodilator."
     }
   ],
   "explanation": "Asthma can cause variable respiratory symptoms and variable expiratory airflow limitation. A compatible history plus supporting objective testing helps distinguish it from other causes of recurrent cough or wheeze.",
@@ -41,11 +41,11 @@
     }
   ],
   "followup": {
-    "prompt": "A nine-year-old with asthma tells her physiotherapist that coughing still wakes her at night and wheezing cuts her games short. She is well at today’s visit. What should the team check before her prescriber considers changing treatment?",
+    "prompt": "A nine-year-old with asthma tells her physiotherapist that coughing still wakes her at night and wheezing cuts her games short. She feels well and her chest exam is normal today. What should the team check before her prescriber considers changing treatment?",
     "options": [
       "Use nighttime symptoms alone to choose the next higher dose",
-      "Ask how doses fit into daily life, check prescription use and watch the child use the inhaler",
-      "Use today’s normal chest examination to rule out a problem with asthma control"
+      "Ask how often she takes her prescribed doses and watch her use the inhaler",
+      "Use today’s normal chest exam to rule out poor asthma control"
     ],
     "correct": 1,
     "rationale": "Medication may fail to reach the airways if doses are missed or the device is used ineffectively. The guideline advises addressing these factors before treatment changes and checking technique and adherence at reviews.",

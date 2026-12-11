@@ -21,11 +21,11 @@
     },
     {
       "label": "Shape",
-      "text": "From the side, the bend is angular rather than a smooth sweep."
+      "text": "From the side, the curve has a sharp bend."
     },
     {
       "label": "Flexibility",
-      "text": "The bend persists when the teenager stands as straight as possible and when lying down."
+      "text": "The teenager’s back stays rounded even when they lie down."
     },
     {
       "label": "Vertebrae",
@@ -41,9 +41,9 @@
     }
   ],
   "followup": {
-    "prompt": "A teenager with a stable curve, tight hamstrings and activity-related back discomfort has been referred for exercise. Which goal should guide the PT plan?",
+    "prompt": "A teenager with stable Scheuermann kyphosis has tight hamstrings and back pain during activity. What should the physiotherapist aim to achieve with exercise?",
     "options": [
-      "Improve comfort and posture through trunk strengthening and hamstring flexibility work",
+      "Ease pain and improve posture with trunk strengthening and hamstring stretches",
       "Restore rectangular vertebral body shape through repeated extension",
       "Use passive stretching as the sole way to track whether the bony curve is progressing"
     ],

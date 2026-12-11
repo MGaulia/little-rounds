@@ -13,7 +13,7 @@
   "clues": [
     {
       "label": "Timing",
-      "text": "An adolescent first notices the pain after spending longer days on their feet."
+      "text": "The pain started after the teenager began spending more time on their feet."
     },
     {
       "label": "Site",
@@ -25,14 +25,14 @@
     },
     {
       "label": "Tendon",
-      "text": "With the foot pointed downward, resisting an inward turn reproduces the same pain near the posterior tibial tendon attachment."
+      "text": "With the foot pointed down, turning it inward against resistance brings on pain where the posterior tibial tendon attaches."
     },
     {
-      "label": "Radiograph",
-      "text": "Beside the navicular tuberosity there is a separate ossification center joined to it by cartilage, directly under the tender prominence."
+      "label": "Anatomy",
+      "text": "A separate centre of ossification lies beneath the tender bump. A band of cartilage connects it to the navicular tuberosity."
     }
   ],
-  "explanation": "An accessory navicular is often an incidental finding. Concordant focal tenderness, shoe pressure and pain on loading the posterior tibial tendon can identify it as a source of medial midfoot symptoms.",
+  "explanation": "An accessory navicular can be painless. In this case, pressure from a shoe, touch and resisted movement all reproduce pain in the same spot near the posterior tibial tendon attachment.",
   "sources": [
     {
       "org": "Pediatric Orthopaedic Society of North America (POSNA)",
@@ -41,14 +41,14 @@
     }
   ],
   "followup": {
-    "prompt": "The same ossicle is visible on both feet, but only the left foot hurts. Which bedside finding most directly links the left-sided symptoms to the ossicle?",
+    "prompt": "X-rays show an accessory navicular in both feet, but only the left foot hurts. Which finding most strongly suggests the extra bone on that side is causing the pain?",
     "options": [
-      "The feet have similarly low arches in standing",
-      "Both ossicles look similar in size on the films",
-      "Palpation of the left prominence and resisted inversion reproduce the familiar focal pain"
+      "Both arches flatten to the same degree when the child stands",
+      "The extra bones are about the same size on both X-rays",
+      "Pressure on the bump and resisted inversion reproduce the pain"
     ],
     "correct": 2,
-    "rationale": "The examination links symptoms to the site and tendon attachment. Accessory naviculars can be bilateral and painless, and flexible flatfoot is an inconsistent association.",
+    "rationale": "An accessory navicular can occur on both sides without causing pain. Reproducing the familiar pain at the bump and when loading the tendon helps identify the source. Low arches alone cannot do that.",
     "source": 0
   }
 }

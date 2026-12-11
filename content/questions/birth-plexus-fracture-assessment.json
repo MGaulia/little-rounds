@@ -8,9 +8,9 @@
   "followup": {
     "prompt": "A newborn barely moves one arm after a difficult birth. The upper arm is swollen, and the baby cries when it is handled. Before showing the family exercises for possible brachial plexus palsy, what should the physiotherapist ask the neonatal team to assess?",
     "options": [
-      "A shoulder contracture from weeks of limited use after the injury.",
+      "A shoulder contracture limiting the baby’s reach.",
       "A clavicle or humerus fracture causing the baby to avoid movement.",
-      "An uncomplicated temporary nerve conduction block alone."
+      "A temporary nerve conduction block without another injury."
     ],
     "correct": 1,
     "rationale": "A clavicle or humerus fracture can limit arm movement through pain and can also occur alongside a plexus injury. The team should assess for a bony injury as well as examining movement and reflexes.",

@@ -5,7 +5,7 @@
   ],
   "question": "Why review a child again when school changes?",
   "followup": {
-    "prompt": "A pupil who had a stroke in early childhood managed familiar primary-school routines. At secondary school he gets lost organising his kit, route and timings between lessons, despite stable walking on examination. What should the rehabilitation team do with the school?",
+    "prompt": "A boy who had a stroke in early childhood managed his primary school routine well. Now he struggles to pack his bag and find his way between classes on time at secondary school. His walking is unchanged on examination. What should the rehabilitation team do with the school?",
     "options": [
       "Revisit his cognitive and functional needs in the more demanding setting.",
       "Repeat a gait-speed test and use the result to decide whether classroom support is needed.",

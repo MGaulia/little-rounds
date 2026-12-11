@@ -7,23 +7,23 @@
   ],
   "topic": "Motor development",
   "category": "Mobility aid",
-  "question": "A child can take steps if someone supports her trunk. Which mobility aid could help her practise stepping across the room to a friend?",
+  "question": "A child can take steps if someone supports her trunk. Which mobility aid could help her walk across the room?",
   "clues": [
     {
       "label": "Goal",
-      "text": "The child wants to take steps towards a friend during indoor play."
+      "text": "She wants to walk over to a friend during indoor play."
     },
     {
       "label": "Trial",
-      "text": "Her feet remain on the ground and her stepping moves the device across the room."
+      "text": "With each step she takes, the device moves forward with her."
     },
     {
-      "label": "Problem to solve",
+      "label": "Balance",
       "text": "Holding on to two handles does not give her enough support to stay upright."
     },
     {
       "label": "Fitting",
-      "text": "The therapist adjusts body supports to match the help she needs while stepping."
+      "text": "The therapist adjusts how much support the device gives her as she steps."
     },
     {
       "label": "Design",
@@ -39,14 +39,14 @@
     }
   ],
   "followup": {
-    "prompt": "Two devices both roll easily. The child steps successfully when her trunk is supported, but loses her position when she has only handgrips. What should guide the next trial?",
+    "prompt": "A child tries two wheeled walking aids. Both roll easily, but she needs support at her trunk to stay upright. What should the therapist try next?",
     "options": [
       "Choose the frame with the largest wheels",
       "Choose the lightest frame to carry into class",
-      "Trial individually fitted body supports while she takes steps"
+      "Adjust the trunk supports for her and watch her step"
     ],
     "correct": 2,
-    "rationale": "The limiting issue in this trial is maintaining her position during stepping. Adjustable supports let the team find out what assistance works for this child.",
+    "rationale": "The child needs help staying upright as she steps. Adjusting the supports lets the therapist see how much help she needs.",
     "source": 0
   }
 }

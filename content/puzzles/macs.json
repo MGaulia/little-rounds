@@ -13,16 +13,16 @@
       "text": "A child with cerebral palsy may need different amounts of help with dressing, eating and play."
     },
     {
-      "label": "Who knows?",
-      "text": "The therapist asks people who regularly see the child carry out these activities."
+      "label": "Who to ask",
+      "text": "The therapist asks family members and others who often see her use her hands."
     },
     {
       "label": "Focus",
-      "text": "The description covers how the child uses their hands together or separately in daily life."
+      "text": "The classification describes how she uses her hands together or separately in daily life."
     },
     {
       "label": "Performance",
-      "text": "A particularly good attempt in the clinic can differ from the ability the family describes."
+      "text": "Her best attempt in the clinic may differ from what she usually manages at home or school."
     },
     {
       "label": "Levels",
@@ -38,10 +38,10 @@
     }
   ],
   "followup": {
-    "prompt": "A child manages an object independently once in the clinic. At home and school they usually need someone to set it up. What should guide the MACS level?",
+    "prompt": "A child with cerebral palsy handles an object independently once in the clinic. At home and school, someone usually has to set it up first. What should guide the child’s MACS level?",
     "options": [
       "Their best independent attempt during testing",
-      "How they usually manage objects across everyday activities",
+      "How they usually handle everyday objects",
       "Separate clinic scores for the right and left hands"
     ],
     "correct": 1,

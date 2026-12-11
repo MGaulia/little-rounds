@@ -12,7 +12,7 @@
   "clues": [
     {
       "label": "Timing",
-      "text": "An adolescent reports gradual loss of strength around the shoulders rather than a painful shoulder injury."
+      "text": "Her shoulders have gradually become weaker. She recalls no painful shoulder injury."
     },
     {
       "label": "Shoulder blades",
@@ -28,7 +28,7 @@
     },
     {
       "label": "Pattern",
-      "text": "Weakness involving the face, shoulder-blade muscles and upper arms is the characteristic distribution of this inherited muscular dystrophy."
+      "text": "This inherited muscle disorder typically affects the face, the muscles around the shoulder blades and the upper arms."
     }
   ],
   "explanation": "Facioscapulohumeral muscular dystrophy commonly affects facial and scapular muscles and can be asymmetric. Poor stabilization of the scapula can limit shoulder elevation even when the hand can still grip well.",
@@ -53,7 +53,7 @@
     "prompt": "During physiotherapy, a teenager with facioscapulohumeral muscular dystrophy reaches higher when the therapist steadies her shoulder blade. Her specialist is considering scapular fixation. How might the operation help her reach a shelf at school?",
     "options": [
       "Strengthen the fingers so they can hold objects for longer.",
-      "Stabilize the shoulder blade so remaining shoulder muscles may lift the arm more effectively.",
+      "Steady her shoulder blade, which may help her muscles lift the arm.",
       "Correct weak facial muscles by changing the resting posture of the shoulder."
     ],
     "correct": 1,

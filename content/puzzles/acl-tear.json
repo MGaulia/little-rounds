@@ -12,23 +12,23 @@
   "clues": [
     {
       "label": "Setting",
-      "text": "A teen athlete changes direction rapidly with one foot planted and feels a pop."
+      "text": "As she turned, one foot stayed planted on the court."
     },
     {
       "label": "Symptoms",
-      "text": "The knee swells and feels unreliable during turns."
+      "text": "Her knee swelled after the injury and still feels unstable when she turns."
     },
     {
       "label": "Examination",
-      "text": "Compared with the other knee, the upper shin moves unusually far forwards relative to the thigh."
+      "text": "When the clinician draws the shin forward, it moves farther relative to the thigh than on the uninjured side."
     },
     {
       "label": "End feel",
-      "text": "During the clinician’s Lachman test, there is no firm endpoint to that motion."
+      "text": "During the Lachman test, the clinician feels no firm stop as the shin moves forward."
     },
     {
       "label": "Imaging",
-      "text": "MRI shows disrupted fibers in the front of the pair of ligaments that cross inside the joint, with the tibial attachment bone intact."
+      "text": "Two ligaments cross inside the knee. MRI shows a tear in the one toward the front, with the bone intact where it attaches to the tibia."
     }
   ],
   "explanation": "The ACL helps restrain forward tibial movement and provides rotational stability. A pivoting injury can tear it and produce an effusion and a sense of giving way.",
@@ -45,7 +45,7 @@
     }
   ],
   "followup": {
-    "prompt": "A teenager with an isolated confirmed ACL tear starts prescribed prehabilitation. Swelling has left the knee short of full extension. Which initial goal fits this phase?",
+    "prompt": "A teenager starts prehabilitation for an isolated ACL tear. Her knee is swollen and she can’t fully straighten it. What should she work on first?",
     "options": [
       "Match her best single-leg hop distance before starting mobility work.",
       "Regain knee range of motion and restore quadriceps control as swelling settles.",

@@ -10,15 +10,15 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Birth-related nerve injury",
-  "question": "A newborn barely lifts the left arm but can grip a finger with the left hand. Which birth-related nerve injury fits this pattern?",
+  "question": "A newborn barely lifts the left arm but grips a finger with the left hand. Which birth-related nerve injury could explain this pattern?",
   "clues": [
     {
       "label": "First observation",
-      "text": "Since birth, the baby has moved the left arm much less than the right."
+      "text": "The family noticed the difference between the two arms at birth."
     },
     {
       "label": "Distal movement",
-      "text": "The left wrist and fingers move spontaneously. The fingers curl around the examiner’s finger."
+      "text": "The baby moves the left wrist and fingers spontaneously."
     },
     {
       "label": "Shoulder",
@@ -26,7 +26,7 @@
     },
     {
       "label": "Elbow and forearm",
-      "text": "Active elbow bending and turning the palm upward are also absent."
+      "text": "The baby can’t bend the left elbow or turn the left palm upward without help."
     },
     {
       "label": "Localization",
@@ -47,11 +47,11 @@
     }
   ],
   "followup": {
-    "prompt": "The delivery team confirms there was no shoulder dystocia. How should that history affect the interpretation of the examination?",
+    "prompt": "A newborn can grasp a finger but can’t lift the arm or bend the elbow on that side. The delivery team confirms there was no shoulder dystocia. How does that affect your interpretation?",
     "options": [
-      "The pattern still fits a birth plexus injury; shoulder dystocia can be absent.",
-      "A shoulder joint problem now explains the absent elbow flexion better than a nerve injury.",
-      "The preserved grasp and birth history together establish that all the arm nerves are functioning normally."
+      "The pattern can still fit a birth-related brachial plexus injury.",
+      "A shoulder joint problem now explains the loss of elbow movement better than a nerve injury.",
+      "The preserved grasp and birth history together confirm that all the arm nerves are working."
     ],
     "correct": 0,
     "rationale": "Shoulder dystocia is a risk factor, but a birth plexus injury can occur without it. The distribution of weakness still requires assessment and follow-up.",

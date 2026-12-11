@@ -5,7 +5,7 @@
   ],
   "question": "Can we plan ahead so she can use the exam table?",
   "followup": {
-    "prompt": "At a private U.S. pediatric PT clinic, a teenager books a follow-up that includes measuring hip motion lying down. She uses a wheelchair and tells you she can transfer onto the clinic’s adjustable table. The other rooms have high fixed tables. Last visit she waited while the adjustable table was in use. What should the team do when booking this visit?",
+    "prompt": "A teenager who uses a wheelchair needs to lie down for a hip assessment at a private U.S. physiotherapy clinic. She can transfer onto the adjustable table. The other tables are too high. Last time, she had to wait for that room. What should staff do when booking her follow-up?",
     "options": [
       "Reserve the room with the adjustable table for her appointment.",
       "Book any room and ask her to come early to wait for the adjustable table.",

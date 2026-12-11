@@ -13,11 +13,11 @@
   "clues": [
     {
       "label": "Setting",
-      "text": "A growing athlete notices recurrent pain and swelling in a knee after activity."
+      "text": "She is still growing. After practice, her knee aches and swells."
     },
     {
       "label": "Symptoms",
-      "text": "A more advanced lesion can make the knee catch or lock."
+      "text": "If the condition progresses, the knee may catch or lock."
     },
     {
       "label": "Location",
@@ -28,8 +28,8 @@
       "text": "The change starts in bone just beneath the smooth joint surface and involves the cartilage over it."
     },
     {
-      "label": "Behavior",
-      "text": "A small segment of bone and covering cartilage can loosen from the surrounding femur or detach into the joint."
+      "label": "Stability",
+      "text": "A small piece of bone with cartilage over it can loosen or break away into the joint."
     }
   ],
   "explanation": "Osteochondritis dissecans affects the bone beneath a joint surface and its overlying cartilage. The status of that segment and how much growth remains influence management.",
@@ -41,10 +41,10 @@
     }
   ],
   "followup": {
-    "prompt": "A young athlete with osteochondritis dissecans wants to resume jumping. The therapist can check the knee’s strength and response to activity. What separate information can the orthopedic team get from MRI?",
+    "prompt": "A young athlete with osteochondritis dissecans wants to resume jumping. The therapist assesses her knee strength and response to activity. What can an MRI add?",
     "options": [
-      "How far her quadriceps can move the joint against resistance.",
-      "How much the cartilage over and around the bone lesion is involved.",
+      "How strongly she can straighten her knee against resistance.",
+      "How much of the cartilage over and around the lesion is affected.",
       "How much pain she feels after a full training session."
     ],
     "correct": 1,

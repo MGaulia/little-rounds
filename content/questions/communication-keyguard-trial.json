@@ -5,14 +5,14 @@
   ],
   "question": "Can I rest my hand on the tablet while I choose?",
   "followup": {
-    "prompt": "During a movement game, a child can reach every symbol on her communication tablet. She taps the one she wants when her hand is steady, but her palm often lands on another symbol while she aims. The tablet is already fixed securely in reach. Which change would give her a place to rest her hand while she chooses?",
+    "prompt": "A child can reach every symbol on her communication tablet during a movement game. When she aims for one symbol, her palm often touches another. The tablet is securely mounted. What could help her rest her hand while she selects a symbol?",
     "options": [
       "Place a non-slip mat underneath the tablet.",
       "Use pictures with stronger contrast in the same layout.",
       "Try a keyguard with openings over the existing symbols."
     ],
     "correct": 2,
-    "rationale": "A keyguard supports the hand on a cover while a finger reaches through an opening. Trial it with the child to see whether it reduces unintended selections without making her chosen words harder to reach.",
+    "rationale": "A keyguard lets her rest her hand on a cover and reach through an opening with one finger. Check that she can still reach her chosen words and makes fewer unintended selections.",
     "source": 0
   },
   "sources": [

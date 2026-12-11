@@ -10,7 +10,7 @@
   "clues": [
     {
       "label": "Objective",
-      "text": "The player chooses direction and force, rather than aiming for a goal or a basket."
+      "text": "The player must judge how hard to send the ball and in which direction."
     },
     {
       "label": "Play",
@@ -22,7 +22,7 @@
     },
     {
       "label": "Access",
-      "text": "A player who cannot propel a ball by hand or foot can trial delivery down a ramp."
+      "text": "A player who cannot move the ball by hand or foot can try using a ramp."
     },
     {
       "label": "Target",
@@ -38,14 +38,14 @@
     }
   ],
   "followup": {
-    "prompt": "At a supervised recreational session the teenager can choose a target and indicate when to release but cannot propel a ball onto the court by hand or foot. Which trial best preserves their role in the shot?",
+    "prompt": "At a supervised boccia session, a teenager can choose where to aim and signal when to release the ball. They can’t send it onto the court by hand or foot. How could they keep control of the shot?",
     "options": [
       "Move the jack farther away to give the ball more room to roll",
       "Ask a partner to choose the direction and throw all the balls",
       "Set up a delivery ramp so the teenager can direct and initiate the shot"
     ],
     "correct": 2,
-    "rationale": "A ramp supplies the means of delivering the ball. The player can still choose where to aim and when to release.",
+    "rationale": "A ramp lets the player choose where to aim and when to release the ball.",
     "source": 0
   }
 }

@@ -8,11 +8,11 @@
   ],
   "topic": "Orthopedics",
   "category": "Rehabilitation equipment",
-  "question": "After knee surgery, a child rests one leg in a device that moves the knee while the leg muscles relax. What is the device called?",
+  "question": "After knee surgery, a child uses a device that helps the knee move. What is this piece of rehabilitation equipment called?",
   "clues": [
     {
       "label": "Care plan",
-      "text": "The surgical and therapy team included this device in the child’s recovery plan."
+      "text": "The surgical team has prescribed how far the knee should move during each session."
     },
     {
       "label": "Position",
@@ -20,7 +20,7 @@
     },
     {
       "label": "Movement",
-      "text": "The knee repeatedly bends and straightens within a range set by the team."
+      "text": "The device bends and straightens the knee repeatedly."
     },
     {
       "label": "Controls",
@@ -40,14 +40,14 @@
     }
   ],
   "followup": {
-    "prompt": "The child’s knee reaches the prescribed angle in the machine. The therapist now wants to know how far the child can move the knee using their own muscles. What should be assessed?",
+    "prompt": "After surgery, a child’s knee reaches the prescribed angle in a continuous passive motion machine. How can the therapist check how far the child can move the knee on their own?",
     "options": [
-      "The motor’s maximum setting",
-      "The number of cycles completed",
-      "Active movement with the machine no longer moving the joint"
+      "Read the maximum angle on the machine’s controls",
+      "Count the cycles completed at the prescribed angle",
+      "Measure active knee movement without motor assistance"
     ],
     "correct": 2,
-    "rationale": "The device records or delivers a passively imposed range. An active movement assessment answers a different question about the child’s own control.",
+    "rationale": "The machine moves the knee passively. To assess active range, the therapist needs to see how far the child can bend and straighten the knee using their own muscles.",
     "source": 0
   }
 }

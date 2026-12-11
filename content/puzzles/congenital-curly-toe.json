@@ -25,7 +25,7 @@
     },
     {
       "label": "Overlap",
-      "text": "The affected toes slip underneath their neighbors, which can rub in a close-fitting shoe."
+      "text": "The toes can rub against each other where they overlap in a tight shoe."
     },
     {
       "label": "Flexibility",
@@ -41,10 +41,10 @@
     }
   ],
   "followup": {
-    "prompt": "The toes look straight while taped, then return to their previous position when the tape comes off. What can the PT tell the family about that response?",
+    "prompt": "A child’s curly toes look straight while taped, then curl again when the tape comes off. How should the physiotherapist explain this to the family?",
     "options": [
       "Temporary straightening proves the joints have developed fixed capsular contractures",
-      "Taping can change posture while applied, but lasting correction after removal is uncertain",
+      "Taping can straighten the toes while it’s in place, but the change may not last",
       "Return of the curl after taping means surgery is necessary even in a comfortable child"
     ],
     "correct": 1,

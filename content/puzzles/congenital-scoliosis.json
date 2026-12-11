@@ -19,7 +19,7 @@
     },
     {
       "label": "Alignment",
-      "text": "In standing, one shoulder is higher. On bending forward, the ribs look fuller on one side."
+      "text": "One shoulder sits higher when the child stands. When the child bends forward, the ribs look fuller on one side."
     },
     {
       "label": "Curve",
@@ -39,7 +39,7 @@
     }
   ],
   "followup": {
-    "prompt": "The specialist plans a kidney ultrasound even though this child has no urinary symptoms. What is the reason?",
+    "prompt": "A child with congenital scoliosis has no urinary symptoms. Why would the specialist order a kidney ultrasound?",
     "options": [
       "Kidney ultrasound is used to measure the spinal curve during growth",
       "A difference in kidney development can accompany the spinal malformation",

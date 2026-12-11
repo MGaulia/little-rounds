@@ -50,8 +50,8 @@
     }
   ],
   "followup": {
-    "prompt": "Years after repair, a teenager has normal arm blood pressure at rest and wants to compete in rowing. Which additional response is particularly relevant to the sports assessment?",
-    "casePrompt": "Years after repair, the teenager wants to take up competitive rowing. Before helping her plan training, her physiotherapist reviews the cardiology assessment. Her arm blood pressure is normal at rest. What else should the team check?",
+    "prompt": "A teenager who had surgery for coarctation of the aorta years ago wants to row competitively. Her arm blood pressure is normal at rest. What else should the team check in her sports assessment?",
+    "casePrompt": "Years after surgery, she wants to row competitively. Her arm blood pressure is normal at rest. What else should her physiotherapist check in the cardiology assessment before helping her plan training?",
     "options": [
       "Whether resting oxygen saturation changes when the arms are raised",
       "Whether a deep breath temporarily lowers resting heart rate",

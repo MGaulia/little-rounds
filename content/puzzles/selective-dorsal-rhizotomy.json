@@ -7,11 +7,11 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Intervention",
-  "question": "A child with cerebral palsy has stiff legs that make walking difficult. Which operation is the team considering to reduce the spasticity?",
+  "question": "A child with cerebral palsy has spasticity in both legs. Which operation could reduce it?",
   "clues": [
     {
       "label": "Goal",
-      "text": "The specialist team is assessing whether the operation could help this child walk more easily."
+      "text": "The stiffness makes walking difficult. The team wants to find out whether surgery could make it easier."
     },
     {
       "label": "Choice",
@@ -19,7 +19,7 @@
     },
     {
       "label": "Rehabilitation",
-      "text": "An adapted physical therapy programme follows the operation."
+      "text": "After surgery, the child follows a physiotherapy program tailored to their needs."
     },
     {
       "label": "Permanence",
@@ -44,14 +44,14 @@
     }
   ],
   "followup": {
-    "prompt": "A family considering this operation asks whether its effects can be tried temporarily and reversed if walking does not improve. Which explanation fits NICE guidance?",
+    "prompt": "A family asks whether selective dorsal rhizotomy for a child with cerebral palsy can be reversed if walking fails to improve. How should the team answer under NICE guidance?",
     "options": [
-      "The surgeon can reconnect the selected rootlets after the rehabilitation period.",
-      "The procedure is irreversible, and the team should discuss known complications and uncertainty about long-term outcomes.",
-      "A reduction in leg tone guarantees lasting improvement in independent walking."
+      "The team can reverse the operation by reconnecting the rootlets after rehabilitation.",
+      "It’s irreversible. Discuss known complications and uncertain long-term outcomes.",
+      "If surgery reduces leg tone, independent walking is certain to improve long term."
     ],
     "correct": 1,
-    "rationale": "NICE asks teams to discuss irreversibility, known complications and uncertain long-term outcomes. A change in spasticity and the family’s walking goals are related but distinct outcomes.",
+    "rationale": "NICE advises discussing the irreversible nature of the surgery, known complications and uncertainty about long-term outcomes. Even if spasticity decreases, walking may stay the same.",
     "source": 0
   }
 }

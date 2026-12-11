@@ -3,16 +3,16 @@
   "sets": [
     "everyday"
   ],
-  "question": "Which picture did she actually choose?",
+  "question": "How do you know which picture she chose with her eyes?",
   "followup": {
-    "prompt": "At a new movement group, a child uses her eyes to choose games on a clear picture frame. She glances at the swing, the ball and the swing again. You can see where she looks, but you haven't learned how she signals a finished choice. What should you do?",
+    "prompt": "At a movement group, a child chooses games by looking at pictures on a clear frame. She looks at the swing, the ball and then the swing again. This is your first session together. How can you tell when she’s made her choice?",
     "options": [
       "Choose the last picture she looked at before looking away.",
       "Use the picture she looked at the greatest number of times.",
       "Check how she confirms a choice and watch for that signal."
     ],
     "correct": 2,
-    "rationale": "Looking around the frame lets her find her options. One child may look at the chosen picture and then back to their partner. Another may signal readiness first. Use the sequence this child and her partners have agreed.",
+    "rationale": "She may be looking around to see what’s available. Some children look at a picture and then back at their partner. Others signal when they’re ready to choose. Check the sequence she and her usual partners have agreed on.",
     "source": 0
   },
   "sources": [

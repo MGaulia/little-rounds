@@ -5,11 +5,11 @@
   ],
   "question": "I can feel contact. Does that mean my pinprick sensation is intact?",
   "followup": {
-    "prompt": "During a specialist spinal cord injury follow-up, a 16-year-old understands the sensory exam and reliably distinguishes sharp from dull on his cheek. At the right knee test point he feels each contact but consistently cannot tell sharp from dull. How should the examiner record pinprick at that point on the ISNCSCI worksheet?",
+    "prompt": "During a spinal cord injury assessment, a 16-year-old reliably tells sharp from dull on his cheek. At the right knee test point, he feels each contact but consistently can’t tell sharp from dull. What pinprick score should you record on the ISNCSCI worksheet?",
     "options": [
-      "0, absent sharp–dull discrimination",
-      "1, altered sharpness intensity",
-      "2, normal sensation"
+      "0 (absent)",
+      "1 (impaired)",
+      "2 (normal)"
     ],
     "correct": 0,
     "rationale": "For pinprick, the test is whether he can distinguish sharp from dull. Feeling contact alone does not meet that criterion. A score of 1 applies when he can tell the two apart but sharpness differs from the cheek.",

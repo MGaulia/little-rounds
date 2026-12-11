@@ -6,7 +6,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "A child starts limping when the thigh aches on longer walks. The family brings an X-ray report describing a hazy area in the thighbone. Which bone condition fits these findings?",
+  "question": "A child develops thigh pain and a limp on long walks. An X-ray shows a hazy area in the thighbone. Which bone condition fits these findings?",
   "clues": [
     {
       "label": "Pattern",
@@ -29,7 +29,7 @@
       "text": "The specialist explains that fibrous tissue containing immature bone has replaced normally organized bone in the area."
     }
   ],
-  "explanation": "Fibrous dysplasia replaces normal bone with abnormal fibrous bone. A growing lesion in the femur may cause bowing and activity-related pain, with a characteristic ground-glass appearance on radiographs.",
+  "explanation": "In fibrous dysplasia, fibrous tissue and immature bone replace normal bone. A growing lesion in the femur may cause bowing and pain with activity. The affected area often looks like ground glass on X-ray.",
   "sources": [
     {
       "org": "American Academy of Orthopaedic Surgeons, OrthoInfo",
@@ -42,7 +42,7 @@
     "options": [
       "The degree of pain that the femoral lesion causes during walking",
       "The microscopic identity of the tissue in the femoral lesion",
-      "Whether there are other areas of abnormal bone elsewhere in the skeleton"
+      "Whether the scan shows other affected bones"
     ],
     "correct": 2,
     "rationale": "A bone scan maps other affected skeletal sites. The therapist can use that information alongside the child’s report of pain and observation of how the child bears weight. A scan alone cannot measure walking ability.",

@@ -18,7 +18,7 @@
     },
     {
       "label": "Interface",
-      "text": "The child breathes through a mouthpiece held in one hand."
+      "text": "He holds the device in one hand and breathes through a mouthpiece."
     },
     {
       "label": "Direction",
@@ -42,9 +42,9 @@
     }
   ],
   "followup": {
-    "prompt": "After a prescribed set of device breaths, secretions have moved into the larger airways. What should the child do to clear them?",
+    "prompt": "After a child takes the prescribed set of breaths through an oscillating PEP device, mucus has moved into the larger airways. How can the child clear it?",
     "options": [
-      "Pause for the taught huff or cough before the next set",
+      "Pause between sets and huff or cough as the therapist taught",
       "Continue device breaths without pausing until the mucus is gone",
       "Switch to quiet nasal breathing alone for the rest of the session"
     ],

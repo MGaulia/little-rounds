@@ -5,14 +5,14 @@
   ],
   "question": "Does a stable motor score mean treatment has failed?",
   "followup": {
-    "prompt": "An older school-age child with 5q spinal muscular atrophy had been gradually losing function before starting disease-modifying therapy. At follow-up, repeated assessments and his family’s observations show that he has maintained his usual abilities. A parent asks what the lack of a higher score means. Which explanation is best?",
+    "prompt": "A school-age boy with 5q spinal muscular atrophy was gradually losing skills before starting disease-modifying therapy. His motor scores have stayed the same over several visits, and his family says he’s kept his usual abilities. How would you explain the scores?",
     "options": [
-      "The unchanged score proves the medicine is ineffective because success requires a new milestone.",
-      "The unchanged score proves the medicine has permanently stopped progression.",
-      "Maintaining function can be meaningful in SMA; interpret the trend with his earlier course and goals."
+      "Without a new milestone, the treatment has failed.",
+      "The treatment has stopped the disease from progressing permanently.",
+      "Keeping skills he was losing may be meaningful for him."
     ],
     "correct": 2,
-    "rationale": "Slowing loss or maintaining ability can matter in a progressive condition. His team should look at repeated assessments and what he can do in daily life. An unchanged score on its own cannot establish the effect of a medicine for one child.",
+    "rationale": "Maintaining function can matter in a progressive condition. Compare the trend with his earlier loss of skills, daily activities and goals. A stable score alone can’t tell us whether the medicine helped.",
     "source": 0
   },
   "sources": [

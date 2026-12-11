@@ -3,16 +3,16 @@
   "sets": [
     "assessment"
   ],
-  "question": "His elbow bends when I move it. What shows his nerves are recovering?",
+  "question": "How can we track recovery after a brachial plexus birth injury?",
   "followup": {
-    "prompt": "At follow-up after a diagnosed brachial plexus birth injury, a parent shows how easily the baby’s elbow bends when supported and moved by an adult. The team is documenting motor recovery. What should the physiotherapist compare with earlier visits?",
+    "prompt": "At a follow-up visit for a brachial plexus birth injury, a parent shows how easily she can bend her baby’s elbow. To assess motor recovery, what should you compare with earlier visits?",
     "options": [
-      "Which movements the baby produces actively at the shoulder, elbow, wrist and fingers.",
+      "Which movements the baby initiates at the shoulder, elbow, wrist and fingers.",
       "Only how far the relaxed elbow bends when an adult moves it.",
-      "The size of the hand on each side as the main sign of return of movement."
+      "Whether the baby’s hands are now the same size."
     ],
     "correct": 0,
-    "rationale": "Passive range shows how far a joint can move with help. Tracking the baby’s own movements over time helps show which functions are returning and which deficits persist.",
+    "rationale": "Passive range tells you how far you can move the baby’s joint. Comparing the baby’s own movements across visits shows which functions are returning.",
     "source": 0
   },
   "sources": [

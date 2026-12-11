@@ -5,14 +5,14 @@
   ],
   "question": "Can I take my chair up to the lookout?",
   "followup": {
-    "prompt": "At recess, a seven-year-old wants to play lookout with friends on the top deck of the school’s new play structure. She wants to drive her power chair there and stay in it. Which detail would you check on a visit with her?",
+    "prompt": "A seven-year-old wants to play lookout with friends on the top deck of the school play structure. She wants to drive her power chair onto the deck and stay in it. What should you check together?",
     "options": [
-      "Whether a transfer platform with handholds is available at the foot of the steps.",
-      "Whether a ramp reaches the lookout deck with space to turn her chair there.",
-      "Whether an adult can reach the deck from the playground gate without using steps."
+      "Is there a transfer platform with handholds at the steps?",
+      "Does a ramp reach the deck with room to turn her chair?",
+      "Is there a step-free path from the gate to the base of the structure?"
     ],
     "correct": 1,
-    "rationale": "A ramp can take her and her chair up to the game. A transfer platform gives a different way onto the structure, with the chair left behind. Follow the route with her to the deck where her friends play.",
+    "rationale": "A ramp that reaches the lookout lets her join her friends in her chair. A transfer platform would require her to leave the chair behind.",
     "source": 0
   },
   "sources": [

@@ -3,16 +3,16 @@
   "sets": [
     "everyday"
   ],
-  "question": "How can I change my mind during the pool session?",
+  "question": "How can he tell us when he wants to stop in the pool?",
   "followup": {
-    "prompt": "A child usually chats through a tablet. It must stay dry, so it can't come to the pool edge during aquatic physiotherapy. He also points accurately to a familiar paper board and wants to choose activities or say ‘stop’ as the session unfolds. What would you arrange with him?",
+    "prompt": "A boy uses a tablet to communicate, but it has to stay dry during pool therapy. He can also point to symbols on a familiar paper board. How can he choose activities or ask to stop while he’s in the water?",
     "options": [
-      "Agree the whole session on his tablet in the changing room.",
-      "Have a water-resistant copy of his familiar board where he can use it.",
+      "Have him plan the whole session on his tablet before he gets in.",
+      "Keep a waterproof copy of his board within reach.",
       "Ask his parent to call out which activity he usually wants next."
     ],
     "correct": 1,
-    "rationale": "A low-tech board he can reach lets him tell the team what he wants at the time, even when his tablet is elsewhere. Check with him that the words he wants are there and that he can use the board in the pool setup.",
+    "rationale": "A board he can reach lets him change his mind during the session. Check with him that it has the words he needs and that he can point to them in the water.",
     "source": 0
   },
   "sources": [

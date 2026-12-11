@@ -5,7 +5,7 @@
   ],
   "question": "How can a student keep up with class after concussion?",
   "followup": {
-    "prompt": "A 14-year-old is returning to school after a medically assessed sports concussion. She follows a short spoken lesson comfortably, but copying notes from the board brings on a headache and she loses the thread. What temporary adjustment could the school trial first?",
+    "prompt": "A 14-year-old is back at school after a medically assessed sports concussion. She can listen to a short lesson comfortably, but copying notes from the board gives her a headache and she loses track of what the teacher is saying. What could the school try first?",
     "options": [
       "Provide the teacher’s notes and let her listen, with breaks as needed",
       "Allow more time after class to finish copying all the notes",

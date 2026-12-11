@@ -6,14 +6,14 @@
   ],
   "question": "How can a helmet help a flat area round out?",
   "followup": {
-    "prompt": "A specialist has prescribed a custom cranial orthosis for a baby with persistent severe positional plagiocephaly. At the fitting, the family notices space inside the helmet over the flattened part. They ask why there is room there. What would you explain?",
+    "prompt": "A baby with persistent severe positional plagiocephaly has been prescribed a custom helmet. At the fitting, the family notices a gap over the flattened part of the head. Why did the orthotist leave that space?",
     "options": [
-      "That is where an extra pad will push the flat part farther inward.",
-      "The space is there to hold the neck in a turned position.",
-      "The space leaves room for the growing skull to fill out the flattened area."
+      "To fit a pad that presses on the flattened area.",
+      "To keep the baby’s head turned to one side.",
+      "To let the skull grow into the gap."
     ],
     "correct": 2,
-    "rationale": "The orthosis guides growth. It leaves room over the flatter region as the skull grows. The orthotist checks the fit as the baby’s head changes.",
+    "rationale": "The helmet guides skull growth by leaving room over the flatter area. The orthotist checks the fit as the baby’s head changes.",
     "source": 0
   },
   "sources": [

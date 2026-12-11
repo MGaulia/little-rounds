@@ -12,7 +12,7 @@
   "clues": [
     {
       "label": "Mechanism",
-      "text": "In a tackle, a teenager’s ankle bends up while the foot is forced outwards."
+      "text": "During the tackle, the foot bent up toward the shin as it turned outward."
     },
     {
       "label": "Location",
@@ -24,7 +24,7 @@
     },
     {
       "label": "Examination",
-      "text": "A clinician compresses the two lower-leg bones higher up and reproduces pain down at the ankle."
+      "text": "Squeezing the tibia and fibula together higher up the leg brings back the ankle pain."
     },
     {
       "label": "Anatomy",
@@ -45,14 +45,14 @@
     }
   ],
   "followup": {
-    "prompt": "When the clinician performs a squeeze test above the ankle, which pain response supports injury to the distal syndesmosis?",
+    "prompt": "When the clinician squeezes the tibia and fibula together at the calf, which pain response supports injury to the distal syndesmosis?",
     "options": [
       "Tenderness only under the examiner’s fingers on the calf.",
       "Pain confined to the base of the fifth metatarsal.",
-      "Pain between the tibia and fibula down near the ankle, away from the squeeze."
+      "Pain between the tibia and fibula near the ankle."
     ],
     "correct": 2,
-    "rationale": "Distal pain produced by compression farther up the leg is the relevant response. A positive test adds to the history and examination and is not a diagnosis on its own.",
+    "rationale": "Pain near the ankle when the examiner squeezes farther up the leg supports a syndesmotic injury. The clinician interprets the test alongside the history and other examination findings.",
     "source": 0
   }
 }

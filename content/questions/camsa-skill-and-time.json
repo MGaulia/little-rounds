@@ -5,11 +5,11 @@
   ],
   "question": "Which obstacle-course trial counts in the CAMSA?",
   "followup": {
-    "prompt": "At school, a ten-year-old completes both scored trials of the Canadian Agility and Movement Skill Assessment (CAMSA). In the faster trial she earns fewer movement-skill points. How should the physiotherapist choose the trial for her CAPL-2 score?",
+    "prompt": "A ten-year-old completes both scored trials of the Canadian Agility and Movement Skill Assessment (CAMSA) at school. She earns fewer movement skill points on her faster trial. Which result should count toward her Canadian Assessment of Physical Literacy, Second Edition (CAPL-2) score?",
     "options": [
       "Take the fastest trial, using skill points to break a tie",
       "Combine the best skill score with the best time score across both trials",
-      "Add the skill and time points within each trial and use the higher total"
+      "Use the higher of the two combined skill and time scores"
     ],
     "correct": 2,
     "rationale": "CAMSA scores how the child performs the movements as well as how quickly she completes the course. Each trial has its own combined score. Selecting the best skill and time points separately could credit a performance she never achieved.",

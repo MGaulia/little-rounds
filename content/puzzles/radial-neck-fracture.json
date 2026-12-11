@@ -11,11 +11,11 @@
   "clues": [
     {
       "label": "Mechanism",
-      "text": "A child lands with his arm stretched out and a sideways load passes through the elbow."
+      "text": "He landed with his arm outstretched, forcing his elbow sideways."
     },
     {
       "label": "Location",
-      "text": "Swelling and tenderness are greatest over the outer elbow, rather than the wrist."
+      "text": "Swelling and tenderness are greatest over the outside of his elbow."
     },
     {
       "label": "Movement",
@@ -23,7 +23,7 @@
     },
     {
       "label": "Imaging",
-      "text": "X-rays show the top of the radius still lines up with the outer part of the upper arm bone at the elbow, but sits at an angle to the shaft below."
+      "text": "On X-ray, the radial head still lines up with the humerus but tilts relative to the shaft of the radius."
     },
     {
       "label": "Bone",
@@ -39,7 +39,7 @@
     }
   ],
   "followup": {
-    "prompt": "At follow-up after a healed, uncomplicated fracture at the neck of the radius, he struggles to turn a key. Which movement pair would you measure?",
+    "prompt": "A child still has trouble turning a key after an uncomplicated radial neck fracture has healed. Which two movements would you measure?",
     "options": [
       "Forearm pronation and supination.",
       "Wrist flexion and extension.",
@@ -48,6 +48,6 @@
     "correct": 0,
     "rationale": "Turning a key requires rotation of the forearm. Loss of pronation or supination is a common residual problem after this fracture.",
     "source": 0,
-    "casePrompt": "A child still has trouble turning a key after an uncomplicated radial neck fracture has healed. Which two movements would you measure?"
+    "casePrompt": "His fracture has healed without complications, but he still struggles to turn a key. Which two movements would you measure?"
   }
 }

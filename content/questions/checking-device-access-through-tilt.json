@@ -3,16 +3,16 @@
   "sets": [
     "assessment"
   ],
-  "question": "Why can I reach my screen upright but lose it when I tilt?",
+  "question": "Why can she reach her screen only when sitting upright?",
   "followup": {
-    "prompt": "At a seating review, a child reaches her mounted communication screen easily when her wheelchair is upright. At her usual tilted position the screen is out of reach. What would you assess with her and the seating team before changing the words on her screen?",
+    "prompt": "A child reaches her mounted communication screen easily when her wheelchair is upright. When she tilts back to her usual resting position, she can’t reach it. What would you check with her and the seating team first?",
     "options": [
-      "Whether the screen stays in a usable position relative to her as the seat tilts.",
-      "Whether moving her favourite words to the top row helps in the upright position.",
+      "How the screen moves relative to her hand as the chair tilts.",
+      "Whether she can select her favorite words more easily in the top row.",
       "Whether her pointing accuracy is the same on a tablet placed on a desk."
     ],
     "correct": 0,
-    "rationale": "Tilt changes the child's position. Watch her use the screen in the positions she actually uses and check whether the mounting arrangement keeps it within reach.",
+    "rationale": "Watch her use the screen in both positions. As the seat tilts, the screen needs to stay where she can see and reach it.",
     "source": 0
   },
   "sources": [

@@ -5,14 +5,14 @@
   ],
   "question": "Does she need the hand splint between art lessons?",
   "followup": {
-    "prompt": "A nine-year-old with spastic cerebral palsy has a hand orthosis fitted solely to help her hold a paintbrush. The team has confirmed that it has no stretching or positioning goal outside that activity. It fits well, and she prefers her hand free for other tasks. What wearing advice fits its purpose?",
+    "prompt": "A nine-year-old with spastic cerebral palsy uses a well-fitting hand splint to help her hold a paintbrush. The team has set no stretching or positioning goals. She prefers her hand free for other tasks. When should she wear the splint?",
     "options": [
-      "Wear it when she needs its support for painting.",
-      "Build toward wearing it for most of the school day to maintain a stretch.",
-      "Move the wear time to the evening so less class time is affected."
+      "When she needs help gripping the brush during art.",
+      "For most of the school day to maintain a stretch.",
+      "In the evening to avoid interrupting lessons."
     ],
     "correct": 0,
-    "rationale": "An orthosis for a particular function is used when that support is needed. A device intended to maintain a stretch may have a different wearing plan. Check how well she can paint with hers.",
+    "rationale": "Wear time depends on the goal. This splint helps her paint, so check how well she can hold and use the brush with it. A splint prescribed for stretching may have a different schedule.",
     "source": 0
   },
   "sources": [

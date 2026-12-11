@@ -3,16 +3,16 @@
   "sets": [
     "assessment"
   ],
-  "question": "How can we track arm function now that walking tests no longer fit?",
+  "question": "How can we track arm function in a teenager with Duchenne?",
   "followup": {
-    "prompt": "A teenager with Duchenne muscular dystrophy now uses a power chair full-time. He wants to track how his arm function changes as reaching for his school materials becomes harder. Which standardized assessment would give the team the most relevant information?",
+    "prompt": "A teenager with Duchenne muscular dystrophy uses a power chair full-time. Reaching for his school materials is getting harder. Which standardized assessment would best track changes in his arm function?",
     "options": [
       "The North Star Ambulatory Assessment.",
       "A timed rise from the floor.",
       "The Performance of the Upper Limb assessment."
     ],
     "correct": 2,
-    "rationale": "The Performance of the Upper Limb assessment follows arm function in Duchenne muscular dystrophy. Walking and floor-rise measures are useful while those tasks remain possible, but they cannot track the reaching ability he wants to follow.",
+    "rationale": "The Performance of the Upper Limb assessment tracks arm function in Duchenne muscular dystrophy. Walking and floor-rise tests don’t measure the change in reaching that matters to him.",
     "source": 0
   },
   "sources": [

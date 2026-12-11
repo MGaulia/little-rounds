@@ -5,14 +5,14 @@
   ],
   "question": "Could a different work surface help him use his hands?",
   "followup": {
-    "prompt": "A teenager with Duchenne muscular dystrophy can still write when his forearm is supported, but lifting it from his lap to the classroom desk exhausts him. His chair is comfortable and supports his trunk. Which equipment trial most directly uses the hand function he still has?",
+    "prompt": "A teenager with Duchenne muscular dystrophy can write with his forearm supported, but lifting it from his lap to his desk exhausts him. His chair is comfortable and supports his trunk. What could he try to make writing less tiring?",
     "options": [
-      "A sloping stand for the textbook at the very back of the desk.",
-      "An adjustable raised lap tray that supports his forearm and puts the paper within reach.",
-      "A thicker pencil grip on the same distant writing surface."
+      "A sloping textbook stand at the back of the desk.",
+      "An adjustable raised lap tray to support his forearm.",
+      "A thicker pencil grip while keeping the paper on the desk."
     ],
     "correct": 1,
-    "rationale": "His assessment points to the effort of lifting and positioning the arm. A tray set to his reach can bring the work and support to him so he can use the hand movements he already has.",
+    "rationale": "Lifting his arm to the desk takes most of the effort. A raised tray can support his forearm and bring the paper within reach.",
     "source": 0
   },
   "sources": [

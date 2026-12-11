@@ -6,14 +6,14 @@
   ],
   "question": "Could a new difficulty matter after reassuring early follow-up?",
   "followup": {
-    "prompt": "A seven-year-old born extremely preterm did well at his early developmental checks. During a school physiotherapy review, his teacher says he now repeatedly loses track of multistep playground games and classroom activities. His walking and strength are unchanged. How should the team use that information?",
+    "prompt": "A seven-year-old born extremely preterm did well at early developmental checks. His teacher now says he often loses track of the steps in playground games and class activities. His walking and strength are unchanged. How should the school physiotherapist respond?",
     "options": [
-      "Treat the old developmental checks as evidence that no further educational assessment is needed.",
-      "Explain that preterm birth establishes the cause and document an attention disorder.",
-      "Explore how the difficulties affect school participation and discuss further assessment or educational support with the family and school."
+      "Rely on the reassuring early checks and wait for a change in mobility.",
+      "Attribute the difficulties to prematurity and record an attention disorder.",
+      "Discuss the classroom difficulties and possible support with his family and teacher."
     ],
     "correct": 2,
-    "rationale": "Learning and attention demands change as children grow. Difficulties can emerge during school despite reassuring early visits. Preterm birth is relevant background, but does not by itself explain the child’s current experience.",
+    "rationale": "Difficulties with learning or attention can emerge as school tasks become more complex. His early checks were reassuring at the time. Discuss whether further assessment would help. Prematurity alone cannot explain what’s happening now.",
     "source": 0
   },
   "sources": [

@@ -9,27 +9,27 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Intervention",
-  "question": "My daughter struggles to get her hand through a sleeve because a few muscles in her arm keep tightening. Which treatment could temporarily relax those muscles?",
+  "question": "My daughter finds dressing difficult because a few muscles in her arm keep tightening. Which treatment could temporarily relax those muscles?",
   "clues": [
     {
       "label": "Goal",
-      "text": "The young person wants an easier time getting a hand through a sleeve."
+      "text": "She wants to get her hand through a sleeve more easily."
     },
     {
       "label": "Distribution",
-      "text": "The specialist team is considering a local intervention for selected overactive muscles."
+      "text": "The team wants to target just the overactive muscles in her arm."
     },
     {
       "label": "Rehabilitation",
-      "text": "The intervention is accompanied by an adapted physical therapy programme directed at the agreed goal."
+      "text": "Her physiotherapist also adapts her therapy program to help her work on dressing."
     },
     {
       "label": "Course",
-      "text": "The effect wears off, so the team reassesses the result before considering another treatment."
+      "text": "As the effect wears off, the team checks how much the treatment helped before considering another dose."
     },
     {
-      "label": "Family discussion",
-      "text": "Unlike a spinal infusion or an oral medicine, this treatment is delivered by injections into the particular muscles contributing to the problem."
+      "label": "How it’s given",
+      "text": "A specialist injects the treatment directly into the muscles that make dressing difficult."
     }
   ],
   "explanation": "Botulinum toxin type A is a specialist focal treatment option when spasticity interferes with function or care. Reassessment includes the goal that mattered to the child and the family.",
@@ -41,9 +41,9 @@
     }
   ],
   "followup": {
-    "prompt": "The first treatment made dressing easier, its effect has worn off, and dressing remains her goal. According to NICE, what is a reasonable topic for review?",
+    "prompt": "A girl with arm spasticity found it easier to dress after botulinum toxin type A injections. The effect has worn off and dressing is still her priority. What does NICE advise the team to consider?",
     "options": [
-      "Consider repeat treatment in light of the previous goal-related benefit and current needs.",
+      "Consider repeat injections based on how much they helped with dressing and what she needs now.",
       "Book repeat treatment on a fixed schedule irrespective of the family’s experience.",
       "Use the immediate change in passive tone as the sole criterion for another treatment."
     ],

@@ -49,14 +49,14 @@
     }
   ],
   "followup": {
-    "prompt": "An eight-year-old treated for a right clubfoot can still reach the same knee-to-wall distance as at his last visit. His dad has noticed that the foot now rolls onto its outer edge when he walks. What should the physiotherapist do next?",
+    "prompt": "An eight-year-old was treated for right clubfoot. His knee-to-wall distance is the same as at his last visit, but his dad has noticed that the foot now rolls onto its outer edge when he walks. What should the physiotherapist do next?",
     "options": [
       "Measure the left ankle too and use the difference between the two distances to explain the rolling.",
       "Watch him walk, check how the right foot moves and discuss the new change with his clubfoot team.",
       "Track the right ankle’s distance at home and review his walking if the distance starts to fall."
     ],
     "correct": 1,
-    "rationale": "The test tracks how far the shin moves forward over the foot. A change in how the foot turns or lands can occur even if that distance is steady. Observing his walking and examining the foot helps the team work out what has changed.",
+    "rationale": "The test measures how far the shin moves forward over the foot. How the foot turns or lands can change even when that distance is steady. Watching the child walk and examining his foot can help explain the change.",
     "source": 0
   }
 }

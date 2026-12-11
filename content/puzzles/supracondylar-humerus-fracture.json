@@ -7,11 +7,11 @@
   ],
   "topic": "Orthopedics",
   "category": "Injury",
-  "question": "A child lands on her hand after a fall from playground equipment. Her elbow quickly swells and hurts when she bends it. Which fracture is the team looking for?",
+  "question": "A child hurts her elbow in a fall at the playground. Which fracture is the team looking for?",
   "clues": [
     {
       "label": "Mechanism",
-      "text": "A schoolchild falls from playground equipment onto an outstretched hand with her elbow driven backwards."
+      "text": "She lands on her outstretched hand, forcing her elbow backwards."
     },
     {
       "label": "Appearance",
@@ -23,11 +23,11 @@
     },
     {
       "label": "Alignment",
-      "text": "On the side-view X-ray the lower fragment has moved backwards."
+      "text": "On the side-view X-ray, the lower fragment has moved backwards."
     },
     {
       "label": "Radiograph",
-      "text": "A line traced down the front of the upper-arm bone now passes in front of the expected middle of the capitellum."
+      "text": "A line drawn down the front of the humerus passes in front of the midpoint of the capitellum on the side view."
     }
   ],
   "explanation": "In the common extension injury, the distal humerus breaks just above its condyles. Displacement can affect the nerves and blood supply to the hand.",
@@ -39,7 +39,7 @@
     }
   ],
   "followup": {
-    "prompt": "A child arrives with a displaced fracture just above the elbow. Alongside examining the skin, which findings should the assessing team document in the hand?",
+    "prompt": "A child has a displaced fracture of the humerus just above the elbow. Along with checking the skin, what should the team assess and document in her hand?",
     "options": [
       "Grip strength against maximum resistance and hand dominance.",
       "Finger flexibility and the distance she can reach overhead.",

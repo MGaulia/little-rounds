@@ -6,11 +6,11 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "A 13-year-old keeps rolling an ankle on uneven paths and feels an ache below it after long walks. Which foot condition could explain both problems?",
+  "question": "A 13-year-old keeps rolling an ankle. Which foot condition could make this happen?",
   "clues": [
     {
       "label": "Activity",
-      "text": "A 13-year-old describes an ache just below the ankle after long walks."
+      "text": "After long walks, the teenager feels an ache just below the ankle."
     },
     {
       "label": "Terrain",
@@ -18,11 +18,11 @@
     },
     {
       "label": "Movement",
-      "text": "Side-to-side movement of the hindfoot is limited. The ankle tends to roll to make up for it."
+      "text": "The hindfoot barely moves from side to side. The ankle tends to roll to compensate."
     },
     {
       "label": "Heel rise",
-      "text": "The arch stays flat even when the teenager rises onto the toes."
+      "text": "The arch stays flat when the teenager stands on tiptoe."
     },
     {
       "label": "Anatomy",

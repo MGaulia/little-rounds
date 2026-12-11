@@ -11,7 +11,7 @@
   "clues": [
     {
       "label": "Course",
-      "text": "The teenager had felt well enough for team sport before the illness."
+      "text": "Before the illness, the teenager could keep up with teammates during sport."
     },
     {
       "label": "Symptoms",
@@ -19,11 +19,11 @@
     },
     {
       "label": "Tests",
-      "text": "A blood test shows a marker of heart muscle injury."
+      "text": "A blood test shows an elevated marker of heart muscle injury."
     },
     {
       "label": "Imaging",
-      "text": "Cardiac MRI detects edema in the muscle of the heart."
+      "text": "Cardiac MRI shows swelling in the heart muscle."
     },
     {
       "label": "Tissue",
@@ -49,14 +49,14 @@
     }
   ],
   "followup": {
-    "prompt": "A competitive player recovering from confirmed myocarditis feels well and wants to return this week. Which information does the team need beyond symptom improvement?",
+    "prompt": "A teenage athlete recovering from confirmed myocarditis feels well and wants to compete this week. What should the team check with cardiology before considering a return?",
     "options": [
-      "A symptom-free school day and the athlete’s previous training volume",
-      "A normal resting pulse and a pain-free walk around the gym",
-      "Cardiology evidence of resolved active inflammation, appropriate ventricular function and rhythm assessment"
+      "Whether the athlete tolerates school and how much they trained before the illness",
+      "Whether the resting pulse is normal and walking around the gym is pain-free",
+      "Whether inflammation has resolved and tests of heart rhythm and ventricular function are reassuring"
     ],
     "correct": 2,
-    "rationale": "Sports guidance considers recovery of inflammation, cardiac function and clinically relevant arrhythmias. Feeling well alone cannot establish readiness for competition.",
+    "rationale": "The team considers whether active inflammation has resolved, how well the heart pumps and whether there are clinically important arrhythmias. Symptoms alone cannot establish readiness to compete.",
     "source": 1
   }
 }

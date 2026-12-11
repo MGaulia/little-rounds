@@ -6,11 +6,11 @@
   ],
   "question": "His neck turns both ways now. Is follow-up finished?",
   "followup": {
-    "prompt": "At follow-up for congenital muscular torticollis, a five-month-old has regained neck rotation and is meeting his motor milestones. His head still tilts consistently to one side during supported sitting. His parent asks whether he is ready to finish follow-up. Which finding still needs attention?",
+    "prompt": "A five-month-old with congenital muscular torticollis can now turn his head fully both ways and is meeting his motor milestones. His head still tilts to one side whenever he sits with support. What should guide the decision about discharge?",
     "options": [
-      "The persistent head tilt in a functional position.",
-      "His age, since all infants must walk before follow-up can end.",
-      "The original difference in rotation, even though it has resolved."
+      "Continue follow-up because the tilt is still visible in sitting.",
+      "Continue follow-up until he walks independently.",
+      "Discharge him because neck rotation and milestones are on track."
     ],
     "correct": 0,
     "rationale": "Improved range is one part of recovery. The Royal Children’s Hospital also looks for age-appropriate motor development and no visible head tilt before discharge from follow-up.",

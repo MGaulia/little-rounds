@@ -20,11 +20,11 @@
     },
     {
       "label": "Everyday tasks",
-      "text": "The child now finds fastening small buttons harder and trips when lifting the front of the feet."
+      "text": "The child now struggles with small buttons and trips because it’s hard to lift the front of each foot."
     },
     {
       "label": "Examination",
-      "text": "The therapist finds both distal weakness and reduced perception of vibration at the toes."
+      "text": "The therapist finds distal muscle weakness and reduced sensitivity to vibration at the toes."
     },
     {
       "label": "Medication review",
@@ -45,11 +45,11 @@
     }
   ],
   "followup": {
-    "prompt": "The child’s ankles are weak and their toes feel numb. Which addition to the strength examination helps characterize the sensory part of the change?",
+    "prompt": "A child receiving chemotherapy has weak ankles and numb toes. Alongside strength testing, which examination would help the physiotherapist assess the loss of sensation?",
     "options": [
       "Measure ankle range with a goniometer",
-      "Test perception of light touch and vibration in the feet",
-      "Count repeated heel raises"
+      "Test light touch and vibration in both feet",
+      "Count how many heel raises the child can do"
     ],
     "correct": 1,
     "rationale": "Touch and vibration testing directly assess sensation. Range of movement and repeated muscle actions address different findings.",

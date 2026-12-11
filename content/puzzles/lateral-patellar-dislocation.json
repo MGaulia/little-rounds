@@ -12,15 +12,15 @@
   "clues": [
     {
       "label": "Mechanism",
-      "text": "A teenager pivots on a planted foot and the knee buckles inwards."
+      "text": "Her foot stayed planted as she turned and her knee buckled inward."
     },
     {
       "label": "History",
-      "text": "A teammate notices a bulge at the outside of the knee while the player holds it bent."
+      "text": "Her teammate saw the bulge while she held her knee bent."
     },
     {
       "label": "Later appearance",
-      "text": "By the time she is examined, the bulge has gone, but fluid has built up inside the knee joint and the knee is swollen."
+      "text": "At the examination, the bulge has gone but the knee is swollen with fluid."
     },
     {
       "label": "Tenderness",
@@ -45,10 +45,10 @@
     }
   ],
   "followup": {
-    "prompt": "After a first-time dislocation has relocated, her X-ray shows a tiny fleck of bone inside the joint. Why does the treating team pay attention to even a small fleck?",
+    "prompt": "After a teenager’s first kneecap dislocation, the kneecap is back in place. An X-ray shows a tiny fleck of bone in the joint. Why does that finding matter?",
     "options": [
       "It measures how far the kneecap shifted during the injury.",
-      "It can mark a larger piece of damaged joint cartilage attached to a little bone.",
+      "It may be attached to a larger piece of joint cartilage.",
       "It proves the kneecap is still out of its groove."
     ],
     "correct": 1,

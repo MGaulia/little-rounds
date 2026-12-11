@@ -10,7 +10,7 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Cardiac circulation",
-  "question": "A teenager had a series of heart operations because only one ventricle pumps effectively. What is the circulation after her final operation called?",
+  "question": "A teenager has had several operations for a heart defect. What is the pattern of blood flow after her final operation called?",
   "clues": [
     {
       "label": "History",
@@ -18,7 +18,7 @@
     },
     {
       "label": "Staging",
-      "text": "As an infant she had an operation connecting blood returning from her upper body to the pulmonary arteries."
+      "text": "As a baby, she had surgery to direct blood returning from her upper body into the pulmonary arteries."
     },
     {
       "label": "Completion",
@@ -47,10 +47,10 @@
     }
   ],
   "followup": {
-    "prompt": "During an individually prescribed cycling session, a teen asks how contracting the leg muscles can help circulation. Which explanation fits?",
+    "prompt": "A teenager with a Fontan circulation is cycling as part of her prescribed exercise program. How do her leg muscles help blood flow through her lungs as she pedals?",
     "options": [
       "The calf muscles push oxygenated blood straight from the lungs to the legs",
-      "Muscle contractions help venous blood return toward the chest and support flow through the lungs",
+      "They help push venous blood back toward her chest and on to her lungs",
       "Stronger legs make the missing subpulmonary ventricle begin pumping again"
     ],
     "correct": 1,

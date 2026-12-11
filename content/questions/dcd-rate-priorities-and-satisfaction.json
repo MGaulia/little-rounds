@@ -3,9 +3,9 @@
   "sets": [
     "assessment"
   ],
-  "question": "How can she tell the team whether the activities she chose are going better?",
+  "question": "How can a teenager rate progress on her own goals?",
   "followup": {
-    "prompt": "A thirteen-year-old with DCD has chosen two goals: changing independently for swimming and carrying her lunch tray. She wants to rate both how well each activity goes and how satisfied she feels, now and again after therapy. Which measure was designed for that?",
+    "prompt": "A 13-year-old with developmental coordination disorder has two goals. She wants to change independently for swimming and carry her lunch tray. Before and after therapy, she’d like to rate how well she does each task and how satisfied she is with it. Which measure lets her do both?",
     "options": [
       "Canadian Occupational Performance Measure",
       "Movement Assessment Battery for Children",

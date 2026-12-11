@@ -8,15 +8,15 @@
   ],
   "topic": "Orthopedics",
   "category": "Injury",
-  "question": "A young child who was walking confidently twists his leg stepping down. He now refuses to put weight on it, but the first X-ray looks normal. Which fracture could be hidden?",
+  "question": "A young child suddenly refuses to walk after a misstep. His first X-ray looks normal. Which fracture could it have missed?",
   "clues": [
     {
       "label": "Setting",
-      "text": "A child who was already walking confidently catches his foot and twists as he steps down."
+      "text": "He had been walking confidently until he caught his foot and twisted his leg while stepping down."
     },
     {
       "label": "Function",
-      "text": "He now refuses to put weight through that leg, though there is little visible deformity."
+      "text": "He will not put weight on that leg, even though it looks almost normal."
     },
     {
       "label": "Location",
@@ -24,14 +24,14 @@
     },
     {
       "label": "Imaging",
-      "text": "The initial views can look normal; a later film may show new bone forming along the shaft."
+      "text": "A later X-ray may show new bone forming along the shaft."
     },
     {
       "label": "Pattern",
       "text": "A fine spiral or oblique break runs through the distal tibial shaft without displacement."
     }
   ],
-  "explanation": "A toddler’s fracture is a stable, often initially occult tibial fracture in a young child who can walk. A twisting mechanism and local findings guide the clinician, who also considers other causes of a new limp.",
+  "explanation": "A toddler’s fracture is a stable break in the tibia that can be hard to see on the first X-ray. A twisting injury and tenderness over the shin are clues. The clinician also considers other causes of a new limp.",
   "sources": [
     {
       "org": "Royal Children’s Hospital Melbourne",
@@ -40,9 +40,9 @@
     }
   ],
   "followup": {
-    "prompt": "The family returns for planned follow-up after an initially normal film. What later X-ray finding could support the suspected tibial injury?",
+    "prompt": "A young child refuses to bear weight after twisting his leg. His shin is tender but the first X-ray looks normal. Which finding on a follow-up X-ray would support a diagnosis of toddler’s fracture?",
     "options": [
-      "New bone forming along the outer surface of the tibia at the tender site.",
+      "New bone along the tibial surface at the tender spot.",
       "A newly widened space between the hip joint surfaces.",
       "A loose fragment in the middle of the knee joint."
     ],

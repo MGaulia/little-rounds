@@ -20,7 +20,7 @@
     },
     {
       "label": "Scoring",
-      "text": "Items use three possible scores to reflect how a task is achieved."
+      "text": "Each task has three possible scores, depending on how the child performs it."
     },
     {
       "label": "Extension",
@@ -45,11 +45,11 @@
     }
   ],
   "followup": {
-    "prompt": "A child with SMA has lost independent sitting and scores near the bottom of the HFMSE. The therapist wants to document remaining changes in arm function. What would best complement the HFMSE?",
+    "prompt": "A child with spinal muscular atrophy can no longer sit independently and scores near the bottom of the HFMSE. What could the therapist add to track changes in arm function?",
     "options": [
-      "A measure of walking endurance",
-      "Additional interpretation of the HFMSE total alone",
-      "An upper-limb measure suitable for SMA, such as the Revised Upper Limb Module"
+      "A walking endurance test",
+      "A review of the HFMSE total score alone",
+      "The Revised Upper Limb Module for SMA"
     ],
     "correct": 2,
     "rationale": "Near the lower end of the HFMSE, changes in arm function can be easier to capture with an additional upper-limb measure.",

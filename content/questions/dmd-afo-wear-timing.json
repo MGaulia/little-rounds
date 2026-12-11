@@ -5,9 +5,9 @@
   ],
   "question": "Would he wear these ankle splints to school or to bed?",
   "followup": {
-    "prompt": "A boy with Duchenne muscular dystrophy still walks independently. His ankle dorsiflexion is decreasing. His UK neuromuscular team is considering ankle-foot orthoses for a sustained stretch. His dad asks when they would usually try wearing them. What would you discuss with the team?",
+    "prompt": "A boy with Duchenne muscular dystrophy walks independently, but his ankle dorsiflexion is decreasing. His UK neuromuscular team is considering ankle–foot orthoses for a sustained stretch. His dad asks when his son would wear them. What would you discuss?",
     "options": [
-      "During school walking to stretch the ankle with each step.",
+      "During the school day, to stretch his ankles with each step.",
       "At night, with fit and tolerance reviewed by the team.",
       "Only after he starts using a wheelchair full-time."
     ],

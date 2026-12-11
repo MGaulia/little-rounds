@@ -3,16 +3,16 @@
   "sets": [
     "assessment"
   ],
-  "question": "Why test a student’s breathing while she runs if it sounds normal at rest?",
+  "question": "How can the team investigate noisy breathing that happens only during sprints?",
   "followup": {
-    "prompt": "A 16-year-old has to stop during PE sprints. Her physiotherapist hears a harsh sound when she breathes in at peak effort. Within minutes of rest the sound is gone. Which specialist test can show whether her voice box narrows during those episodes?",
+    "prompt": "A 16-year-old has to stop during PE sprints. Her physiotherapist hears a harsh sound when she breathes in at peak effort. Within minutes of rest the sound is gone. How can a specialist check whether her larynx narrows during these episodes?",
     "options": [
-      "Spirometry at rest before training.",
-      "Laryngoscopy at rest on a day when she has no symptoms.",
-      "Continuous laryngoscopy during supervised exercise that brings on her usual symptoms."
+      "Spirometry at rest before the student starts training.",
+      "Laryngoscopy at rest when she’s breathing comfortably.",
+      "Continuous laryngoscopy during supervised exercise that brings on symptoms."
     ],
     "correct": 2,
-    "rationale": "Continuous laryngoscopy lets the specialist see the larynx while exercise reproduces the problem. The airway can look normal at rest or reopen soon after exercise stops. The symptom story alone cannot confirm the diagnosis.",
+    "rationale": "Continuous laryngoscopy lets a specialist see the larynx while the symptoms are happening. The airway can look normal at rest or reopen soon after exercise stops. Symptoms alone can’t confirm the diagnosis.",
     "source": 0
   },
   "sources": [

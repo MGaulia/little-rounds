@@ -5,7 +5,7 @@
   ],
   "question": "Should he take his water shoes off when he gets into the pool?",
   "followup": {
-    "prompt": "A five-year-old with spina bifida is starting swimming lessons. He cannot feel heat or a scrape on the soles of his feet. His skin is healthy and the pool allows water shoes. His dad asks the physiotherapist what his son should wear. What would you suggest?",
+    "prompt": "A five-year-old with spina bifida can’t feel heat or scrapes on the soles of his feet. His skin is healthy, and his swimming pool allows water shoes. His dad asks whether he should take them off before getting in. What would you suggest?",
     "options": [
       "Wear well-fitting water shoes on the pool deck and keep them on in the water.",
       "Wear water shoes on the deck, then take them off on the pool steps.",

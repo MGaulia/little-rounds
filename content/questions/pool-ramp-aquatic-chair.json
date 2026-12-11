@@ -5,11 +5,11 @@
   ],
   "question": "There’s a pool ramp. What chair will I use?",
   "followup": {
-    "prompt": "A ten-year-old is joining a family swim. He cannot walk down the pool ramp, but can transfer with his usual help into a suitable chair on deck. His power chair is for dry use. The pool has a sloped entry and no lift. What would you ask the pool before the first visit?",
+    "prompt": "A ten-year-old can transfer from his power chair with help on the pool deck. His chair must stay dry. The pool has a ramp but no lift, and he can’t walk down the ramp. What would you ask before his first swim?",
     "options": [
-      "How wide is the ramp compared with his own power chair?",
-      "Is there a rail on the ramp that he can hold while someone walks beside him?",
-      "Is a pool wheelchair available that fits him and can be used on the ramp with his usual help?"
+      "Is the ramp wide enough for him to drive his power chair down?",
+      "Is there a handrail he can use to walk down with help?",
+      "Is there a pool wheelchair that fits him for use on the ramp?"
     ],
     "correct": 2,
     "rationale": "A sloped entry gives a pool wheelchair a route into the water. Ask about the chair and the help he needs on deck so his own power chair can stay dry.",

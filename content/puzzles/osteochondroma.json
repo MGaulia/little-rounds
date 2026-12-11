@@ -41,7 +41,7 @@
   "followup": {
     "prompt": "The physician confirms a solitary osteochondroma. Which change would give the family a reason to discuss whether removal might now help?",
     "options": [
-      "The bump starts limiting knee motion and is painful during everyday tasks",
+      "The bump limits knee movement and hurts during daily tasks",
       "The bump remains visible but the child has full, painless knee motion",
       "The bump stays the same size after the child finishes growing"
     ],

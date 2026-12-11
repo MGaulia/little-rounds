@@ -43,14 +43,14 @@
     }
   ],
   "followup": {
-    "prompt": "A pupil can track the approaching ball by ear but loses their starting position during a drill. Which change addresses that specific difficulty?",
+    "prompt": "During a goalball drill, a pupil hears the ball coming but struggles to find their starting position again after each turn. What would help?",
     "options": [
-      "Use a louder ball",
-      "Provide a tactile court line the pupil can find between turns",
-      "Give a louder countdown before each throw"
+      "Use a ball with louder bells",
+      "Use a raised line to mark the start",
+      "Count down more loudly before each throw"
     ],
     "correct": 1,
-    "rationale": "The ball sound tells the pupil where the moving ball is. A raised line gives them a fixed reference for their own position.",
+    "rationale": "Bells tell the pupil where the ball is moving. A raised line gives them a fixed point they can feel to find their place on the court.",
     "source": 0
   }
 }

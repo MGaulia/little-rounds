@@ -19,7 +19,7 @@
     },
     {
       "label": "Ears",
-      "text": "His doctor has repeatedly found fluid behind his eardrums. It can muffle sounds, and he often asks people to repeat what they’ve said."
+      "text": "His doctor keeps finding fluid behind his eardrums. It can muffle speech, and he often asks people to repeat themselves."
     },
     {
       "label": "Laterality",
@@ -30,7 +30,7 @@
       "text": "Inherited defects affect the tiny beating structures that normally carry mucus along airway surfaces."
     }
   ],
-  "explanation": "Primary ciliary dyskinesia affects motile cilia. The history across the nose, ears, lungs and newborn period helps distinguish it from recurrent childhood colds.",
+  "explanation": "Primary ciliary dyskinesia affects the motile cilia that help clear mucus. Breathing problems at birth, persistent symptoms between colds and middle-ear fluid help explain why the team suspects it.",
   "sources": [
     {
       "org": "PCD Foundation",

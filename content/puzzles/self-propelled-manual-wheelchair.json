@@ -40,14 +40,14 @@
     }
   ],
   "followup": {
-    "prompt": "During a supervised trial on a dry, level floor, the child wants to steer right while moving forward. Which movement turns the chair that way?",
+    "prompt": "A child is learning to use a manual wheelchair with handrims. During a supervised trial on a dry, level floor, he wants to turn right while moving forward. How should he steer?",
     "options": [
       "Push the left rim forward while slowing the right wheel",
       "Push both rims forward at the same speed",
       "Push the right rim forward while slowing the left wheel"
     ],
     "correct": 0,
-    "rationale": "Moving the left wheel farther forward takes it around the slower right wheel and turns the chair to the right.",
+    "rationale": "The left wheel travels farther than the right, turning the chair to the right.",
     "source": 0
   }
 }

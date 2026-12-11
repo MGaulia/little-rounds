@@ -7,9 +7,9 @@
   "followup": {
     "prompt": "An eleven-year-old with cerebral palsy struggles to get her arm into a sleeve. Her specialist team is considering botulinum toxin type A treatment for focal spasticity. Before treatment, what should the PT or OT record so the team can later judge the response?",
     "options": [
-      "Muscle tone alone, using the same scale each time.",
-      "Muscle tone, available movement and motor function, including how she gets into the sleeve.",
-      "Her age and GMFCS level, then wait until after treatment to observe dressing."
+      "Muscle tone, using the same scale before and after treatment.",
+      "Tone, range of motion and function, including putting on a sleeve.",
+      "Her age and GMFCS level, with dressing assessed after treatment."
     ],
     "correct": 1,
     "rationale": "Record tone, range and what she can do before treatment. Repeating the assessment afterward can show whether a change in tone is accompanied by a change in the dressing task that matters to her.",

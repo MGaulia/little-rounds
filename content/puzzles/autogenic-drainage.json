@@ -14,8 +14,8 @@
       "text": "The child sits comfortably and learns a technique they can eventually use independently."
     },
     {
-      "label": "Equipment",
-      "text": "Their own breathing provides the airflow that moves the secretions."
+      "label": "Airflow",
+      "text": "The teenager uses the flow of air as they breathe out to move mucus."
     },
     {
       "label": "Starting point",
@@ -39,7 +39,7 @@
     }
   ],
   "followup": {
-    "prompt": "A child has finished the low-volume phase. The therapist now wants to collect mucus before it is ready to clear. Which instruction fits this middle phase?",
+    "prompt": "A child learning autogenic drainage has finished the low-volume phase. Which instruction would help the child collect mucus in the middle phase?",
     "options": [
       "Use the largest possible breath and cough after each one",
       "Return to the smallest breaths near the end of expiration",

@@ -5,10 +5,10 @@
   ],
   "question": "Does he need a neck X-ray before school table tennis?",
   "followup": {
-    "prompt": "An eight-year-old with Down syndrome wants to play table tennis in his UK school’s PE class. He has no neck pain or stiffness, and his walking and hand use are unchanged. His recent health review found no warning signs or activity restrictions. His mum asks the physiotherapist whether he needs a neck X-ray before he joins in. What would you tell her?",
+    "prompt": "An eight-year-old with Down syndrome wants to play table tennis in PE at his UK school. He has no neck pain or stiffness, and his walking and hand use are unchanged. His recent health review found no warning signs or activity restrictions. His mum asks if he needs a neck X-ray first. What would you tell her?",
     "options": [
       "Ask for a baseline neck X-ray before he starts so future changes can be spotted.",
-      "He can join the class. A screening X-ray isn’t needed, and new neck symptoms or changes in movement should be reported.",
+      "He can play without a screening X-ray. Report new neck symptoms or changes in movement.",
       "Wait for a spine specialist to clear him for PE, even if his health review found no concerns."
     ],
     "correct": 1,

@@ -3,10 +3,10 @@
   "sets": ["assessment"],
   "question": "Why is her height centile lower in the school report?",
   "followup": {
-    "prompt": "A six-year-old with Down syndrome has outgrown her walking frame. At the fitting, her dad asks how that can be when the school reported a lower height centile. Last year the clinic used a UK Down syndrome chart. This year the school used the general UK chart. You have both heights and dates. How would you compare them?",
+    "prompt": "A six-year-old with Down syndrome has outgrown her walking frame. Her dad is puzzled because her height centile appears to have fallen. Last year the clinic used a UK Down syndrome growth chart. This year the school used a general UK chart. You have both heights and dates. How would you check her growth?",
     "options": [
       "Count the centile spaces between the two reported results.",
-      "Plot both heights at their measured ages on the UK Down syndrome girls’ height chart.",
+      "Plot both heights at the ages measured on the UK chart for girls with Down syndrome.",
       "Wait for another height on the school chart before comparing any measurements."
     ],
     "correct": 1,

@@ -25,15 +25,15 @@
       "text": "Some tasks use the shoulder, others the elbow, and others the wrist and hand."
     },
     {
-      "label": "Access",
-      "text": "An initial task tells the examiner which harder tasks the young person should attempt."
+      "label": "Starting point",
+      "text": "The first task helps the examiner decide which of the harder tasks to try."
     },
     {
       "label": "Version",
-      "text": "Version 2.0 uses an entry item followed by 22 scored items across three domains."
+      "text": "The examiner starts with an entry item. Version 2.0 then has 22 scored items in three domains."
     }
   ],
-  "explanation": "The PUL 2.0 follows upper-limb function in Duchenne muscular dystrophy across a range of abilities. The entry item establishes the level at which testing proceeds.",
+  "explanation": "The PUL 2.0 tracks arm and hand function in Duchenne muscular dystrophy. The entry item tells the examiner where to start testing.",
   "sources": [
     {
       "org": "Cardoso and colleagues · Brazilian Journal of Physical Therapy",
@@ -49,12 +49,12 @@
   "followup": {
     "prompt": "During PUL 2.0 testing, a young person’s entry item indicates that the highest shoulder tasks do not apply. What should guide the remaining assessment?",
     "options": [
-      "End the whole assessment and assign no arm function",
-      "Follow the entry-item rules and assess the applicable middle and distal tasks",
-      "Use an ambulatory scale in place of assessing the remaining arm function"
+      "Stop testing and record that the child has no arm function",
+      "Use the entry rules to select middle and distal tasks",
+      "Switch to a walking assessment for the rest of the test"
     ],
     "correct": 1,
-    "rationale": "The entry item sets the starting level for this upper-limb assessment. Loss of higher shoulder function can coexist with measurable function farther down the limb.",
+    "rationale": "The entry item sets the starting level. A child who cannot perform the harder shoulder tasks may still be able to use their elbow, wrist and hand.",
     "source": 0
   }
 }

@@ -11,7 +11,7 @@
   "clues": [
     {
       "label": "History",
-      "text": "A schoolchild lands on an outstretched hand and finds it painful to move the elbow."
+      "text": "The child landed on an outstretched hand."
     },
     {
       "label": "Appearance",
@@ -19,7 +19,7 @@
     },
     {
       "label": "Forearm",
-      "text": "The back edge of the ulna bows on the side-view film where it should run straight."
+      "text": "On the side-view X-ray, the back edge of the ulna curves where it should be straight."
     },
     {
       "label": "Elbow",
@@ -27,7 +27,7 @@
     },
     {
       "label": "Pattern",
-      "text": "The upper end of the radius has left its joint at the elbow in association with injury to the ulna."
+      "text": "The upper end of the radius has slipped out of place at the elbow, and the ulna is injured too."
     }
   ],
   "explanation": "A Monteggia injury pairs an ulnar fracture or plastic deformation with radial head dislocation. A subtle bend of the ulna can hide a significant elbow injury.",
@@ -41,12 +41,12 @@
   "followup": {
     "prompt": "A child referred after a forearm injury still finds elbow movement painful. The only available film shows a bowed ulna and stops short of the elbow. Which views would let the medical team check for an associated dislocation?",
     "options": [
-      "True AP and lateral elbow views to check the radial head against the capitellum.",
-      "A magnified view confined to the point of greatest ulnar bowing.",
-      "A thumb view to inspect the first carpometacarpal joint."
+      "True AP and lateral views of the elbow.",
+      "A close-up of the most bowed part of the ulna.",
+      "A view of the joint at the base of the thumb."
     ],
     "correct": 0,
-    "rationale": "A small bend in the ulna can accompany a dislocated radial head. Examining painful elbow movement raises the question, but the forearm image alone cannot answer it. Front and side elbow views show whether the radial head lines up with the capitellum.",
+    "rationale": "Even a slight bend in the ulna can accompany a radial head dislocation. Front and side views of the elbow show whether the radial head lines up with the capitellum.",
     "source": 0
   }
 }

@@ -7,9 +7,9 @@
   "followup": {
     "prompt": "A community under-12 ice hockey league asks a physiotherapist about its body-checking policy. The aim is to lower concussion risk during games. Which proposal has the clearest support from research in children’s hockey?",
     "options": [
-      "Remove intentional body checking from games at this age",
-      "Allow game checks after players complete a checking-skills course",
-      "Retain game checks but limit them to the final period"
+      "Disallow intentional body checking in under-12 games",
+      "Allow body checking after a checking-skills course",
+      "Allow body checking only in the final period"
     ],
     "correct": 0,
     "rationale": "Leagues that disallowed body checking saw fewer game concussions. Earlier exposure to checking has not been shown to protect players against concussion when they move to leagues that allow it.",

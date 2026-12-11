@@ -8,15 +8,15 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Condition",
-  "question": "A schoolchild wants to run farther in PE. Her cardiology records describe a murmur and episodes of blue lips before heart surgery in infancy. Which heart condition was repaired?",
+  "question": "A girl wants to run farther in PE. Her physiotherapist reviews her records from infancy. Which heart condition did surgeons repair when she was a baby?",
   "clues": [
     {
       "label": "Presentation",
-      "text": "Before repair, the baby sometimes had a bluish tint to the lips and a heart murmur."
+      "text": "Before surgery, she had a heart murmur and her lips sometimes turned blue."
     },
     {
       "label": "Outflow",
-      "text": "There was narrowing along the route from the right ventricle to the lungs."
+      "text": "The passage from the right ventricle to the lungs was narrow."
     },
     {
       "label": "Muscle",
@@ -28,7 +28,7 @@
     },
     {
       "label": "Aorta",
-      "text": "The large artery supplying the body sat over this opening and received blood from both ventricles."
+      "text": "The aorta sat over the opening and received blood from both ventricles."
     }
   ],
   "explanation": "Tetralogy of Fallot combines right ventricular outflow obstruction, right ventricular hypertrophy, a ventricular septal defect and an overriding aorta.",
@@ -52,7 +52,7 @@
   "followup": {
     "prompt": "A child wants to join running games after repair of tetralogy of Fallot. Her cardiologist reports substantial backward flow through the pulmonary valve. Which finding should the physiotherapist ask about when discussing exercise with cardiology?",
     "options": [
-      "Whether the right ventricle enlarges or loses function under the extra volume load",
+      "Whether the right ventricle has enlarged or is pumping less effectively",
       "Whether the left atrium becomes enlarged by leakage through the mitral valve",
       "Whether forward blood flow through the aortic arch has become obstructed"
     ],

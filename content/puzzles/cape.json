@@ -23,7 +23,7 @@
     },
     {
       "label": "Experience",
-      "text": "The profile distinguishes the range of activities, participation frequency and enjoyment."
+      "text": "The child describes which activities they do, how often they do them and how much they enjoy each one."
     },
     {
       "label": "Companion",
@@ -39,14 +39,14 @@
     }
   ],
   "followup": {
-    "prompt": "A child has never tried wheelchair basketball. The team wants to know whether they would like to try it. Which information best addresses that question?",
+    "prompt": "A child completing the Children’s Assessment of Participation and Enjoyment (CAPE) has never played wheelchair basketball. How could the team find out whether the child would like to try it?",
     "options": [
-      "The child’s stated activity preference, using the companion PAC if appropriate",
-      "The CAPE enjoyment rating for an activity the child already does",
-      "The total number of physical activities reported on the CAPE"
+      "Ask what the child wants to try, using the companion PAC if needed",
+      "Check how much the child enjoys other sports on the CAPE",
+      "Count how many physical activities the child reports on the CAPE"
     ],
     "correct": 0,
-    "rationale": "Interest in a possible activity is a preference. Enjoyment of a different activity and the overall number of activities do not establish that preference.",
+    "rationale": "The PAC asks what the child would like to do. Enjoying another activity or taking part in many sports tells you little about their interest in wheelchair basketball.",
     "source": 0
   }
 }

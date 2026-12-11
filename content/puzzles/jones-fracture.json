@@ -11,7 +11,7 @@
   "clues": [
     {
       "label": "Setting",
-      "text": "A teen athlete develops lateral foot pain after twisting his foot at sport."
+      "text": "The teenager points to the outside of his foot when asked where it hurts."
     },
     {
       "label": "Examination",
@@ -23,14 +23,14 @@
     },
     {
       "label": "Pattern",
-      "text": "The break crosses the bone just beyond the prominent tuberosity, rather than pulling off its tip."
+      "text": "The fracture line crosses the bone just beyond the bony bump at its base. The tip of the bump is intact."
     },
     {
       "label": "Healing",
       "text": "This proximal shaft region has a relatively limited blood supply, making delayed union a particular concern."
     }
   ],
-  "explanation": "A Jones fracture occurs near the proximal fifth metatarsal shaft. It is distinct from an avulsion at the tuberosity and deserves attention to healing.",
+  "explanation": "A Jones fracture crosses the fifth metatarsal just beyond the tuberosity. An avulsion fracture pulls away a piece of the tuberosity itself.",
   "sources": [
     {
       "org": "Royal Children’s Hospital Melbourne",
@@ -44,9 +44,9 @@
     }
   ],
   "followup": {
-    "prompt": "He asks why the team is checking healing more closely than it did for his teammate’s small tuberosity avulsion. What explanation fits?",
+    "prompt": "A teenager has a Jones fracture. His teammate had a small avulsion at the base of the fifth metatarsal. Why is the team monitoring the Jones fracture more closely?",
     "options": [
-      "The break lies in a region where limited blood supply can make union less reliable.",
+      "Limited blood supply at the fracture site can slow healing.",
       "Every fracture near the little toe crosses an open joint surface.",
       "Any fracture at the base of the fifth metatarsal interrupts the blood supply to the whole foot."
     ],

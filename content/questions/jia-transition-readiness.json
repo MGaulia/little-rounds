@@ -5,14 +5,14 @@
   ],
   "question": "My joints are doing well. How do I prepare for adult care?",
   "followup": {
-    "prompt": "A sixteen-year-old with juvenile idiopathic arthritis is planning ahead for adult care. She manages her exercise programme but says her parent still calls the clinic and she does not know whom to contact about a flare. What should the physio bring to the team’s transition discussion?",
+    "prompt": "A 16-year-old with juvenile idiopathic arthritis is preparing to move to adult care. She manages her own exercises, but a parent still calls the clinic for her. She doesn’t know whom to contact during a flare. What should her physiotherapist suggest at the transition meeting?",
     "options": [
       "Use her independent exercise programme as sufficient evidence that she is ready to transfer.",
-      "Ask what she already manages and build a plan with her for the tasks and contacts she wants to learn.",
+      "Ask what she manages herself and plan how she’ll learn tasks like calling the clinic.",
       "Wait until the transfer appointment is booked before finding out what support she needs."
     ],
     "correct": 1,
-    "rationale": "Managing exercises is one part of managing care. A readiness assessment can identify practical gaps, such as contacting the team, so the young person and family can plan and practice before transfer.",
+    "rationale": "Managing exercises is only one part of managing care. A readiness assessment helps her identify what she still needs to practice, such as knowing whom to call during a flare and making that call herself.",
     "source": 0
   },
   "sources": [

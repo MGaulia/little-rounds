@@ -26,8 +26,8 @@
       "text": "The noise occurs during the exercise test, but lung function does not fall after exercise."
     },
     {
-      "label": "View",
-      "text": "A flexible camera during running shows the entrance to the voice box narrowing as the athlete breathes in."
+      "label": "During running",
+      "text": "As she runs, a flexible camera shows the entrance to her voice box narrowing each time she breathes in."
     }
   ],
   "explanation": "In exercise-induced laryngeal obstruction, the upper airway narrows temporarily during exertion. Tell the respiratory team when the noise starts, whether it occurs on breathing in or out, and how quickly it settles. These observations guide assessment. They cannot confirm the diagnosis, and asthma can coexist.",
@@ -51,12 +51,12 @@
   "followup": {
     "prompt": "A respiratory specialist confirms exercise-induced laryngeal obstruction in a 14-year-old who has been sitting out PE. What support should her physiotherapist help her arrange so she can take part again?",
     "options": [
-      "Work with a clinician experienced in laryngeal breathing retraining during exercise",
+      "Arrange laryngeal breathing retraining during exercise with a specialist",
       "Increase asthma preventer medication despite normal lower-airway assessment",
       "Start expiratory mucus-clearance exercises as the main treatment"
     ],
     "correct": 0,
-    "rationale": "A clinician experienced in EILO, often a speech-language therapist, can teach the student how to relax the throat and control airflow during exercise. She can then practise those techniques during running in PE.",
+    "rationale": "A clinician experienced in exercise-induced laryngeal obstruction, often a speech-language therapist, can teach her to relax her throat and control airflow during exercise. She can then practise those techniques while running in PE.",
     "source": 0
   }
 }

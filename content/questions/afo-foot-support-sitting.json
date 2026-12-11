@@ -3,16 +3,16 @@
   "sets": [
     "everyday"
   ],
-  "question": "Could ankle–foot orthoses help a child who travels by wheelchair?",
+  "question": "How could ankle–foot orthoses help a child who uses a wheelchair?",
   "followup": {
-    "prompt": "A seven-year-old with spastic cerebral palsy at GMFCS level V uses a wheelchair. His seating has been reviewed, but his feet still slip out of position on the foot supports. His ankles can be comfortably positioned by hand. His dad would like his feet to stay comfortably supported during lessons. Which ankle–foot orthosis goal most directly addresses that concern?",
+    "prompt": "A seven-year-old with spastic cerebral palsy at GMFCS level V uses a wheelchair. Even after a seating review, his feet slip off the foot supports during lessons. You can comfortably reposition his ankles by hand. Which goal for a trial of ankle–foot orthoses best addresses the problem in class?",
     "options": [
       "Improve his foot position during assisted standing.",
-      "Keep his feet better positioned on the supports while he sits.",
-      "Change his GMFCS level as the main measure of brace success."
+      "Keep his feet on the supports while he sits.",
+      "Improve his ability to move between the chair and the floor."
     ],
     "correct": 1,
-    "rationale": "NICE says ankle–foot orthoses can be considered to improve foot position for sitting in children with substantial motor limitations. The team can trial them and check his actual position and comfort in his chair.",
+    "rationale": "NICE says the team can consider ankle–foot orthoses to improve foot position in sitting for children with substantial motor limitations. During the trial, check whether his feet stay in place and whether he’s comfortable in his chair.",
     "source": 0
   },
   "sources": [

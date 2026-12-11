@@ -11,7 +11,7 @@
   "clues": [
     {
       "label": "Recovery",
-      "text": "The teenager describes pain that feels different from the tenderness around the healing incision."
+      "text": "The cramps feel different from the tenderness around the healing incision."
     },
     {
       "label": "Timing",
@@ -19,7 +19,7 @@
     },
     {
       "label": "Quality",
-      "text": "The teenager describes painful cramps. Simply sensing that the foot is still there would be a different experience."
+      "text": "The teenager feels painful cramps, which differ from the painless sensation that a missing foot is still there."
     },
     {
       "label": "Location",
@@ -39,14 +39,14 @@
     }
   ],
   "followup": {
-    "prompt": "A young person says, “The absent toes feel painfully curled, and the skin on my remaining leg is sore too.” What is the most informative way to document the report?",
+    "prompt": "After a below-knee amputation, a teenager says, “It hurts like my toes are curled up tight. The skin on the end of my leg is sore too.” How should the therapist record this?",
     "options": [
-      "Record both as pain caused by socket friction",
-      "Document the pain in the absent toes and the residual-limb soreness separately",
-      "Document only pain that can be located on the remaining skin"
+      "Attribute both pains to friction from the socket",
+      "Record the toe pain and residual-limb soreness separately",
+      "Record only the soreness in the skin of the remaining leg"
     ],
     "correct": 1,
-    "rationale": "Perceived location distinguishes the two reports. Recording both respects the experience of pain and allows the team to assess each on its own terms.",
+    "rationale": "The teenager feels one pain in the missing toes and another in the remaining leg. Recording each separately helps the team assess both.",
     "source": 0
   }
 }

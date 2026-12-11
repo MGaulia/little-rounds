@@ -8,7 +8,7 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Assessment",
-  "question": "My child can do some of the steps to get ready for school, but I still plan the routine. Which assessment records what a child can do and who manages the steps?",
+  "question": "My child can do some of the steps to get ready for school, but I still plan the routine. Which assessment looks at both what my child can do and who organizes it?",
   "clues": [
     {
       "label": "Informant",
@@ -45,7 +45,7 @@
     }
   ],
   "followup": {
-    "prompt": "A teenager can physically complete the steps of a routine. The family wants to track who plans, organizes and takes charge of it. Which domain fits?",
+    "prompt": "A teenager can do all the physical steps of a daily routine. Which PEDI-CAT domain tells the family who plans the routine and makes sure it gets done?",
     "options": [
       "Mobility",
       "Daily Activities",

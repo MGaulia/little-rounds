@@ -11,11 +11,11 @@
   "clues": [
     {
       "label": "Mechanism",
-      "text": "A teenage player has his foot pointing down when another player lands on it."
+      "text": "His toes were pointing down when the other player landed on his foot."
     },
     {
       "label": "Function",
-      "text": "Pain through the middle of the foot makes pushing off to take a step particularly difficult."
+      "text": "Pushing off through the front of the foot makes the pain in the middle of his foot worse."
     },
     {
       "label": "Bruising",
@@ -44,14 +44,14 @@
     }
   ],
   "followup": {
-    "prompt": "His first images show little change, but the team remains concerned about his midfoot. Which examination finding especially adds weight to that concern?",
+    "prompt": "Another player lands on a teenager’s foot while his toes are pointing down. His midfoot hurts, but the first X-rays show little change. Which finding increases concern for a Lisfranc injury?",
     "options": [
       "Tenderness confined to the Achilles tendon insertion.",
       "Bruising only around the outer ankle ligament.",
       "Bruising on the sole beneath the painful midfoot."
     ],
     "correct": 2,
-    "rationale": "Plantar midfoot bruising after this mechanism is a clue to substantial injury at the tarsometatarsal complex. It supports further assessment and does not grade the injury by itself.",
+    "rationale": "Bruising on the sole under the painful midfoot can signal a significant Lisfranc injury. It supports further assessment but cannot tell the team how severe the injury is.",
     "source": 0
   }
 }

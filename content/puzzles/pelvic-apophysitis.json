@@ -12,7 +12,7 @@
   "clues": [
     {
       "label": "History",
-      "text": "A growing runner describes gradually increasing pain as her training builds, without a single sudden pull."
+      "text": "Her pain built up as she increased her training. She remembers no sudden pull."
     },
     {
       "label": "Timing",
@@ -20,7 +20,7 @@
     },
     {
       "label": "Location",
-      "text": "There is a very specific tender spot on the bony rim at the top of the pelvis."
+      "text": "One spot on the bony rim at the top of her pelvis is tender."
     },
     {
       "label": "Imaging",
@@ -45,7 +45,7 @@
     }
   ],
   "followup": {
-    "prompt": "Her usual walk is comfortable, but the pain returns when she tries faster running during her graded return. What adjustment fits the diagnosed overuse injury?",
+    "prompt": "A young runner recovering from pelvic apophysitis can walk comfortably, but faster running brings the pain back. How should she adjust her return to running?",
     "options": [
       "Finish the planned fast runs as long as the pain settles overnight.",
       "Step back to comfortable activity and build speed more gradually with the physio.",
@@ -54,6 +54,6 @@
     "correct": 1,
     "rationale": "Pain during the return to running is a cue to reduce the provoking load. Relative rest means continuing comfortable activities while allowing the attachment to settle.",
     "source": 0,
-    "casePrompt": "A runner recovering from pelvic apophysitis can walk comfortably, but faster running still brings on pain. How should she adjust her return to running?"
+    "casePrompt": "She can now walk comfortably, but the pain returns when she runs faster. How should she adjust her return to running?"
   }
 }

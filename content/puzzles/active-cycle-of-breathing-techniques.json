@@ -12,7 +12,7 @@
   "clues": [
     {
       "label": "Independence",
-      "text": "An older child can practise this sequence using their breathing alone."
+      "text": "She can do the whole sequence on her own once she has learned it."
     },
     {
       "label": "Recovery",
@@ -20,11 +20,11 @@
     },
     {
       "label": "Expansion",
-      "text": "In another part, the child takes deeper breaths to help get air behind mucus."
+      "text": "She takes deeper breaths to help get air behind the mucus."
     },
     {
       "label": "Clearance",
-      "text": "Open-mouth forced breaths move secretions toward the larger airways."
+      "text": "She breathes out forcefully through an open mouth to move mucus into the larger airways."
     },
     {
       "label": "Sequence",
@@ -40,7 +40,7 @@
     }
   ],
   "followup": {
-    "prompt": "During the chest expansion part, a child takes a deep breath and then pushes the air out as hard as possible. What cue fits this part of the cycle?",
+    "prompt": "A child is learning the active cycle of breathing techniques. During chest expansion, she breathes in deeply, then forces the air out. What cue would you give her for this part of the cycle?",
     "options": [
       "Take another small breath without letting air out",
       "Breathe in deeply, then let the air out gently",

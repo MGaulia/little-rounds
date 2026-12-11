@@ -7,9 +7,9 @@
   "followup": {
     "prompt": "A teen uses a walker and wants to hike with her family at a U.S. national park. Two trails are equally long, firm and wide enough. She manages gentle climbs but finds it hard to steer when one side of the path is lower than the other. Which trail detail should she compare?",
     "options": [
-      "The average time visitors spend on each trail.",
-      "The total height gained between the start and finish.",
-      "The usual and steepest sideways tilt of each path."
+      "The average time it takes to complete each trail.",
+      "The total elevation gain along each trail.",
+      "The typical and maximum cross slope of each trail."
     ],
     "correct": 2,
     "rationale": "Cross slope is the tilt across a path. A path can be nearly level in the direction of travel and still tilt sharply to one side. Information about that tilt lets her compare the trails with terrain she already knows.",

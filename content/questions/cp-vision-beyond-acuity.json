@@ -4,13 +4,13 @@
     "assessment",
     "referrals"
   ],
-  "question": "Why ask for a visual assessment if she could see the letters?",
+  "question": "Why assess vision if she can see individual symbols clearly?",
   "followup": {
-    "prompt": "A preschooler with cerebral palsy picks out single symbols in a quiet room but has difficulty finding her things in a busy classroom. A previous check found no need for glasses. The family and physiotherapist both notice the difference between settings. What should the team consider?",
+    "prompt": "A preschooler with cerebral palsy can identify individual symbols in a quiet room but struggles to find her things in a busy classroom. An eye check showed she didn’t need glasses. Both her family and physiotherapist have noticed the difference. What should the team consider?",
     "options": [
-      "A specialist assessment of her whole visual system, informed by what happens in both settings.",
-      "Repeating the same isolated-symbol task and closing the question if the result is unchanged.",
-      "Recording cerebral visual impairment as confirmed from the classroom observation alone."
+      "A specialist assessment of her whole visual system, drawing on both settings.",
+      "Repeating the single-symbol test and ending the assessment if she does well.",
+      "Diagnosing cerebral visual impairment based on the classroom observation alone."
     ],
     "correct": 0,
     "rationale": "Checking whether glasses are needed addresses only part of vision. Concerns about how she uses vision in everyday settings can justify specialist assessment, including eye function and how visual information is processed.",

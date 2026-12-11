@@ -4,7 +4,7 @@
   "aliases": ["Pavlik", "Pavlik's harness", "Pavlik hip harness"],
   "topic": "Orthopedics",
   "category": "Orthosis",
-  "question": "My eight-week-old has an unstable left hip. The hip team fitted her with a soft brace, and I’d like to know how to play with her while she wears it. What is this brace called?",
+  "question": "My eight-week-old has an unstable left hip. The hip team fitted her with a soft brace. What is this brace called?",
   "clues": [
     {
       "label": "Purpose",
@@ -20,7 +20,7 @@
     },
     {
       "label": "Position",
-      "text": "Her hips and knees are bent, and her thighs can fall apart naturally."
+      "text": "Her hips and knees stay bent, and her thighs can spread apart naturally."
     },
     {
       "label": "Fastenings",
@@ -41,10 +41,10 @@
     }
   ],
   "followup": {
-    "prompt": "An eight-week-old with hip dysplasia wears a Pavlik harness. Her hip team wants it left on day and night. She enjoys being on her tummy while her dad talks to her on the play mat. What should the physiotherapist suggest?",
+    "prompt": "An eight-week-old with hip dysplasia wears a Pavlik harness day and night as her hip team prescribed. Her dad asks how they can still enjoy tummy time. What should the physiotherapist suggest?",
     "options": [
       "Save tummy time for when the hip team starts allowing time out of the harness.",
-      "Keep the harness on and try short periods on her tummy while she is awake and her dad is watching.",
+      "Try brief tummy time with the harness on, while she’s awake and supervised.",
       "Take the harness off just for tummy time, then put it back on as soon as play is over."
     ],
     "correct": 1,

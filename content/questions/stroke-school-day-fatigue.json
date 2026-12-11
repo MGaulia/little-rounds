@@ -7,9 +7,9 @@
   "followup": {
     "prompt": "A 10-year-old is medically ready to return to school after a stroke. She manages a morning of lessons, then fatigue keeps her from joining her friends or taking part in afternoon activities. What could the physiotherapist and school plan with her family?",
     "options": [
-      "Start with a full timetable so every subject gets equal time.",
-      "Delay all classroom attendance until she can tolerate a full school day.",
-      "Agree a graded timetable with planned rest and review which parts of the day she can sustain."
+      "Start with full days so she has equal time for each subject.",
+      "Wait until she can manage a full day before returning to class.",
+      "Build up attendance gradually, plan rest breaks and review how she copes."
     ],
     "correct": 2,
     "rationale": "Post-stroke fatigue can affect both learning and play. Spreading demands across the day and building school attendance around her response can help her take part now.",

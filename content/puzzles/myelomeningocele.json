@@ -15,19 +15,19 @@
     },
     {
       "label": "Newborn examination",
-      "text": "There was a visible opening in the baby’s lower back."
+      "text": "At birth, the team could see the opening in her lower back."
     },
     {
       "label": "Leg function",
-      "text": "Weakness and reduced sensation in the legs remained after the opening was closed."
+      "text": "After surgery to close the opening, she still has weakness and reduced sensation in her legs."
     },
     {
       "label": "Appearance",
-      "text": "A fluid-filled sac projected through the opening in the spine."
+      "text": "Before the repair, a fluid-filled sac protruded through the opening in her spine."
     },
     {
       "label": "Surgical record",
-      "text": "The sac contained meninges along with part of the spinal cord and nerves themselves."
+      "text": "The surgical team found part of the spinal cord and nerves inside the sac, along with the meninges."
     }
   ],
   "explanation": "Myelomeningocele is a form of spina bifida in which neural tissue as well as the meninges protrudes through the spinal defect. In a meningocele the sac does not contain the spinal cord.",
@@ -44,14 +44,14 @@
     }
   ],
   "followup": {
-    "prompt": "Her parents know another 7-year-old with the same diagnosis who gets around differently. What information best helps the PT discuss mobility with this family?",
+    "prompt": "Two seven-year-olds with myelomeningocele get around differently. One girl’s family asks why. What should the physiotherapist assess to explain their daughter’s mobility?",
     "options": [
-      "Her own neurologic level, leg strength and current ability to get around at home and school.",
-      "The size of the sac recorded before it was closed.",
-      "The other child’s walking distance, since both children are the same age."
+      "Her neurologic level, leg strength and mobility at home and school.",
+      "The size of the sac over her spine before the surgical repair.",
+      "How far the other child can walk at the same age."
     ],
     "correct": 0,
-    "rationale": "Neurologic level and motor impairment are major influences on mobility. Assessing what this child does in her own settings keeps expectations individual.",
+    "rationale": "Her neurologic level and leg strength influence how she gets around. Observing her at home and at school shows how these factors affect daily life.",
     "source": 1,
     "casePrompt": "At age seven, her parents ask why a classmate with the same diagnosis gets around differently. What should the therapist assess to explain their daughter’s mobility?"
   }

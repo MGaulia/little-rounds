@@ -4,16 +4,16 @@
     "development",
     "everyday"
   ],
-  "question": "She can get up at home. How can we help her use the skill at nursery?",
+  "question": "She can stand up from a chair at home. How can we help her do it at nursery?",
   "followup": {
-    "prompt": "A three-year-old with developmental delay can stand from her low chair at home without hands-on help. At nursery, an adult still lifts her from a chair of the same height before outdoor play. She is comfortable trying with that adult. What change would help her use the skill there?",
+    "prompt": "A three-year-old with developmental delay can stand up from a low chair at home without help. At nursery, a staff member lifts her from a chair of the same height before outdoor play. She’s comfortable trying with that person nearby. How could you help her use this skill at nursery?",
     "options": [
       "Increase the number of stands she does on her home chair each evening.",
-      "Move on to standing from a lower chair at home to build a reserve of strength.",
-      "Arrange for the nursery adult to give her time to stand herself as the group gets ready to go out."
+      "Practice standing from an even lower chair at home to build strength.",
+      "Ask staff to give her time to stand up as the group gets ready to go out."
     ],
     "correct": 2,
-    "rationale": "She has learned the movement in one setting. A chance to do the same thing in the nursery routine helps her use it with a different adult at the moment she needs it.",
+    "rationale": "She already knows the movement. Waiting gives her a chance to use it with someone else, at the point in the nursery routine when she needs it.",
     "source": 0
   },
   "sources": [

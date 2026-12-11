@@ -12,11 +12,11 @@
   "question": "Since hurting my ankle, I find it hard to play at school and wear my usual shoes. Which questionnaire can I use to tell my therapist how my ankle affects daily life?",
   "clues": [
     {
-      "label": "Perspective",
+      "label": "Child’s report",
       "text": "A child can describe the effect of a foot or ankle problem on everyday well-being."
     },
     {
-      "label": "Other perspective",
+      "label": "Parent’s report",
       "text": "A parent or caregiver can also complete a version of the questionnaire about the child."
     },
     {
@@ -46,7 +46,7 @@
     }
   ],
   "followup": {
-    "prompt": "A child describes trouble wearing the shoes they want. How does that response fit the questionnaire’s scored profile?",
+    "prompt": "On the Oxford Ankle Foot Questionnaire for Children, a child reports trouble wearing the shoes they want. How should the therapist score the footwear item?",
     "options": [
       "Record the footwear response separately from the three domain scores",
       "Include the footwear response in the physical-domain calculation",

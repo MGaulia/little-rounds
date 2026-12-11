@@ -5,14 +5,14 @@
   ],
   "question": "The brace sits differently after a growth spurt. What now?",
   "followup": {
-    "prompt": "A teenager is growing and still follows the prescribed schedule for her scoliosis brace. Since her growth spurt, the brace sits at a different level on her trunk. What should her physio suggest?",
+    "prompt": "A teenager wears her scoliosis brace for the prescribed hours each day. Since a growth spurt, it sits at a different height on her trunk. What should her physiotherapist suggest?",
     "options": [
       "Increase her daily wear time to make up for the change in fit.",
-      "Keep the same brace and wait for it to feel painful before asking for a review.",
-      "Arrange a fit review with the brace team to decide whether it needs adjusting or replacing."
+      "Keep the current brace until her next scheduled visit unless it hurts.",
+      "Ask the brace team to check whether it needs adjusting or replacing."
     ],
     "correct": 2,
-    "rationale": "The brace was designed for her earlier size and shape. A change with growth calls for the prescribing team and orthotist to reassess the fit. Wearing it longer does not tell the team whether it still applies correction where intended.",
+    "rationale": "Growth can change where the brace applies pressure. The prescribing team and orthotist should reassess the fit. Extra hours in the brace won’t correct a poor fit.",
     "source": 0
   },
   "sources": [

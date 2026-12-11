@@ -7,15 +7,15 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "Our baby was born with the front of one foot pointing up and the middle of the sole bulging downward. What foot condition could cause this shape?",
+  "question": "Our baby was born with an unusually curved sole on one foot. Which foot condition could cause this?",
   "clues": [
     {
       "label": "Onset",
-      "text": "The foot looked this way at birth. Handling it does not seem painful."
+      "text": "The baby seems comfortable when the clinician handles the foot."
     },
     {
       "label": "Forefoot",
-      "text": "The front of the foot points upward toward the shin."
+      "text": "The forefoot points up toward the shin."
     },
     {
       "label": "Sole",
@@ -39,11 +39,11 @@
     }
   ],
   "followup": {
-    "prompt": "The orthopaedic team proposes a series of casts before deciding what correction is still needed. What is the main purpose of these initial casts?",
+    "prompt": "A baby with congenital vertical talus is starting a series of casts. What does the orthopedic team hope to achieve before deciding whether the foot needs further correction?",
     "options": [
       "Maintain an already corrected foot while the joint capsule heals",
       "Build up the muscles that lift the front of the foot",
-      "Stretch tight tissues and bring the forefoot into better alignment with the hindfoot"
+      "Stretch tight tissues to align the forefoot and hindfoot"
     ],
     "correct": 2,
     "rationale": "The initial casts progressively improve alignment. A cast used after an operation has a different purpose, which is to hold the corrected foot while it heals.",

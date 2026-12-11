@@ -4,16 +4,16 @@
     "assessment",
     "gait"
   ],
-  "question": "What can equal hop distances hide after a childhood ACL injury?",
+  "question": "Do matching hop distances mean he’s ready to change direction at speed?",
   "followup": {
-    "prompt": "Late in rehabilitation after an ACL injury, an 11-year-old who has not yet reached puberty hops about the same distance on each leg. On the injured side, he lands stiffly and repeatedly loses control of the landing. His family takes the equal distances as a green light for cutting drills. What should the physiotherapist prioritize?",
+    "prompt": "An 11-year-old who hasn’t reached puberty is in the later stages of rehab after an ACL injury. He hops about as far on the injured leg as on the other leg, but he lands stiffly and often loses control on the injured side. His family asks if he’s ready for cutting drills. What should you prioritize?",
     "options": [
-      "Use the distance symmetry as clearance and review the landing after team training",
-      "Average more distance trials and use that result alone to choose his next phase",
-      "Assess and train landing control, then review movement quality alongside the other readiness criteria"
+      "Start cutting drills based on the hop distances and check his landing after training",
+      "Repeat the hop test and use his average distance on each side to decide",
+      "Work on landing control and reassess it alongside other signs of readiness"
     ],
     "correct": 2,
-    "rationale": "Hop distance captures how far he travels. It can miss how he absorbs the landing and controls his leg. In a prepubertal child, movement quality and the wider clinical assessment are important when deciding whether to progress.",
+    "rationale": "Two hops can cover the same distance even if the child absorbs the landing differently on each side. In a prepubertal child, the quality of the movement matters alongside the rest of the clinical assessment.",
     "source": 0
   },
   "sources": [
