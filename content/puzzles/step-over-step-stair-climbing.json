@@ -1,0 +1,69 @@
+{
+  "id": "step-over-step-stair-climbing",
+  "answer": "Step-over-step stair climbing",
+  "aliases": [
+    "Step over step",
+    "Step over step pattern",
+    "Reciprocal stair climbing",
+    "Reciprocal stairs",
+    "Reciprocal stepping",
+    "Reciprocal pattern",
+    "Alternating feet",
+    "Alternating steps",
+    "One foot per step",
+    "Reciprocal stair pattern",
+    "Alternating stair climbing",
+    "Reciprocal gait",
+    "Alternating stair pattern"
+  ],
+  "topic": "Motor development",
+  "category": "Movement pattern",
+  "question": "My eight-year-old has cerebral palsy. She uses a different pattern going up and down stairs. What do you call the way she places her feet on the way up?",
+  "clues": [
+    {
+      "label": "Support",
+      "text": "She holds the rail in both directions and I stay close."
+    },
+    {
+      "label": "Coming down",
+      "text": "She brings her feet together on each stair as she comes down."
+    },
+    {
+      "label": "Starting up",
+      "text": "She can start the climb with either foot. Today she puts her right foot on the first stair."
+    },
+    {
+      "label": "Next move",
+      "text": "Her left foot passes her right and lands on the second stair."
+    },
+    {
+      "label": "Footprints",
+      "text": "Her right foot lands on the third stair, then her left on the fourth. Only one foot lands on each stair."
+    }
+  ],
+  "explanation": "In step-over-step or reciprocal stair climbing, the feet take turns landing on successive stairs. She does this going up while holding the rail. Going down, both feet meet on each stair.",
+  "sources": [
+    {
+      "org": "Frontiers in Human Neuroscience",
+      "title": "Children With Developmental Coordination Disorder Show Altered Visuomotor Control During Stair Negotiation Associated With Heightened State Anxiety · Materials and Methods, Protocol",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7731582/"
+    },
+    {
+      "org": "CanChild, McMaster University",
+      "title": "Gross Motor Function Measure score sheet · Dimension E, items 84 to 87",
+      "url": "https://canchild.ca/wp-content/uploads/2025/01/gmfm-88_and_66_scoresheet-V4.pdf?license=yes#page=4"
+    }
+  ],
+  "followup": {
+    "prompt": "A parent says, “My daughter takes turns leading with each foot when she goes downstairs now.” Which question would help you tell whether she’s using a step-over-step pattern?",
+    "casePrompt": "A month later, her dad says, “She takes turns leading with each foot when she goes downstairs now.” What would you ask to check whether she’s using a step-over-step pattern on the way down too?",
+    "options": [
+      "“Does she start each flight of stairs with a different foot?”",
+      "“Does she need to pause before moving her other foot?”",
+      "“Does her other foot land beside the first one or on the stair below it?”"
+    ],
+    "correct": 2,
+    "rationale": "She could switch the foot she leads with and still bring both feet together on each stair. In a step-over-step descent, the other foot passes the first and lands one stair lower.",
+    "source": 0
+  }
+}
