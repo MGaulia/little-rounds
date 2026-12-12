@@ -1,0 +1,68 @@
+{
+  "id": "inhaler-spacer",
+  "answer": "Inhaler spacer",
+  "aliases": [
+    "Spacer",
+    "Asthma spacer",
+    "Spacer device",
+    "Spacer chamber",
+    "Valved holding chamber",
+    "Holding chamber",
+    "VHC",
+    "Valved spacer",
+    "AeroChamber",
+    "Puffer spacer",
+    "Metered-dose inhaler spacer",
+    "MDI spacer"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Device",
+  "question": "My seven-year-old is learning to use her asthma inhaler at school. What piece of equipment could help her get more of the medicine into her lungs?",
+  "clues": [
+    {
+      "label": "Timing",
+      "text": "She often presses the inhaler before she starts to breathe in."
+    },
+    {
+      "label": "Where the spray goes",
+      "text": "With this device, less medicine lands in her mouth and throat."
+    },
+    {
+      "label": "Fit",
+      "text": "She can use it with a mouthpiece or a face mask."
+    },
+    {
+      "label": "Airflow",
+      "text": "The model she tries has a one-way valve that opens when she breathes in."
+    },
+    {
+      "label": "Setup",
+      "text": "Her metered-dose inhaler fits into one end of a hollow tube. The tube briefly holds each puff until she breathes it in."
+    }
+  ],
+  "explanation": "A spacer makes it easier to breathe in the spray from a metered-dose inhaler. The model she tried is a valved holding chamber. Its valve keeps her from breathing back into the chamber.",
+  "sources": [
+    {
+      "org": "The Royal Children’s Hospital Melbourne",
+      "title": "Kids Health Info – Asthma spacers, reviewed June 2026",
+      "url": "https://www.rch.org.au/kidsinfo/fact_sheets/Asthma_use_of_spacers/"
+    },
+    {
+      "org": "Aerosol Drug Management Improvement Team (ADMIT)",
+      "title": "Spacer devices for inhaled therapy: why use them, and how? ERJ Open Research, 2018",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6004521/"
+    }
+  ],
+  "followup": {
+    "prompt": "At a routine asthma review, a seven-year-old shows her physiotherapist how she uses her inhaler with a spacer. Even after coaching, she cannot keep her lips sealed around the mouthpiece. She is comfortable wearing a mask. What should they try?",
+    "casePrompt": "Even after coaching, she can’t keep her lips sealed around the mouthpiece. She’s comfortable wearing a mask. What should her physiotherapist try with her?",
+    "options": [
+      "Keep the mouthpiece and have her take extra breaths",
+      "Fit a spacer mask snugly over her nose and mouth",
+      "Fit the mask over her mouth and leave her nose free"
+    ],
+    "correct": 1,
+    "rationale": "Even a school-age child may need a mask if air leaks around the mouthpiece. A comfortable seal over both the nose and mouth helps her breathe in the medicine. Extra breaths cannot fix the leak.",
+    "source": 0
+  }
+}
