@@ -1,0 +1,36 @@
+{
+  "id": "cp-bone-density-after-fracture",
+  "sets": [
+    "assessment",
+    "referrals"
+  ],
+  "question": "Is it time to discuss a bone density scan after one fracture?",
+  "followup": {
+    "prompt": "A nine-year-old with cerebral palsy cannot walk. He has recovered from a broken thigh bone, which his team confirmed was his first low-impact fracture. His vitamin D level is normal. At physio, his dad asks if it’s time for a first bone density scan. What does NICE advise?",
+    "options": [
+      "Consider a bone density scan with specialist guidance after this fracture.",
+      "Wait for a second low-impact fracture before considering a scan.",
+      "Consider a scan only if his vitamin D level falls below the normal range."
+    ],
+    "correct": 0,
+    "rationale": "NICE advises considering a bone density scan (DXA) under specialist guidance after a low-impact fracture in a child with cerebral palsy. His fracture history and inability to walk each raise his risk of low bone density, even with normal vitamin D.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Cerebral palsy in under 25s: assessment and management (NG62, 2017) · Recommendations 1.12.1–1.12.8, especially 1.12.7",
+      "url": "https://www.nice.org.uk/guidance/ng62/chapter/Recommendations#ng62-1_12_7"
+    },
+    {
+      "org": "International Society for Clinical Densitometry",
+      "title": "Official Pediatric Positions (2019) · DXA Assessment in Children and Adolescents with Disease that May Affect the Skeleton",
+      "url": "https://iscd.org/learn/official-positions/pediatric-positions/"
+    },
+    {
+      "org": "American Academy for Cerebral Palsy and Developmental Medicine",
+      "title": "Osteoporosis in Cerebral Palsy · Section I, Target Population and Fragility Fracture Treatment",
+      "url": "https://www.aacpdm.org/publications/care-pathways/osteoporosis-in-cerebral-palsy"
+    }
+  ]
+}
