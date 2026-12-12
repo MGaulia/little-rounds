@@ -1,0 +1,35 @@
+{
+  "id": "prader-willi-school-physio-rewards",
+  "sets": [
+    "everyday"
+  ],
+  "question": "How can a teaching assistant encourage balance practice at school?",
+  "followup": {
+    "prompt": "An eight-year-old with Prader-Willi syndrome practices stepping over low hurdles at school in England. His family and school have agreed what he eats at snack time and when. He likes collecting stars. His teaching assistant asks the physio how to reward his effort. What would you suggest?",
+    "options": [
+      "Praise his effort and let him add a star to his chart.",
+      "Let him earn an earlier snack by completing the course.",
+      "Let him trade a row of stars for an extra piece of fruit."
+    ],
+    "correct": 0,
+    "rationale": "Praise and a star recognize his effort. His snack stays the same and comes at the usual time, however practice goes.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Prader-Willi Syndrome Association UK",
+      "title": "Information for School and College staff · Rewards, page 4",
+      "url": "https://irp.cdn-website.com/1b38aac2/files/uploaded/Information%20for%20Schools%20and%20Colleges%202023.pdf#page=4"
+    },
+    {
+      "org": "NHS",
+      "title": "Prader-Willi syndrome · Management, Exercise",
+      "url": "https://www.nhs.uk/conditions/prader-willi-syndrome/living-with/"
+    },
+    {
+      "org": "Endocrine Connections",
+      "title": "Prader–Willi syndrome: guidance for children and transition into adulthood · Food security",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11301552/"
+    }
+  ]
+}
