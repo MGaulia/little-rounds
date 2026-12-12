@@ -1,0 +1,72 @@
+{
+  "id": "timed-up-and-go",
+  "answer": "Timed Up and Go test",
+  "aliases": [
+    "TUG",
+    "TUG test",
+    "Timed Up and Go",
+    "Timed Up & Go",
+    "Timed Up & Go test",
+    "Modified Timed Up and Go",
+    "Modified Timed Up and Go test",
+    "Modified TUG",
+    "mTUG",
+    "Pediatric Timed Up and Go",
+    "Paediatric Timed Up and Go"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Assessment",
+  "question": "My eight-year-old has cerebral palsy. She walks on her own but takes a long time to get from her desk to the bookshelf and back. Which mobility test is her physiotherapist using?",
+  "clues": [
+    {
+      "label": "Practice",
+      "text": "She tries the task once before the therapist records how many seconds it takes."
+    },
+    {
+      "label": "Starting position",
+      "text": "She sits on a sturdy stool with both feet flat on the floor."
+    },
+    {
+      "label": "Target",
+      "text": "In this children’s version, she walks over to touch a star taped to the wall."
+    },
+    {
+      "label": "Return trip",
+      "text": "At the star, she turns around and walks back to the same stool."
+    },
+    {
+      "label": "Timing",
+      "text": "The star is three metres away. The therapist starts the clock as she leaves the seat and stops it when she sits down again."
+    }
+  ],
+  "explanation": "The Timed Up and Go test combines getting up, walking, turning and sitting down in one timed task. In this modified version, the star shows the child where to turn.",
+  "sources": [
+    {
+      "org": "Dhote, Khatri and Ganvir, Journal of Pediatric Neurosciences",
+      "title": "Reliability of “Modified timed up and go” test in children with cerebral palsy",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3519092/"
+    },
+    {
+      "org": "Yun, Kim and Kim, Journal of Physical Therapy Science",
+      "title": "Partial correlation between lower muscle thickness, 10-meter walk test, and the timed up & go test in children with spastic cerebral palsy",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4905922/"
+    },
+    {
+      "org": "Shirley Ryan AbilityLab, Rehabilitation Measures Database",
+      "title": "10 Meter Walk Test",
+      "url": "https://www.sralab.org/rehabilitation-measures/10-meter-walk-test"
+    }
+  ],
+  "followup": {
+    "prompt": "An eight-year-old with cerebral palsy now takes less time to get up from a stool, walk to a star on the wall and return to sit down. Which result would you compare across visits to see if she walks faster in a straight line?",
+    "casePrompt": "She finishes faster at her next visit. Her parents ask if she’s walking faster in a straight line. Which result would you compare across visits?",
+    "options": [
+      "Time from leaving the seat to touching the star",
+      "Time to cover the middle six metres of a straight ten-metre walk",
+      "Time from touching the star to sitting down again"
+    ],
+    "correct": 1,
+    "rationale": "Timing the same stretch of straight walking at each visit lets the therapist compare walking speed. The trip out includes getting up. The trip back includes turning and sitting down. Either could take less time even if her walking speed stayed the same.",
+    "source": 1
+  }
+}
