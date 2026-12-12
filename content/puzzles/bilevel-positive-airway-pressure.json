@@ -1,0 +1,63 @@
+{
+  "id": "bilevel-positive-airway-pressure",
+  "answer": "Bilevel positive airway pressure",
+  "aliases": [
+    "BiPAP",
+    "BPAP",
+    "Bilevel ventilation",
+    "Bilevel noninvasive ventilation",
+    "Bilevel NIV",
+    "Bilevel PAP",
+    "BiPAP ventilation"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Intervention",
+  "question": "My ten-year-old sleeps with a mask connected to a machine that helps him breathe. Which specific form of noninvasive ventilation does he use?",
+  "clues": [
+    {
+      "label": "At school",
+      "text": "Before he started treatment, he often felt sleepy and found it hard to concentrate in class."
+    },
+    {
+      "label": "Sleep study",
+      "text": "His breathing became too shallow during sleep and carbon dioxide built up in his blood."
+    },
+    {
+      "label": "Goal",
+      "text": "The machine helps him take deeper breaths so his breathing muscles do less work."
+    },
+    {
+      "label": "Breathing out",
+      "text": "The machine keeps some positive pressure in his airway even as he breathes out."
+    },
+    {
+      "label": "Breathing in",
+      "text": "There are two set pressures. The machine switches to the higher one as he breathes in and the lower one as he breathes out."
+    }
+  ],
+  "explanation": "Bilevel positive airway pressure (BPAP or BiPAP) provides higher pressure as he breathes in and lower pressure as he breathes out. That difference helps him take deeper breaths and clear carbon dioxide. Standard fixed CPAP delivers the same pressure throughout the breath.",
+  "sources": [
+    {
+      "org": "Sheffield Children’s NHS Foundation Trust",
+      "title": "Bi-level ventilation, Home Ventilation resource HV1",
+      "url": "https://library.sheffieldchildrens.nhs.uk/bi-level-ventilation/"
+    },
+    {
+      "org": "Great Ormond Street Hospital for Children NHS Foundation Trust",
+      "title": "Non-Invasive Ventilation, 0424PAT0018, April 2024",
+      "url": "https://www.gosh.nhs.uk/conditions-and-treatments/procedures-and-treatments/non-invasive-ventilation/"
+    }
+  ],
+  "followup": {
+    "prompt": "A ten-year-old uses bilevel ventilation at home. Air still leaks around the edge of his mask after his parents tightened the straps. The bridge of his nose is sore each morning despite the protective dressing his team supplied. The skin is intact. What should his physiotherapist suggest?",
+    "casePrompt": "Air still leaks around the edge of his mask after his parents tightened the straps. The bridge of his nose is sore each morning despite the protective dressing his team supplied. The skin is intact. What should his physiotherapist suggest?",
+    "options": [
+      "Ask the home ventilation team to check his skin and reassess the mask fit",
+      "Keep the straps at the same tension and request a thicker dressing",
+      "Add short daytime sessions to help him get used to wearing the mask"
+    ],
+    "correct": 0,
+    "rationale": "A tight mask can cause pressure damage and still leak. His team can check where the mask presses and whether another mask would fit better. A dressing alone won’t fix the leak.",
+    "source": 0
+  }
+}
