@@ -1,0 +1,36 @@
+{
+  "id": "headache-new-unsteady-walk",
+  "sets": [
+    "referrals",
+    "gait"
+  ],
+  "question": "How quickly does a child with a headache and a new balance problem need help?",
+  "followup": {
+    "prompt": "A nine-year-old in England comes to physio for heel pain. He has a headache and keeps veering to either side as he walks. His heels don’t hurt today. His dad says he was walking normally this morning. What should the physiotherapist do first?",
+    "options": [
+      "Stop the session and refer immediately to acute pediatric services.",
+      "Arrange a GP appointment for tomorrow to review the headache and balance change.",
+      "Try a short rest and repeat the walking assessment before deciding on referral."
+    ],
+    "correct": 0,
+    "rationale": "A new change in walking needs immediate assessment. A headache together with sudden loss of balance is another warning sign. Use the local emergency pathway even if the heel pain has settled.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Suspected neurological conditions: recognition and referral (NG127, updated 2023) · 1.25.1, 1.21.1 and 1.31.1",
+      "url": "https://www.nice.org.uk/guidance/ng127/chapter/Recommendations-for-children-aged-under-16#ng127-1_25_1"
+    },
+    {
+      "org": "NHS",
+      "title": "Headaches (April 2024) · When and where to get medical help, Immediate action required",
+      "url": "https://www.nhs.uk/symptoms/headaches/"
+    },
+    {
+      "org": "The Royal Children’s Hospital Melbourne",
+      "title": "Clinical practice guidelines: Headache (December 2022) · Examination and Consider consultation with local paediatric team when",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Headache/"
+    }
+  ]
+}
