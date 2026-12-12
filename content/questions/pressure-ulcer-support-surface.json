@@ -1,0 +1,30 @@
+{
+  "id": "pressure-ulcer-support-surface",
+  "sets": [
+    "everyday"
+  ],
+  "question": "What if changing position still leaves pressure on a sore?",
+  "followup": {
+    "prompt": "A ten-year-old in hospital has a pressure ulcer over her tailbone. She can’t turn by herself. Even with help to change position and a specialist foam mattress, the team can’t keep pressure off the ulcer. What should the physiotherapist discuss with the team?",
+    "options": [
+      "Add folded towels over the foam mattress to cushion her tailbone.",
+      "Use an alternating pressure mattress in place of assisted changes of position.",
+      "Consider an alternating pressure mattress suited to her size and weight if she tolerates it."
+    ],
+    "correct": 2,
+    "rationale": "An alternating pressure mattress changes which areas bear her weight. The team can consider one because the current plan isn’t relieving enough pressure. She’ll still need help to change position. Extra layers can interfere with how a mattress spreads pressure.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Pressure ulcers: prevention and management (CG179, 2014) · Children and young people, 1.5.10–1.5.13",
+      "url": "https://www.nice.org.uk/guidance/cg179/chapter/recommendations#pressure-redistributing-devices-4"
+    },
+    {
+      "org": "The Royal Children’s Hospital Melbourne",
+      "title": "Pressure injury prevention and management (April 2022) · Support surfaces and Pressure injury/wound management",
+      "url": "https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Pressure_injury_prevention_and_management/"
+    }
+  ]
+}
