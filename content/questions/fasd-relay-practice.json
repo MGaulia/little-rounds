@@ -1,0 +1,31 @@
+{
+  "id": "fasd-relay-practice",
+  "sets": [
+    "everyday",
+    "development"
+  ],
+  "question": "How can we check she understands her part in a relay?",
+  "followup": {
+    "prompt": "An eight-year-old with fetal alcohol spectrum disorder wants to join a school relay. She can run and pass a beanbag. She repeats the instructions exactly. “Run around the cone and hand the beanbag to the next runner.” How can her physiotherapist check she knows what to do on her own?",
+    "options": [
+      "Stand in as the next runner and invite her to show you a practice turn.",
+      "Run the route beside her and see if she can copy each move.",
+      "Ask her to talk a teammate through the route as they run it."
+    ],
+    "correct": 0,
+    "rationale": "A practice turn lets her show how she puts the words into action. Running alongside her can help her learn the route, but she could follow your lead without knowing where to go next.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "University of Sydney, Learning with FASD",
+      "title": "Language and communication strategies to support primary aged children with FASD · Strategies, p. 2",
+      "url": "https://learningwithfasd.org.au/wp-content/uploads/Language-and-communication.pdf"
+    },
+    {
+      "org": "Healthy Child Manitoba Office and Manitoba Education and Training",
+      "title": "What Educators Need to Know about FASD (2018) · Motor Skills, p. 9, and Language, p. 15",
+      "url": "https://www.gov.mb.ca/fs/fasd/pubs/fasdeducators_en.pdf"
+    }
+  ]
+}
