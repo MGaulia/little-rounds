@@ -1,0 +1,70 @@
+{
+  "id": "talk-test",
+  "answer": "Talk test",
+  "aliases": [
+    "The talk test",
+    "Talking test",
+    "Conversation test",
+    "Talk and sing test"
+  ],
+  "topic": "Cardiorespiratory",
+  "category": "Assessment",
+  "question": "A ten-year-old walks to school with her dad. What simple test can they use on the way to tell if she’s walking at a moderate intensity?",
+  "clues": [
+    {
+      "label": "On the way",
+      "text": "They can check while she walks, without a watch or a heart rate monitor."
+    },
+    {
+      "label": "Her pace",
+      "text": "At the same speed, the walk might feel easy for Dad and more demanding for her."
+    },
+    {
+      "label": "Breathing",
+      "text": "As she picks up the pace, she feels warmer and breathes faster."
+    },
+    {
+      "label": "Conversation",
+      "text": "She can still chat comfortably with Dad about her plans for the day."
+    },
+    {
+      "label": "A familiar tune",
+      "text": "She can sing her favorite song easily at rest. At this pace she can’t sing along."
+    }
+  ],
+  "explanation": "The talk test gives a rough guide to effort. At moderate intensity she can talk but can’t sing. At vigorous intensity she can only say a few words before pausing for breath.",
+  "sources": [
+    {
+      "org": "UK Chief Medical Officers",
+      "title": "Physical activity guidelines · Cardiovascular activity and children and young people aged 5 to 18",
+      "url": "https://www.gov.uk/government/publications/physical-activity-guidelines-uk-chief-medical-officers-report/uk-chief-medical-officers-physical-activity-guidelines#children-and-young-people-guidelines"
+    },
+    {
+      "org": "NHS",
+      "title": "Physical activity guidelines for children and young people · What counts as moderate activity?",
+      "url": "https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-children-and-young-people/"
+    },
+    {
+      "org": "Centers for Disease Control and Prevention",
+      "title": "How to Measure Physical Activity Intensity · Relative intensity, Talk Test",
+      "url": "https://www.cdc.gov/physical-activity-basics/measuring/index.html"
+    },
+    {
+      "org": "Centers for Disease Control and Prevention",
+      "title": "Child Activity: An Overview · How do I measure aerobic intensity?",
+      "url": "https://www.cdc.gov/physical-activity-basics/guidelines/children.html"
+    }
+  ],
+  "followup": {
+    "prompt": "A ten-year-old usually chats and sings with ease. On the walk to school she can talk but can’t sing. When she plays tag at break or runs relays in PE, she pauses for breath every few words. She sits between relay turns. Which parts of her day count as moderate or vigorous activity?",
+    "options": [
+      "The walk, tag and the whole PE lesson",
+      "Tag and her relay runs only",
+      "The walk, tag and her relay runs"
+    ],
+    "correct": 2,
+    "rationale": "The walk sounds moderate because she can talk but can’t sing. Her breathing during tag and the relay runs suggests vigorous effort. Short bursts of play count. Time sitting between turns doesn’t.",
+    "source": 0,
+    "casePrompt": "On the walk she can talk but can’t sing. When she plays tag or runs relays in PE, she pauses for breath every few words. She sits between relay turns. Which parts of her day count as moderate or vigorous activity?"
+  }
+}

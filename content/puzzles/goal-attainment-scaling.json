@@ -1,0 +1,59 @@
+{
+  "id": "goal-attainment-scaling",
+  "answer": "Goal Attainment Scaling",
+  "aliases": [
+    "GAS",
+    "Goal Attainment Scale",
+    "Goal Attainment Scales"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Assessment",
+  "question": "My nine-year-old wants to push her wheelchair farther along the corridor on her way to lunch. Which assessment can we use with her physiotherapist to track progress toward that goal?",
+  "clues": [
+    {
+      "label": "School route",
+      "text": "The girl and her therapist divide the corridor into four equal sections and count how many she completes before she needs a push."
+    },
+    {
+      "label": "Family discussion",
+      "text": "Together with her family and therapist, she sets a target for the end of term."
+    },
+    {
+      "label": "Possible outcomes",
+      "text": "Before practice begins, they describe what falling short of that target or going beyond it would look like."
+    },
+    {
+      "label": "Review",
+      "text": "At the end of term, they match her performance on the same route to one of five descriptions written for her."
+    },
+    {
+      "label": "Scoring",
+      "text": "The scores range from −2 to +2, with the expected outcome in the middle."
+    }
+  ],
+  "explanation": "Goal Attainment Scaling turns a personal goal into a set of outcomes the child, family and therapist can recognize. Here, each level describes how far she wheels herself before she needs help.",
+  "sources": [
+    {
+      "org": "Kascak, Keller and Dodds, Behavioral Sciences",
+      "title": "Use of Goal Attainment Scaling to Measure Educational and Rehabilitation Improvements in Children with Multiple Disabilities",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10451652/"
+    },
+    {
+      "org": "Bard-Pondarré and colleagues, Journal of Rehabilitation Medicine",
+      "title": "Goal attainment scaling in rehabilitation: An educational review providing a comprehensive didactical tool box for implementing goal attainment scaling",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10301855/"
+    }
+  ],
+  "followup": {
+    "prompt": "A pupil used to wheel herself one full section down a corridor before needing a push. Her five-level Goal Attainment Scale counts full sections completed without help. The target was two by the end of term. She now finishes two and needs a push during the third. What score should the therapist record?",
+    "casePrompt": "Her five-level scale counts full sections she completes without help. She started at one and aimed for two by the end of term. She now finishes two and needs a push during the third. What score should the therapist record?",
+    "options": [
+      "+1 because she managed one more section than at the start",
+      "−1 because she still needed help to finish the corridor",
+      "0 because she completed the agreed number of sections"
+    ],
+    "correct": 2,
+    "rationale": "Zero means she met the agreed target. She improved from one section to two. A score of +1 would mean she went beyond the target, in this case completing a third section without help.",
+    "source": 0
+  }
+}

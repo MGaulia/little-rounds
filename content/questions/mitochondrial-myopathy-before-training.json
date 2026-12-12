@@ -1,0 +1,35 @@
+{
+  "id": "mitochondrial-myopathy-before-training",
+  "sets": [
+    "assessment"
+  ],
+  "question": "What should we check before a child with mitochondrial myopathy starts training?",
+  "followup": {
+    "prompt": "A 12-year-old recently diagnosed with primary mitochondrial myopathy wants to train for a family bike ride. He feels well. His referral lists just one heart test, a normal resting ECG. What should his physiotherapist do before starting the training program?",
+    "options": [
+      "Use the normal ECG to start short, supervised rides with pulse checks",
+      "Ask his team for an exercise stress test as the next routine screen",
+      "Check with his team whether he has also had an echocardiogram"
+    ],
+    "correct": 2,
+    "rationale": "Mitochondrial disease can affect the heart before symptoms appear. An ECG records electrical activity. An echocardiogram shows the heart’s structure and how well it pumps. Both are part of baseline screening. His team can use the findings to guide training.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Mitochondrial Medicine Society",
+      "title": "Patient care standards for primary mitochondrial disease (2017), Cardiology, recommendation 2a",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7804217/#S6"
+    },
+    {
+      "org": "Mitochondrial Medicine Society",
+      "title": "Diagnosis and management of mitochondrial disease (2015), Consensus recommendations for exercise, item 4",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5000852/#S23"
+    },
+    {
+      "org": "Brambilla and colleagues, Anna Meyer Children’s Hospital",
+      "title": "Impact of cardiovascular involvement on the clinical course of paediatric mitochondrial disorders (2020), Cardiovascular involvement",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7393884/#Sec10"
+    }
+  ]
+}

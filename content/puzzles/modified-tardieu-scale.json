@@ -1,0 +1,62 @@
+{
+  "id": "modified-tardieu-scale",
+  "answer": "Modified Tardieu Scale",
+  "aliases": [
+    "MTS",
+    "Modified Tardieu",
+    "Modified Tardieu test",
+    "Tardieu",
+    "Tardieu scale",
+    "Tardieu test"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Assessment",
+  "question": "My six-year-old has cerebral palsy. His calf feels stiff when I help him put on his shoes. Which assessment is his physiotherapist using to check how his calf responds to a stretch?",
+  "clues": [
+    {
+      "label": "Position",
+      "text": "He lies on his back and relaxes while the therapist moves his foot toward his shin."
+    },
+    {
+      "label": "What it feels like",
+      "text": "The therapist grades the way his calf resists the movement."
+    },
+    {
+      "label": "Slow stretch",
+      "text": "Moving his foot very slowly, she measures how far his ankle can bend."
+    },
+    {
+      "label": "Fast stretch",
+      "text": "When she moves his foot quickly, she feels a sudden catch before the end of that range."
+    },
+    {
+      "label": "Two angles",
+      "text": "She records the angle of the catch as R1 and the end of the slow stretch as R2."
+    }
+  ],
+  "explanation": "The Modified Tardieu Scale records how a muscle responds to stretches at different speeds. It distinguishes the point where the calf catches during a fast stretch from the full range available during a slow stretch.",
+  "sources": [
+    {
+      "org": "Shirley Ryan AbilityLab, Rehabilitation Measures Database",
+      "title": "Tardieu Scale/Modified Tardieu Scale · Key Descriptions, Joint Angle (March 2016)",
+      "url": "https://www.sralab.org/rehabilitation-measures/tardieu-scalemodified-tardieu-scale"
+    },
+    {
+      "org": "Yoo and colleagues, Yonsei University College of Medicine",
+      "title": "Reliability of the Modified Ashworth and Modified Tardieu Scales with Standardized Movement Speeds in Children with Spastic Cerebral Palsy (2022) · Sections 2.2–2.3 and 5",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9221939/"
+    }
+  ],
+  "followup": {
+    "prompt": "A physiotherapist repeats the Modified Tardieu assessment of a child’s calf with his knee in the same position. R2 is unchanged. R1 is now closer to R2. What do the measurements show?",
+    "casePrompt": "At his next visit, she repeats the assessment with his knee in the same position. R2 is unchanged. R1 is now closer to R2. What do the measurements show?",
+    "options": [
+      "The catch on the fast stretch was closer to the end of his available range.",
+      "His ankle bent farther when the therapist moved it slowly.",
+      "He could lift his foot farther toward his shin without help."
+    ],
+    "correct": 0,
+    "rationale": "R1 marks the catch on the fast stretch. R2 measures the full passive range, which stayed the same. Both readings come from the therapist moving his foot. They can’t tell us how far he can lift it himself.",
+    "source": 0
+  }
+}

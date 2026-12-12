@@ -1,0 +1,66 @@
+{
+  "id": "getting-into-sitting",
+  "answer": "Getting into sitting",
+  "aliases": [
+    "Lying to sitting",
+    "Side-lying to sitting",
+    "Supine to sit",
+    "Transition to sitting",
+    "Moving into sitting",
+    "Getting to a sitting position",
+    "Sitting up from lying",
+    "Sit up from lying",
+    "Lying to sit",
+    "Sitting up"
+  ],
+  "topic": "Motor development",
+  "category": "Movement skill",
+  "question": "My baby starts on her back on the play mat. She’s found a new way to get upright so she can play with both hands. What movement has she learned?",
+  "clues": [
+    {
+      "label": "On the mat",
+      "text": "She turns toward a cloth book beside her and rolls onto her side."
+    },
+    {
+      "label": "First push",
+      "text": "She props herself on one forearm and lifts her head and shoulder."
+    },
+    {
+      "label": "Hands",
+      "text": "She presses her palms into the mat and straightens her arms to lift her chest."
+    },
+    {
+      "label": "Weight shift",
+      "text": "As her trunk comes upright, her weight shifts from her hands onto her bottom."
+    },
+    {
+      "label": "Ready to play",
+      "text": "She ends up seated with the book in her lap. Nobody had to lift or steady her."
+    }
+  ],
+  "explanation": "She rolls onto her side and pushes herself up to sit. The new skill is making that whole movement on her own. She might already have been able to stay upright when someone sat her down.",
+  "sources": [
+    {
+      "org": "Centers for Disease Control and Prevention",
+      "title": "Milestones by 9 Months",
+      "url": "https://www.cdc.gov/act-early/milestones/9-months.html"
+    },
+    {
+      "org": "Cambridgeshire Children’s Physiotherapy Service, East of England Community Health and Care NHS Trust",
+      "title": "Activities to support your baby’s movement",
+      "url": "https://www.cambspborochildrenshealth.nhs.uk/services/cambridgeshire-childrens-physiotherapy-service/activities-to-support-your-babys-movement/"
+    }
+  ],
+  "followup": {
+    "prompt": "In a home video, a dad steadies his baby’s hips as she pushes up from her side to sit. He lets go and she stays seated, playing with both hands. What can you tell from this video alone?",
+    "casePrompt": "In an earlier video, Dad steadies her hips as she pushes up to sit, then lets go. She stays seated, playing with both hands. What could you tell from that video alone?",
+    "options": [
+      "She could sit without support but needed help to get there.",
+      "She could sit unsupported. Whether she needed help to get there was unclear.",
+      "She could get into sitting and stay there without help."
+    ],
+    "correct": 1,
+    "rationale": "The CDC lists getting into sitting and sitting without support as separate skills. Dad helped her up in this clip. To find out whether she needed that help, ask what she does when he waits and watches.",
+    "source": 0
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "tilt-in-space-wheelchair",
+  "answer": "Tilt-in-space wheelchair",
+  "aliases": [
+    "Tilt-in-space",
+    "Tilt-in-space chair",
+    "Tilt wheelchair",
+    "Wheelchair tilt",
+    "Power tilt",
+    "Posterior tilt",
+    "Tilt",
+    "TIS",
+    "TIS wheelchair",
+    "Tilt in space seating",
+    "Tilt in space system",
+    "Wheelchair tilt in space"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Rehabilitation equipment",
+  "question": "My daughter changes position in her wheelchair for story time. What kind of wheelchair lets her lean back like this?",
+  "clues": [
+    {
+      "label": "Control",
+      "text": "She presses a switch on her armrest while the chair stays parked."
+    },
+    {
+      "label": "Back support",
+      "text": "The backrest moves backward with her, supporting her shoulders."
+    },
+    {
+      "label": "Seat",
+      "text": "The front edge of the seat rises higher than the back edge."
+    },
+    {
+      "label": "Legs",
+      "text": "The legrests move with the seat. Her knees stay bent at the same angle."
+    },
+    {
+      "label": "Side view",
+      "text": "The seat and backrest tip back together. The angle between them stays the same."
+    }
+  ],
+  "explanation": "With tilt-in-space, the whole seating system tips as one unit. Recline alone would open the angle between the seat and backrest while leaving the seat at the same slope.",
+  "sources": [
+    {
+      "org": "Rehabilitation Engineering and Assistive Technology Society of North America (RESNA)",
+      "title": "RESNA Position on the Application of Tilt, Recline, and Elevating Legrests for Wheelchairs (2015), section IV.A, pp. 4–5",
+      "url": "https://www.resna.org/Portals/0/Documents/Position%20Papers/RESNA%20PP%20on%20Tilt%20Recline_2017.pdf"
+    },
+    {
+      "org": "St. Jude Children’s Research Hospital",
+      "title": "How to Use a Wheelchair · Reclining wheelchairs (February 2020)",
+      "url": "https://together.stjude.org/en-us/medical-care/rehabilitation/how-to-use-a-wheelchair.html"
+    }
+  ],
+  "followup": {
+    "prompt": "A child tries a wheelchair with tilt and recline. The seat slopes farther back and the angle between the seat and backrest opens up. Which functions did the child use?",
+    "casePrompt": "At her next fitting, the seat slopes farther back and the angle between the seat and backrest opens up. Which functions did she use?",
+    "options": [
+      "Tilt alone",
+      "Recline alone",
+      "Tilt and recline together"
+    ],
+    "correct": 2,
+    "rationale": "Tilt changes the slope of the seat. Recline opens the angle between the seat and backrest. Both changes are visible here.",
+    "source": 0
+  }
+}

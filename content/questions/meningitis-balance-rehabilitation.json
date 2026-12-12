@@ -1,0 +1,36 @@
+{
+  "id": "meningitis-balance-rehabilitation",
+  "sets": [
+    "everyday",
+    "gait"
+  ],
+  "question": "When should balance practice start after bacterial meningitis?",
+  "followup": {
+    "prompt": "An eight-year-old is going home after bacterial meningitis that started at home. He walks on level ground but still needs help on stairs. His hospital team has assessed the balance problem and says he can practice safely with supervision. His classroom is upstairs. When should the physiotherapist start working on balance and mobility?",
+    "options": [
+      "At his first clinic review, if he still needs help on stairs",
+      "As soon as possible, while the team plans how he’ll reach his classroom",
+      "After his first week back, once staff have seen how he manages at school"
+    ],
+    "correct": 1,
+    "rationale": "The team has already identified a balance problem that affects his daily life. Supervised rehabilitation can start now. The clinic review and feedback from school can help the therapist adjust the plan as he recovers.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "World Health Organization",
+      "title": "WHO guidelines on meningitis diagnosis, treatment and care (2025) · C.3 Rehabilitation, p. 59, and Annex 3, p. 96",
+      "url": "https://iris.who.int/server/api/core/bitstreams/f2a6cc96-7387-42c5-9a63-f5fa4216f58c/content#page=85"
+    },
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Meningitis (bacterial) and meningococcal disease (NG240, 2024) · Planning for care after discharge, 1.12.9–1.12.15",
+      "url": "https://www.nice.org.uk/guidance/ng240/chapter/Recommendations#ng240-1_12_9"
+    },
+    {
+      "org": "Meningitis Research Foundation",
+      "title": "What are the after-effects of meningitis? · Possible after-effects and follow-up care",
+      "url": "https://www.meningitis.org/about-meningitis/meningitis-after-effects/"
+    }
+  ]
+}

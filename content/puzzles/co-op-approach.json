@@ -1,0 +1,67 @@
+{
+  "id": "co-op-approach",
+  "answer": "CO-OP approach",
+  "aliases": [
+    "CO-OP",
+    "Cognitive Orientation to daily Occupational Performance",
+    "CO-OP therapy",
+    "Cognitive Orientation to Occupational Performance",
+    "Cognitive Orientation to daily Occupational Performance approach",
+    "Goal Plan Do Check"
+  ],
+  "topic": "Motor development",
+  "category": "Rehabilitation approach",
+  "question": "My nine-year-old has developmental coordination disorder. She wants to jump rope with her friends at recess, but the rope keeps catching on her shoes. What approach is her physiotherapist using to help her learn?",
+  "clues": [
+    {
+      "label": "First try",
+      "text": "They watch a short video of her jumping rope to see where it catches."
+    },
+    {
+      "label": "Timing",
+      "text": "The therapist asks her to notice where the rope is when her feet land."
+    },
+    {
+      "label": "Her idea",
+      "text": "She picks one thing to change and talks herself through it on the next jump."
+    },
+    {
+      "label": "After the jump",
+      "text": "She decides whether her idea worked and what to keep or change for the next try."
+    },
+    {
+      "label": "Four steps",
+      "text": "She can use the same four steps for other skills too. She calls them Goal, Plan, Do, Check."
+    }
+  ],
+  "explanation": "CO-OP stands for Cognitive Orientation to daily Occupational Performance. The therapist guides the child as she finds and tests ways to solve a movement problem. She can use Goal, Plan, Do, Check for other skills too.",
+  "sources": [
+    {
+      "org": "International Cognitive Approaches Network",
+      "title": "The CO-OP Approach · Purpose and CO-OP Objectives",
+      "url": "https://www.icancoop.org/pages/the-co-op-approach-1"
+    },
+    {
+      "org": "APTA Academy of Pediatric Physical Therapy",
+      "title": "Developmental Coordination Disorder (DCD) · Intervention: What Physical Therapists Should Know (June 2026), pp. 1–2",
+      "url": "https://pediatricapta.org/sl_files/3481F2A7-8ED2-4D9C-80F01E840E9E2A6A.pdf"
+    },
+    {
+      "org": "Shiozu and Kurasawa, Frontiers in Rehabilitation Sciences",
+      "title": "Cognitive orientation to daily occupational performance (CO-OP) approach as telehealth for a child with developmental coordination disorder: a case report · Table 1 and section 3.3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10461053/"
+    }
+  ],
+  "followup": {
+    "prompt": "A nine-year-old with developmental coordination disorder is learning to jump rope using CO-OP. Watching a replay, she says, “I land before the rope gets to my toes.” Which response best uses guided discovery?",
+    "casePrompt": "Watching a replay, she says, “I land before the rope gets to my toes.” Which response best uses guided discovery?",
+    "options": [
+      "“Can you jump when I clap so you can feel the rhythm?”",
+      "“What could you try next time to let the rope pass under your feet?”",
+      "“Can you watch when I jump and then try to match my timing?”"
+    ],
+    "correct": 1,
+    "rationale": "She’s spotted the timing problem. Asking what she could try gives her a chance to choose and test a solution. Clapping or demonstrating could help her practice, but both give her the therapist’s timing to follow.",
+    "source": 2
+  }
+}

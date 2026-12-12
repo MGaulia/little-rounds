@@ -1,0 +1,35 @@
+{
+  "id": "motor-assessment-after-drowning",
+  "sets": [
+    "assessment"
+  ],
+  "question": "He walks as well as before. Could he still struggle with playground games?",
+  "followup": {
+    "prompt": "A seven-year-old survived a cardiac arrest caused by drowning. At follow-up he walks and climbs stairs as well as before. His parents ask how to check whether he can still hop and change direction during playground games. What should the physiotherapist add to his assessment?",
+    "options": [
+      "Measure how far he walks in six minutes on a level surface.",
+      "Ask his parents to rate how much help he needs to get around at home.",
+      "Use a test of balance and coordination validated for children his age."
+    ],
+    "correct": 2,
+    "rationale": "Walking and climbing stairs can look normal even when a child has trouble with more complex movements. A motor test can check the balance and coordination he needs for play. Walking distance measures endurance, and independence at home tells us little about hopping or turning quickly.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Resuscitation Council UK",
+      "title": "Paediatric Life Support (basic and advanced), 2025 guidelines · Post-discharge care",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines"
+    },
+    {
+      "org": "Hunfeld and colleagues, Resuscitation Plus",
+      "title": "Long-term multidisciplinary follow-up programs in pediatric cardiac arrest survivors (2024), Table 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10847941/"
+    },
+    {
+      "org": "Suominen and Vähätalo, Scandinavian Journal of Trauma, Resuscitation and Emergency Medicine",
+      "title": "Neurologic long term outcome after drowning in children (2012), review of Bell et al. and Conclusion",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3493332/"
+    }
+  ]
+}

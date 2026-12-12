@@ -1,0 +1,61 @@
+{
+  "id": "trendelenburg-sign",
+  "answer": "Trendelenburg sign",
+  "aliases": [
+    "Trendelenburg",
+    "Positive Trendelenburg sign",
+    "Trendelenburg's sign",
+    "Trendelenburg test",
+    "Positive Trendelenburg test",
+    "Contralateral pelvic drop"
+  ],
+  "topic": "Orthopedics",
+  "category": "Movement finding",
+  "question": "An eight-year-old limps on the walk home from school. Her physiotherapist asks her to balance on each foot in turn. What clinical sign is the therapist checking for?",
+  "clues": [
+    {
+      "label": "Starting position",
+      "text": "With both feet on the floor, her hips are level."
+    },
+    {
+      "label": "Support",
+      "text": "She can stand on either foot without holding on or feeling pain."
+    },
+    {
+      "label": "What to watch",
+      "text": "The therapist watches the top of her pelvis as she lifts one foot at a time."
+    },
+    {
+      "label": "On her left foot",
+      "text": "When she lifts her right foot, her pelvis stays level."
+    },
+    {
+      "label": "On her right foot",
+      "text": "When she lifts her left foot, the left side of her pelvis drops even though her trunk stays upright."
+    }
+  ],
+  "explanation": "A Trendelenburg sign is positive when the pelvis drops on the side of the lifted foot. The sign helps guide the hip examination, but it cannot tell us on its own why the child limps.",
+  "sources": [
+    {
+      "org": "American Academy of Family Physicians",
+      "title": "Evaluating the Child With a Limp · Trendelenburg Test and Gait",
+      "url": "https://www.aafp.org/afp/2023/0500/evaluating-child-with-limp"
+    },
+    {
+      "org": "Pediatric Rheumatology",
+      "title": "Review for the generalist: evaluation of pediatric hip pain · Special tests, Trendelenburg test",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2686695/"
+    }
+  ],
+  "followup": {
+    "prompt": "An eight-year-old stands on her right foot. The left side of her pelvis drops. Which muscle group would you assess for its role in keeping her pelvis level in this position?",
+    "options": [
+      "Left hip abductors",
+      "Right hip abductors",
+      "Right hip adductors"
+    ],
+    "correct": 1,
+    "rationale": "Her right leg bears her weight. The right hip abductors normally help keep the left side of her pelvis up.",
+    "source": 0
+  }
+}

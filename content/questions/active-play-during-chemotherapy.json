@@ -1,0 +1,30 @@
+{
+  "id": "active-play-during-chemotherapy",
+  "sets": [
+    "everyday"
+  ],
+  "question": "Can she still dance with her sister when chemotherapy leaves her tired?",
+  "followup": {
+    "prompt": "A nine-year-old on chemotherapy misses dancing with her sister. Her oncology team has assessed her fatigue and cleared her for supervised dancing. Her energy varies from day to day. Her dad worries that dancing will make her more tired. What should the physiotherapist suggest?",
+    "options": [
+      "Have her watch her sister dance until the fatigue has gone.",
+      "Try part of a favorite dance with breaks to suit her energy today.",
+      "Pick a routine she can finish on a good day and repeat that much every day."
+    ],
+    "correct": 1,
+    "rationale": "Physical activity can help reduce fatigue during cancer treatment. With supervision, she can join her sister for as much of the dance as feels manageable and rest before she gets too tired. A good day’s routine may be too much on another day.",
+    "source": 0
+  },
+  "sources": [
+    {
+      "org": "Pediatric Oncology Group of Ontario Guidelines Program",
+      "title": "Guideline for the management of fatigue in children and adolescents with cancer or pediatric hematopoietic cell transplant recipients (2023 update), Table 1 and Recommendation 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10440444/"
+    },
+    {
+      "org": "St. Jude Children’s Research Hospital",
+      "title": "Fatigue (September 2024) · Ways to help your child manage fatigue and When to seek help for fatigue",
+      "url": "https://together.stjude.org/en-us/treatment-tests-procedures/symptoms-side-effects/fatigue.html"
+    }
+  ]
+}

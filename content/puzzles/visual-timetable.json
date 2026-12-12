@@ -1,0 +1,67 @@
+{
+  "id": "visual-timetable",
+  "answer": "Visual timetable",
+  "aliases": [
+    "Visual schedule",
+    "Picture schedule",
+    "Picture timetable",
+    "Photo schedule",
+    "Visual activity schedule",
+    "Picture activity schedule",
+    "Activity schedule",
+    "Visual schedule board",
+    "Schedule board",
+    "Visual sequence strip",
+    "Visual activity timetable"
+  ],
+  "topic": "Neurorehabilitation",
+  "category": "Rehabilitation equipment",
+  "question": "My autistic son enjoys the games at physio but finds it hard to switch from one to the next. What tool does his therapist use to help him know what to expect?",
+  "clues": [
+    {
+      "label": "Before we start",
+      "text": "He and his therapist look at a board together before he takes off his shoes."
+    },
+    {
+      "label": "Familiar places",
+      "text": "He recognizes the photos of the mat, the steps and the basketball hoop in this gym."
+    },
+    {
+      "label": "At the mat",
+      "text": "When he finishes rolling, he moves the photo of the mat into a box marked “finished.”"
+    },
+    {
+      "label": "Next game",
+      "text": "His therapist points to the first photo still on the board. They walk over to the steps."
+    },
+    {
+      "label": "The whole visit",
+      "text": "The photos show everything they’ll do in order, right up to putting his shoes back on."
+    }
+  ],
+  "explanation": "A visual timetable, also called a visual schedule, shows what happens next and what’s left to do. A choice board might use the same photos to ask which game he wants to play.",
+  "sources": [
+    {
+      "org": "Norfolk and Waveney Speech and Language Therapy Service, East of England Community Health and Care NHS Trust",
+      "title": "Just One Norfolk · Visual Timetable, Using a Visual Timetable",
+      "url": "https://www.justonenorfolk.nhs.uk/speech-and-language/understanding-language/using-visuals/visual-timetable/"
+    },
+    {
+      "org": "National Institute for Health and Care Excellence",
+      "title": "Autism spectrum disorder in under 19s: support and management (CG170, updated 2021) · 1.1.9",
+      "url": "https://www.nice.org.uk/guidance/cg170/chapter/recommendations#making-adjustments-to-the-social-and-physical-environment-and-processes-of-care-2"
+    }
+  ],
+  "followup": {
+    "prompt": "An autistic boy wants to practice shooting baskets. He follows the photos on his visual timetable and knows it’s his turn. When a group comes in, he covers his ears and says the bouncing balls are too loud. What would you change first?",
+    "casePrompt": "He knows it’s time to shoot baskets and wants to play. When a group comes in, he covers his ears and says the bouncing balls are too loud. What would you change first?",
+    "options": [
+      "Offer to practice with him at the hoop in a quieter room.",
+      "Add photos showing each step of shooting a basket.",
+      "Give him more space by moving the group a few steps back."
+    ],
+    "correct": 0,
+    "rationale": "He’s told you the noise is the problem. A quieter space lets him keep working on the skill he chose. More pictures could help with the sequence, but he already knows what comes next.",
+    "source": 1
+  }
+}
