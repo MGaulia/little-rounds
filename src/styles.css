@@ -408,6 +408,16 @@ details.clinic-navigation { border-top: 0; border-bottom: 1px solid var(--rule);
 .browse-results button:is(:hover, [aria-current]) { background: var(--surface-hover); }
 .browse-results button small { display: block; margin-top: .2rem; color: var(--muted); }
 .result-panel { padding-top: .2rem; }
+.round-complete { max-width: 45rem; margin-inline: auto; }
+.round-complete .case-heading {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: .25rem 1rem; padding: 1.1rem 1.2rem;
+}
+.round-complete .edition-line { margin: 0; }
+.round-complete #result-heading { flex-basis: 100%; margin-bottom: 0; }
+.round-complete .answer-review #clinic-prompt { margin-top: 1.2rem; }
+.round-complete .comparisons { margin-top: .5rem; }
+.round-complete .comparisons .source-row:last-of-type { border-bottom: 0; }
 .result-kicker { display: flex; align-items: center; gap: .4rem; color: var(--positive); font-size: var(--size-control); font-weight: 700; }
 #result-heading { margin: .35rem 0 .2rem; color: var(--ink); font: 700 clamp(1.45rem, 3vw, 2.2rem)/1.14 var(--display); letter-spacing: -.027em; text-wrap: balance; }
 .explanation { margin: .45rem 0 .8rem; max-width: var(--copy-measure); line-height: 1.6; text-wrap: pretty; }
@@ -612,6 +622,7 @@ details.clinic-navigation { border-top: 0; border-bottom: 1px solid var(--rule);
   .clinic-choice { column-gap: .55rem; }
 }
 @container (max-width: 24rem) {
+  .result-actions button { padding-inline: 12px; }
   .resume { align-items: flex-start; flex-direction: column; }
   .topic-card { grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .5rem; }
   .topic-count { grid-area: 2 / 1; white-space: normal; }
@@ -621,13 +632,14 @@ details.clinic-navigation { border-top: 0; border-bottom: 1px solid var(--rule);
   .topic-card > .icon { display: none; }
   .topic-card { grid-template-columns: minmax(0, 1fr); }
   .edition-head h1 { font-size: 1.85rem; }
-  .cover-copy, .case-heading, .clue-list > .active-clue, .st-dir-row,
+  .cover-copy, .case-heading, .round-complete .case-heading, .clue-list > .active-clue, .st-dir-row,
   .chosen-answer, .correct-answer, .topic-card.mixed, .resume { padding-inline: 16px; }
   .st-launch { padding-inline: 16px; gap: 8px; }
   .cover-case .case-ask, .case-heading h1, #clinic-prompt, .takeaway, #result-heading { font-size: 1.2rem; }
   .case-ask, .topic-name, .takeaway, .case-context { hyphens: auto; }
   .clinic-choice { padding-inline: 12px; gap: 8px; grid-template-columns: auto minmax(0, 1fr); }
-  .result-actions button, .modal-actions button { max-width: 100%; padding-inline: 12px; }
+  .result-actions button, .modal-actions button { max-width: 100%; }
+  .modal-actions button { padding-inline: 12px; }
   .source-links a { gap: 8px; }
 }
 @media (max-width: 350px) {

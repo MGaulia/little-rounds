@@ -474,8 +474,19 @@ function assertFollowupLayout(page, nextAction, answered) {
   const explanation = page.indexOf('class="explanation"');
   const followup = page.indexOf('Follow-up on this case');
   assert(explanation >= 0 && followup >= 0);
-  assert(answered ? explanation < followup : explanation > followup);
-  if (!answered) assert.match(page, /aria-current="step"[^>]*>.*Case follow-up/);
+  assert(explanation > followup);
+  if (answered) {
+    assert.match(page, /class="round-complete"/);
+    assert.doesNotMatch(page, /class="round-steps"|class="case-layout"/);
+    const feedback = page.indexOf('id="clinic-feedback"');
+    const actions = page.indexOf('class="result-actions"');
+    const review = page.indexOf('<summary>Case and answer choices</summary>');
+    assert(followup < feedback && feedback < actions && actions < review && review < explanation);
+    assert(page.indexOf('id="clinic-prompt"') > explanation);
+  } else {
+    assert.match(page, /aria-current="step"[^>]*>.*Case follow-up/);
+    assert.match(page, /class="case-layout"/);
+  }
   assert(page.indexOf('References for the case') > followup);
   for (const action of [nextAction, 'share']) {
     const button = page.match(new RegExp(`<button\\b[^>]*data-action="${action}"[^>]*>`));
@@ -487,6 +498,36 @@ function assertFollowupLayout(page, nextAction, answered) {
     }
   }
 }
+
+test('a reopened result keeps the case, choices, attempts and full citations in three review sections', () => {
+  const game = openGame(new Map(), '#daily');
+  const item = game.rounds.dailyCase(game.rounds.dayKey());
+  const other = game.rounds.cases.find(c => c.id !== item.id);
+  submitGuess(game, other.answer);
+  game.action('skip');
+  submitGuess(game, item.answer);
+  game.pick(item.id, item.followup.correct);
+  const page = game.reload().page();
+  const sections = page.split('<details class="recap ');
+  assert.equal(sections.length, 4);
+  const [result, question, history, references] = sections;
+  assert.match(result, /Solved in 3 of 5/);
+  assert(result.includes(item.followup.rationale));
+  assert(result.includes(item.sources[item.followup.source].url));
+  assert(caseCopy(question).includes(item.question));
+  assert(question.includes(item.explanation));
+  assert(caseCopy(question).includes(item.followup.casePrompt || item.followup.prompt));
+  for (const option of item.followup.options) assert(question.includes(option));
+  assert.match(history, /Clues and guesses/);
+  assert.match(history, /Skipped/);
+  for (const clue of item.clues) assert(history.includes(clue.text));
+  assert(history.includes(other.answer) && history.includes(other.explanation));
+  assert.match(references, /References for the case/);
+  for (const source of item.sources) {
+    assert(references.includes(source.url.replaceAll('&', '&amp;')));
+    assert(references.includes(source.title.replaceAll('&', '&amp;').replaceAll("'", '&#39;')));
+  }
+});
 
 for (const mode of ['daily', 'practice']) {
   for (const solve of [true, false]) {
@@ -842,6 +883,9 @@ test('completed daily and practice rounds from older saves keep their completion
   assert.match(reopened.page(), /data-action="next-practice"/);
   assert.doesNotMatch(reopened.page(), /Choose an answer to finish the round/);
   assert.equal(reopened.rounds.complete(reopened.rounds.cleanRound(practice)), true);
+  assert.match(reopened.page(), /id="clinic-prompt"/);
+  reopened.pick(practice.id, reopened.rounds.byId.get(practice.id).followup.correct);
+  assertFollowupLayout(reopened.page(), 'next-practice', true);
   reopened.navigate('practice');
   reopened.practice();
   assert.deepEqual(reopened.saved().daily[date], daily[date]);
