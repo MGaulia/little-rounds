@@ -1,0 +1,66 @@
+{
+  "id": "beighton-score",
+  "answer": "Beighton score",
+  "aliases": [
+    "Beighton",
+    "Beighton scale",
+    "Beighton test",
+    "Beighton scoring system",
+    "Beighton hypermobility score"
+  ],
+  "topic": "Orthopedics",
+  "category": "Assessment",
+  "question": "My nine-year-old’s ankle keeps giving way on the playground. Her physio noticed her elbows are very flexible too. Which score could help check how flexible she is across several joints?",
+  "clues": [
+    {
+      "label": "Both sides",
+      "text": "The physio checks her arms and legs, scoring the left and right sides separately."
+    },
+    {
+      "label": "Straightening",
+      "text": "The physio measures how far her elbows and knees bend back past straight."
+    },
+    {
+      "label": "Hands",
+      "text": "She rests her hands flat on a table. The physio checks how far each little finger bends back at the knuckle."
+    },
+    {
+      "label": "Thumbs",
+      "text": "The physio checks whether each thumb can touch the forearm on the same side."
+    },
+    {
+      "label": "Forward bend",
+      "text": "One of the nine points is for bending forward with straight knees and placing both palms flat on the floor."
+    }
+  ],
+  "explanation": "The Beighton score checks movement at the little fingers, thumbs, elbows and knees on both sides, plus one forward bend. Many children are naturally flexible. The score alone can’t tell you why a joint gives way.",
+  "sources": [
+    {
+      "org": "Tofts and colleagues · Orphanet Journal of Rare Diseases",
+      "title": "Pediatric joint hypermobility: a diagnostic framework and narrative review (2023) · Age range in this framework and Beighton score and GJH",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10157984/"
+    },
+    {
+      "org": "The Ehlers-Danlos Society",
+      "title": "Assessing Joint Hypermobility (May 2026) · The Beighton Scoring System, items A–E",
+      "url": "https://www.ehlers-danlos.com/assessing-joint-hypermobility/"
+    },
+    {
+      "org": "Malek, Reinhold and Pearce · Rheumatology International",
+      "title": "The Beighton Score as a measure of generalised joint hypermobility (2021) · Introduction and Conclusion",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8390395/"
+    }
+  ],
+  "followup": {
+    "prompt": "A nine-year-old’s ankle keeps giving way when she turns on the playground. Her Beighton score is low. Her dad asks if the ankle could still be unusually loose. How would you check?",
+    "casePrompt": "Her ankle gives way when she turns. Her Beighton score is low. Her dad asks if the ankle could still be unusually loose. How would you check?",
+    "options": [
+      "Use the low score to rule out ankle laxity and focus on her strength.",
+      "Ask about the episodes and examine the ankle’s movement and stability directly.",
+      "Watch her balance on one leg and use any wobble to confirm ankle laxity."
+    ],
+    "correct": 1,
+    "rationale": "The Beighton score doesn’t test the ankles. A balance test can show how well she controls her leg, but a wobble alone can’t tell you whether her ankle is unusually loose. The ankle needs its own examination.",
+    "source": 0
+  }
+}
