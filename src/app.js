@@ -233,17 +233,15 @@
       <p class="edition-line">${edition}</p>
       <p class="result-kicker">${icon(rounds.won(current) ? 'check' : 'flag', 16)}${complete ? 'Round complete · ' : ''}${roundOutcome(current)}</p>
       <h1 tabindex="-1" id="result-heading">${esc(puzzle.answer)}</h1>
-      ${complete ? `<p class="explanation">${esc(puzzle.explanation)}</p>` : ''}
-      <details class="recap"><summary>Review the original case</summary><p>${caseText(puzzle.question)}</p></details>
+      ${complete ? '' : `<details class="recap"><summary>Review the original case</summary><p>${caseText(puzzle.question)}</p></details>`}
     </header>`;
   }
 
   function roundSteps() {
     const identified = rounds.done(current);
-    const complete = rounds.complete(current);
     return `<ol class="round-steps" role="list" aria-label="Round steps">
       <li ${identified ? 'class="step-complete"' : 'aria-current="step"'}><span aria-hidden="true">${identified ? icon('check', 14) : '1'}</span>Identify the answer${identified ? '<span class="sr"> (complete)</span>' : ''}</li>
-      <li ${complete ? 'class="step-complete"' : identified ? 'aria-current="step"' : ''}><span aria-hidden="true">${complete ? icon('check', 14) : '2'}</span>Case follow-up${complete ? '<span class="sr"> (complete)</span>' : ''}</li>
+      <li ${identified ? 'aria-current="step"' : ''}><span aria-hidden="true">2</span>Case follow-up</li>
     </ol>`;
   }
 
@@ -273,10 +271,12 @@
   }
 
   function roundRecap() {
+    const complete = rounds.complete(current);
     const rows = puzzle.clues.map((clue, index) =>
       `<li><strong>${esc(clue.label)}</strong><p>${esc(clue.text)}</p>${attemptStatus(current.actions[index])}</li>`
     ).join('');
-    return `<details class="recap round-recap"><summary>Review the round</summary><ol class="clue-recap">${rows}</ol></details>`;
+    return `<details class="recap round-recap"><summary>${complete ? 'Clues and guesses' : 'Review the round'}</summary>
+      <ol class="clue-recap">${rows}</ol>${complete ? compareGuesses() : ''}</details>`;
   }
 
   const skipPuzzleButton = '<button type="button" class="secondary" data-action="skip-puzzle">Skip this puzzle</button>';
@@ -303,8 +303,12 @@
       </section>`;
   }
 
-  function sourceLinks(item, sources = item.sources) {
-    return `<ul class="source-links">${sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><span>${icon('book',17)}</span><div><strong>${esc(s.org)}</strong><span>${esc(s.title)}</span></div><span class="sr"> (opens in a new tab)</span></a></li>`).join('')}</ul>`;
+  function sourceLinks(sources, publisherOnly = false) {
+    return `<ul class="source-links">${sources.map(s => {
+      const label = publisherOnly ? `<span>${esc(s.org)}</span><span class="sr">${esc(s.title)}</span>` :
+        `<strong>${esc(s.org)}</strong><span>${esc(s.title)}</span>`;
+      return `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><span>${icon('book',17)}</span><div>${label}</div><span class="sr"> (opens in a new tab)</span></a></li>`;
+    }).join('')}</ul>`;
   }
 
   // Question practice and word puzzles keep independent progress on this device.
@@ -421,7 +425,7 @@
       undefined) || deck[0];
   }
 
-  function choicesPanel(item, inRound = false) {
+  function decisionContent(item, inRound) {
     const q = item.followup;
     const picked = inRound && current.followupAnswer !== undefined ? current.followupAnswer : clinic.answers[item.id];
     const answered = Number.isInteger(picked);
@@ -435,7 +439,7 @@
         <span class="choice-letter" aria-hidden="true">${String.fromCharCode(65 + index)}</span>
         <span class="choice-body">${esc(option)}${status ? `<strong>${status}</strong>` : ''}</span></button>`;
     }).join('');
-    const label = inRound ? 'aria-label="Follow-up on this case"' : 'aria-labelledby="clinic-prompt"';
+    const prompt = `<h2 id="clinic-prompt" tabindex="-1">${caseText(inRound && q.casePrompt ? q.casePrompt : q.prompt)}</h2>`;
     const review = `<div class="clinic-choices" role="group" aria-labelledby="clinic-prompt">${choices}</div>`;
     const missed = answered && picked !== q.correct;
     const feedback = answered ? `<div class="clinic-feedback" tabindex="-1" id="clinic-feedback">
@@ -444,14 +448,20 @@
         <p class="decision-status">${missed ? 'Correct answer' : 'Your answer · Correct'}</p>
         <p class="takeaway">${esc(q.options[q.correct])}</p>
         <p class="decision-reason">${esc(q.rationale)}</p>
-        ${sourceLinks(item, [source])}
+        ${sourceLinks([source], inRound)}
       </div>
     </div>` : '';
+    return { prompt, review, feedback, answered };
+  }
+
+  function choicesPanel(item, inRound = false) {
+    const { prompt, review, feedback, answered } = decisionContent(item, inRound);
+    const label = inRound ? 'aria-label="Follow-up on this case"' : 'aria-labelledby="clinic-prompt"';
     const retry = !inRound && answered ? `<button type="button" class="text-btn" data-action="retry-clinic" data-case="${esc(item.id)}">Try again</button>` : '';
     const advance = inRound ? '' : `<button type="button" class="${answered ? 'primary' : 'text-btn'}" data-action="next-clinic">${answered ? 'Next question' : 'Skip this question'}</button>`;
     return `<section class="clinic-card ${inRound ? 'embedded' : 'panel'}" ${label}>
       ${inRound && current.followupAnswer === null ? '<p class="followup-instruction">Choose an answer to finish the round.</p>' : ''}
-      <h2 id="clinic-prompt" tabindex="-1">${caseText(inRound && q.casePrompt ? q.casePrompt : q.prompt)}</h2>
+      ${prompt}
       ${answered ? `${feedback}<details class="recap answer-review"><summary>Review answer choices</summary>${review}</details>` : review}
       ${retry || advance ? `<div class="clinic-bottom">${retry}${advance}</div>` : ''}
       ${clinicStored ? '' : '<p class="source-count">Answers are saved for this visit only.</p>'}</section>`;
@@ -519,7 +529,13 @@
     const target = focusTarget && $(focusTarget);
     if (target) {
       target.focus({ preventScroll: true });
-      target.scrollIntoView({ block: 'start' });
+      if (page === 'questions') {
+        target.scrollIntoView({ block: 'start' });
+      } else {
+        // Keep the score in view unless enlarged text pushes the selected answer below it.
+        window.scrollTo(0, 0);
+        keepRoundControlsInView(target, $('.chosen-answer, .takeaway'));
+      }
     }
   }
 
@@ -589,21 +605,42 @@
     if (!missed.length) return '';
     return `<section class="comparisons"><h3>Compare your guesses</h3>${missed.map(id => {
       const item=rounds.byId.get(id);
-      return `<details class="source-row"><summary><strong>${esc(item.answer)}</strong>${icon('down',15)}</summary><p>${esc(item.explanation)}</p>${sourceLinks(item)}</details>`;
+      return `<details class="source-row"><summary><strong>${esc(item.answer)}</strong>${icon('down',15)}</summary><p>${esc(item.explanation)}</p>${sourceLinks(item.sources)}</details>`;
     }).join('')}</section>`;
   }
 
-  function resultPanel() {
-    const nextAction = page === 'play' ? 'next-practice' : 'open-practice';
-    const complete = rounds.complete(current);
-    const actions = complete ? `<div class="result-actions"><button class="primary" data-action="${nextAction}">${page === 'play' ? 'Next puzzle' : 'Play a practice round'}</button>
-      <button class="secondary" data-action="share">${icon('copy',16)} Copy result</button></div><div id="share-state" role="status"></div>` : '';
-    return `<section class="result-panel ${complete ? 'round-complete' : 'round-pending'}">
-      ${choicesPanel(puzzle,true)}${actions}
-      ${!complete ? `<details class="recap"><summary>About this answer</summary><p class="explanation">${esc(puzzle.explanation)}</p></details>` : ''}
-      <details class="recap round-sources"><summary>References for the case</summary>${sourceLinks(puzzle)}</details>
+  function pendingDecision() {
+    return `<section class="result-panel round-pending">
+      ${choicesPanel(puzzle, true)}
+      <details class="recap"><summary>About this answer</summary><p class="explanation">${esc(puzzle.explanation)}</p></details>
+      <details class="recap round-sources"><summary>References for the case</summary>${sourceLinks(puzzle.sources)}</details>
       ${roundRecap()}${compareGuesses()}
-      ${page === 'play' && !complete ? skipPuzzleButton : ''}</section>`;
+      ${page === 'play' ? skipPuzzleButton : ''}</section>`;
+  }
+
+  function completedRound(practice) {
+    const { prompt, review, feedback, answered } = decisionContent(puzzle, true);
+    // Older completed rounds can still have an unanswered, optional follow-up.
+    return `<div class="round-complete">
+      ${gameHeading(practice)}
+      <section class="clinic-card embedded" aria-label="Follow-up on this case">
+        ${answered ? feedback : prompt + review}
+        ${clinicStored ? '' : '<p class="source-count">Answers are saved for this visit only.</p>'}
+      </section>
+      <div class="result-actions">
+        <button class="primary" data-action="${practice ? 'next-practice' : 'open-practice'}">${practice ? 'Next puzzle' : 'Play a practice round'}</button>
+        <button class="secondary" data-action="share">${icon('copy',16)} Copy result</button>
+      </div>
+      <div id="share-state" role="status"></div>
+      <details class="recap answer-review">
+        <summary>${answered ? 'Case and answer choices' : 'Review the original case'}</summary>
+        <p>${caseText(puzzle.question)}</p>
+        <p class="explanation">${esc(puzzle.explanation)}</p>
+        ${answered ? prompt + review : ''}
+      </details>
+      ${roundRecap()}
+      <details class="recap round-sources"><summary>References for the case</summary>${sourceLinks(puzzle.sources)}</details>
+    </div>`;
   }
 
   function game() {
@@ -613,7 +650,8 @@
       actions: []
     };
     puzzle = rounds.byId.get(current.id);
-    const content = rounds.done(current) ? resultPanel() : answerPanel();
+    if (rounds.complete(current)) return completedRound(practice);
+    const content = rounds.done(current) ? pendingDecision() : answerPanel();
     return `<div class="case-layout">
       ${gameHeading(practice)}
       <div class="case-work">
@@ -691,7 +729,7 @@
     $('#source-count').textContent = `${hits.length} ${hits.length === 1 ? 'concept' : 'concepts'}${filter === 'All topics' ? '' : ` in ${filter}`}${text ? ` matching “${text}”` : ''}`;
     $('[data-action="clear-sources"]').hidden = !text && filter === 'All topics';
     $('#source-results').innerHTML =
-      hits.map(c=>`<details class="source-row"><summary><span><strong>${esc(c.answer)}</strong><small>${esc(c.topic)} · ${esc(c.category)}</small></span>${icon('down',18)}</summary><p>${esc(c.explanation)}</p>${sourceLinks(c)}</details>`).join('') ||
+      hits.map(c=>`<details class="source-row"><summary><span><strong>${esc(c.answer)}</strong><small>${esc(c.topic)} · ${esc(c.category)}</small></span>${icon('down',18)}</summary><p>${esc(c.explanation)}</p>${sourceLinks(c.sources)}</details>`).join('') ||
       '<p class="empty-state">No matches. Clear the filters or try a different term.</p>';
   }
 
