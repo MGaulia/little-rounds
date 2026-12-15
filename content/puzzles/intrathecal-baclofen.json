@@ -41,11 +41,11 @@
     }
   ],
   "followup": {
-    "prompt": "Her main goal is to sit without painful spasms during meals. Which result most directly informs the decision after a pump test?",
+    "prompt": "A child wants to sit through meals without painful spasms. Which findings after a test dose of intrathecal baclofen best guide the team’s decision about a pump?",
     "options": [
       "A lower tone score without any information about comfort or sitting.",
       "A different child at the service reached a similar goal.",
-      "Her pain and sitting during the test, alongside the changes in tone and any adverse effects."
+      "Changes in pain, sitting ability and tone, plus any side effects."
     ],
     "correct": 2,
     "rationale": "The team assesses the response in relation to the individual treatment goals, including pain, posture and function, and reviews possible adverse effects with the family.",

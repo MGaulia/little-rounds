@@ -46,7 +46,7 @@
     }
   ],
   "followup": {
-    "prompt": "A child describes trouble wearing the shoes they want. How does that response fit the questionnaire’s scored profile?",
+    "prompt": "A child reports trouble wearing their preferred shoes on the Oxford Ankle Foot Questionnaire for Children. How does the footwear item contribute to the scores?",
     "options": [
       "Record the footwear response separately from the three domain scores",
       "Include the footwear response in the physical-domain calculation",

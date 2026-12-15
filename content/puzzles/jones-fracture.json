@@ -44,7 +44,7 @@
     }
   ],
   "followup": {
-    "prompt": "He asks why the team is checking healing more closely than it did for his teammate’s small tuberosity avulsion. What explanation fits?",
+    "prompt": "A football player has a Jones fracture. Why is his team monitoring healing more closely than it did for a teammate’s small avulsion fracture of the fifth metatarsal tuberosity?",
     "options": [
       "The break lies in a region where limited blood supply can make union less reliable.",
       "Every fracture near the little toe crosses an open joint surface.",
@@ -52,6 +52,7 @@
     ],
     "correct": 0,
     "rationale": "The exact location matters. A Jones fracture has a higher risk of delayed union or nonunion than a simple tuberosity avulsion. His treating team can monitor healing and guide loading.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "He asks why the team is checking healing more closely than it did for his teammate’s small tuberosity avulsion. What explanation fits?"
   }
 }

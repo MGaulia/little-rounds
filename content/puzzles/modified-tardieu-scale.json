@@ -51,7 +51,7 @@
     "prompt": "A physiotherapist repeats the Modified Tardieu assessment of a child’s calf with his knee in the same position. R2 is unchanged. R1 is now closer to R2. What do the measurements show?",
     "casePrompt": "At his next visit, she repeats the assessment with his knee in the same position. R2 is unchanged. R1 is now closer to R2. What do the measurements show?",
     "options": [
-      "The catch on the fast stretch was closer to the end of his available range.",
+      "The catch was nearer the end of his range on the fast stretch.",
       "His ankle bent farther when the therapist moved it slowly.",
       "He could lift his foot farther toward his shin without help."
     ],

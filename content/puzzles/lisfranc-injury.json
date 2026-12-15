@@ -44,7 +44,7 @@
     }
   ],
   "followup": {
-    "prompt": "His first images show little change, but the team remains concerned about his midfoot. Which examination finding especially adds weight to that concern?",
+    "prompt": "A teenager has midfoot pain after another player landed on his foot. The first images are inconclusive. Which clinical finding increases concern about a Lisfranc injury?",
     "options": [
       "Tenderness confined to the Achilles tendon insertion.",
       "Bruising only around the outer ankle ligament.",
@@ -52,6 +52,7 @@
     ],
     "correct": 2,
     "rationale": "Plantar midfoot bruising after this mechanism is a clue to substantial injury at the tarsometatarsal complex. It supports further assessment and does not grade the injury by itself.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "His first images show little change, but the team remains concerned about his midfoot. Which examination finding especially adds weight to that concern?"
   }
 }

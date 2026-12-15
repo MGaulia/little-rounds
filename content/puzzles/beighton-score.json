@@ -56,7 +56,7 @@
     "casePrompt": "Her ankle gives way when she turns. Her Beighton score is low. Her dad asks if the ankle could still be unusually loose. How would you check?",
     "options": [
       "Use the low score to rule out ankle laxity and focus on her strength.",
-      "Ask about the episodes and examine the ankle’s movement and stability directly.",
+      "Ask when it gives way and check ankle movement and stability.",
       "Watch her balance on one leg and use any wobble to confirm ankle laxity."
     ],
     "correct": 1,

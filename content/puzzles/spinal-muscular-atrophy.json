@@ -46,7 +46,7 @@
     }
   ],
   "followup": {
-    "prompt": "At follow-up her trunk now leans to one side in several seats, even when her pelvis is repositioned. Which issue should the PT specifically assess with her neuromuscular team?",
+    "prompt": "A girl with spinal muscular atrophy now leans to one side in several seats, even when her pelvis is repositioned. What should the physiotherapist assess with the neuromuscular team?",
     "options": [
       "A change in finger strength that has reduced her ability to grip the chair.",
       "An emerging spinal curve affecting her sitting alignment and comfort.",
@@ -54,6 +54,7 @@
     ],
     "correct": 1,
     "rationale": "Children with trunk weakness can develop scoliosis as they grow. A persistent change across seating arrangements warrants assessment of spinal alignment alongside seating and function.",
-    "source": 1
+    "source": 1,
+    "casePrompt": "At follow-up her trunk now leans to one side in several seats, even when her pelvis is repositioned. Which issue should the PT specifically assess with her neuromuscular team?"
   }
 }

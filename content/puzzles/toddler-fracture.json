@@ -40,9 +40,9 @@
     }
   ],
   "followup": {
-    "prompt": "The family returns for planned follow-up after an initially normal film. What later X-ray finding could support the suspected tibial injury?",
+    "prompt": "A toddler with focal shin tenderness had a normal initial X-ray. What might a follow-up film show if there was a subtle tibial fracture?",
     "options": [
-      "New bone forming along the outer surface of the tibia at the tender site.",
+      "New bone along the tibia at the tender site.",
       "A newly widened space between the hip joint surfaces.",
       "A loose fragment in the middle of the knee joint."
     ],

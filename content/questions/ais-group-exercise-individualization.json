@@ -8,8 +8,8 @@
     "prompt": "Two growing teenagers with idiopathic scoliosis join a supervised scoliosis-specific exercise group. Their curves bend in different directions. One asks if she should copy her friend’s correction during practice at home. How should their physiotherapist set them up?",
     "options": [
       "Prescribe the same correction to everyone who is the same age.",
-      "Teach each teen the correction for her own curve and treatment plan, even if they practice in a group.",
-      "Let each choose the friend’s correction or its reverse according to which feels easier."
+      "Teach each teen the correction that fits her curve and treatment plan.",
+      "Let each teen copy or reverse her friend’s correction based on comfort."
     ],
     "correct": 1,
     "rationale": "A scoliosis-specific programme accounts for the individual curve and treatment phase. Group practice is possible once each teen knows the correction intended for her.",

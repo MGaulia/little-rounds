@@ -1,14 +1,13 @@
 {
   "id": "fasd-relay-practice",
   "sets": [
-    "everyday",
-    "development"
+    "everyday"
   ],
   "question": "How can we check she understands her part in a relay?",
   "followup": {
     "prompt": "An eight-year-old with fetal alcohol spectrum disorder wants to join a school relay. She can run and pass a beanbag. She repeats the instructions exactly. “Run around the cone and hand the beanbag to the next runner.” How can her physiotherapist check she knows what to do on her own?",
     "options": [
-      "Stand in as the next runner and invite her to show you a practice turn.",
+      "Act as the next runner and ask her to show you her turn.",
       "Run the route beside her and see if she can copy each move.",
       "Ask her to talk a teammate through the route as they run it."
     ],

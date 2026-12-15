@@ -39,7 +39,7 @@
     }
   ],
   "followup": {
-    "prompt": "The specialist plans a kidney ultrasound even though this child has no urinary symptoms. What is the reason?",
+    "prompt": "A child with congenital scoliosis has no urinary symptoms. Why has the specialist requested a kidney ultrasound?",
     "options": [
       "Kidney ultrasound is used to measure the spinal curve during growth",
       "A difference in kidney development can accompany the spinal malformation",
@@ -47,6 +47,7 @@
     ],
     "correct": 1,
     "rationale": "Kidney abnormalities can occur alongside congenital vertebral abnormalities. Ultrasound evaluates the kidneys, while spinal radiographs show the curve and the vertebrae.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "The specialist plans a kidney ultrasound even though this child has no urinary symptoms. What is the reason?"
   }
 }

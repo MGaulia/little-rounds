@@ -8,7 +8,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "My baby’s knee has stayed partly bent since birth. Which condition could keep the knee from straightening fully?",
+  "question": "Our baby can’t fully straighten one knee. Which condition could explain this?",
   "clues": [
     {
       "label": "Onset",
@@ -40,11 +40,11 @@
     }
   ],
   "followup": {
-    "prompt": "A baby referred for limited knee extension has a fixed prominence on the outer side of the knee. The patella is not visible on X-ray yet. Which study can the orthopedic team use to check whether the therapist is feeling the displaced kneecap?",
+    "prompt": "A baby cannot fully straighten the knee. The therapist feels a fixed bump on the outer side of the knee, but the patella is not yet visible on X-ray. Which study could show whether the bump is the kneecap?",
     "options": [
-      "Ultrasound of the knee",
-      "Another axial plain film to outline the unossified patella directly",
-      "A standing alignment film after walking begins to infer the current patellar position"
+      "An ultrasound scan of the knee",
+      "A repeat axial X-ray of the knee",
+      "A full-length X-ray of the leg"
     ],
     "correct": 0,
     "rationale": "Ultrasound can locate the cartilaginous kneecap before it is visible on X-ray. Its position helps explain why the infant has trouble straightening the knee even when the quadriceps contracts.",

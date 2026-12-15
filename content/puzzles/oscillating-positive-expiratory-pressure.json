@@ -42,7 +42,7 @@
     }
   ],
   "followup": {
-    "prompt": "After a prescribed set of device breaths, secretions have moved into the larger airways. What should the child do to clear them?",
+    "prompt": "After a prescribed set of breaths with an oscillating positive expiratory pressure device, mucus has moved into a child’s larger airways. How can the child clear it?",
     "options": [
       "Pause for the taught huff or cough before the next set",
       "Continue device breaths without pausing until the mucus is gone",
@@ -50,6 +50,7 @@
     ],
     "correct": 0,
     "rationale": "The device mobilizes secretions. A huff or cough after the set helps move them out of the large airways.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "After a prescribed set of device breaths, secretions have moved into the larger airways. What should the child do to clear them?"
   }
 }

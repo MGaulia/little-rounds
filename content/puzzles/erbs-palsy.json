@@ -47,14 +47,15 @@
     }
   ],
   "followup": {
-    "prompt": "The delivery team confirms there was no shoulder dystocia. How should that history affect the interpretation of the examination?",
+    "prompt": "A newborn can grasp a finger but cannot lift the left arm to the side or bend the elbow. The birth team confirms there was no shoulder dystocia. How does that affect your interpretation of the weakness?",
     "options": [
-      "The pattern still fits a birth plexus injury; shoulder dystocia can be absent.",
+      "A birth injury to the brachial plexus is still possible without shoulder dystocia.",
       "A shoulder joint problem now explains the absent elbow flexion better than a nerve injury.",
       "The preserved grasp and birth history together establish that all the arm nerves are functioning normally."
     ],
     "correct": 0,
     "rationale": "Shoulder dystocia is a risk factor, but a birth plexus injury can occur without it. The distribution of weakness still requires assessment and follow-up.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "The delivery team confirms there was no shoulder dystocia. How should that history affect the interpretation of the examination?"
   }
 }

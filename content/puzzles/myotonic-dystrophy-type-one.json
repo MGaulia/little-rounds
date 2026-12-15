@@ -46,15 +46,14 @@
     }
   ],
   "followup": {
-    "prompt": "His teacher says he repeatedly falls asleep in morning lessons and takes long naps. Which question best guides the next team discussion?",
+    "prompt": "A teenage boy with myotonic dystrophy type 1 often falls asleep in morning lessons and takes long naps. Which question should the care team discuss?",
     "options": [
       "Does a firmer pencil grip keep him alert through class?",
-      "Could this be excessive daytime sleepiness that needs assessment in its own right?",
+      "Does he need an assessment for excessive daytime sleepiness?",
       "Does sleepiness prove that his hand muscles have become weaker?"
     ],
     "correct": 1,
     "rationale": "The pediatric DM1 consensus recommends screening for excessive daytime sleepiness, including falling asleep at school and prolonged naps. The team can assess sleep and possible causes rather than assuming a lack of effort.",
-    "source": 1,
-    "casePrompt": "A teenager with myotonic dystrophy type 1 often falls asleep in morning lessons and takes long naps. Which question should the care team discuss?"
+    "source": 1
   }
 }

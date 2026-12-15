@@ -39,14 +39,15 @@
     }
   ],
   "followup": {
-    "prompt": "A child has finished the low-volume phase. The therapist now wants to collect mucus before it is ready to clear. Which instruction fits this middle phase?",
+    "prompt": "A child has finished the low-volume phase of autogenic drainage. Which instruction helps collect mucus in the middle phase before clearing it?",
     "options": [
       "Use the largest possible breath and cough after each one",
       "Return to the smallest breaths near the end of expiration",
-      "Move to normal-sized breaths, breathing out with controlled force"
+      "Take normal breaths and control the force of each exhale"
     ],
     "correct": 2,
     "rationale": "The collecting phase uses normal-sized breaths. Deeper breaths come in the final phase once secretions have moved toward the larger airways.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "A child has finished the low-volume phase. The therapist now wants to collect mucus before it is ready to clear. Which instruction fits this middle phase?"
   }
 }

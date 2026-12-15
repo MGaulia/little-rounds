@@ -6,11 +6,11 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "A 13-year-old keeps rolling an ankle on uneven paths and feels an ache below it after long walks. Which foot condition could explain both problems?",
+  "question": "My 13-year-old keeps rolling an ankle on uneven paths. Which foot condition could explain the repeated sprains?",
   "clues": [
     {
       "label": "Activity",
-      "text": "A 13-year-old describes an ache just below the ankle after long walks."
+      "text": "After a long walk, the foot aches just below the ankle."
     },
     {
       "label": "Terrain",
@@ -38,7 +38,7 @@
     }
   ],
   "followup": {
-    "prompt": "A teenager referred for recurrent ankle sprains has a rigid flatfoot and limited side-to-side motion of the heel. CT shows no bony bridge. Which test could show a fibrous bridge that might explain the stiffness?",
+    "prompt": "A teenager with recurrent ankle sprains has a rigid flatfoot and limited side-to-side heel movement. CT shows no bony bridge. Which test could show a fibrous bridge that might explain the stiffness?",
     "options": [
       "A repeat standing X-ray to measure arch height",
       "MRI of the foot to examine the suspected bridge",

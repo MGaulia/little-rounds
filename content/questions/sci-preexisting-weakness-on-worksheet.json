@@ -9,7 +9,7 @@
     "options": [
       "5, because the thoracic lesion does not explain the weakness",
       "NT, because the peripheral nerve injury makes the finding separate",
-      "2 with an asterisk, explaining the cause and how to handle it in classification"
+      "2*, with the cause and classification assumption in the comments"
     ],
     "correct": 2,
     "rationale": "Keep the observed score. The asterisk flags a condition separate from the spinal cord injury. In the comments, record the cause and the assumption used for classification; here the unrelated deficit is above the thoracic injury.",

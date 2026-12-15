@@ -1,8 +1,7 @@
 {
   "id": "dcd-agree-first-therapy-goal",
   "sets": [
-    "everyday",
-    "development"
+    "everyday"
   ],
   "question": "How do we choose a goal when a child and parent have different priorities?",
   "followup": {

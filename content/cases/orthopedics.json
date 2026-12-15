@@ -159,7 +159,7 @@
       "prompt": "A baby referred for a head tilt also has trouble following a face with their eyes. What should the physiotherapist do next?",
       "options": [
         "Increase time spent practicing neck rotation",
-        "Discuss the visual finding with the baby’s primary care clinician",
+        "Discuss this with the baby’s primary care clinician",
         "Recheck vision once neck movement is symmetrical"
       ],
       "correct": 1,
@@ -217,9 +217,9 @@
     "followup": {
       "prompt": "A six-week-old born breech needs hip imaging. Which study can show how the femoral head sits in the socket at this age?",
       "options": [
-        "A standing pelvis radiograph",
+        "A plain pelvic X-ray",
         "A CT scan of both hips",
-        "A hip ultrasound"
+        "Ultrasound of both hips"
       ],
       "correct": 2,
       "rationale": "Ultrasound shows the position of the femoral head in a young infant. Breech presentation increases the chance of hip dysplasia even when the baby appears comfortable.",
@@ -332,7 +332,7 @@
       "prompt": "A child walks on the left toes only. You also find brisker reflexes in that leg. What should happen next?",
       "options": [
         "Try gait cues and recheck in six months",
-        "Arrange specialist assessment of the neurological findings",
+        "Refer for specialist neurological assessment",
         "Measure calf length and start stretching"
       ],
       "correct": 1,
@@ -392,7 +392,7 @@
     "followup": {
       "prompt": "A child runs with both knees and feet turned inward. Which part of your examination best checks for a hip contribution?",
       "options": [
-        "Compare inward and outward hip rotation with the pelvis steady",
+        "Compare hip rotations while holding the pelvis steady",
         "Measure the thigh-foot angle with both knees bent",
         "Trace a line from the middle of the heel toward the toes"
       ],
@@ -453,15 +453,16 @@
       }
     ],
     "followup": {
-      "prompt": "The family asks whether corrective shoes will straighten their two-year-old's shins. She runs comfortably. What would you tell them?",
+      "prompt": "A two-year-old with internal tibial torsion runs comfortably. Her family asks whether corrective shoes would straighten her shins. What would you tell them?",
       "options": [
-        "An insole can gradually rotate each shin outward",
-        "A night splint will correct the twist as she sleeps",
-        "Ordinary shoes are fine. The rotation usually improves with growth."
+        "An insole can gradually rotate each shin outward.",
+        "A night splint will correct the twist as she sleeps.",
+        "Ordinary shoes are fine. The twist usually improves."
       ],
       "correct": 2,
       "rationale": "Most toddlers grow out of internal tibial torsion. Corrective shoes and splints have shown no benefit for this developmental twist.",
-      "source": 2
+      "source": 2,
+      "casePrompt": "The family asks whether corrective shoes will straighten their two-year-old’s shins. She runs comfortably. What would you tell them?"
     }
   },
   {
@@ -510,10 +511,10 @@
       }
     ],
     "followup": {
-      "prompt": "A child with juvenile idiopathic arthritis has started medication. Their family asks whether to keep the physiotherapy appointment. How does the ACR guidance frame this?",
+      "prompt": "A child with juvenile idiopathic arthritis has started medication. Their family asks whether to keep the physiotherapy appointment. What does the American College of Rheumatology recommend?",
       "casePrompt": "The child starts medication for juvenile idiopathic arthritis. The family asks whether to keep the physiotherapy appointment. What does the American College of Rheumatology recommend?",
       "options": [
-        "Physiotherapy and physical activity can be part of care alongside medication.",
+        "Physiotherapy and activity can continue alongside medication.",
         "Wait until medication has completely settled every joint.",
         "Use physiotherapy only if medication cannot be given."
       ],
@@ -631,7 +632,7 @@
       "prompt": "A basketball player with diagnosed Osgood-Schlatter disease has a mild ache that settles soon after practice. They move comfortably and have no limp. What advice fits?",
       "casePrompt": "The player walks without a limp and has only a mild ache that settles soon after practice. What would you advise about playing basketball?",
       "options": [
-        "Continue as tolerated and adjust if pain starts to affect play",
+        "Keep playing as tolerated and adjust if pain limits play",
         "Wait until the bump disappears before playing again",
         "Avoid running and jumping until the growth plate closes"
       ],
@@ -753,7 +754,7 @@
       "prompt": "A seven-year-old has an intermittent limp and knee pain. The knee exam is unremarkable. Which movement check is especially useful when considering Perthes disease?",
       "options": [
         "Knee extension and patellar mobility",
-        "Ankle dorsiflexion with the knee bent and straight",
+        "Ankle motion with the knee bent and straight",
         "Hip internal rotation and abduction"
       ],
       "correct": 2,
@@ -815,7 +816,7 @@
       "options": [
         "The gap between the knees with the ankles touching",
         "The angle of the feet during walking",
-        "The gap between the inner ankle bones with the knees touching"
+        "The gap between the inner ankle bones in that stance"
       ],
       "correct": 2,
       "rationale": "Record the intermalleolar distance in standing. Using the same position each time makes it easier to see whether the knee angle is improving.",
@@ -932,7 +933,7 @@
       "options": [
         "Arrange a routine hip X-ray and allow walking as tolerated.",
         "Keep the child off sport and reassess range next week.",
-        "Keep the child non-weight-bearing and arrange emergency assessment."
+        "Stop weight-bearing and arrange emergency assessment."
       ],
       "correct": 2,
       "rationale": "A suspected slip needs urgent orthopedic assessment, even when the young person can still walk. Stop weight-bearing while arranging transfer.",
@@ -986,7 +987,7 @@
       "prompt": "A parent asks whether an X-ray will prove that their runner’s heel pain is Sever disease. What is the most accurate answer?",
       "options": [
         "Matching changes in both heels establish the diagnosis",
-        "The heel can look similar in children with and without pain",
+        "Painful and painless heels can look alike on X-ray",
         "A visible growth plate confirms the source of the pain"
       ],
       "correct": 1,

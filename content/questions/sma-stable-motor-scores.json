@@ -7,9 +7,9 @@
   "followup": {
     "prompt": "An older school-age child with 5q spinal muscular atrophy had been gradually losing function before starting disease-modifying therapy. At follow-up, repeated assessments and his family’s observations show that he has maintained his usual abilities. A parent asks what the lack of a higher score means. Which explanation is best?",
     "options": [
-      "The unchanged score proves the medicine is ineffective because success requires a new milestone.",
-      "The unchanged score proves the medicine has permanently stopped progression.",
-      "Maintaining function can be meaningful in SMA; interpret the trend with his earlier course and goals."
+      "The medicine has failed because he hasn’t reached a new motor milestone.",
+      "The medicine has permanently stopped his condition from progressing.",
+      "Maintaining function can matter. Consider his earlier decline and his goals."
     ],
     "correct": 2,
     "rationale": "Slowing loss or maintaining ability can matter in a progressive condition. His team should look at repeated assessments and what he can do in daily life. An unchanged score on its own cannot establish the effect of a medicine for one child.",

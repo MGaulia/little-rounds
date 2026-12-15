@@ -7,9 +7,9 @@
   "followup": {
     "prompt": "A 16-year-old has to stop during PE sprints. Her physiotherapist hears a harsh sound when she breathes in at peak effort. Within minutes of rest the sound is gone. Which specialist test can show whether her voice box narrows during those episodes?",
     "options": [
-      "Spirometry at rest before training.",
+      "Spirometry at rest while she is breathing comfortably in the clinic.",
       "Laryngoscopy at rest on a day when she has no symptoms.",
-      "Continuous laryngoscopy during supervised exercise that brings on her usual symptoms."
+      "Continuous laryngoscopy during supervised exercise."
     ],
     "correct": 2,
     "rationale": "Continuous laryngoscopy lets the specialist see the larynx while exercise reproduces the problem. The airway can look normal at rest or reopen soon after exercise stops. The symptom story alone cannot confirm the diagnosis.",

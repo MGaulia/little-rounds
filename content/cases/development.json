@@ -52,7 +52,7 @@
       "options": [
         "She uses both legs together to scoot.",
         "She sometimes bounces to move faster.",
-        "She uses her left arm much less during play, too."
+        "She rarely uses her left arm in play."
       ],
       "correct": 2,
       "rationale": "A consistent difference between sides during other activities deserves assessment. The legs can work together or bounce during ordinary bottom shuffling.",
@@ -276,7 +276,7 @@
       "options": [
         "Start with general grip strengthening",
         "Work through a sequence of balance exercises",
-        "Practice catching with a partner at a manageable distance"
+        "Play catch at a distance the child can manage"
       ],
       "correct": 2,
       "rationale": "The Canadian Paediatric Society favors task-specific practice. Starting with a catch the child can nearly manage lets them work on the game they want to join.",
@@ -340,7 +340,7 @@
       "options": [
         "Once the specialist names a diagnosis",
         "After a physician sends a written referral",
-        "Now, by contacting their state's early-intervention program"
+        "Now, by contacting the state program"
       ],
       "correct": 2,
       "rationale": "Families with a child under three can contact their state's early-intervention program directly. The program evaluates whether the child qualifies for services.",
@@ -454,9 +454,9 @@
     "followup": {
       "prompt": "A child who used to sit unaided has gradually lost that skill over several weeks. Which referral does NICE recommend?",
       "options": [
-        "Routine orthopedic review",
+        "A routine referral to pediatric orthopedics",
         "Pediatric neurology or a neurodevelopmental service",
-        "A seating clinic as the sole referral"
+        "A referral to a seating clinic alone"
       ],
       "correct": 1,
       "rationale": "NICE directs children who lose motor skills to pediatric neurology or a neurodevelopmental service. The local pathway determines which service receives the referral.",
@@ -571,10 +571,10 @@
       "options": [
         "Wait for steady head control before trying again",
         "Save up the day’s practice for one long session",
-        "Try brief supervised spells while awake, with a familiar face nearby"
+        "Try short, supervised sessions while the baby is awake"
       ],
       "correct": 2,
-      "rationale": "A few short opportunities, such as after a diaper change, are a workable starting point. Build up as the baby gets comfortable and place them on their back for sleep.",
+      "rationale": "Start with brief, supervised play while the baby is awake, perhaps after a diaper change. A familiar face nearby can help. Build up as the baby gets comfortable and place them on their back for sleep.",
       "source": 0
     }
   }

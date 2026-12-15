@@ -7,9 +7,9 @@
   "followup": {
     "prompt": "A child who pushes his own wheelchair now needs help at a bend on the wood-fiber route to the playground swings. He still manages the rest of his school routes as usual. The chair rolls normally on the path up to the bend. What would you look at with him and the school first?",
     "options": [
-      "How the wood-fiber surface lies at the bend and how his wheels move through it as he turns.",
+      "How the wood fiber sits at the bend and how his wheels turn on it.",
       "How long he can keep pushing on the level gym floor before he needs a break.",
-      "Whether the swings have the same type of seat as the ones he uses at the park."
+      "Whether these swings have the same seats as those at the park."
     ],
     "correct": 0,
     "rationale": "Wood fiber can shift as people use the playground. A surface that was easy to cross can become harder to roll or turn on. Looking at the spot with the child helps the school see what has changed.",

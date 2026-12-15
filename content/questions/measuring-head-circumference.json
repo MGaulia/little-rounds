@@ -2,7 +2,8 @@
   "id": "measuring-head-circumference",
   "sets": [
     "development",
-    "everyday"
+    "everyday",
+    "assessment"
   ],
   "question": "Which head circumference should the therapist record at this visit?",
   "followup": {

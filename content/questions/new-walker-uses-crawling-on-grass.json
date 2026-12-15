@@ -2,15 +2,16 @@
   "id": "new-walker-uses-crawling-on-grass",
   "sets": [
     "development",
-    "everyday"
+    "everyday",
+    "gait"
   ],
-  "question": "Does crawling on the grass mean he has lost his walk?",
+  "question": "Does crawling on grass mean he’s lost the ability to walk?",
   "followup": {
     "prompt": "A fifteen-month-old who recently began walking crosses the clinic floor on foot. His dad says he still walks across the living room every day, but on unfamiliar grass he often drops to his hands and knees to get to a toy. He is comfortable and uses both sides equally. How would you explain that change?",
     "options": [
-      "He may switch to crawling on a surface where it feels easier while still using his new walking skill elsewhere.",
+      "He can still walk and may find crawling easier on unfamiliar ground.",
       "Returning to crawling on the grass shows he has lost the ability to walk.",
-      "He should stay on the indoor floor until he can walk everywhere without switching."
+      "He should stay indoors until he can walk without switching to crawling."
     ],
     "correct": 0,
     "rationale": "New walkers can use different ways of moving on different surfaces. His continuing use of walking on familiar ground matters when interpreting what Dad saw.",

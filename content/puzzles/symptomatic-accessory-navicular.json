@@ -41,14 +41,15 @@
     }
   ],
   "followup": {
-    "prompt": "The same ossicle is visible on both feet, but only the left foot hurts. Which bedside finding most directly links the left-sided symptoms to the ossicle?",
+    "prompt": "X-rays show an accessory navicular in each foot, but only the left foot hurts. Which finding best links the pain to the extra bone?",
     "options": [
-      "The feet have similarly low arches in standing",
-      "Both ossicles look similar in size on the films",
-      "Palpation of the left prominence and resisted inversion reproduce the familiar focal pain"
+      "Both feet have equally low arches when the child stands",
+      "X-rays show an extra bone of similar size on each side",
+      "Pressing the bump and resisting inversion trigger the pain"
     ],
     "correct": 2,
-    "rationale": "The examination links symptoms to the site and tendon attachment. Accessory naviculars can be bilateral and painless, and flexible flatfoot is an inconsistent association.",
-    "source": 0
+    "rationale": "Pain over the left prominence on palpation and with resisted inversion links the symptoms to the bone and tendon attachment. Accessory naviculars can be bilateral and painless. Flatfoot alone is an inconsistent finding.",
+    "source": 0,
+    "casePrompt": "The same ossicle is visible on both feet, but only the left foot hurts. Which bedside finding most directly links the left-sided symptoms to the ossicle?"
   }
 }

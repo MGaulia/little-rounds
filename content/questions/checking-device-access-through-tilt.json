@@ -7,8 +7,8 @@
   "followup": {
     "prompt": "At a seating review, a child reaches her mounted communication screen easily when her wheelchair is upright. At her usual tilted position the screen is out of reach. What would you assess with her and the seating team before changing the words on her screen?",
     "options": [
-      "Whether the screen stays in a usable position relative to her as the seat tilts.",
-      "Whether moving her favourite words to the top row helps in the upright position.",
+      "Whether she can reach the mounted screen as the seat tilts.",
+      "Whether moving favourite words to the top row helps when upright.",
       "Whether her pointing accuracy is the same on a tablet placed on a desk."
     ],
     "correct": 0,

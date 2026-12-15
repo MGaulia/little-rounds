@@ -44,14 +44,15 @@
     }
   ],
   "followup": {
-    "prompt": "His coach says the knee sometimes “locks.” Which description is most useful to pass to the orthopaedic team when considering a displaced tear?",
+    "prompt": "A player with a suspected meniscal tear says his knee sometimes locks. Which description most strongly suggests a displaced tear?",
     "options": [
-      "The knee physically gets stuck before full extension, even after he stops moving.",
+      "The knee gets stuck before it fully straightens.",
       "It aches on the stairs but still reaches full extension.",
       "The thigh feels tired near the end of practice."
     ],
     "correct": 0,
     "rationale": "A true block to extension raises concern for a displaced piece of meniscus. Joint-line pain, weakness and pain-limited movement have different implications.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "His coach says the knee sometimes “locks.” Which description is most useful to pass to the orthopaedic team when considering a displaced tear?"
   }
 }

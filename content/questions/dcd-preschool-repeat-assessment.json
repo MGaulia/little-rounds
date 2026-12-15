@@ -6,14 +6,14 @@
   ],
   "question": "Can one very low preschool motor score settle a DCD diagnosis?",
   "followup": {
-    "prompt": "A four-year-old has persistent, severe difficulty learning everyday motor tasks despite opportunities to practise. The first Movement Assessment Battery for Children, Second Edition, score is very low. Other possible causes are being assessed. Under the Canadian Paediatric Society approach, what should the team do before confirming developmental coordination disorder?",
+    "prompt": "A four-year-old still has severe difficulty learning everyday motor tasks despite regular practice. Their first score on the Movement Assessment Battery for Children, Second Edition, is very low. The team is checking for other causes. What does the Canadian Paediatric Society recommend before confirming developmental coordination disorder?",
     "options": [
       "Use the first score as sufficient evidence and repeat it only if treatment does not help.",
       "Repeat the motor test the following week to confirm that the same score can be obtained.",
-      "Plan a second motor assessment at least three months later and address current functional needs in the meantime."
+      "Repeat the motor assessment at least three months later while supporting the child’s daily needs."
     ],
     "correct": 2,
-    "rationale": "Motor development is variable at this age. The Canadian guidance calls for two assessments separated in time to establish persistent motor impairment. The child can receive support for the difficulties already affecting daily life.",
+    "rationale": "Motor development is variable at this age. For a four-year-old, Canadian guidance calls for two motor assessments at least three months apart to establish persistent impairment. The child can receive support for everyday difficulties while the assessment continues.",
     "source": 0
   },
   "sources": [

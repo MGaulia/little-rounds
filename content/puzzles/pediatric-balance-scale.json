@@ -48,7 +48,7 @@
     "options": [
       "When she first shifts her weight",
       "When she lifts her foot off the floor",
-      "When she puts a foot down outside its footprint"
+      "When a foot lands outside its footprint"
     ],
     "correct": 1,
     "rationale": "The scale allows weight shifts while both feet stay on the floor. Lifting a foot ends the timed attempt, even if the child puts it back in the same place.",

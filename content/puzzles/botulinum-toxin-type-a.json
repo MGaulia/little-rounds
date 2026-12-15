@@ -41,7 +41,7 @@
     }
   ],
   "followup": {
-    "prompt": "The first treatment made dressing easier, its effect has worn off, and dressing remains her goal. According to NICE, what is a reasonable topic for review?",
+    "prompt": "Botulinum toxin type A injections for arm spasticity helped a child get dressed. The effect has worn off, and dressing remains her goal. Which approach fits NICE guidance?",
     "options": [
       "Consider repeat treatment in light of the previous goal-related benefit and current needs.",
       "Book repeat treatment on a fixed schedule irrespective of the family’s experience.",
@@ -49,6 +49,7 @@
     ],
     "correct": 0,
     "rationale": "NICE says to consider repeat injections when the response in relation to the treatment goal was satisfactory and has worn off, or when new goals amenable to treatment are identified.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "The first treatment made dressing easier, its effect has worn off, and dressing remains her goal. According to NICE, what is a reasonable topic for review?"
   }
 }

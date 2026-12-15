@@ -104,7 +104,7 @@
       "options": [
         "Measure passive elbow range while the child rests",
         "Test resistance to a quick passive stretch in lying",
-        "Watch the child reach into a sleeve and note which muscles activate"
+        "Watch which muscles work as the child puts on a sleeve"
       ],
       "correct": 2,
       "rationale": "Purposeful movement can bring out dystonia, including unwanted activity in other muscles. Watching a familiar task shows which part of dressing becomes difficult.",
@@ -165,7 +165,7 @@
       "prompt": "A child rises from the floor by pushing on their thighs with both hands. What does that observation most directly suggest?",
       "options": [
         "Restricted ankle dorsiflexion is the main barrier",
-        "The arms are helping compensate for weakness around the hips and thighs",
+        "The arms help compensate for hip and thigh weakness",
         "The child has weaker handgrip than expected"
       ],
       "correct": 1,

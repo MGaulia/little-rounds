@@ -6,10 +6,10 @@
   ],
   "question": "When might a premature baby be most ready to watch a parent’s face?",
   "followup": {
-    "prompt": "A parent in the neonatal unit asks when to try a little face-to-face time. The team says their medically stable preterm baby is ready to try it when receptive. Sometimes he is drowsy after care; at other times he lies quietly awake with relaxed breathing. Which moment would you suggest?",
+    "prompt": "A parent in the neonatal unit asks when to try a little face-to-face time. The team says their medically stable preterm baby is ready when he shows interest. Sometimes he is drowsy after care. At other times he lies quietly awake with relaxed breathing. Which moment would you suggest?",
     "options": [
       "As soon as his eyes open briefly during care, before he wakes fully.",
-      "At the same time each afternoon so the interaction is predictable, even if he is drowsy.",
+      "At a set time each afternoon, even if he seems drowsy.",
       "When he is quietly awake, relaxed and alert to his parent."
     ],
     "correct": 2,

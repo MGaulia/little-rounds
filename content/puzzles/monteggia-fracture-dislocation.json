@@ -41,9 +41,9 @@
   "followup": {
     "prompt": "A child referred after a forearm injury still finds elbow movement painful. The only available film shows a bowed ulna and stops short of the elbow. Which views would let the medical team check for an associated dislocation?",
     "options": [
-      "True AP and lateral elbow views to check the radial head against the capitellum.",
-      "A magnified view confined to the point of greatest ulnar bowing.",
-      "A thumb view to inspect the first carpometacarpal joint."
+      "True AP and lateral views of the elbow.",
+      "Magnified views of the bend in the ulna.",
+      "Views of the joint at the base of the thumb."
     ],
     "correct": 0,
     "rationale": "A small bend in the ulna can accompany a dislocated radial head. Examining painful elbow movement raises the question, but the forearm image alone cannot answer it. Front and side elbow views show whether the radial head lines up with the capitellum.",

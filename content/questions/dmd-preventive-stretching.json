@@ -1,14 +1,15 @@
 {
   "id": "dmd-preventive-stretching",
   "sets": [
-    "everyday"
+    "everyday",
+    "gait"
   ],
   "question": "His ankles still move fully. When should we learn the home routine?",
   "followup": {
     "prompt": "A family attends their first neuromuscular physiotherapy visit after their son’s Duchenne muscular dystrophy diagnosis. He still walks and has full passive ankle movement. His parents ask when to begin learning a home mobility routine. What fits the care considerations?",
     "options": [
       "Wait for the first measurable loss of ankle range before teaching the family.",
-      "Begin an individualized preventive stretching routine with the therapist while range is still available.",
+      "Start tailored stretches with the therapist while he has full range.",
       "Wait until ankle stiffness changes the way he walks at school."
     ],
     "correct": 1,

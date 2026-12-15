@@ -45,7 +45,7 @@
     }
   ],
   "followup": {
-    "prompt": "A cooperative school-age child is admitted for a vaso-occlusive pain crisis, without respiratory symptoms or infiltrates. When does the NHLBI panel encourage use of the learned technique?",
+    "prompt": "A school-age child with sickle cell disease has learned incentive spirometry. They’re in hospital for a pain crisis, with no respiratory symptoms or infiltrates. When does the NHLBI panel encourage incentive spirometry?",
     "options": [
       "During waking hours as part of prevention while the child is hospitalized",
       "Only after a new pulmonary infiltrate is confirmed",

@@ -8,7 +8,7 @@
   "followup": {
     "prompt": "At a respiratory review, a fourteen-year-old with Duchenne muscular dystrophy who uses a wheelchair has completed seated spirometry. His dad says it takes several coughs to bring up mucus during colds. Which additional measurement most directly checks how forcefully he can cough?",
     "options": [
-      "Repeat the forced vital capacity and use the exhaled volume as his cough strength.",
+      "Measure forced vital capacity on repeat spirometry.",
       "Measure peak cough flow during a coached cough.",
       "Record his oxygen saturation while he breathes quietly."
     ],

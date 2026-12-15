@@ -39,11 +39,11 @@
     }
   ],
   "followup": {
-    "prompt": "Two devices both roll easily. The child steps successfully when her trunk is supported, but loses her position when she has only handgrips. What should guide the next trial?",
+    "prompt": "A child trying two walking frames can step when her trunk is supported but loses her position using just the handgrips. Both frames roll easily. What would you try next?",
     "options": [
       "Choose the frame with the largest wheels",
       "Choose the lightest frame to carry into class",
-      "Trial individually fitted body supports while she takes steps"
+      "Fit trunk supports and watch the child step"
     ],
     "correct": 2,
     "rationale": "The limiting issue in this trial is maintaining her position during stepping. Adjustable supports let the team find out what assistance works for this child.",

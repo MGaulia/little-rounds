@@ -41,12 +41,12 @@
   "followup": {
     "prompt": "A child has never tried wheelchair basketball. The team wants to know whether they would like to try it. Which information best addresses that question?",
     "options": [
-      "The child’s stated activity preference, using the companion PAC if appropriate",
+      "The child’s own preference, using the PAC if appropriate",
       "The CAPE enjoyment rating for an activity the child already does",
       "The total number of physical activities reported on the CAPE"
     ],
     "correct": 0,
-    "rationale": "Interest in a possible activity is a preference. Enjoyment of a different activity and the overall number of activities do not establish that preference.",
+    "rationale": "The PAC asks what the child would like to do. Enjoying a different activity or doing many activities doesn’t establish an interest in wheelchair basketball.",
     "source": 0
   }
 }

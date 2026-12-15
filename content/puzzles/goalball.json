@@ -43,10 +43,10 @@
     }
   ],
   "followup": {
-    "prompt": "A pupil can track the approaching ball by ear but loses their starting position during a drill. Which change addresses that specific difficulty?",
+    "prompt": "During a goalball drill, a pupil tracks the ball by ear but loses their starting position between turns. What adjustment would help?",
     "options": [
-      "Use a louder ball",
-      "Provide a tactile court line the pupil can find between turns",
+      "Use a ball that makes a louder sound",
+      "Add a raised line at the starting spot",
       "Give a louder countdown before each throw"
     ],
     "correct": 1,

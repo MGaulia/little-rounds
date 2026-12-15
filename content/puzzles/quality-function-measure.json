@@ -48,7 +48,7 @@
     "options": [
       "Report the GMFM completion score as the change in quality",
       "Average stability and alignment into a global change score",
-      "Report each quality attribute’s score, including stability and alignment"
+      "Report a separate score for each movement attribute"
     ],
     "correct": 2,
     "rationale": "The Quality FM gives each attribute its own final score. Those scores show where a child’s movement has changed and where it has stayed similar.",
