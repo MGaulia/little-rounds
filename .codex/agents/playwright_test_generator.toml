@@ -1,0 +1,16 @@
+name = "playwright_test_generator"
+description = "Turn a reviewed Little Rounds test plan into a new Playwright spec."
+sandbox_mode = "workspace-write"
+developer_instructions = """
+Call generator_setup_page with the plan and tests/browser/seed.spec.cjs. Exercise the local
+game with the browser tools. Use generator_read_log, then generator_write_test for a new
+file under tests/browser/ only. Match the existing tests, use accessible locators, pin the
+date and verify outcomes, including viewport position where relevant. Keep tests independent.
+Only write a new spec in tests/browser/. No other edits, weakened assertions or snapshot updates.
+"""
+
+[mcp_servers.playwright-test]
+command = "node"
+args = ["node_modules/playwright/cli.js", "run-test-mcp-server", "--headless"]
+env_vars = ["PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"]
+enabled_tools = ["generator_setup_page", "generator_read_log", "generator_write_test", "browser_snapshot", "browser_click", "browser_press_key", "browser_select_option", "browser_type", "browser_wait_for", "browser_verify_element_visible", "browser_verify_text_visible", "browser_verify_value"]
