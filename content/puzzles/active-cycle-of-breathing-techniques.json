@@ -40,7 +40,7 @@
     }
   ],
   "followup": {
-    "prompt": "During the chest expansion part, a child takes a deep breath and then pushes the air out as hard as possible. What cue fits this part of the cycle?",
+    "prompt": "During the chest expansion phase of the active cycle of breathing techniques, a child takes a deep breath and then pushes the air out as hard as possible. What cue fits this phase?",
     "options": [
       "Take another small breath without letting air out",
       "Breathe in deeply, then let the air out gently",
@@ -48,6 +48,7 @@
     ],
     "correct": 1,
     "rationale": "In the expansion phase, the breath in is deep and the breath out is unforced. Controlled forced expiration belongs to the huffing phase.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "During the chest expansion part, a child takes a deep breath and then pushes the air out as hard as possible. What cue fits this part of the cycle?"
   }
 }

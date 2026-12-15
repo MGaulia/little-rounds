@@ -41,7 +41,7 @@
     "prompt": "A child manages an object independently once in the clinic. At home and school they usually need someone to set it up. What should guide the MACS level?",
     "options": [
       "Their best independent attempt during testing",
-      "How they usually manage objects across everyday activities",
+      "Their usual handling of objects in daily life",
       "Separate clinic scores for the right and left hands"
     ],
     "correct": 1,

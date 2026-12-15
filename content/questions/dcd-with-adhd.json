@@ -6,14 +6,14 @@
   ],
   "question": "Does an ADHD diagnosis explain all of these motor difficulties?",
   "followup": {
-    "prompt": "An eight-year-old with ADHD has long struggled to use cutlery and learn to ride a bike despite plenty of practice. At assessment he understands the tasks, remains engaged and still has marked motor difficulty. His parents ask whether having ADHD means DCD cannot be considered. How would you answer?",
+    "prompt": "An eight-year-old with ADHD has long struggled to use cutlery and learn to ride a bike despite plenty of practice. At assessment he understands the tasks, stays engaged and still has marked motor difficulty. His parents ask whether ADHD rules out developmental coordination disorder (DCD). How would you answer?",
     "options": [
       "DCD can only be considered if the ADHD diagnosis is later withdrawn.",
-      "The conditions can coexist. Assess the motor difficulties, their impact and whether another condition better explains them.",
-      "Persistent problems while he is paying attention are enough on their own to diagnose DCD."
+      "The two can coexist. His motor difficulties still need assessment.",
+      "Difficulty despite good attention is enough to diagnose DCD."
     ],
     "correct": 1,
-    "rationale": "ADHD commonly co-occurs with developmental coordination disorder. Attention can affect test performance, but a child can also have persistent motor difficulties that warrant assessment in their own right.",
+    "rationale": "ADHD and DCD commonly occur together. Attention can affect test performance, so assess how his motor difficulties affect everyday life and whether another condition better explains them.",
     "source": 0
   },
   "sources": [

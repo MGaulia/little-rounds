@@ -48,11 +48,11 @@
     }
   ],
   "followup": {
-    "prompt": "A supervised first trial has been stopped because the child struggled to breathe out. Before considering another trial, what should the tracheostomy team investigate?",
+    "prompt": "A child struggled to breathe out during a supervised first trial of a tracheostomy speaking valve. The team stopped the trial. What should they investigate before another attempt?",
     "options": [
       "Whether a louder voice can be produced by taking a larger breath",
       "Whether a longer trial would give the child time to adjust",
-      "Whether air can pass adequately around the tube and through the upper airway"
+      "Whether air flows around the tube and through the upper airway"
     ],
     "correct": 2,
     "rationale": "Valve intolerance may indicate obstruction to expiration. The team assesses airway patency, tube fit and other factors before proceeding.",

@@ -59,7 +59,7 @@
     "options": [
       "Tilt alone",
       "Recline alone",
-      "Tilt and recline together"
+      "Both functions"
     ],
     "correct": 2,
     "rationale": "Tilt changes the slope of the seat. Recline opens the angle between the seat and backrest. Both changes are visible here.",

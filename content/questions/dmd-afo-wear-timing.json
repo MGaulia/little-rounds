@@ -1,7 +1,8 @@
 {
   "id": "dmd-afo-wear-timing",
   "sets": [
-    "everyday"
+    "everyday",
+    "gait"
   ],
   "question": "Would he wear these ankle splints to school or to bed?",
   "followup": {

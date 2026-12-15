@@ -7,11 +7,11 @@
   ],
   "topic": "Orthopedics",
   "category": "Injury",
-  "question": "A teenager falls onto an outstretched hand. The forearm is fractured and turning the palm up hurts at the wrist. Which combined injury could account for both?",
+  "question": "A teenager broke a forearm in a fall. Turning the palm up now hurts at the wrist. Which combined injury could account for both problems?",
   "clues": [
     {
       "label": "Mechanism",
-      "text": "A teenager falls on an outstretched hand as the forearm rotates."
+      "text": "The forearm twisted as the teenager landed on an outstretched hand."
     },
     {
       "label": "Symptoms",
@@ -47,7 +47,7 @@
     "prompt": "A child is regaining forearm rotation after a lower radial shaft fracture. The joint between the radius and ulna at the wrist stayed aligned. Which associated injury makes this a pediatric Galeazzi-equivalent fracture and explains why the clinic will monitor wrist growth?",
     "options": [
       "A radial head dislocation at the elbow.",
-      "A fracture through the distal ulnar growth plate.",
+      "A distal ulnar growth plate fracture.",
       "An isolated fracture of the scaphoid waist."
     ],
     "correct": 1,

@@ -1,7 +1,8 @@
 {
   "id": "oi-mobility-for-school-trip",
   "sets": [
-    "everyday"
+    "everyday",
+    "gait"
   ],
   "question": "Can she use her wheelchair on the trip and still walk at school?",
   "followup": {

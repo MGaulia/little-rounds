@@ -8,7 +8,7 @@
   "followup": {
     "prompt": "A teenager with spastic diplegic cerebral palsy wants to walk between lessons more easily. Her team is considering orthopaedic surgery to improve her gait. They have X-rays and passive joint measurements. What would most directly help them decide whether surgery fits her walking goal?",
     "options": [
-      "Repeat the same passive measurements after a rest and decide from those results.",
+      "Repeat the passive measurements after a rest and decide from those.",
       "Ask whether her GMFCS level changed since her last annual review.",
       "Assess her walking function in detail, preferably including gait analysis."
     ],

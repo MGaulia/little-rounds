@@ -7,8 +7,8 @@
   "followup": {
     "prompt": "A thirteen-year-old with cystic fibrosis is learning the huff in her prescribed airway clearance routine. Each time she tries, she does a series of short, hard coughs. Which cue most closely describes a huff?",
     "options": [
-      "“Breathe out through your open mouth as if you were steaming up a mirror.”",
-      "“Seal your lips and blow out slowly as if through a fine straw.”",
+      "“Breathe out with your mouth open as if fogging a mirror.”",
+      "“Purse your lips and blow slowly as if through a fine straw.”",
       "“Draw the air in sharply through your open mouth as if gasping.”"
     ],
     "correct": 0,

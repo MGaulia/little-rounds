@@ -9,11 +9,11 @@
     "prompt": "An eight-year-old referred for possible developmental coordination disorder scores well below expectations on a standardized motor test. Before sending her report, the physiotherapist wants to know whether the motor difficulties interfere with everyday life. What would give the team the most useful evidence?",
     "options": [
       "The time she took to finish the hardest item on the same test.",
-      "Examples from the child, family and teacher of tasks she misses or needs help with at home, school and play.",
+      "Examples of tasks she misses or needs help with at home and school.",
       "Her best score when she can repeat the balance section several times."
     ],
     "correct": 1,
-    "rationale": "The motor test describes performance on selected tasks. Examples from ordinary settings show whether the difficulties persist and affect what she needs or wants to do.",
+    "rationale": "The motor test describes performance on selected tasks. Ask the child, family and teacher about home routines, school and play to find out whether the difficulties persist and affect daily life.",
     "source": 0
   },
   "sources": [

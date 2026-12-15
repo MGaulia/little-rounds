@@ -41,14 +41,15 @@
     }
   ],
   "followup": {
-    "prompt": "At review, the team wants to describe change specifically in distal motor function. Which result should they examine?",
+    "prompt": "The team uses the Motor Function Measure (MFM-32) to monitor a teenager with muscular dystrophy. Which score tracks change in distal motor function?",
     "options": [
       "The D3 domain score",
-      "The D1 standing and transfers score",
-      "The D2 axial and proximal score"
+      "The D1 domain score",
+      "The D2 domain score"
     ],
     "correct": 0,
-    "rationale": "The developers define D3 as distal motor function. The other two domains address different functions and can change differently.",
-    "source": 0
+    "rationale": "D3 measures distal motor function. D1 covers standing and transfers, and D2 covers axial and proximal movement. These domains can change at different rates.",
+    "source": 0,
+    "casePrompt": "At review, the team wants to describe change specifically in distal motor function. Which result should they examine?"
   }
 }

@@ -45,7 +45,7 @@
     }
   ],
   "followup": {
-    "prompt": "The acute illness has stabilized after immunotherapy. The teen still needs help to stand and asks what physiotherapy is for now. Which explanation best answers?",
+    "prompt": "A teenager with Guillain–Barré syndrome has stabilized after immunotherapy but still needs help to stand. What is the role of physiotherapy now?",
     "options": [
       "Physiotherapy treats the immune attack directly, taking over the role of immunotherapy.",
       "Rehabilitation can help rebuild movement and function while weakness persists after the acute illness.",
@@ -53,6 +53,7 @@
     ],
     "correct": 1,
     "rationale": "Acute immune treatment and rehabilitation address different needs. Persistent weakness can be addressed during recovery, including through PT directed at movement goals.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "The acute illness has stabilized after immunotherapy. The teen still needs help to stand and asks what physiotherapy is for now. Which explanation best answers?"
   }
 }

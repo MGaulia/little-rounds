@@ -41,10 +41,10 @@
     }
   ],
   "followup": {
-    "prompt": "She can perform the sequence when she concentrates on her feet. Her goal is to keep its rhythm during the class dance. Which activity best practices that goal?",
+    "prompt": "A child can skip when she concentrates on her feet. She wants to keep the rhythm of a class dance. What would help her practice?",
     "casePrompt": "The child can skip when she watches her feet. Which activity would help her keep time with her classmates during the dance?",
     "options": [
-      "Practice the alternating step–hop to a drumbeat she can comfortably follow.",
+      "Alternate step–hops to a drumbeat she can follow.",
       "See how far she can travel in a single hop on each foot.",
       "Travel sideways keeping the same foot in front throughout."
     ],

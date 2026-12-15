@@ -44,7 +44,7 @@
     "prompt": "A nine-year-old with asthma tells her physiotherapist that coughing still wakes her at night and wheezing cuts her games short. She is well at today’s visit. What should the team check before her prescriber considers changing treatment?",
     "options": [
       "Use nighttime symptoms alone to choose the next higher dose",
-      "Ask how doses fit into daily life, check prescription use and watch the child use the inhaler",
+      "Check how often she takes her doses and watch her use the inhaler",
       "Use today’s normal chest examination to rule out a problem with asthma control"
     ],
     "correct": 1,

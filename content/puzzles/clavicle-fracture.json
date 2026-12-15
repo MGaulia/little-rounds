@@ -44,14 +44,14 @@
     }
   ],
   "followup": {
-    "prompt": "His confirmed uncomplicated collarbone fracture is healing, his arm use is improving and the lump at the break is painless. How would you explain that lump?",
+    "prompt": "A boy is using his arm more as his uncomplicated clavicle fracture heals. His family notices a painless lump at the break. How would you explain it?",
     "options": [
-      "It is the shoulder joint moving out of position.",
-      "Healing bone can leave a bump that often becomes less prominent as he grows.",
-      "A palpable lump means the ends have failed to unite."
+      "The shoulder joint has slipped out of position.",
+      "New bone has formed as the fracture heals.",
+      "The broken ends of the bone have failed to join."
     ],
     "correct": 1,
-    "rationale": "A callus forms around the healing fracture. A painless bump with steadily improving function is common, and its shape may change with remodeling.",
+    "rationale": "New bone forms a callus around the healing fracture. A painless bump with steadily improving function is common. It often becomes less prominent as the bone remodels.",
     "source": 0
   }
 }

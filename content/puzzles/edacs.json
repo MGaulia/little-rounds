@@ -43,14 +43,15 @@
     }
   ],
   "followup": {
-    "prompt": "A child needs total physical help bringing food to their mouth. What can the team conclude from that observation alone?",
+    "prompt": "A child needs full physical help to bring food to their mouth. What does this tell the team when using the Eating and Drinking Ability Classification System (EDACS)?",
     "options": [
-      "The child is in the most limited eating-and-drinking ability level",
-      "The child’s assistance can be described, while safety and efficiency need their own information",
-      "The child must have inefficient swallowing even if meals are short"
+      "The child is in the most limited eating-and-drinking ability level.",
+      "Physical help can be rated. Safety and efficiency need more information.",
+      "The child must have inefficient swallowing even if meals are short."
     ],
     "correct": 1,
-    "rationale": "Assistance with getting food to the mouth is separate from management of food and drink. The assistance rating alone cannot determine the five-level ability classification.",
-    "source": 0
+    "rationale": "The team can record full assistance with getting food to the mouth. To assign one of the five EDACS ability levels, they also need to assess safety and efficiency when the child eats and drinks.",
+    "source": 0,
+    "casePrompt": "A child needs total physical help bringing food to their mouth. What can the team conclude from that observation alone?"
   }
 }

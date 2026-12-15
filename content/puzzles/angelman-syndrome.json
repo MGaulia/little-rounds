@@ -43,7 +43,7 @@
     }
   ],
   "followup": {
-    "prompt": "A previously comfortable walker suddenly avoids one leg and sits down during play. The family wonders whether this is just the usual unsteady gait. What should the therapist consider first?",
+    "prompt": "A child with Angelman syndrome who usually walks comfortably suddenly avoids putting weight on one leg and sits down during play. What should the therapist consider first?",
     "options": [
       "Assume this is the usual lifelong gait pattern and use the previous plan unchanged.",
       "Increase walking practice to find out how long the limp lasts.",
@@ -51,6 +51,7 @@
     ],
     "correct": 2,
     "rationale": "A change from the child’s usual gait deserves assessment, including for pain. Limited speech can make a change in movement an important clue to discomfort.",
-    "source": 1
+    "source": 1,
+    "casePrompt": "A previously comfortable walker suddenly avoids one leg and sits down during play. The family wonders whether this is just the usual unsteady gait. What should the therapist consider first?"
   }
 }

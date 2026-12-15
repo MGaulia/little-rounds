@@ -39,14 +39,15 @@
     }
   ],
   "followup": {
-    "prompt": "The orthopaedic team proposes a series of casts before deciding what correction is still needed. What is the main purpose of these initial casts?",
+    "prompt": "A baby with congenital vertical talus will have a series of casts before the orthopedic team decides what further correction is needed. What are the initial casts for?",
     "options": [
       "Maintain an already corrected foot while the joint capsule heals",
       "Build up the muscles that lift the front of the foot",
-      "Stretch tight tissues and bring the forefoot into better alignment with the hindfoot"
+      "Stretch tight tissues to improve forefoot and hindfoot alignment"
     ],
     "correct": 2,
     "rationale": "The initial casts progressively improve alignment. A cast used after an operation has a different purpose, which is to hold the corrected foot while it heals.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "The orthopaedic team proposes a series of casts before deciding what correction is still needed. What is the main purpose of these initial casts?"
   }
 }

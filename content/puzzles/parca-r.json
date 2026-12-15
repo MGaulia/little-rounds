@@ -45,7 +45,7 @@
     }
   ],
   "followup": {
-    "prompt": "A toddler has an age-appropriate non-verbal cognition score and a substantially lower language score. How does the manual recommend describing the result?",
+    "prompt": "A toddler’s PARCA-R score for non-verbal cognition is typical for their age. Their language score is much lower. How does the PARCA-R manual recommend reporting these results?",
     "options": [
       "Average the two standard scores to classify both domains",
       "Use the stronger domain as the overall developmental classification",

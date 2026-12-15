@@ -50,7 +50,7 @@
   "followup": {
     "prompt": "An infant with achondroplasia is gaining skills but sits later than babies of average stature. How should the team assess the infant’s development?",
     "options": [
-      "Use achondroplasia-specific developmental expectations and investigate delays relative to that pattern",
+      "Check for delays against developmental patterns specific to achondroplasia",
       "Use the general-population sitting age alone to decide whether the infant is delayed",
       "Wait until independent walking before assessing motor or early communication skills"
     ],

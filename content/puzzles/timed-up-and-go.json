@@ -62,7 +62,7 @@
     "casePrompt": "She finishes faster at her next visit. Her parents ask if she’s walking faster in a straight line. Which result would you compare across visits?",
     "options": [
       "Time from leaving the seat to touching the star",
-      "Time to cover the middle six metres of a straight ten-metre walk",
+      "Time over the middle six metres of a ten-metre walk",
       "Time from touching the star to sitting down again"
     ],
     "correct": 1,

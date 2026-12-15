@@ -45,11 +45,11 @@
     }
   ],
   "followup": {
-    "prompt": "The child’s ankles are weak and their toes feel numb. Which addition to the strength examination helps characterize the sensory part of the change?",
+    "prompt": "A child receiving chemotherapy has weak ankles and numb toes. Which additional test would help the therapist assess sensation?",
     "options": [
-      "Measure ankle range with a goniometer",
-      "Test perception of light touch and vibration in the feet",
-      "Count repeated heel raises"
+      "Measure ankle motion with a goniometer",
+      "Test light touch and vibration in the feet",
+      "Count how many heel raises the child can do"
     ],
     "correct": 1,
     "rationale": "Touch and vibration testing directly assess sensation. Range of movement and repeated muscle actions address different findings.",

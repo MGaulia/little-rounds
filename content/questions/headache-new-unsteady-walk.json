@@ -9,7 +9,7 @@
     "prompt": "A nine-year-old in England comes to physio for heel pain. He has a headache and keeps veering to either side as he walks. His heels don’t hurt today. His dad says he was walking normally this morning. What should the physiotherapist do first?",
     "options": [
       "Stop the session and refer immediately to acute pediatric services.",
-      "Arrange a GP appointment for tomorrow to review the headache and balance change.",
+      "Book a GP visit tomorrow to review his headache and unsteady walking.",
       "Try a short rest and repeat the walking assessment before deciding on referral."
     ],
     "correct": 0,

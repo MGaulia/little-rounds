@@ -40,14 +40,15 @@
     }
   ],
   "followup": {
-    "prompt": "The orthopaedic team recommends nonsurgical care for a child with a mild deformity. What outcome can the family reasonably expect PT to work toward?",
+    "prompt": "A child with mild Sprengel deformity has a raised left shoulder and struggles to reach high shelves. The orthopedic team recommends nonsurgical care. What goal can the family set with the physiotherapist?",
     "options": [
       "Permanently lower the resting scapula into its usual bony position",
       "Remove the connection between the scapula and spine through stretching",
-      "Improve useful shoulder motion, strength and reach within the child’s anatomy"
+      "Improve shoulder motion, strength and reach on the affected side"
     ],
     "correct": 2,
     "rationale": "PT can maximize shoulder strength, motion and function. Nonsurgical management does not correct the underlying bony deformity.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "The orthopaedic team recommends nonsurgical care for a child with a mild deformity. What outcome can the family reasonably expect PT to work toward?"
   }
 }

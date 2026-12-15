@@ -41,12 +41,12 @@
     }
   ],
   "followup": {
-    "prompt": "Imaging shows that the ACL did not form, yet the child reports no giving way and manages everyday tasks. What should guide discussion of the knee with the team?",
+    "prompt": "A child with fibular hemimelia has no anterior cruciate ligament (ACL) on imaging. The knee never gives way during daily activities. What should guide the team’s discussion about the knee?",
     "casePrompt": "Imaging shows that the anterior cruciate ligament (ACL) never formed. The child says the knee never gives way during everyday activities. What should guide the team’s discussion about the knee?",
     "options": [
       "Assume that the absent ligament requires reconstruction before ordinary walking",
       "Infer knee stability from the number of toe rays on the affected side",
-      "Assess symptoms and functional stability because an absent ACL can be clinically well tolerated"
+      "Assess knee symptoms and stability during everyday activities"
     ],
     "correct": 2,
     "rationale": "POSNA describes frequent cruciate absence but relatively uncommon instability requiring intervention. The child’s symptoms, examination and planned treatment matter alongside the scan.",

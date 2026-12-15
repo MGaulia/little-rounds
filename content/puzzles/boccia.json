@@ -38,11 +38,11 @@
     }
   ],
   "followup": {
-    "prompt": "At a supervised recreational session the teenager can choose a target and indicate when to release but cannot propel a ball onto the court by hand or foot. Which trial best preserves their role in the shot?",
+    "prompt": "During a supervised game of boccia, a teenager can choose a target and signal when to release the ball. They can’t propel the ball by hand or foot. How could they still direct the shot?",
     "options": [
       "Move the jack farther away to give the ball more room to roll",
       "Ask a partner to choose the direction and throw all the balls",
-      "Set up a delivery ramp so the teenager can direct and initiate the shot"
+      "Try a ramp the teenager can aim and use to start the shot"
     ],
     "correct": 2,
     "rationale": "A ramp supplies the means of delivering the ball. The player can still choose where to aim and when to release.",

@@ -44,9 +44,9 @@
     }
   ],
   "followup": {
-    "prompt": "Her parents know another 7-year-old with the same diagnosis who gets around differently. What information best helps the PT discuss mobility with this family?",
+    "prompt": "The parents of a seven-year-old with myelomeningocele ask why a classmate with the same diagnosis gets around differently. What information would help the therapist explain their daughter’s mobility?",
     "options": [
-      "Her own neurologic level, leg strength and current ability to get around at home and school.",
+      "Her neurologic level, leg strength and mobility at home and school.",
       "The size of the sac recorded before it was closed.",
       "The other child’s walking distance, since both children are the same age."
     ],

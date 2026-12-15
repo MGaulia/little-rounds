@@ -40,7 +40,7 @@
     }
   ],
   "followup": {
-    "prompt": "Another child with a milder form is being assessed for possible limb lengthening. In addition to predicted leg length, what should the PT help document?",
+    "prompt": "A child with mild proximal femoral focal deficiency is being assessed for limb lengthening. What should the physiotherapist document alongside predicted leg length?",
     "options": [
       "How well the hip, knee, ankle and foot function and how stable they are",
       "Only the femoral shaft length on today’s film, regardless of joint function",
@@ -48,6 +48,7 @@
     ],
     "correct": 0,
     "rationale": "CHOP includes hip stability and usable, stable joints farther down the limb when evaluating possible lengthening. The current or predicted difference in length is only one part of that decision.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "Another child with a milder form is being assessed for possible limb lengthening. In addition to predicted leg length, what should the PT help document?"
   }
 }

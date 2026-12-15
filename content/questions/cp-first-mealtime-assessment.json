@@ -10,10 +10,10 @@
     "options": [
       "Videofluoroscopy first so the team can decide whether a mealtime history is needed.",
       "A diary of meal duration alone, to see whether the problem persists across several weeks.",
-      "A clinical history and observation of a usual meal by a speech and language therapist trained in dysphagia."
+      "A mealtime history and observation by a speech and language therapist trained in dysphagia."
     ],
     "correct": 2,
-    "rationale": "The first assessment looks at safety, efficiency and enjoyment. It includes a history, including any previous chest infections, and skilled observation in a normal mealtime setting. The specialist team can then decide whether an instrumental study would answer a remaining question.",
+    "rationale": "The first assessment looks at safety, efficiency and enjoyment. The therapist asks about previous chest infections and other relevant history, then observes the child eating and drinking at a usual meal. The specialist team can then decide whether an instrumental study would answer a remaining question.",
     "source": 0
   },
   "sources": [

@@ -60,7 +60,7 @@
     "options": [
       "“Does she start each flight of stairs with a different foot?”",
       "“Does she need to pause before moving her other foot?”",
-      "“Does her other foot land beside the first one or on the stair below it?”"
+      "“Does her other foot land beside it or one step lower?”"
     ],
     "correct": 2,
     "rationale": "She could switch the foot she leads with and still bring both feet together on each stair. In a step-over-step descent, the other foot passes the first and lands one stair lower.",

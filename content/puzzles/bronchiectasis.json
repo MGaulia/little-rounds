@@ -8,11 +8,11 @@
   ],
   "topic": "Cardiorespiratory",
   "category": "Condition",
-  "question": "My daughter has a wet cough most days, even between flare-ups. Which lung condition is her team checking for with a chest CT?",
+  "question": "My daughter keeps coughing even when she seems well. Which lung condition is her team checking for with a chest CT?",
   "clues": [
     {
       "label": "History",
-      "text": "She has a wet cough on most days, even between pronounced flare-ups."
+      "text": "The cough sounds wet on most days, even between flare-ups."
     },
     {
       "label": "Flare-ups",
@@ -45,7 +45,7 @@
     }
   ],
   "followup": {
-    "prompt": "A family has been told that their child’s newly diagnosed airway changes can never improve. What can the therapist say?",
+    "prompt": "A child’s chest CT shows widened airways, and the team diagnoses bronchiectasis. The family asks if the widening is permanent. What can the therapist say?",
     "options": [
       "The CT changes can improve in some children given early, effective care",
       "Every child’s CT returns to normal once the first infection is treated",
@@ -53,6 +53,7 @@
     ],
     "correct": 0,
     "rationale": "Pediatric bronchial dilatation can improve and occasionally resolve. Symptom improvement alone cannot establish that the structural changes have reversed.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "A family has been told that their child’s newly diagnosed airway changes can never improve. What can the therapist say?"
   }
 }

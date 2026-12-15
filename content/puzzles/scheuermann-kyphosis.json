@@ -41,7 +41,7 @@
     }
   ],
   "followup": {
-    "prompt": "A teenager with a stable curve, tight hamstrings and activity-related back discomfort has been referred for exercise. Which goal should guide the PT plan?",
+    "prompt": "A teenager with Scheuermann kyphosis has a stable curve, tight hamstrings and back discomfort during activity. What goal should guide the physiotherapy plan?",
     "options": [
       "Improve comfort and posture through trunk strengthening and hamstring flexibility work",
       "Restore rectangular vertebral body shape through repeated extension",
@@ -49,6 +49,7 @@
     ],
     "correct": 0,
     "rationale": "Exercise can address discomfort, posture and muscle flexibility. Vertebral wedging is structural, and follow-up of the curve is a separate clinical task.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "A teenager with a stable curve, tight hamstrings and activity-related back discomfort has been referred for exercise. Which goal should guide the PT plan?"
   }
 }

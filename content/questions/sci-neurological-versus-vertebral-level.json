@@ -8,8 +8,8 @@
     "prompt": "A 17-year-old has a C6 vertebral fracture. At rehabilitation follow-up her team has established the following ISNCSCI levels: right sensory C8, left sensory C7, right motor C8 and left motor C7. Which single neurological level should the physiotherapist enter in the handover?",
     "options": [
       "C6, the level of the vertebral fracture",
-      "C7, the most rostral of the four examination levels",
-      "C8, the lowest level reached on either side"
+      "C7, the most rostral examination level",
+      "C8, the most caudal examination level"
     ],
     "correct": 1,
     "rationale": "The single neurological level is the most rostral of the right and left sensory and motor levels. The vertebral fracture describes bone injury. Keep the four examination levels available to show the difference between sides.",

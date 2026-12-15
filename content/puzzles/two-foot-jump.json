@@ -41,11 +41,11 @@
     }
   ],
   "followup": {
-    "prompt": "She wants to clear a slightly wider puddle from the same standing start. She already bends her knees but holds both arms still. What could she try?",
+    "prompt": "A child wants to jump across a wider puddle from a standing start. She bends her knees but holds her arms still. What could she try?",
     "casePrompt": "The child wants to clear a wider chalk puddle from a standing start. She already bends her knees but keeps her arms still. What could she try?",
     "options": [
       "Lift her arms and hold them overhead throughout.",
-      "Swing her arms back as she bends, then forwards as she pushes off.",
+      "Swing her arms back as she bends and forward at takeoff.",
       "Swing her arms forwards only after she has landed."
     ],
     "correct": 1,

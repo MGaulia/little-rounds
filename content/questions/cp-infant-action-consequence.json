@@ -8,9 +8,9 @@
   "followup": {
     "prompt": "A fourteen-month-old with bilateral cerebral palsy enjoys a toy that plays a tune when a large pad is pressed. Seated in her usual supports, she can deliberately tap a pad placed near her left hand. Her family wants her to discover how to make the tune start. Which setup gives her that opportunity?",
     "options": [
-      "Place the pad within her reliable reach, then wait for her tap to start the music.",
+      "Set the pad within reach and wait for her tap to start the tune.",
       "Have an adult play the tune at regular intervals while she watches the pad.",
-      "Have an adult guide her hand through each press so the tune plays every time."
+      "Guide her hand through each press so the tune plays every time."
     ],
     "correct": 0,
     "rationale": "The toy’s response follows a movement she starts and controls. That immediate connection lets her explore cause and effect even though her motor difficulties limit other ways of exploring.",

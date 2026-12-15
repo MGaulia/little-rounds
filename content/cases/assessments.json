@@ -107,7 +107,7 @@
       "options": [
         "It uses supported standing time as its main outcome",
         "It classifies walking at home, school and in the community",
-        "It gives credit for movement when the effect of gravity is reduced"
+        "It scores movement with the effect of gravity reduced"
       ],
       "correct": 2,
       "rationale": "The scale can capture movement before an infant can lift the limb against gravity. Its items were designed for infants with very limited strength.",
@@ -213,7 +213,7 @@
       "options": [
         "Use the best unaided steps seen in the clinic",
         "Use the level the team hopes the child will reach",
-        "Ask how the child usually gets around across everyday settings"
+        "Ask how the child usually moves around at home and elsewhere"
       ],
       "correct": 2,
       "rationale": "The age-band descriptions reflect everyday performance. A new skill seen once in clinic and a goal for next year can both be worth recording separately.",
@@ -265,15 +265,15 @@
       {
         "org": "CanChild, McMaster University",
         "title": "GMFM score sheet · Instrument description and dimensions",
-        "url": "https://canchild.ca/system/tenon/assets/attachments/000/003/355/original/gmfm-88_and_66_scoresheet-V4.pdf?license=yes"
+        "url": "https://canchild.ca/wp-content/uploads/2025/01/gmfm-88_and_66_scoresheet-V4.pdf?license=yes"
       }
     ],
     "followup": {
       "prompt": "A child with cerebral palsy still uses the same mobility aid but is learning to stand from the floor. Which measure was designed to track changes in gross motor skills over time?",
       "options": [
-        "Gross Motor Function Classification System",
-        "Functional Mobility Scale",
-        "Gross Motor Function Measure"
+        "The Gross Motor Function Classification System",
+        "The Functional Mobility Scale (FMS)",
+        "The Gross Motor Function Measure (GMFM)"
       ],
       "correct": 2,
       "rationale": "The GMFM records performance on individual motor tasks. It can capture gains in a skill even when the child’s broad mobility classification stays the same.",
@@ -369,8 +369,8 @@
     "sources": [
       {
         "org": "Mac Keith Press",
-        "title": "Hammersmith Infant Neurological Examination · Guidance notes",
-        "url": "https://www.mackeith.co.uk/wp-content/uploads/2025/06/Hammersmith-Infant-Neurological-Examination-HINE-Guidance-notes-update-10.06.2025.pdf"
+        "title": "Hammersmith Infant Neurological Examination · Guidance notes (August 2026), pp. 1–3",
+        "url": "https://www.mackeith.co.uk/wp-content/uploads/2026/12/Hammersmith-Infant-Neurological-Examination-HINE-Guidance-notes-parachute-update-12.08.2026.pdf"
       },
       {
         "org": "AACPDM",

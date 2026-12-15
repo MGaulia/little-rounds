@@ -50,11 +50,11 @@
     "prompt": "A child has reduced sensation in her thighs. She is practising a sliding board transfer from bed to wheelchair with her therapist. Her shorts leave the backs of her thighs bare. What change in setup would best protect that skin from rubbing on the board?",
     "options": [
       "Put a soft pad on the wheelchair seat where she will finish",
-      "Cover the exposed skin with clothing or use a transfer sheet under her hips and thighs",
+      "Put clothing or a transfer sheet under her hips and thighs",
       "Put grip socks on her feet before she starts moving"
     ],
     "correct": 1,
-    "rationale": "Cover the skin that will touch the board. A pad placed only on the wheelchair seat leaves her thighs exposed during the move. Grip socks help keep her feet from slipping.",
+    "rationale": "Cover the skin that touches the board. Clothing or a transfer sheet under her hips and thighs can protect the exposed skin. Padding only the wheelchair seat leaves her thighs bare during the move. Grip socks help keep her feet from slipping.",
     "source": 0
   }
 }

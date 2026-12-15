@@ -46,14 +46,15 @@
     }
   ],
   "followup": {
-    "prompt": "When documenting the change for the neurosurgical team, which additional question is most relevant to possible deterioration in spinal cord function?",
+    "prompt": "A nine-year-old who had spina bifida surgery as a newborn is tripping more often and losing strength in one leg. What else should you ask about when reporting possible changes in spinal cord function to her neurosurgical team?",
     "options": [
       "How comfortable was her orthosis before the growth spurt?",
-      "Has her usual bladder or bowel control changed along with her walking?",
+      "Has there been a change in her usual bladder or bowel control?",
       "How far did she walk when she first started primary school?"
     ],
     "correct": 1,
     "rationale": "Declining bladder or bowel control can accompany a change in leg strength, sensation or walking. Clarify how these functions compare with the child’s established baseline.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "When documenting the change for the neurosurgical team, which additional question is most relevant to possible deterioration in spinal cord function?"
   }
 }

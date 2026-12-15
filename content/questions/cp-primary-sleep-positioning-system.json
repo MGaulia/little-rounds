@@ -8,8 +8,8 @@
     "prompt": "A twenty-month-old with cerebral palsy has been assessed for difficulty settling to sleep. The team has found no pain, disordered breathing or night-time postural care need. The family asks to try a sleep positioning system just to get him off to sleep. What does NICE advise?",
     "options": [
       "Offer the system as a short trial before discussing the bedtime routine.",
-      "Do not offer a positioning system for this purpose; work with the family on the sleep routine.",
-      "Offer the system if the child’s daytime seating already provides good support."
+      "Work on his bedtime routine without offering a positioning system.",
+      "Offer the system if his daytime seating already provides good support."
     ],
     "correct": 1,
     "rationale": "NICE advises against offering a sleep positioning system solely for a primary sleep disorder. A review of the bedtime routine and environment fits the reason the family is asking for help.",

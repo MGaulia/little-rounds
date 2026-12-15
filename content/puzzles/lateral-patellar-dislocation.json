@@ -45,10 +45,10 @@
     }
   ],
   "followup": {
-    "prompt": "After a first-time dislocation has relocated, her X-ray shows a tiny fleck of bone inside the joint. Why does the treating team pay attention to even a small fleck?",
+    "prompt": "A girl’s kneecap is back in place after a first lateral dislocation. Her X-ray shows a tiny fleck of bone inside the joint. Why does this matter?",
     "options": [
       "It measures how far the kneecap shifted during the injury.",
-      "It can mark a larger piece of damaged joint cartilage attached to a little bone.",
+      "It may be attached to a larger piece of damaged cartilage.",
       "It proves the kneecap is still out of its groove."
     ],
     "correct": 1,

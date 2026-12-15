@@ -49,11 +49,10 @@
     }
   ],
   "followup": {
-    "prompt": "A cardiologist finds only a small restrictive defect, normal chamber size and pulmonary pressure, normal oxygen saturation, and no arrhythmia or symptoms. What school sports advice fits?",
-    "casePrompt": "A student has a small restrictive ventricular septal defect, normal heart chamber size, normal pulmonary pressure and oxygen saturation, and no arrhythmia or symptoms. What should the team advise about school sports?",
+    "prompt": "A student has a small restrictive ventricular septal defect, normal heart chamber size, normal pulmonary pressure and oxygen saturation, and no arrhythmia or symptoms. What should the team advise about school sports?",
     "options": [
       "Limit the student to stretching until the defect closes",
-      "Support participation in school sports after the reassuring clinical evaluation",
+      "Support school sports after the cardiologist’s assessment",
       "Exclude sports that involve running until surgical closure"
     ],
     "correct": 1,

@@ -43,7 +43,7 @@
     }
   ],
   "followup": {
-    "prompt": "The teenager has finished working on carrying a tray and now wants to learn to cook. How can the therapist capture change on the original goal?",
+    "prompt": "A teenager used the Canadian Occupational Performance Measure to set a goal of carrying his lunch tray. Now he wants to learn to cook. How can the therapist measure change on his original goal?",
     "options": [
       "Ask the therapist to replace the teenager’s original ratings with observed performance",
       "Ask the teenager to rate performance and satisfaction with carrying the tray again",
@@ -51,6 +51,7 @@
     ],
     "correct": 1,
     "rationale": "Change scores compare the client’s ratings of the same occupational performance problem. Cooking can be discussed as a new priority.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "The teenager has finished working on carrying a tray and now wants to learn to cook. How can the therapist capture change on the original goal?"
   }
 }

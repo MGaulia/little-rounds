@@ -42,7 +42,7 @@
     "options": [
       "The degree of pain that the femoral lesion causes during walking",
       "The microscopic identity of the tissue in the femoral lesion",
-      "Whether there are other areas of abnormal bone elsewhere in the skeleton"
+      "Whether other bones also show areas of abnormality"
     ],
     "correct": 2,
     "rationale": "A bone scan maps other affected skeletal sites. The therapist can use that information alongside the child’s report of pain and observation of how the child bears weight. A scan alone cannot measure walking ability.",

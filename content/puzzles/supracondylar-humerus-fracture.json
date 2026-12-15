@@ -42,8 +42,8 @@
     "prompt": "A child arrives with a displaced fracture just above the elbow. Alongside examining the skin, which findings should the assessing team document in the hand?",
     "options": [
       "Grip strength against maximum resistance and hand dominance.",
-      "Finger flexibility and the distance she can reach overhead.",
-      "Pulses and perfusion together with median, radial and ulnar nerve function."
+      "Finger flexibility and how far the child can reach overhead.",
+      "Pulses, perfusion and median, radial and ulnar nerve function."
     ],
     "correct": 2,
     "rationale": "The blood vessels and nearby nerves can be affected even though the break is at the elbow. Recording both circulation and nerve function establishes a baseline.",

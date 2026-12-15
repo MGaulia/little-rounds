@@ -9,7 +9,7 @@
     "options": [
       "It shows how much her curve has permanently changed since fitting.",
       "It shows how many hours she wore the brace last week.",
-      "It helps the team judge the correction this brace provides while she wears it."
+      "It shows how much correction she gets while wearing the brace."
     ],
     "correct": 2,
     "rationale": "The image shows the spine with the brace acting on it. That helps the team judge the brace at fitting. How the curve behaves without the brace is a different question that the team follows over time.",

@@ -44,14 +44,15 @@
     }
   ],
   "followup": {
-    "prompt": "A family considering this operation asks whether its effects can be tried temporarily and reversed if walking does not improve. Which explanation fits NICE guidance?",
+    "prompt": "A family is considering selective dorsal rhizotomy for a child with cerebral palsy. They ask if the surgeon could undo the operation if walking doesn’t improve. Which explanation fits NICE guidance?",
     "options": [
       "The surgeon can reconnect the selected rootlets after the rehabilitation period.",
-      "The procedure is irreversible, and the team should discuss known complications and uncertainty about long-term outcomes.",
+      "The operation is permanent, and its long-term effect on walking is uncertain.",
       "A reduction in leg tone guarantees lasting improvement in independent walking."
     ],
     "correct": 1,
     "rationale": "NICE asks teams to discuss irreversibility, known complications and uncertain long-term outcomes. A change in spasticity and the family’s walking goals are related but distinct outcomes.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "A family considering this operation asks whether its effects can be tried temporarily and reversed if walking does not improve. Which explanation fits NICE guidance?"
   }
 }

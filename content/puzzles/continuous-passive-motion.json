@@ -40,11 +40,11 @@
     }
   ],
   "followup": {
-    "prompt": "The child’s knee reaches the prescribed angle in the machine. The therapist now wants to know how far the child can move the knee using their own muscles. What should be assessed?",
+    "prompt": "After knee surgery, a child’s knee reaches the prescribed angle in a continuous passive motion machine. Which measure shows how far the child can move the knee using their own muscles?",
     "options": [
       "The motor’s maximum setting",
       "The number of cycles completed",
-      "Active movement with the machine no longer moving the joint"
+      "The child’s active knee range"
     ],
     "correct": 2,
     "rationale": "The device records or delivers a passively imposed range. An active movement assessment answers a different question about the child’s own control.",

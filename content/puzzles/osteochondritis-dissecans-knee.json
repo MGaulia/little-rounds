@@ -44,7 +44,7 @@
     "prompt": "A young athlete with osteochondritis dissecans wants to resume jumping. The therapist can check the knee’s strength and response to activity. What separate information can the orthopedic team get from MRI?",
     "options": [
       "How far her quadriceps can move the joint against resistance.",
-      "How much the cartilage over and around the bone lesion is involved.",
+      "The extent of cartilage involvement around the lesion.",
       "How much pain she feels after a full training session."
     ],
     "correct": 1,

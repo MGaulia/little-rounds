@@ -41,7 +41,7 @@
     }
   ],
   "followup": {
-    "prompt": "With support at the same level, a child stays upright at rest and while turning their head, but loses alignment and does not recover after a brief standardized disturbance. Which component is affected?",
+    "prompt": "During the Segmental Assessment of Trunk Control, a child sits upright at rest and when turning their head. With the same support they lose alignment after a brief push and cannot recover. Which component is affected?",
     "casePrompt": "The therapist keeps their hands at the same level. The child sits upright at rest and when turning their head, but cannot regain an upright position after a brief push. Which component of trunk control is affected?",
     "options": [
       "Static control",

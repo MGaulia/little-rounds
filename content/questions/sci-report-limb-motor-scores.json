@@ -7,7 +7,7 @@
   "followup": {
     "prompt": "A 15-year-old with a cervical spinal cord injury has completed all key muscle tests at two rehabilitation visits. Their hand and arm scores improved while their leg scores stayed the same. How should the team summarise the ISNCSCI motor scores to show this pattern?",
     "options": [
-      "Report the upper-limb and lower-limb motor totals separately at both visits.",
+      "Report arm and leg motor totals separately for each visit.",
       "Combine the arm and leg scores into one overall total at each visit.",
       "Report only the most improved muscle grade at the second visit."
     ],

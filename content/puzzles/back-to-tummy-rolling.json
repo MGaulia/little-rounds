@@ -41,11 +41,11 @@
     }
   ],
   "followup": {
-    "prompt": "During supervised play she follows a toy and gets onto her side, then pauses. How could the parent encourage her to finish the turn herself?",
+    "prompt": "During supervised play on her back, a baby follows a toy onto her side, then pauses. How could her parent encourage her to roll the rest of the way onto her tummy?",
     "options": [
       "Place the toy back in the center above her chest.",
       "Complete the turn for her each time she pauses.",
-      "Move the toy a little farther in the direction she is turning and give her time to follow."
+      "Move the toy farther in the same direction and pause."
     ],
     "correct": 2,
     "rationale": "Moving an interesting target in the direction of the turn encourages her head and body to follow. Pausing gives her a chance to do the part she can manage.",

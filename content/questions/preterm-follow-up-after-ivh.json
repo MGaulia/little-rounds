@@ -8,12 +8,12 @@
   "followup": {
     "prompt": "A baby born at 32 weeks in England had a grade 3 intraventricular haemorrhage. She’s ready to go home and her movements look reassuring. Her parents ask the physiotherapist what follow-up she needs. Which plan does NICE recommend?",
     "options": [
-      "Arrange one physiotherapy review and continue if movement concerns emerge.",
-      "Provide enhanced developmental support and regular checks with a multidisciplinary team.",
+      "Offer one physio review and follow up if movement concerns arise.",
+      "Arrange enhanced developmental follow-up with a multidisciplinary team.",
       "Rely on routine health visitor checks and refer if she misses a milestone."
     ],
     "correct": 1,
-    "rationale": "A grade 3 bleed raises the risk of later developmental difficulties even when movement looks reassuring today. NICE recommends team support and checks up to two years of corrected age. These cover more than movement, including feeding and communication.",
+    "rationale": "A grade 3 bleed raises the risk of later developmental difficulties even when movement looks reassuring today. NICE recommends enhanced developmental support and checks up to two years of corrected age. These cover movement, feeding and communication.",
     "source": 0
   },
   "sources": [

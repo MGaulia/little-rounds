@@ -45,14 +45,15 @@
     }
   ],
   "followup": {
-    "prompt": "A medically assessed teen is ready to try conditioning but becomes lightheaded with standing exercise. Reclined activity is tolerated and there is no delayed symptom flare. Where can the therapist begin?",
+    "prompt": "A teen with postural orthostatic tachycardia syndrome has medical clearance for conditioning. Standing exercise makes them lightheaded, but they tolerate reclined activity without a delayed symptom flare. Where can the therapist begin?",
     "options": [
-      "With a tolerable recumbent cycling session, adjusting activity to the teen’s response",
+      "With recumbent cycling adjusted to how the teen feels",
       "With upright stationary running until the dizziness subsides",
       "With a fixed standing schedule that advances regardless of symptoms"
     ],
     "correct": 0,
     "rationale": "Starting in a recumbent position can reduce orthostatic stress. Build a personalized program around the child’s actual response.",
-    "source": 0
+    "source": 0,
+    "casePrompt": "A medically assessed teen is ready to try conditioning but becomes lightheaded with standing exercise. Reclined activity is tolerated and there is no delayed symptom flare. Where can the therapist begin?"
   }
 }

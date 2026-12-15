@@ -53,10 +53,10 @@
     "options": [
       "A symptom-free school day and the athlete’s previous training volume",
       "A normal resting pulse and a pain-free walk around the gym",
-      "Cardiology evidence of resolved active inflammation, appropriate ventricular function and rhythm assessment"
+      "Cardiology review of inflammation, ventricular function and rhythm"
     ],
     "correct": 2,
-    "rationale": "Sports guidance considers recovery of inflammation, cardiac function and clinically relevant arrhythmias. Feeling well alone cannot establish readiness for competition.",
+    "rationale": "The cardiology team checks that active inflammation has resolved, assesses ventricular function and looks for clinically relevant arrhythmias. Feeling well alone cannot establish readiness for competition.",
     "source": 1
   }
 }

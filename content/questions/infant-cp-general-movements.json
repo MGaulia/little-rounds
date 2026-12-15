@@ -8,12 +8,12 @@
   "followup": {
     "prompt": "A baby born at term is now eleven weeks old. After neonatal encephalopathy she is having follow-up for possible cerebral palsy. The team wants a trained observer to assess the quality of her spontaneous movements, including fidgety movements. Which assessment fits that question?",
     "options": [
-      "Prechtl General Movements Assessment",
+      "General Movements Assessment",
       "Alberta Infant Motor Scale",
       "Gross Motor Function Measure"
     ],
     "correct": 0,
-    "rationale": "The General Movements Assessment looks at the quality of spontaneous movements during early infancy. At this age the fidgety movement pattern can contribute to the assessment of risk alongside her history, neurological examination and imaging.",
+    "rationale": "Prechtl’s General Movements Assessment looks at the quality of spontaneous movements during early infancy. At this age the fidgety movement pattern can help the team assess risk alongside her history, neurological examination and imaging.",
     "source": 0
   },
   "sources": [

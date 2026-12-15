@@ -41,7 +41,7 @@
     }
   ],
   "followup": {
-    "prompt": "The toes look straight while taped, then return to their previous position when the tape comes off. What can the PT tell the family about that response?",
+    "prompt": "A child’s curly toes look straight while taped, then return to their previous position when the tape comes off. What can the therapist tell the family?",
     "options": [
       "Temporary straightening proves the joints have developed fixed capsular contractures",
       "Taping can change posture while applied, but lasting correction after removal is uncertain",

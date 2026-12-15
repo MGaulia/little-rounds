@@ -47,14 +47,15 @@
     }
   ],
   "followup": {
-    "prompt": "During an individually prescribed cycling session, a teen asks how contracting the leg muscles can help circulation. Which explanation fits?",
+    "prompt": "During a prescribed cycling session, a teen with a Fontan circulation asks how contracting the leg muscles helps blood flow. What would you say?",
     "options": [
       "The calf muscles push oxygenated blood straight from the lungs to the legs",
-      "Muscle contractions help venous blood return toward the chest and support flow through the lungs",
+      "Leg muscles help blood return through the veins and flow through the lungs",
       "Stronger legs make the missing subpulmonary ventricle begin pumping again"
     ],
     "correct": 1,
     "rationale": "The skeletal muscle pump helps return venous blood. This matters especially when there is no ventricle pumping systemic venous blood into the lungs.",
-    "source": 1
+    "source": 1,
+    "casePrompt": "During an individually prescribed cycling session, a teen asks how contracting the leg muscles can help circulation. Which explanation fits?"
   }
 }

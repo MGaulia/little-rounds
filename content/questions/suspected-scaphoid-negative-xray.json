@@ -7,7 +7,7 @@
   "followup": {
     "prompt": "A 15-year-old fell onto an outstretched hand. Initial wrist X-rays showed no fracture, but the emergency clinician found focal tenderness in the anatomical snuffbox and supplied a splint. Advanced imaging is unavailable today. The family asks whether to start wrist exercises. What should happen next?",
     "options": [
-      "Keep the wrist immobilized and attend early reassessment for a possible scaphoid fracture",
+      "Keep the wrist immobilized and seek early review for a possible scaphoid fracture",
       "Start wrist strengthening now and arrange review if grip strength stays reduced",
       "Remove the splint for practice and judge readiness by pain during gripping"
     ],

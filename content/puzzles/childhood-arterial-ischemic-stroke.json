@@ -49,7 +49,7 @@
     }
   ],
   "followup": {
-    "prompt": "The child is medically stable, enjoys practising with peers and wants to run during playground games. Several children in the service share this goal. What format should the team consider?",
+    "prompt": "A child recovering from an arterial ischemic stroke is medically stable and enjoys practicing with peers. This child and several others in the service want to run in playground games. What format should the team consider?",
     "options": [
       "Replace all individual rehabilitation with the peer group because the children share a goal.",
       "Use individual sessions exclusively until the child can run without other children present.",
@@ -57,6 +57,7 @@
     ],
     "correct": 2,
     "rationale": "The childhood stroke guideline supports considering a group alongside individual therapy when several children are working on a common physical skill such as running.",
-    "source": 1
+    "source": 1,
+    "casePrompt": "The child is medically stable, enjoys practising with peers and wants to run during playground games. Several children in the service share this goal. What format should the team consider?"
   }
 }
