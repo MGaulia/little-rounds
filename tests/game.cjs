@@ -7,6 +7,7 @@ const { html, catalog, openGame } = require('./browser.cjs');
 function submitGuess(game, answer) {
   game.input('answer-field', answer);
   game.submit();
+  if (game.element('#answer-field').dataset.confirmGuess) game.submit();
 }
 
 function caseCopy(html) {
@@ -264,6 +265,9 @@ test('a partial Guess reopens suggestions and a touch selection fills the answer
   assert(list.hidden);
   assert.equal(game.storage.has('little-rounds-v1'), false);
   game.submit();
+  assert.match(error.textContent, /Different answer type/);
+  assert.equal(game.storage.has('little-rounds-v1'), false);
+  game.submit();
   assert.deepEqual(game.saved().daily[game.rounds.dayKey()].actions, [matches[index].id]);
 });
 
@@ -291,6 +295,7 @@ test('autocomplete excludes earlier guesses and their aliases only within the cu
   assert(suggests(rejected.aliases[0]));
   game.tapSuggestion(0);
   game.submit();
+  if (game.element('#answer-field').dataset.confirmGuess) game.submit();
   assert(!suggests('tibial'));
   game.action('skip-puzzle');
   game.action('confirm-skip-puzzle');
@@ -567,9 +572,9 @@ for (const mode of ['daily', 'practice']) {
       // A wrong follow-up still finishes a solved case. A right one does not turn a reveal into a solve.
       const choice = solve ? wrong : correct;
       game.pick(item.id, choice);
-      assert.match(game.page(), choice === correct ? /class="decision-status">Your answer · Correct/ : /class="chosen-answer"><strong>Your answer · Incorrect/);
+      assert.match(game.page(), choice === correct ? /class="decision-status">Case follow-up · Correct/ : /class="chosen-answer"><strong>Case follow-up · Incorrect/);
       if (choice !== correct) {
-        assert(game.page().indexOf('Your answer · Incorrect') < game.page().indexOf('class="correct-answer"'));
+        assert(game.page().indexOf('Case follow-up · Incorrect') < game.page().indexOf('class="correct-answer"'));
       }
       assert.equal(current().followupAnswer, choice);
       assert.equal(game.answers().answers[item.id], choice);
@@ -619,7 +624,7 @@ test('the cough-machine case continues the family story while Clinic Q&A retains
   game.navigate('play');
   assert.equal(game.saved().completedPractice, 1);
   assert.equal(game.saved().practice.followupAnswer, correct);
-  assert.match(game.page(), /class="decision-status">Your answer · Correct/);
+  assert.match(game.page(), /class="decision-status">Case follow-up · Correct/);
 });
 
 test('practice excludes the daily answer, confirms revealing it and resumes its pending follow-up', () => {
@@ -639,7 +644,7 @@ test('practice excludes the daily answer, confirms revealing it and resumes its 
   assert.equal(game.saved().completedPractice, 0);
   game.navigate('practice');
   assert.match(game.page(), /Resume follow-up/);
-  assert.doesNotMatch(game.page(), /data-topic=/);
+  assert.match(game.page(), /data-topic="Mixed practice"/);
   game.action('resume');
   game = game.reload();
   assert.match(game.page(), /Follow-up on this case/);
@@ -764,14 +769,33 @@ test('Next puzzle in a stale tab resumes the newer practice round without discar
   assert.equal(staleTab.page(), game.page());
 });
 
-test('source search filters by a known term and handles an empty result', () => {
+test('source search reuses rows, matches publisher aliases and clears empty results', () => {
   const game = openGame();
   game.navigate('sources');
   game.change('source-filter', 'All topics');
+  const results = game.element('#source-results');
+  const row = game.element('#source-row-lateral-ankle-sprain');
+  row.open = true;
+  for (const term of ['RCH', 'Royal Children’s Hospital Melbourne', 'ankle sprain']) {
+    game.input('source-q', term);
+    assert.equal(row.hidden, false, term);
+    assert.equal(game.element('#source-row-lateral-ankle-sprain'), row, term);
+    assert(row.open);
+  }
   game.input('source-q', 'Hammersmith');
-  assert.match(game.element('#source-results').innerHTML, /Hammersmith/);
+  assert(row.hidden);
+  assert(results.innerHTML.includes('Hammersmith'));
+  assert(!/^No matches/.test(game.element('#source-count').textContent));
   game.input('source-q', 'unmatchedzz');
-  assert.match(game.element('#source-results').innerHTML, /No matches/);
+  assert.match(game.element('#source-count').textContent, /No matches/);
+  assert(game.rounds.cases.every(c => game.element('#source-row-' + c.id).hidden));
+  game.action('clear-sources');
+  assert.equal(row.hidden, false);
+  assert(row.open);
+  game.navigate('home');
+  game.navigate('sources');
+  assert.match(game.element('#source-results').innerHTML, /id="source-row-lateral-ankle-sprain" open/);
+  assert.match(game.page(), /clinical-correction\.md/);
 });
 
 test('clinic choices cite the rationale, support retries and keep an independent score', () => {
@@ -912,4 +936,165 @@ test('practice keeps a draft through reopening and drops it when advancing a clu
   assert.match(game.page(), /value="partial &lt;guess&gt;"/);
   game.action('skip');
   assert.doesNotMatch(game.reload().page(), /partial/);
+});
+
+test('a fifth incorrect guess names the miss, while a deliberate reveal does not', () => {
+  const id = 'lateral-ankle-sprain';
+  for (const reveal of [false, true]) {
+    const practice = { id, actions: [null, null, null, null] };
+    const game = openGame(new Map([['little-rounds-v1', JSON.stringify({ practice })]]), '#play');
+    if (reveal) {
+      game.action('skip');
+      game.action('finish');
+      assert.match(game.page(), /Answer revealed · 5 of 5 attempts used/);
+      assert.doesNotMatch(game.page(), /id="final-miss"/);
+    } else {
+      submitGuess(game, 'High ankle sprain');
+      assert.match(game.page(), /Unsolved · 5 of 5 attempts used/);
+      assert.match(game.page(), /Your last guess, High ankle sprain, was incorrect/);
+    }
+    game.pick(id, game.rounds.byId.get(id).followup.correct);
+    const result = game.reload().page();
+    assert.match(result, /class="decision-question">[^<]+\?<\/h2>/);
+    assert.match(result, /Case follow-up · Correct/);
+    assert.doesNotMatch(result, /Identification · Solved/);
+  }
+});
+
+test('statistics explain attempt costs and wait for a solved day before drawing the bars', () => {
+  const game = openGame(new Map(), '#daily');
+  const item = game.rounds.dailyCase(game.rounds.dayKey());
+  game.action('stats');
+  const dialog = () => game.element('#dialog-content').innerHTML;
+  assert.match(dialog(), /The first clue is free/);
+  assert.doesNotMatch(dialog(), /class="dist"/);
+  game.action('close');
+  submitGuess(game, item.answer);
+  game.pick(item.id, item.followup.correct);
+  game.action('stats');
+  assert.match(dialog(), /Attempts on solved days/);
+  assert.match(dialog(), /class="dist"/);
+});
+
+test('a failed draft save warns immediately and the player can finish in memory', () => {
+  const storage = new Map();
+  storage.set = () => { throw new Error('No storage available'); };
+  const game = openGame(storage, '#daily');
+  const item = game.rounds.dailyCase(game.rounds.dayKey());
+  game.input('answer-field', 'a');
+  assert.match(game.element('#storage-warning').textContent, /Keep this tab open/);
+  submitGuess(game, item.answer);
+  game.pick(item.id, item.followup.correct);
+  game.navigate('home');
+  assert.match(game.page(), /Round complete · Solved in 1 of 5/);
+  assert.doesNotMatch(game.page(), /Keep this tab open/);
+});
+
+test('the case finder can search aliases, clear empty results and resume without discarding progress', () => {
+  const game = openGame(new Map(), '#practice');
+  const results = () => game.element('#practice-results').innerHTML;
+  game.input('practice-search', 'GMFM');
+  assert.doesNotMatch(results(), /data-case="gmfm"/);
+  game.element('#practice-answers').checked = true;
+  game.change('practice-answers', 'on');
+  assert.match(results(), /data-case="gmfm"/);
+  game.input('practice-search', 'AIMS');
+  assert.match(results(), /id="practice-option-0" data-action="pick-practice" data-case="aims"/);
+  game.input('practice-search', 'xyzxyz');
+  assert.equal(game.element('#practice-count').textContent, 'No matching cases');
+  assert.equal(results(), '');
+  game.action('clear-practice');
+  assert.equal(game.element('#practice-answers').checked, false);
+  const daily = game.rounds.dailyCase(game.rounds.dayKey());
+  game.input('practice-search', daily.question);
+  assert.match(results(), /href="#daily"/);
+  assert.match(results(), /Practice separately/);
+  assert.equal(game.element('#practice-count').textContent, '1 case');
+  game.action('pick-practice', 'gmfm');
+  game.navigate('play');
+  game.action('skip');
+  game.navigate('practice');
+  game.input('practice-search', game.rounds.byId.get('gmfm').question);
+  assert.match(results(), /In progress/);
+  game.action('pick-practice', 'gmfm');
+  assert.equal(game.element('#overlay').open, false);
+  assert.deepEqual(game.saved().practice.actions, [null]);
+});
+
+test('starting a different case confirms replacement of an unfinished follow-up', () => {
+  const game = openGame(new Map(), '#practice');
+  game.action('pick-practice', 'gmfm');
+  game.navigate('play');
+  submitGuess(game, game.rounds.byId.get('gmfm').answer);
+  game.navigate('practice');
+  game.action('pick-practice', 'aims');
+  assert(game.element('#overlay').open);
+  game.action('close');
+  assert.equal(game.saved().practice.followupAnswer, null);
+  game.action('pick-practice', 'aims');
+  game.action('replace-practice');
+  assert.deepEqual(game.saved().practice, { id: 'aims', actions: [] });
+  assert.equal(game.saved().completedPractice, 0);
+});
+
+test('Clinic keeps selected rows and shows the applied filters until cleared', () => {
+  const game = openGame(new Map(), '#questions');
+  const results = () => game.element('#clinic-results').innerHTML;
+  game.change('clinic-set', 'all');
+  game.action('more-clinic');
+  game.action('more-clinic');
+  const item = [...results().matchAll(/data-case="([^"]+)"/g)][18][1];
+  game.action('jump-clinic', item);
+  assert.match(results(), new RegExp('data-case="' + item + '" aria-current="true"'));
+  game.input('clinic-search', 'xyzxyz');
+  assert.equal(game.element('#clinic-filter-summary').hidden, false);
+  assert.match(game.element('#clinic-filter-status').textContent, /xyzxyz.*No matches/);
+  game.action('reset-clinic');
+  assert.equal(game.element('#clinic-filter-summary').hidden, true);
+  assert.match(results(), new RegExp('data-case="' + item + '" aria-current="true"'));
+  game.change('clinic-set', 'gait');
+  for (const id of ['anterior-shoulder-dislocation', 'mallet-finger', 'radial-neck-fracture', 'congenital-scoliosis']) {
+    game.input('clinic-search', game.rounds.byId.get(id).followup.prompt);
+    assert.equal(results(), '');
+  }
+  for (const id of ['posterior-walker', 'toddler-fracture', 'tarsal-coalition']) {
+    game.input('clinic-search', game.rounds.byId.get(id).followup.prompt);
+    assert.match(results(), new RegExp('data-case="' + id + '"'));
+    assert.equal(game.element('#clinic-count').textContent, '1 question');
+  }
+});
+
+test('partial matches prioritize the prompt, exact aliases win and changing a guess clears confirmation', () => {
+  const game = openGame(new Map(), '#daily');
+  const field = game.element('#answer-field');
+  const list = game.element('#answer-list');
+  game.input('answer-field', 'ankle');
+  const equipment = list.innerHTML.indexOf('Ankle-foot orthosis');
+  assert(equipment > 0);
+  for (const injury of ['Lateral ankle sprain', 'High ankle sprain']) {
+    const index = list.innerHTML.indexOf(injury);
+    assert(index >= 0 && index < equipment);
+  }
+  game.submit();
+  game.key('Escape');
+  assert(list.hidden);
+  game.clickElement(field);
+  assert(!list.hidden);
+  game.key('Escape');
+  assert(list.hidden);
+
+  game.input('answer-field', 'AFO');
+  game.tapSuggestion(0);
+  assert.equal(field.value, 'Ankle-foot orthosis');
+  game.submit();
+  assert.match(game.element('#form-error').textContent, /Different answer type/);
+  assert.equal(game.storage.has('little-rounds-v1'), false);
+  game.input('answer-field', 'ankle');
+  assert.equal(field.dataset.confirmGuess, undefined);
+  assert.equal(game.element('#form-error').textContent, '');
+  game.input('answer-field', 'AFO');
+  game.submit();
+  assert.equal(game.storage.has('little-rounds-v1'), false);
+  game.submit();
+  assert.deepEqual(game.saved().daily[game.rounds.dayKey()].actions, ['ankle-foot-orthosis']);
 });

@@ -37,6 +37,8 @@ function openGame(storage = new Map(), hash = '', catalogText = catalog, today =
     showModal() { this.open = true; }
     close() { this.open = false; }
     insertAdjacentHTML(_, value) { this.html += value; }
+    after() {}
+    before() {}
     focus() {}
     select() {}
     scrollIntoView() {}
