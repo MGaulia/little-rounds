@@ -76,7 +76,7 @@ button, label, summary { line-height: 1.35; }
   overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
 .skip-link:focus { position: fixed; z-index: 10; left: .5rem; top: .5rem; background: var(--white); padding: .65rem; }
-.st-mast-inner, #main { width: min(1152px, calc(100% - 72px)); margin-inline: auto; }
+.st-mast-inner, #main, #storage-warning { width: min(1152px, calc(100% - 72px)); margin-inline: auto; }
 .st-mast-inner {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: .55rem 1.5rem; padding-block: .8rem; min-height: 77px;
@@ -224,6 +224,10 @@ body:is([data-page="daily"], [data-page="play"]) #main { max-width: 48rem; }
 .clue-list .attempt-status { display: block; margin-top: 3px; }
 .clue-list > li:nth-last-child(2) .guess-feedback { color: var(--rust); font-size: 1rem; }
 .answer-panel { container-type: inline-size; margin-top: .85rem; padding: 0 .9rem; }
+.guess-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6rem; margin-bottom: 7px; }
+#guess-form .guess-label label { margin: 0; }
+#answer-format, .form-error { font-size: var(--size-note); }
+#answer-format { color: var(--muted); }
 #guess-form label { display: block; font: 680 1rem/1.38 var(--display); margin-bottom: 7px; }
 .answer-line { display: flex; align-items: flex-start; gap: 8px; }
 .combo { position: relative; flex: 1; min-width: 0; }
@@ -388,6 +392,10 @@ details.clinic-navigation { border-top: 0; border-bottom: 1px solid var(--rule);
 .clinic-choice.incorrect .choice-letter { color: var(--rust); border-color: var(--rust); }
 .choice-body strong { display: block; margin-top: .3rem; color: var(--positive); font-size: var(--size-note); }
 .incorrect .choice-body strong { color: var(--rust); }
+#storage-warning:not(:empty) { padding: .65rem 1rem; border-radius: var(--radius-field); background: var(--surface); font-size: var(--size-control); }
+.combo #storage-warning { width: 100%; margin-top: .5rem; padding: .4rem .6rem; }
+.decision-question { margin: 1.25rem 0 .8rem; font: 680 1.2rem/1.35 var(--display); text-wrap: pretty; }
+.round-complete .last-guess { flex-basis: 100%; }
 .clinic-feedback { margin: .7rem 0; }
 .clinic-feedback, #clinic-prompt { scroll-margin-top: 1rem; }
 .chosen-answer, .correct-answer { padding: 1.1rem 1.2rem; border-radius: var(--radius-panel); }
@@ -407,6 +415,8 @@ details.clinic-navigation { border-top: 0; border-bottom: 1px solid var(--rule);
 .browse-results button { width: 100%; min-height: 44px; padding: .8rem .55rem; border-bottom: 1px solid var(--line); text-align: start; text-wrap: pretty; }
 .browse-results button:is(:hover, [aria-current]) { background: var(--surface-hover); }
 .browse-results button small { display: block; margin-top: .2rem; color: var(--muted); }
+.clinic-navigation[open] + #clinic-filter-summary { display: none; }
+.browse-results .text-btn { display: inline-flex; align-items: center; padding-inline: .55rem; }
 .result-panel { padding-top: .2rem; }
 .round-complete { max-width: 45rem; margin-inline: auto; }
 .round-complete .case-heading {
@@ -433,6 +443,12 @@ details.clinic-navigation { border-top: 0; border-bottom: 1px solid var(--rule);
 .followup-instruction { margin-bottom: .6rem; color: var(--muted); font-size: var(--size-control); }
 
 /* Source index and citations */
+.review-note { color: var(--muted); font-size: var(--size-note); line-height: 1.5; text-wrap: pretty; }
+.clinic-feedback .review-note { margin-top: .55rem; }
+.source-letter { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: 1rem 0 .15rem; }
+.source-letter h2 { font: 710 1.35rem/1.2 var(--display); }
+.source-letter .text-btn { font-size: var(--size-note); }
+.source-letter:first-child { margin-top: 0; }
 .library-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, .35fr); gap: .75rem; }
 .library-search, .filter-label { position: relative; display: block; min-width: 0; }
 .library-search > .icon, .filter-label > .icon {
@@ -543,7 +559,7 @@ details.clinic-navigation { border-top: 0; border-bottom: 1px solid var(--rule);
   .stat-grid > div + div { border-inline-start: 0; }
   .modal-actions > button { max-width: 100%; overflow-wrap: anywhere; }
 }
-.dist { list-style: none; margin: 0; padding: 0; }
+.dist { list-style: none; margin: .5rem 0 1rem; padding: 0; }
 .dist li { display: grid; align-items: center; grid-template-columns: 1ch minmax(0, 1fr) auto; gap: .7rem; padding: .16rem 0; font-size: var(--size-control); font-variant-numeric: tabular-nums; }
 .dist li > div { height: .55rem; overflow: hidden; border-radius: var(--radius-meter); background: var(--tint); }
 .dist li i { display: block; height: 100%; background: var(--link); }
@@ -571,7 +587,7 @@ details.clinic-navigation { border-top: 0; border-bottom: 1px solid var(--rule);
   .topic-card.mixed { grid-column: 1 / -1; }
 }
 @media (max-width: 850px) {
-  .st-mast-inner, #main { width: calc(100% - 44px); }
+  .st-mast-inner, #main, #storage-warning { width: calc(100% - 44px); }
 }
 @container (max-width: 42rem) {
   .cover-art { height: clamp(110px, 32vw, 190px); }
@@ -586,7 +602,7 @@ details.clinic-navigation { border-top: 0; border-bottom: 1px solid var(--rule);
   .st-dir-row span { font-size: var(--size-note); }
 }
 @media (max-width: 640px) {
-  .st-mast-inner, #main { width: calc(100% - 32px); }
+  .st-mast-inner, #main, #storage-warning { width: calc(100% - 32px); }
   .st-mast-inner { gap: .24rem; padding-block: .45rem .13rem; }
   .st-brand { min-height: 44px; font-size: var(--size-brand-mobile); gap: .5rem; }
   .st-brand img { width: 32px; height: 32px; }
@@ -641,11 +657,15 @@ details.clinic-navigation { border-top: 0; border-bottom: 1px solid var(--rule);
   .result-actions button, .modal-actions button { max-width: 100%; }
   .modal-actions button { padding-inline: 12px; }
   .source-links a { gap: 8px; }
+  .library-search > .icon { display: none; }
+  .library-search input { padding-left: .6rem; }
 }
 @media (max-width: 350px) {
   .st-nav { gap: .12rem .42rem; }
 }
 @container (max-width: 43rem) {
+  /* Keep the masthead stable until the navigation moves into Menu. */
+  .st-nav > .nav-pages { display: none; }
   .st-nav { --compact-nav: 1; width: auto; margin-inline-start: auto; }
   .brand-group { flex: 1 1 0; }
 }
