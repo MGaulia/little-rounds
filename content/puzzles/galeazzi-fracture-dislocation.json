@@ -45,6 +45,7 @@
   ],
   "followup": {
     "prompt": "A child is regaining forearm rotation after a lower radial shaft fracture. The joint between the radius and ulna at the wrist stayed aligned. Which associated injury makes this a pediatric Galeazzi-equivalent fracture and explains why the clinic will monitor wrist growth?",
+    "casePrompt": "Another child is regaining forearm rotation after a lower radial shaft fracture. The joint between the radius and ulna at the wrist stayed aligned. Which associated injury makes this a pediatric Galeazzi-equivalent fracture and explains why the clinic will monitor wrist growth?",
     "options": [
       "A radial head dislocation at the elbow.",
       "A distal ulnar growth plate fracture.",

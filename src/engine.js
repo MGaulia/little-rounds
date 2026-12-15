@@ -1,6 +1,6 @@
 /* A round has up to five clue actions and a follow-up. A null action is a skipped clue. */
 (() => {
-  const { banks, rotation, puzzles = [], questions = [], questionFile, questionIds = questions.map(item => item.id) } =
+  const { banks, rotation, learning = {}, puzzles = [], questions = [], questionFile, questionIds = questions.map(item => item.id) } =
     JSON.parse(document.querySelector('#case-data').textContent);
   const byId = new Map([...Object.values(banks).flat(), ...puzzles].map(item => [item.id, item]));
   const assessmentIds = new Set(banks.assessments.map(item => item.id));
@@ -41,6 +41,20 @@
       edition = candidate;
     }
     return editionCase(edition, date);
+  }
+
+  // Keep dates in calendar order across local DST transitions. Use the played
+  // case when an older build served a different rotation on this device.
+  function archive(today, daily, limit) {
+    const days = [];
+    const start = ordinal(today) - 1;
+    for (let day = start; day >= firstDay && days.length < limit; day--) {
+      const date = new Date(day * millisecondsPerDay).toISOString().slice(0, 10);
+      const saved = daily[date];
+      const id = saved?.id || rotation.archive?.[date] || dailyCase(date).id;
+      days.push({ date, item: byId.get(id), played: !!saved && complete(saved) });
+    }
+    return days;
   }
 
   // Older devices may have a saved round from the original 24-case rotation.
@@ -126,6 +140,8 @@
   }
   window.Rounds = {
     cases,
+    learning,
+    archive,
     questions,
     questionFile,
     questionIds,

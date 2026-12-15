@@ -71,16 +71,51 @@ def load_catalog():
     return {"banks": banks, "rotation": rotation, "puzzles": puzzles, "questions": questions}
 
 
+def load_learning(catalog):
+    """Attach editorial notes by ID without duplicating the questions in the hosted game."""
+    folder = CONTENT / "learning"
+    puzzles = [case for bank in catalog["banks"].values() for case in bank] + catalog["puzzles"]
+    puzzle_ids = {item["id"] for item in puzzles}
+    items = puzzles + catalog["questions"]
+    known = {item["id"] for item in items}
+    learning = {}
+    for name, ids in (("puzzles", puzzle_ids), ("questions", known - puzzle_ids)):
+        batch = read_json(folder / f"{name}.json")
+        if set(batch) != ids:
+            raise ValueError(f"Check learning notes in {name}.json for {sorted(set(batch) ^ ids)}")
+        learning.update(batch)
+    for item in items:
+        key = item["id"]
+        question = item["followup"]
+        entry = learning[key]
+        related = entry["related"]
+        pool = puzzle_ids if key in puzzle_ids else known
+        if len(related) != 2 or len(set(related)) != 2 or not set(related) <= pool - {key}:
+            raise ValueError(f"{key} needs two distinct related items")
+        if key in puzzle_ids and entry.get("clue") not in range(1, 6):
+            raise ValueError(f"{key} needs a distinguishing clue")
+        reasons = entry["reasons"]
+        if len(reasons) != len(question["options"]) or reasons[question["correct"]] is not None:
+            raise ValueError(f"Check the order of the choice notes for {key}")
+        for i, reason in enumerate(reasons):
+            if i != question["correct"] and (not isinstance(reason, str) or not reason.strip()):
+                raise ValueError(f"{key} needs a reason for choice {i + 1}")
+    return learning
+
+
 def json_bytes(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").encode("utf-8")
 
 
 def build(hosted=False):
     catalog = load_catalog()
+    catalog["learning"] = load_learning(catalog)
     assets = {}
     if hosted:
         assets["little-rounds.jpg"] = (SOURCE / "assets" / "little-rounds.jpg").read_bytes()
         questions = catalog.pop("questions")
+        for question in questions:
+            question["learning"] = catalog["learning"].pop(question["id"])
         question_file = json_bytes(questions)
         name = f"clinic-questions.{hashlib.sha256(question_file).hexdigest()[:12]}.json"
         assets[name] = question_file
@@ -112,6 +147,7 @@ def build(hosted=False):
         styles=(SOURCE / "styles.css").read_text(encoding="utf-8"),
         catalog=json_bytes(catalog).decode("utf-8"),
         engine=(SOURCE / "engine.js").read_text(encoding="utf-8"),
+        study="\n".join((SOURCE / file).read_text(encoding="utf-8") for file in ("study.js", "study-view.js")),
         app=(SOURCE / "app.js").read_text(encoding="utf-8"),
     )
     return page.encode("utf-8"), assets

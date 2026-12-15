@@ -1098,3 +1098,97 @@ test('partial matches prioritize the prompt, exact aliases win and changing a gu
   game.submit();
   assert.deepEqual(game.saved().daily[game.rounds.dayKey()].actions, ['ankle-foot-orthosis']);
 });
+
+test('every decision has two distinct explanations and two usable related items', () => {
+  const { rounds } = openGame();
+  const all = [...rounds.cases, ...rounds.questions];
+  const ids = new Set(all.map(item => item.id));
+  for (const { id, clues, followup } of all) {
+    const { related, reasons, clue } = rounds.learning[id];
+    assert.equal(reasons.length, followup.options.length, id);
+    assert.equal(reasons[followup.correct], null, id);
+    const alternatives = reasons.filter(reason => typeof reason === 'string' && reason.trim());
+    assert.equal(new Set(alternatives).size, 2, id);
+    assert.equal(related.length, 2, id);
+    assert.equal(new Set([id, ...related]).size, 3, id);
+    assert(related.every(other => (clues ? rounds.byId : ids).has(other)), id);
+    if (clues) assert(Number.isInteger(clue) && clues[clue - 1]?.text, id);
+  }
+});
+
+test('the archive stops at launch, excludes today and respects played cases before schedule changes', () => {
+  const { rounds } = openGame();
+  const launch = catalog.rotation.editions[0].from;
+  assert.equal(rounds.archive(launch, {}, 8).length, 0);
+  const daily = { '2026-12-12': { id: 'gmfm', actions: ['gmfm'], followupAnswer: 0 } };
+  const days = rounds.archive('2026-12-13', daily, 2);
+  assert.deepEqual(Array.from(days, day => [day.date, day.item.id, day.played]), [
+    ['2026-12-12', 'gmfm', true], ['2026-12-11', 'sliding-transfer-board', false]
+  ]);
+  assert.equal(rounds.archive('2026-12-13', {}, 50).at(-1).date, launch);
+  for (const [day, id] of Object.entries(catalog.rotation.archive)) assert(rounds.byId.has(id), day);
+  const spring = rounds.archive('2027-03-16', {}, 3);
+  assert.deepEqual(Array.from(spring, day => day.date), ['2027-03-15', '2027-03-14', '2027-03-13']);
+});
+
+test('review separates unsolved cases from missed decisions without rewriting earlier scores', () => {
+  const item = catalog.questions.find(question => question.followup.correct === 0);
+  const daily = { '2026-12-08': { id: 'gmfm', actions: Array(5).fill(null), followupAnswer: 1 } };
+  const answers = { [item.id]: 1, aims: catalog.banks.assessments.find(c => c.id === 'aims').followup.correct };
+  const storage = new Map([
+    ['little-rounds-v1', JSON.stringify({ daily, practice: { id: 'hine', actions: [null] } })],
+    ['little-rounds-questions-v1', JSON.stringify({ answers })]
+  ]);
+  const { study, rounds, saved, reload } = openGame(storage, '', undefined, '2026-12-14');
+  const original = new Map(storage);
+  assert.deepEqual(Array.from(study.missedCases(saved())), ['gmfm']);
+  const pool = [rounds.byId.get('aims'), rounds.byId.get('hine'), item];
+  assert.deepEqual(Array.from(study.select(pool, 2, answers)), [item.id, 'hine']);
+  assert(study.start(null, [item.id]));
+  assert(study.answer(item.id, 0));
+  assert(study.advance());
+  const resumed = reload().study;
+  assert.equal(resumed.priority(item, answers), 2);
+  assert.deepEqual(Array.from(resumed.missedCases(saved())), ['gmfm']);
+  resumed.identify({ id: 'gmfm', actions: ['gmfm'] });
+  assert.equal(reload().study.missedCases(saved()).length, 0);
+  for (const [key, value] of original) assert.equal(storage.get(key), value);
+});
+
+test('a stale session cannot replace another tab’s answers, position or bookmarks', () => {
+  const { study, reload } = openGame();
+  const ids = ['gmfm', catalog.questions[0].id];
+  assert(study.start(null, ids));
+  const stale = reload().study;
+  stale.bookmark('questions', ids[1]);
+  study.bookmark('cases', ids[0]);
+  assert.equal(study.advance(), false);
+  assert(study.answer(ids[0], 1));
+  assert.equal(stale.answer(ids[0], 2), false);
+  const answered = reload().study;
+  assert(study.advance());
+  assert.equal(answered.advance(), false);
+  assert.equal(stale.start(stale.data.session, ['aims']), false);
+  const { session, cases, questions } = reload().study.data;
+  assert.deepEqual(Array.from(session.picks), [1]);
+  assert.equal(session.index, 1);
+  assert.deepEqual(Array.from(cases), [ids[0]]);
+  assert.deepEqual(Array.from(questions), [ids[1]]);
+});
+
+test('invalid session saves are discarded and storage failures still allow practice in memory', () => {
+  const game = openGame();
+  game.storage.set(game.study.key, JSON.stringify({
+    cases: ['gmfm', 'unknown', 'gmfm'], session: { ids: ['gmfm'], picks: [9], index: 1 }
+  }));
+  const { study } = game.reload();
+  assert.equal(study.data.session, null);
+  assert.deepEqual(Array.from(study.data.cases), ['gmfm']);
+  assert.equal(study.start(null, ['gmfm', 'gmfm']), false);
+  game.storage.set = () => { throw new Error('Storage blocked'); };
+  assert(study.start(null, ['gmfm']));
+  assert(study.answer('gmfm', 0));
+  assert(study.advance());
+  assert.equal(study.data.session.index, 1);
+  assert.equal(study.data.latest.gmfm, 0);
+});

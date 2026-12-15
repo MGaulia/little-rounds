@@ -42,6 +42,7 @@
   ],
   "followup": {
     "prompt": "A family asks whether a brace can help a teenager with newly diagnosed Blount disease as it might help a toddler. What should the therapist explain?",
+    "casePrompt": "Another family asks whether a brace can help a teenager with newly diagnosed Blount disease as it might help a toddler. What should the therapist explain?",
     "options": [
       "The adolescent form usually straightens spontaneously as walking matures",
       "Bracing works better in the adolescent form because less growth remains",

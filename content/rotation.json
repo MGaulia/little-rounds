@@ -1,4 +1,13 @@
 {
+  "archive": {
+    "2026-12-08": "pavlik-harness",
+    "2026-12-09": "pediatric-balance-scale",
+    "2026-12-10": "six-minute-walk-test",
+    "2026-12-11": "sliding-transfer-board",
+    "2026-12-12": "goal-attainment-scaling",
+    "2026-12-13": "inhaler-spacer",
+    "2026-12-14": "lateral-ankle-sprain"
+  },
   "legacy": [
     "congenital-muscular-torticollis",
     "gmfcs",

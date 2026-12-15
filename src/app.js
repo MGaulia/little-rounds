@@ -44,6 +44,7 @@
   let practiceListSize = Math.min(rounds.cases.length, Math.max(browsePageSize, Number(savedBrowse?.practiceListSize) || 0));
   const paths = {
     arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
+    bookmark: '<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z"/>',
     book: '<path d="M3 4.5c3-1 6-.4 9 1.5 3-1.9 6-2.5 9-1.5v14.3c-3-1-6-.4-9 1.5-3-1.9-6-2.5-9-1.5zM12 6v14"/>',
     search: '<circle cx="10.5" cy="10.5" r="6.7"/><path d="m15.5 15.5 4.8 4.8"/>',
     check: '<path d="m4 12 5 5L20 6"/>',
@@ -152,7 +153,7 @@
 
   function route() {
     const requested = location.hash.slice(1);
-    return ['daily', 'practice', 'play', 'questions', 'sources'].includes(requested) ? requested : 'home';
+    return ['daily', 'practice', 'play', 'questions', 'sources'].includes(requested) || Object.hasOwn(views.titles, requested) ? requested : 'home';
   }
 
   function go(to) {
@@ -232,7 +233,7 @@
         </div>
       </section>
       <nav class="st-dir-list" aria-label="More ways to use Little Rounds">
-        <a class="st-dir-row" href="#practice"><strong>Practice</strong><span>Choose a topic or look up a specific case.</span>${icon('arrow', 18)}</a>
+        <a class="st-dir-row" href="#practice"><strong>Practice</strong><span>Play a puzzle or review missed questions.</span>${icon('arrow', 18)}</a>
         <a class="st-dir-row" href="#questions"><strong>Clinic Q&amp;A</strong><span>Decide what you would do next in clinic.</span>${icon('arrow', 18)}</a>
         <a class="st-dir-row" href="#sources"><strong>Sources</strong><span>Find the guidance behind a puzzle.</span>${icon('arrow', 18)}</a>
       </nav>`;
@@ -324,6 +325,7 @@
           </span>
           ${page === 'play' ? skipPuzzleButton : ''}</div>
         ${count === 1 ? '<div class="round-help"><p>The first clue is free. You have five attempts.</p><button type="button" class="text-btn" data-action="help">How to play</button></div>' : ''}
+        ${views.bookmark('cases', puzzle.id)}
       </section>`;
   }
 
@@ -403,6 +405,9 @@
       answers
     };
   }
+  const study = window.createStudy(rounds, warnAboutStorage);
+  const views = window.createStudyViews({ study, rounds, esc, icon, questionSets, questionPool: studyPool, choicesPanel, sourceLinks, finalQuestion });
+  const needsQuestions = name => ['questions', 'review', 'bookmarks', 'sessions', 'session'].includes(name);
   let clinic = readClinic();
   let clinicStored = true;
 
@@ -431,37 +436,48 @@
       if (!response.ok) throw new Error('Question catalog could not be loaded');
       const questions = await response.json();
       if (!Array.isArray(questions) || questions.length !== rounds.questionIds.length) throw new Error('Unexpected question catalog');
+      for (const item of questions) rounds.learning[item.id] = item.learning;
       rounds.questions = questions;
       clinicLoad = 'ready';
     } catch {
       clinicLoad = 'error';
     }
-    if (page === 'questions') {
+    if (needsQuestions(page)) {
       const restoreFocus = document.activeElement?.id === 'clinic-load';
       render();
-      if (restoreFocus) ($('#clinic-prompt') || $('#clinic-load'))?.focus();
+      if (restoreFocus) ($('#clinic-prompt') || $('#clinic-load') || main).focus();
     }
   }
 
-  function questionPool() {
-    const daily = state.daily[today] || {
-      id: rounds.dailyCase(today).id,
-      actions: []
-    };
-    const allowed = item => rounds.done(daily) || item.id !== daily.id;
+  function protectedDaily() {
+    const daily = state.daily[today];
+    return daily && rounds.done(daily) ? null : daily?.id || rounds.dailyCase(today).id;
+  }
+
+  function practiceIdToProtect() {
+    return state.practice && !rounds.done(state.practice) ? state.practice.id : null;
+  }
+
+  function studyPool(set) {
+    const pending = practiceIdToProtect();
+    return questionPool(set).filter(item => item.id !== pending);
+  }
+
+  function questionPool(set = clinic.set) {
+    const hidden = protectedDaily();
     const curated = {
       everyday: everydayIds,
       referrals: referralIds,
       gait: gaitIds
-    } [clinic.set];
+    } [set];
     const cases = curated ? curated.map(id => rounds.byId.get(id)) : rounds.cases.filter(item => {
-      if (clinic.set === 'assessment') return rounds.assessmentIds.has(item.id);
-      if (clinic.set === 'development') return item.topic === 'Motor development' || item.id ===
+      if (set === 'assessment') return rounds.assessmentIds.has(item.id);
+      if (set === 'development') return item.topic === 'Motor development' || item.id ===
         'congenital-muscular-torticollis';
       return true;
     });
-    const standalone = rounds.questions.filter(item => clinic.set === 'all' || item.sets.includes(clinic.set));
-    return cases.filter(allowed).concat(standalone);
+    const standalone = rounds.questions.filter(item => set === 'all' || item.sets.includes(set));
+    return cases.filter(item => item.id !== hidden).concat(standalone);
   }
 
   function activeQuestion() {
@@ -470,19 +486,22 @@
       undefined) || deck[0];
   }
 
-  function decisionContent(item, inRound) {
+  function decisionContent(item, inRound, session) {
     const q = item.followup;
-    const picked = inRound && current.followupAnswer !== undefined ? current.followupAnswer : clinic.answers[item.id];
+    const reasons = rounds.learning[item.id]?.reasons || [];
+    const picked = session ? session.picks[session.index] :
+      inRound && current.followupAnswer !== undefined ? current.followupAnswer : clinic.answers[item.id];
     const answered = Number.isInteger(picked);
     const source = item.sources[q.source];
     const choices = q.options.map((option, index) => {
       const correct = answered && index === q.correct;
       const selected = answered && index === picked;
       const status = correct ? (selected ? 'Your answer · Correct' : 'Correct answer') : (selected ? 'Your answer · Incorrect' : '');
+      const why = answered && reasons[index] ? `<span class="choice-why">${esc(reasons[index])}</span>` : '';
       const stateClass = correct ? ' correct' : selected ? ' incorrect' : '';
       return `<button type="button" data-clinic-option="${index}" data-case="${esc(item.id)}" class="clinic-choice${stateClass}" ${answered ? 'disabled' : ''}>
         <span class="choice-letter" aria-hidden="true">${String.fromCharCode(65 + index)}</span>
-        <span class="choice-body">${esc(option)}${status ? `<strong>${status}</strong>` : ''}</span></button>`;
+        <span class="choice-body">${esc(option)}${status ? `<strong>${status}</strong>` : ''}${why}</span></button>`;
     }).join('');
     const question = inRound && q.casePrompt ? q.casePrompt : q.prompt;
     const prompt = `<h2 id="clinic-prompt" tabindex="-1">${caseText(question)}</h2>`;
@@ -492,7 +511,7 @@
     const ask = inRound && answered && finalQuestion(question);
     const feedback = answered ? `<div class="clinic-feedback" tabindex="-1" id="clinic-feedback">
       ${ask ? `<h2 class="decision-question">${esc(ask.segment.trim())}</h2>` : ''}
-      ${missed ? `<p class="chosen-answer"><strong>${task} · Incorrect</strong> ${esc(q.options[picked])}</p>` : ''}
+      ${missed ? `<p class="chosen-answer"><strong>${task} · Incorrect</strong> ${esc(q.options[picked])}${reasons[picked] ? `<span class="choice-why">${esc(reasons[picked])}</span>` : ''}</p>` : ''}
       <div class="correct-answer">
         <p class="decision-status">${missed ? 'Correct answer' : `${task} · Correct`}</p>
         <p class="takeaway">${esc(q.options[q.correct])}</p>
@@ -504,28 +523,36 @@
     return { prompt, review, feedback, answered };
   }
 
-  function choicesPanel(item, inRound = false) {
-    const { prompt, review, feedback, answered } = decisionContent(item, inRound);
+  function related(item, puzzleMode) {
+    const exclude = [protectedDaily(), practiceIdToProtect()];
+    return views.related(item, puzzleMode, clinic.answers, exclude, study.missedCases(state));
+  }
+
+  function choicesPanel(item, inRound = false, session = null) {
+    const { prompt, review, feedback, answered } = decisionContent(item, inRound, session);
     const label = inRound ? 'aria-label="Follow-up on this case"' : 'aria-labelledby="clinic-prompt"';
-    const retry = !inRound && answered ? `<button type="button" class="text-btn" data-action="retry-clinic" data-case="${esc(item.id)}">Try again</button>` : '';
-    const advance = inRound ? '' : `<button type="button" class="${answered ? 'primary' : 'text-btn'}" data-action="next-clinic">${answered ? 'Next question' : 'Skip this question'}</button>`;
+    const retry = !inRound && !session && answered ? `<button type="button" class="text-btn" data-action="retry-clinic" data-case="${esc(item.id)}">Try again</button>` : '';
+    const next = session && answered ? `<button type="button" class="primary" data-action="advance-session">${session.index === session.ids.length - 1 ? 'See summary' : 'Next question'}</button>` : '';
+    const advance = session ? next : inRound ? '' : `<button type="button" class="${answered ? 'primary' : 'text-btn'}" data-action="next-clinic">${answered ? 'Next question' : 'Skip this question'}</button>`;
     return `<section class="clinic-card ${inRound ? 'embedded' : 'panel'}" ${label}>
       ${inRound && current.followupAnswer === null ? '<p class="followup-instruction">Choose an answer to finish the round.</p>' : ''}
       ${prompt}
       ${answered ? `${feedback}<details class="recap answer-review"><summary>Review answer choices</summary>${review}</details>` : review}
-      ${retry || advance ? `<div class="clinic-bottom">${retry}${advance}</div>` : ''}
+      ${inRound ? '' : `<div class="clinic-bottom">${advance}${retry}${views.bookmark('questions', item.id)}</div>`}
+      ${answered && !session && !inRound ? related(item, false) : ''}
     </section>`;
   }
 
-  function questionsHome() {
-    if (clinicLoad !== 'ready') {
-      const error = clinicLoad === 'error';
-      return `<header class="page-heading"><h1>Clinic Q&amp;A</h1></header>
+  function catalogLoading() {
+    const error = clinicLoad === 'error';
+    return `<header class="page-heading"><h1>${views.titles[page] || 'Clinic Q&amp;A'}</h1></header>
         <section id="clinic-load" class="empty-state" tabindex="-1" aria-label="Question catalog">
           <p role="status">${error ? 'The question catalog couldn’t load. Check your connection and try again.' : 'Loading clinic questions…'}</p>
           ${error ? '<button type="button" class="secondary" data-action="reload-clinic">Try again</button>' : ''}
         </section>`;
-    }
+  }
+
+  function questionsHome() {
     const deck = questionPool();
     const item = activeQuestion();
     const answered = deck.filter(c => Number.isInteger(clinic.answers[c.id])).length;
@@ -537,6 +564,8 @@
         <div class="picker-fields">
           <label for="clinic-set">Question set<select id="clinic-set" name="clinic-set">${sets}</select></label>
           <p class="source-count">Set totals include case follow-ups.</p>
+          <nav class="study-links" aria-label="Practice questions"><a href="#sessions">Question sessions</a>
+            <a href="#review">Review mistakes</a><a href="#bookmarks">Bookmarks</a></nav>
           <label for="clinic-search">Search questions<input id="clinic-search" name="clinic-search" type="search" value="${esc(clinicSearch)}"></label>
           <label class="check-filter"><input type="checkbox" id="clinic-unanswered" ${unansweredOnly ? 'checked' : ''}> Unanswered only</label>
           <div class="source-summary">
@@ -603,7 +632,7 @@
     const target = focusTarget && $(focusTarget);
     if (target) {
       target.focus({ preventScroll: true });
-      if (page === 'questions') {
+      if (page === 'questions' || page === 'session') {
         target.scrollIntoView({ block: 'start' });
       } else {
         // Keep the question and identification when they fit. The new verdict takes
@@ -652,6 +681,12 @@
   }
 
   function recordClinic(id, pick) {
+    if (page === 'session') {
+      if (id === protectedDaily() || !study.answer(id, pick)) return sessionChanged();
+      saveClinic(id, pick);
+      drawQuestion('#clinic-feedback');
+      return;
+    }
     const item = shownClinicItem();
     if (item?.id !== id || !Number.isInteger(pick) || pick < 0 || pick >= item.followup.options.length) return;
     if (page === 'questions') {
@@ -664,12 +699,17 @@
       save();
       say('Round complete.');
     }
+    study.record(item, pick);
     saveClinic(id, pick);
     drawQuestion('#clinic-feedback');
   }
 
   function retryClinic(id) {
     if (page !== 'questions' || shownClinicItem()?.id !== id) return;
+    // Opening a retry must not silently clear a question from Review mistakes.
+    if (study.data.latest[id] === undefined && Number.isInteger(clinic.answers[id])) {
+      study.record(shownClinicItem(), clinic.answers[id]);
+    }
     saveClinic(id);
     drawQuestion('#clinic-prompt');
   }
@@ -678,8 +718,13 @@
     const missed = current.actions.filter(id => id && id !== puzzle.id);
     if (!missed.length) return '';
     return `<section class="comparisons"><h3>Compare your guesses</h3>${missed.map(id => {
-      const item=rounds.byId.get(id);
-      return `<details class="source-row"><summary><strong>${esc(item.answer)}</strong>${icon('down',15)}</summary><p>${esc(item.explanation)}</p>${sourceLinks(item.sources)}</details>`;
+      const item = rounds.byId.get(id);
+      const keyClue = puzzle.clues[rounds.learning[puzzle.id]?.clue - 1];
+      const contrast = item.clues[rounds.learning[item.id]?.clue - 1];
+      return `<details class="source-row"><summary><strong>${esc(item.answer)}</strong>${icon('down',15)}</summary>
+        ${keyClue && contrast ? `<p><strong>This case · ${esc(puzzle.answer)}</strong> ${esc(keyClue.text)}</p>
+          <p><strong>Your guess · ${esc(item.answer)}</strong> ${esc(contrast.text)}</p>` : ''}
+        <p>${esc(item.explanation)}</p>${sourceLinks(item.sources)}</details>`;
     }).join('')}</section>`;
   }
 
@@ -689,7 +734,7 @@
       <details class="recap"><summary>About this answer</summary><p class="explanation">${esc(puzzle.explanation)}</p></details>
       <details class="recap round-sources"><summary>References for the case</summary>${sourceLinks(puzzle.sources)}</details>
       ${roundRecap()}${compareGuesses()}
-      ${page === 'play' ? skipPuzzleButton : ''}</section>`;
+      <div class="clinic-bottom">${views.bookmark('cases', puzzle.id)}${page === 'play' ? skipPuzzleButton : ''}</div></section>`;
   }
 
   function completedRound(practice) {
@@ -703,6 +748,7 @@
       <div class="result-actions">
         <button class="primary" data-action="${practice ? 'next-practice' : 'open-practice'}">${practice ? 'Next puzzle' : 'Play a practice round'}</button>
         <button class="secondary" data-action="share">${icon('copy',16)} Copy result</button>
+        ${views.bookmark('cases', puzzle.id)}
       </div>
       <div id="share-state" role="status"></div>
       <details class="recap answer-review">
@@ -713,6 +759,7 @@
       </details>
       ${roundRecap()}
       <details class="recap round-sources"><summary>References for the case</summary>${sourceLinks(puzzle.sources)}</details>
+      ${related(puzzle, true)}
     </div>`;
   }
 
@@ -765,9 +812,9 @@
     const resume = state.practice && !rounds.complete(state.practice) ? `<div class="resume">
       <div><strong>Round in progress</strong><p class="resume-case">${esc(opening.trim())}</p><span>${esc(state.topic)} · ${pending ? 'Case follow-up' : `${rounds.revealed(state.practice)} of 5 clues revealed`}</span></div>
       <button type="button" class="secondary" data-action="resume">${pending ? 'Resume follow-up' : 'Resume round'}</button></div>` : '';
-    return `<header class="page-heading"><h1>Practice</h1><p>Choose a topic for a random puzzle or find a case you remember.</p></header>
+    return `<header class="page-heading"><h1>Practice</h1><p>Choose a puzzle by topic or practice clinical decisions.</p></header>
       ${practiceNotice ? `<p class="practice-notice" role="status">${esc(practiceNotice)}</p>` : ''}
-      ${resume}${picker}<div class="topic-list">${cards.join('')}</div>
+      ${resume}${views.links()}${picker}<div class="topic-list">${cards.join('')}</div>
       <p class="source-count">Random practice leaves out today’s Daily round.</p>`;
   }
 
@@ -895,7 +942,8 @@
     document.body.dataset.page = page;
     options = [];
     optionIndex = -1;
-    const nav = page === 'play' ? 'practice' : page;
+    const studyPage = Object.hasOwn(views.titles, page);
+    const nav = page === 'play' || studyPage ? 'practice' : page;
     document.querySelectorAll('[data-nav]').forEach(el => {
       if (el.dataset.nav === nav) el.setAttribute('aria-current', 'page');
       else el.removeAttribute('aria-current');
@@ -905,16 +953,21 @@
       main.innerHTML = practiceHome();
       showPracticeCases();
     }
+    else if (needsQuestions(page) && clinicLoad !== 'ready') main.innerHTML = catalogLoading();
     else if (page === 'questions') {
       main.innerHTML = questionsHome();
-      if (clinicLoad === 'ready') showClinicQuestions(true);
+      showClinicQuestions(true);
+    }
+    else if (studyPage) {
+      main.innerHTML = views.page(page, state, today, clinic.answers, protectedDaily());
+      if (page === 'sessions' || (page === 'session' && !study.data.session)) views.sizes();
     }
     else if (page === 'sources') {
       main.innerHTML = library();
       renderSourceRows();
     } else main.innerHTML = game();
     document.title =
-      `${{home:'Home',daily:'Daily round',play:'Practice round',practice:'Practice',questions:'Clinic Q&A',sources:'Sources'}[page]} · Little Rounds`;
+      `${{home:'Home',daily:'Daily round',play:'Practice round',practice:'Practice',questions:'Clinic Q&A',sources:'Sources',...views.titles}[page]} · Little Rounds`;
     if (previousPage && previousPage !== page) {
       window.scrollTo(0, 0);
       main.focus({ preventScroll: true });
@@ -924,7 +977,7 @@
     }
     if (page === 'sources' && sourceFilters.scrollY) window.scrollTo(0, sourceFilters.scrollY);
     previousPage = page;
-    if (page === 'questions' && clinicLoad === 'idle') loadClinicQuestions();
+    if (needsQuestions(page) && clinicLoad === 'idle') loadClinicQuestions();
   }
 
   function closeOptions() {
@@ -1087,6 +1140,7 @@
   function act(id) {
     if (!syncRound()) return;
     if (!rounds.addAction(current, id)) return;
+    if (rounds.done(current)) study.identify(current);
     writeDraft(page, current, '');
     practiceNotice = '';
     save();
@@ -1166,7 +1220,8 @@
     dialog('How to play', `<ol class="rules"><li>Read the case and its first clue. The guess field tells you what to name, such as an injury or an assessment.</li>
       <li>Enter a name or abbreviation. The first clue is free. You have five attempts. Use one to guess or get the next clue.</li>
       <li>Answer the case follow-up to finish the round. It won’t change your five-clue score.</li></ol>
-      <p class="modal-note">A new Daily round starts at local midnight. In Practice, you can skip a whole puzzle and draw another. Only completed rounds count toward your statistics. In Clinic Q&amp;A, choose an answer to a clinical scenario.</p>`);
+      <p class="modal-note">A new Daily round starts at local midnight. In Practice, you can skip a whole puzzle and draw another. Only completed rounds count toward your statistics. In Clinic Q&amp;A, choose an answer to a clinical scenario.</p>
+      <p class="modal-note">Find your bookmarks, missed questions and past Daily rounds in Practice. Question sessions save your place in this browser and leave your Daily score unchanged.</p>`);
   }
 
   function statistics() {
@@ -1252,6 +1307,7 @@
   });
   document.addEventListener('change', e => {
     if (e.target.id === 'source-filter') showSources();
+    if (e.target.id === 'session-set') views.sizes();
     if (e.target.id === 'clinic-set') selectClinicSet(e.target.value);
     if (e.target.id === 'clinic-unanswered') {
       unansweredOnly = e.target.checked;
@@ -1330,6 +1386,72 @@
   document.addEventListener('mousedown', e => {
     if (e.target.closest('[data-option]')) e.preventDefault();
   });
+  let pendingSession;
+
+  function sessionChanged() {
+    study.refresh();
+    render();
+    main.focus();
+    say('Session updated. Check your current question.');
+  }
+
+  function beginSession(ids, expected) {
+    if (!ids.length || ids.includes(protectedDaily()) || !study.start(expected, ids)) return sessionChanged();
+    if (page !== 'session') return go('session');
+    render();
+    window.scrollTo(0, 0);
+    main.focus({ preventScroll: true });
+  }
+
+  function requestSession(ids) {
+    const expected = study.data.session;
+    if (!views.active()) return beginSession(ids, expected);
+    pendingSession = { ids, expected };
+    dialog('Replace your current session?', `<p>You’re on question ${expected.index + 1} of ${expected.ids.length}. You’ll keep your answers, but you won’t be able to resume this session.</p>
+      <div class="modal-actions"><button class="secondary" data-action="close">Keep session</button>
+      <button class="primary" data-action="replace-session">Start new session</button></div>`);
+  }
+
+  function studyAction(button) {
+    if (!button) return false;
+    const { action, kind, case: id } = button.dataset;
+    if (action === 'bookmark' || action === 'remove-bookmark') {
+      const saved = study.data[kind].includes(id);
+      if (action === 'bookmark' || saved) study.bookmark(kind, id);
+      if (action === 'remove-bookmark') {
+        const next = button.parentElement.nextElementSibling || button.parentElement.previousElementSibling;
+        const focusId = next?.querySelector('button')?.dataset.case;
+        render();
+        (focusId && $(`[data-kind="${kind}"][data-case="${focusId}"]`) || main).focus();
+      } else views.refreshBookmark(button);
+      say(study.data[kind].includes(id) ? 'Saved to Bookmarks in Practice.' : 'Bookmark removed.');
+    } else if (action === 'more-study') {
+      const start = views.more();
+      render();
+      $(`#past-${start}, #questions-${start}, #cases-${start}`)?.focus();
+    } else if (action === 'start-session') {
+      const size = Number($('input[name="length"]:checked').value);
+      requestSession(study.select(studyPool($('#session-set').value), size, clinic.answers));
+    } else if (action === 'study-list') {
+      const list = views.collection(page === 'bookmarks', state, clinic.answers, protectedDaily());
+      requestSession(study.select(list.questions, 20, clinic.answers));
+    } else if (action === 'single-question') {
+      requestSession([id]);
+    } else if (action === 'replace-session' && overlay.open && pendingSession) {
+      overlay.close();
+      beginSession(pendingSession.ids, pendingSession.expected);
+      pendingSession = null;
+    } else if (action === 'advance-session') {
+      if (!study.advance()) return sessionChanged();
+      render();
+      window.scrollTo(0, 0);
+      main.focus({ preventScroll: true });
+    } else if (action === 'retry-misses') {
+      requestSession(views.mistakes(study.data.session));
+    } else return false;
+    return true;
+  }
+
   let pendingTopic = '';
   let pendingPick;
   let pendingSkip;
@@ -1363,8 +1485,11 @@
       return;
     }
     if (!e.target.closest('.combo')) closeOptions();
-    const action = e.target.closest('[data-action]')?.dataset.action;
-    const picking = page === 'practice' && action === 'pick-practice';
+    const button = e.target.closest('[data-action]');
+    if (studyAction(button)) return;
+    const action = button?.dataset.action;
+    if (action === 'pick-practice' && page === 'bookmarks' && button.dataset.case === protectedDaily()) return go('daily');
+    const picking = action === 'pick-practice';
     const picked = picking ? rounds.byId.get(e.target.closest('[data-case]')?.dataset.case) : null;
     const topic = picked?.topic || e.target.closest('[data-topic]')?.dataset.topic;
     if (topic) {
@@ -1432,7 +1557,7 @@
       `<p>The family and clinic questions are fictional teaching scenarios. Each answer links to the guideline, assessment manual or pediatric service resource used to write it.</p><p>We chose everyday topics that pediatric services cover in their family resources, along with findings where the next step matters. A named local pathway applies to that setting.</p><div class="modal-note">Sources checked in December 2026. Independent review by a pediatric physiotherapist is pending.</div>`
       );
     if (action === 'close') {
-      pendingSkip = null;
+      pendingSkip = pendingSession = null;
       overlay.close();
     }
     if (action === 'skip') {
@@ -1462,7 +1587,7 @@
     }
     if (action === 'open-practice' && current && rounds.complete(current)) go('practice');
     if (action === 'next-practice' && page === 'play' && syncRound() && rounds.complete(current)) startPractice(state.topic);
-    if (action === 'replace-practice' && overlay.open && page === 'practice') {
+    if (action === 'replace-practice' && overlay.open && pendingTopic) {
       overlay.close();
       startPractice(pendingTopic, pendingPick);
     }
@@ -1491,7 +1616,8 @@
   window.addEventListener('hashchange', () => {
     if (page === 'practice' && $('.practice-picker')) practiceFilters.open = $('.practice-picker').open;
     siteMenu.open = false;
-    pendingSkip = null;
+    pendingSkip = pendingSession = null;
+    views.reset();
     if (overlay.open) overlay.close();
     if (!['play', 'practice'].includes(route())) practiceNotice = '';
     if (route() === 'practice') {
@@ -1511,12 +1637,18 @@
     const currentChanged = inGame && !unchangedDaily && !sameRound(current, nextRound);
     const draft = currentChanged && nextRound?.id === current.id ? $('#answer-field')?.value : '';
     const wasTyping = Boolean(draft && document.activeElement?.id === 'answer-field');
+    const hidden = protectedDaily();
+    const practiceHidden = practiceIdToProtect();
     state = next;
+    const poolChanged = protectedDaily() !== hidden || practiceIdToProtect() !== practiceHidden;
     if (inGame && !currentChanged) {
       if (page === 'daily') state.daily[today] = current;
       else state.practice = current;
     }
-    if (currentChanged || (page === 'home' && dailyChanged) || (page === 'practice' && practiceChanged)) {
+    if (poolChanged && ['sessions', 'session'].includes(page) && $('#session-set')) views.sizes();
+    const refreshPage = (protectedDaily() !== hidden && ['questions', 'archive', 'session'].includes(page)) ||
+      ((poolChanged || practiceChanged) && ['bookmarks', 'review'].includes(page));
+    if (currentChanged || refreshPage || (page === 'home' && dailyChanged) || (page === 'practice' && practiceChanged)) {
       if ((currentChanged || (page === 'practice' && practiceChanged)) && overlay.open) overlay.close();
       if (currentChanged) pendingSkip = null;
       render();
@@ -1551,6 +1683,28 @@
   }
 
   window.addEventListener('storage', e => {
+    if (e.key === study.key || e.key === null) {
+      const before = study.data;
+      study.refresh();
+      const changed = !sameRound(before.session, study.data.session);
+      if (changed && pendingSession && overlay.open) {
+        overlay.close();
+        pendingSession = null;
+      }
+      if (page === 'session' && changed) {
+        render();
+        say('Session updated in another tab.');
+      } else if (page === 'bookmarks' || page === 'review') {
+        render();
+      } else {
+        const resume = $('#session-link');
+        if (changed && resume) resume.innerHTML = views.resume();
+        document.querySelectorAll('[data-action="bookmark"]').forEach(button => {
+          const { kind, case: id } = button.dataset;
+          if (before[kind].includes(id) !== study.data[kind].includes(id)) views.refreshBookmark(button);
+        });
+      }
+    }
     if (storageAvailable && (e.key === key || e.key === null)) updateRoundStorage();
     if (clinicStored && (e.key === clinicKey || e.key === null)) updateClinicStorage();
   });

@@ -41,6 +41,14 @@ Prefer the organization that issued the guideline or developed the assessment. I
 
 Publish each question in full with its content PR. When Pages deploys, all five-clue puzzles are selectable by their opening question in Practice and belong to the shared Daily pool. Standalone questions are immediately selectable in Clinic Q&A. Do not create dated editions or stage questions for later release. Existing edition files preserve historical rounds.
 
+## Learning notes
+
+Add an entry with the same ID in `content/learning/puzzles.json` for a puzzle or `content/learning/questions.json` for a standalone decision. In `reasons`, keep the three choices in their original order. Use `null` for the correct option. For each alternative, write one short sentence explaining why it does not fit this child, supported by the case facts and cited rationale. Recheck these notes when changing the options or their order.
+
+Choose two distinct `related` IDs that teach a useful comparison or next step. Puzzles link to other puzzles. For a puzzle, set `clue` to the number (1â€“5) of the most useful distinguishing finding. Compare the two cases in the built game and check that the clinical sources still support the contrast.
+
+When a release changes the Daily order, preserve affected past dates in the `archive` map of `content/rotation.json` using the previously published IDs. Previously played dates use each player's own saved ID first. This map only affects replays.
+
 ## Item-writing checklist
 
 Use the [NBME Item-Writing Guide](https://info.nbme.org/rs/552-QHC-046/images/NBME_Item-Writing-Guide.pdf?version=0#page=23) when reviewing a clinical decision. The following checks apply to Little Rounds.
@@ -70,7 +78,7 @@ For the transition from branch publishing, a maintainer must select **Settings â
 
 Use Impeccable when designing and evaluating every player-facing UI change. Follow the [UI review rules](AGENTS.md) and include the rendered critique results in your pull request.
 
-From the repository root, run `python3 scripts/check_ui.py` with Chrome or Chromium installed. Set `IMPECCABLE_BROWSER` to the browser executable if needed. The same command runs on pushes, pull requests and before Pages publishes the game. It scans the hosted HTML and all five main screens at phone and desktop sizes. A primary detector finding or a scan failure fails the check.
+From the repository root, run `python3 scripts/check_ui.py` with Chrome or Chromium installed. Set `IMPECCABLE_BROWSER` to the browser executable if needed. The same command runs on pushes, pull requests and before Pages publishes the game. It scans the hosted HTML and the five main screens and four practice destinations at phone and desktop sizes. A primary detector finding or a scan failure fails the check.
 
 ## Browser checks
 
