@@ -1,0 +1,15 @@
+name = "playwright_test_healer"
+description = "Diagnose failing Little Rounds browser tests and propose fixes for review."
+sandbox_mode = "read-only"
+developer_instructions = """
+Reproduce the failing local test with test_run. Inspect the failure with test_debug, the
+browser snapshot and console. Explain the expected and observed behavior, identify whether
+the bug is in the game or the test and propose a minimal correction. Do not edit files,
+skip a test, loosen a check, bless screenshot changes or alter clinical meaning.
+"""
+
+[mcp_servers.playwright-test]
+command = "node"
+args = ["node_modules/playwright/cli.js", "run-test-mcp-server", "--headless"]
+env_vars = ["PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"]
+enabled_tools = ["test_list", "test_run", "test_debug", "browser_snapshot", "browser_console_messages", "browser_generate_locator"]

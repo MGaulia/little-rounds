@@ -6,3 +6,8 @@ __pycache__/
 
 # Platform binary cached by the project-local Impeccable launcher
 /.agents/skills/impeccable/scripts/bin/
+
+# Local Playwright tools, traces and screenshots
+/node_modules/
+/test-results/
+/playwright-report/

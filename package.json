@@ -1,0 +1,13 @@
+{
+  "name": "little-rounds",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/game.cjs",
+    "test:browser": "playwright test",
+    "review:questions": "python3 scripts/review_questions.py"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0"
+  }
+}

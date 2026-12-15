@@ -22,3 +22,11 @@ jobs:
         env:
           IMPECCABLE_BROWSER: /usr/bin/google-chrome
         run: python3 scripts/check_ui.py
+      - name: Report possible clues in question wording
+        run: python3 scripts/review_questions.py
+      - name: Test player journeys and accessibility
+        env:
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run test:browser

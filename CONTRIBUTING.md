@@ -41,6 +41,17 @@ Prefer the organization that issued the guideline or developed the assessment. I
 
 Publish each question in full with its content PR. When Pages deploys, all five-clue puzzles are selectable by their opening question in Practice and belong to the shared Daily pool. Standalone questions are immediately selectable in Clinic Q&A. Do not create dated editions or stage questions for later release. Existing edition files preserve historical rounds.
 
+## Item-writing checklist
+
+Use the [NBME Item-Writing Guide](https://info.nbme.org/rs/552-QHC-046/images/NBME_Item-Writing-Guide.pdf?version=0#page=23) when reviewing a clinical decision. The following checks apply to Little Rounds.
+
+- Read the Clinic Q&A prompt with the choices covered. Can a player identify the decision and the facts needed to make it without playing the original case? Read the in-round version separately.
+- Check that the choices are plausible responses to the same question. Keep their structure and detail comparable. Move teaching detail into the rationale where it belongs. Watch for differences in line count on a phone that could give away the answer.
+- Check that the first clue adds an observation. Preserve accepted spellings, answer keys and saved progress when editing wording.
+- Verify the cited passage for the population and decision. Have a qualified reviewer assess changes to clinical meaning. Record uncertainties in the PR.
+
+Run `python3 scripts/review_questions.py` to list candidates by ID. A length difference of at least 25% between the two longest choices, or 65% character similarity between the opening and first clue, prompts a review. These are local screening thresholds. Flags are advisory and cannot determine medical accuracy.
+
 ## Build and check
 
 Edit the files under `src/` for interface or game-rule changes. From the repository root, run:
@@ -60,3 +71,19 @@ For the transition from branch publishing, a maintainer must select **Settings â
 Use Impeccable when designing and evaluating every player-facing UI change. Follow the [UI review rules](AGENTS.md) and include the rendered critique results in your pull request.
 
 From the repository root, run `python3 scripts/check_ui.py` with Chrome or Chromium installed. Set `IMPECCABLE_BROWSER` to the browser executable if needed. The same command runs on pushes, pull requests and before Pages publishes the game. It scans the hosted HTML and all five main screens at phone and desktop sizes. A primary detector finding or a scan failure fails the check.
+
+## Browser checks
+
+From the repository root, use Node 22.12 or newer and Python 3. Install the development tools once, then run the browser checks for every interface change.
+
+```sh
+npm ci --ignore-scripts
+npx playwright install chromium
+npm run test:browser
+```
+
+If Chrome or Chromium is already installed, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to its absolute path and skip the browser download. The tests build the hosted game and serve it locally on port 4173. They verify the design colors, solve and resume a fixed case, exercise keyboard selection at enlarged text, retry a failed Clinic download and run axe on interactive states. Inspect any failure screenshots in `test-results/` locally. Automated checks cover only part of accessibility. Verify keyboard navigation, reading order and announced feedback in the changed flow.
+
+The [Playwright Test Agents](https://playwright.dev/docs/test-agents) in `.codex/agents/` use the locked local Playwright test server. In Codex, ask `playwright_test_planner` for a desktop or phone plan, then ask `playwright_test_generator` to write a new spec from the reviewed steps. Both start at `tests/browser/seed.spec.cjs`. Ask `playwright_test_healer` to diagnose a failure and propose a correction. Review any changes to expected behavior independently. CI runs the checked-in tests without an AI service.
+
+The [Vercel Web Design Guidelines](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines) and [Better Writing](https://github.com/jakubkrehel/skills/tree/f8457b0f6c786ae1342d20ecd85ef8e332d652a2/skills/better-writing) skills are local MIT-licensed snapshots. Review changes to their instructions and bundled references before updating them.
