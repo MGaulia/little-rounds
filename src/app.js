@@ -1589,7 +1589,7 @@
     }
     if (action === 'skip') {
       if (current.actions.length === 4) dialog('Reveal the answer?',
-        `<p>This uses your final attempt. You’ll see the explanation and answer a follow-up to finish the round.</p><div class="modal-actions"><button class="secondary" data-action="close">Keep playing</button><button class="primary" data-action="finish">Reveal answer</button></div>`
+        `<p>This uses your final attempt. You’ll see the answer and a follow-up question. Answer it to finish the round.</p><div class="modal-actions"><button class="secondary" data-action="close">Keep playing</button><button class="primary" data-action="finish">Reveal answer</button></div>`
         );
       else act(null);
     }

@@ -47,6 +47,7 @@ test('attempts distinguish guesses from skips and each miss appears once', async
   await expect(page.locator('#announcer')).toContainText('1 attempt left.');
   await expect(page.locator('[data-action=skip]')).toHaveAccessibleDescription('Uses your last attempt.');
   await page.locator('[data-action=skip]').click();
+  await expect(page.getByRole('dialog')).toContainText('You’ll see the answer and a follow-up question.');
   await page.locator('[data-action=finish]').click();
   await expect(page.locator('#identification')).toContainText('Answer revealed');
   await expect(page.locator('.solved')).toHaveCount(0);

@@ -226,7 +226,7 @@ body:is([data-page="daily"], [data-page="play"]) #main { max-width: 48rem; }
 .attempt-marks { display: flex; align-self: start; margin: .17rem 0 0 auto; gap: .25rem; }
 .attempt-marks > span {
   display: grid; place-items: center; width: 1rem; height: .9375rem;
-  border: 1px solid var(--field-border); border-radius: .3rem;
+  border: 1px solid var(--field-border); border-radius: var(--radius-meter);
 }
 .attempt-marks .current { border: 2px solid var(--action); }
 .attempt-marks .skipped { color: var(--ink); border-color: var(--muted); }
