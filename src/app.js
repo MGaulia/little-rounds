@@ -973,7 +973,11 @@
       main.focus({ preventScroll: true });
     }
     if (previousPage !== page && ['daily', 'play'].includes(page) && current.followupAnswer === null) {
-      focusDecision();
+      // A returning player has already seen the identification. Keep it above
+      // the decision when both fit, otherwise start at the unfinished prompt.
+      const prompt = $('#clinic-prompt');
+      prompt.focus({ preventScroll: true });
+      keepRoundControlsInView($('.round-outcome'), $('.clinic-choice'), [$('.result-kicker'), prompt]);
     }
     if (page === 'sources' && sourceFilters.scrollY) window.scrollTo(0, sourceFilters.scrollY);
     previousPage = page;
@@ -988,7 +992,6 @@
     $('#answer-list').hidden = true;
     $('#answer-list').innerHTML = '';
     $('#answer-hint').textContent = '';
-    field.closest('.combo').style.marginBottom = '';
     field.setAttribute('aria-expanded', 'false');
     field.removeAttribute('aria-activedescendant');
   }
@@ -1000,30 +1003,19 @@
   function positionOptions() {
     const list = $('#answer-list');
     if (!list || list.hidden) return;
-    const combo = $('#answer-field').closest('.combo');
-    const anchor = combo.getBoundingClientRect();
-    const viewport = window.visualViewport;
-    const top = viewport?.offsetTop ?? 0;
-    const bottom = top + (viewport?.height ?? window.innerHeight);
-    // Allow for the gap at the field and a small margin at the keyboard or viewport edge.
-    const above = Math.max(0, anchor.top - top - 8);
-    const controlsHeight = $('.skip-line').getBoundingClientRect().height;
-    const below = Math.max(0, bottom - anchor.bottom - controlsHeight - 8);
-    const scrollTop = list.scrollTop;
-    list.style.maxHeight = '';
-    const preferredHeight = list.getBoundingClientRect().height;
-    // Keep the label visible when there is room, even with enlarged type.
-    const firstHeight = list.firstElementChild?.getBoundingClientRect().height || 44;
-    const minimum = Math.min(preferredHeight, Math.max(firstHeight + 8, 96));
-    const placeAbove = below < minimum && above > below;
-    const labelHeight = Math.max(0, anchor.top - $('#guess-form').getBoundingClientRect().top);
-    const offset = placeAbove && above >= labelHeight + minimum ? labelHeight : 0;
-    list.dataset.placement = placeAbove ? 'above' : 'below';
-    list.style.bottom = offset ? `calc(100% + ${offset + 3}px)` : '';
-    const space = placeAbove ? above - offset : below;
-    if (space < preferredHeight) list.style.maxHeight = `${space}px`;
-    combo.style.marginBottom = placeAbove ? '' : `${Math.min(space, preferredHeight) + 3}px`;
-    if (list.scrollTop !== scrollTop) list.scrollTop = scrollTop;
+    // The list is in flow below the input. Give the first matches priority over
+    // the typing hint when the software keyboard reduces the visible height.
+    const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+    const height = viewportHeight - 24;
+    $('#answer-hint').style.order = viewportHeight < 450 ? '1' : '';
+    const field = $('#answer-field');
+    const clue = $('.active-clue .clue-text');
+    const top = list.getBoundingClientRect().top;
+    const minimum = $('#opt-0').getBoundingClientRect().height + 8;
+    const room = height - (top - clue.getBoundingClientRect().top);
+    const available = room >= minimum ? room : height - (top - field.getBoundingClientRect().top);
+    list.style.maxHeight = `min(11.5rem, ${Math.max(minimum, available)}px)`;
+    keepRoundControlsInView($('.active-clue'), list, [clue, field]);
   }
 
   function suggest() {
@@ -1057,7 +1049,6 @@
     if (!$('#form-error').textContent) {
       $('#answer-hint').textContent = available.length > suggestionLimit ?
         `Showing ${suggestionLimit} of ${available.length} matches. Keep typing to narrow the list.` : '';
-      if ($('#answer-hint').textContent) keepRoundControlsInView(field, $('#answer-hint'));
     }
     positionOptions();
     if (available.length <= suggestionLimit) say(options.length === 1 ? '1 matching answer' : `${options.length} matching answers`);
@@ -1601,10 +1592,8 @@
   // A history traversal can restore the destination's scroll offset before hashchange.
   window.addEventListener('scroll', () => {
     if (page === 'sources' && route() === 'sources') sourceFilters.scrollY = window.scrollY;
-    positionOptions();
   }, { passive: true });
   window.addEventListener('resize', positionOptions);
-  window.visualViewport?.addEventListener('scroll', positionOptions, { passive: true });
   window.visualViewport?.addEventListener('resize', positionOptions);
   window.addEventListener('pagehide', () => {
     if (page === 'sources') rememberSources();

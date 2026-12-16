@@ -316,42 +316,33 @@ test('an outside click dismisses suggestions after a touch blur with no destinat
   assert.equal(game.storage.has('little-rounds-v1'), false);
 });
 
-test('suggestions fit above the keyboard and follow changes to the visible viewport', () => {
+test('the list gives matches priority over the typing hint when the visible viewport shrinks', () => {
   const game = openGame(new Map(), '#daily');
-  const combo = game.element('.combo');
+  const hint = game.element('#answer-hint');
   const list = game.element('#answer-list');
-  combo.rect = { top: 320, bottom: 360, height: 40 };
-  list.rect = { height: 240 };
-  game.viewportChange('resize', { offsetTop: 0, height: 750 });
-  game.input('answer-field', 'Re');
-  assert.equal(list.dataset.placement, 'below');
-  assert.equal(combo.style.marginBottom, '243px');
-
-  game.viewportChange('resize', { height: 410 });
-  assert.equal(list.dataset.placement, 'above');
-  assert.equal(combo.style.marginBottom, '');
-  game.viewportChange('scroll', { offsetTop: 170 });
-  assert.equal(list.dataset.placement, 'below');
-  const maxHeight = Number.parseFloat(list.style.maxHeight);
-  const controlsHeight = game.element('.skip-line').getBoundingClientRect().height;
-  assert(maxHeight > 0 && maxHeight + controlsHeight <= 170 + 410 - combo.rect.bottom);
-  assert.equal(Number.parseFloat(combo.style.marginBottom), maxHeight + 3);
+  game.input('answer-field', 'a');
+  assert(hint.textContent);
+  assert.equal(hint.style.order, '');
+  game.viewportChange('resize', { offsetTop: 80, height: 380 });
+  assert.equal(hint.style.order, '1');
+  assert(!list.hidden);
   assert.equal(game.element('#answer-field').attrs['aria-expanded'], 'true');
+  game.viewportChange('resize', { offsetTop: 0, height: 750 });
+  assert.equal(hint.style.order, '');
   game.key('Escape');
-  assert.equal(combo.style.marginBottom, '');
+  assert(list.hidden);
 });
 
 test('Guess stays in place while tapping below open suggestions', () => {
   const game = openGame(new Map(), '#daily');
   const guess = game.element('#guess-form button');
-  const combo = game.element('.combo');
+  const list = game.element('#answer-list');
   const item = game.rounds.dailyCase(game.rounds.dayKey());
   game.input('answer-field', item.answer);
-  const reserved = combo.style.marginBottom;
-  assert(Number.parseFloat(reserved) > 0);
+  assert(!list.hidden);
   game.pointerDown(guess);
   game.blurAnswer(guess);
-  assert.equal(combo.style.marginBottom, reserved);
+  assert(!list.hidden);
   game.clickElement(guess);
   game.submit();
   assert.match(game.page(), /Choose an answer to finish the round/);
@@ -362,17 +353,14 @@ test('a tap on Next clue keeps the control in place until the click advances the
   const next = game.element('[data-action="skip"]');
   next.dataset.action = 'skip';
   const list = game.element('#answer-list');
-  const combo = game.element('.combo');
   game.input('answer-field', 'Re');
-  const reserved = combo.style.marginBottom;
-  assert(Number.parseFloat(reserved) > 0);
+  assert(!list.hidden);
   game.pointerDown(next);
   game.blurAnswer(next);
   assert(!list.hidden);
-  assert.equal(combo.style.marginBottom, reserved);
   game.clickElement(next);
   assert.deepEqual(game.saved().daily[game.rounds.dayKey()].actions, [null]);
-  assert.equal(combo.style.marginBottom, '');
+  assert(list.hidden);
 });
 
 test('daily and practice ask for a name without giving away a narrow clinical category', () => {
