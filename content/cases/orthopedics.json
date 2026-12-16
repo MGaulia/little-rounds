@@ -330,6 +330,7 @@
     ],
     "followup": {
       "prompt": "A child walks on the left toes only. You also find brisker reflexes in that leg. What should happen next?",
+      "casePrompt": "Another child walks on the left toes only. You also find brisker reflexes in that leg. What should happen next?",
       "options": [
         "Try gait cues and recheck in six months",
         "Refer for specialist neurological assessment",

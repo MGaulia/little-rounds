@@ -126,6 +126,7 @@ function openGame(storage = new Map(), hash = '', catalogText = catalog, today =
     if (!list.hidden) handlers.click({ target });
   }
   return {
+    study: window.createStudy(window.Rounds, () => {}),
     rounds: window.Rounds, storage, element, navigate, blurAnswer, tapSuggestion,
     pointerDown: target => handlers.pointerdown({ target, pointerType: 'touch' }),
     clickElement: target => handlers.click({ target }),

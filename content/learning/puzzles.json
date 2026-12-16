@@ -1,0 +1,2234 @@
+{
+  "achondroplasia": {
+    "related": [
+      "multiple-epiphyseal-dysplasia",
+      "blount-disease"
+    ],
+    "clue": 2,
+    "reasons": [
+      null,
+      "A general sitting milestone can make expected progress in achondroplasia look delayed.",
+      "Waiting until the baby walks could delay the assessment of early movement and communication."
+    ]
+  },
+  "acl-tear": {
+    "related": [
+      "tibial-spine-avulsion",
+      "meniscal-tear"
+    ],
+    "clue": 5,
+    "reasons": [
+      "Her knee still lacks full extension, so a sport test such as hopping comes later.",
+      null,
+      "A timed cutting drill tests changes of direction before she has regained motion and muscle control."
+    ]
+  },
+  "active-cycle-of-breathing-techniques": {
+    "related": [
+      "autogenic-drainage",
+      "oscillating-positive-expiratory-pressure"
+    ],
+    "clue": 5,
+    "reasons": [
+      "The child still needs to let the air out gently before the next breath.",
+      null,
+      "A maximal cough forces the air out during a phase that calls for a relaxed exhale."
+    ]
+  },
+  "adolescent-hallux-valgus": {
+    "related": [
+      "congenital-curly-toe",
+      "symptomatic-accessory-navicular"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "A longer shoe can still squeeze the bumps across the forefoot.",
+      "The narrow toe box would keep pressing on the painful spots even with a stiffer sole."
+    ]
+  },
+  "adolescent-idiopathic-scoliosis": {
+    "related": [
+      "congenital-scoliosis",
+      "scheuermann-kyphosis"
+    ],
+    "clue": 5,
+    "reasons": [
+      "How far the fingers reach tells you little about differences between the two sides of the rib cage.",
+      null,
+      "An evenly rounded back alone gives no sign of one side of the rib cage standing out."
+    ]
+  },
+  "aims": {
+    "related": [
+      "test-infant-motor-performance",
+      "hine"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Watching the infant handle objects would miss how they move in sitting and standing.",
+      null,
+      "Feeding and tracking can’t show how the baby moves in the two remaining AIMS positions."
+    ]
+  },
+  "angelman-syndrome": {
+    "related": [
+      "rett-syndrome",
+      "ataxic-cerebral-palsy"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Avoiding weight on one leg is a sudden change from this child’s usual comfortable walking.",
+      "Longer walks would test endurance before anyone has checked whether the child is in pain.",
+      null
+    ]
+  },
+  "ankle-foot-orthosis": {
+    "related": [
+      "charcot-marie-tooth",
+      "idiopathic-toe-walking"
+    ],
+    "clue": 3,
+    "reasons": [
+      "Her previous shoe size tells you little about the space she needs with the brace on.",
+      "Padding at the toes can’t tell the family whether the shoe squeezes the brace.",
+      null
+    ]
+  },
+  "anterior-shoulder-dislocation": {
+    "related": [
+      "clavicle-fracture",
+      "beighton-score"
+    ],
+    "clue": 3,
+    "reasons": [
+      "The index fingertip check would miss the patch of numbness over his deltoid.",
+      null,
+      "The little finger and the outer shoulder lie in different nerve territories."
+    ]
+  },
+  "asthma": {
+    "related": [
+      "exercise-induced-bronchoconstriction",
+      "inhaler-spacer"
+    ],
+    "clue": 5,
+    "reasons": [
+      "A night cough alone can’t tell you whether she takes each dose or uses the inhaler effectively.",
+      null,
+      "A normal exam today can miss the symptoms that wake her at night and interrupt play."
+    ]
+  },
+  "ataxia-telangiectasia": {
+    "related": [
+      "friedreich-ataxia",
+      "ataxic-cerebral-palsy"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "A child can lose walking skills before the eye vessels become visible.",
+      "The eye vessels may never appear in someone with this inherited condition."
+    ]
+  },
+  "ataxic-cerebral-palsy": {
+    "related": [
+      "ataxia-telangiectasia",
+      "friedreich-ataxia"
+    ],
+    "clue": 1,
+    "reasons": [
+      null,
+      "Measuring passive elbow motion gives him no target to reach for or movement to control.",
+      "A partner placing the counters takes over the precise movement the therapist needs to see."
+    ]
+  },
+  "autogenic-drainage": {
+    "related": [
+      "active-cycle-of-breathing-techniques",
+      "oscillating-positive-expiratory-pressure"
+    ],
+    "clue": 3,
+    "reasons": [
+      "Deep breaths come in the final phase, after the child has collected the mucus.",
+      "The smallest breaths would repeat the low-volume phase the child just finished.",
+      null
+    ]
+  },
+  "axillary-crutches": {
+    "related": [
+      "posterior-walker",
+      "lateral-ankle-sprain"
+    ],
+    "clue": 4,
+    "reasons": [
+      "A tight fit under the arms puts pressure on the nerves there.",
+      null,
+      "Between steps, the hands still need to take the weight through the grips."
+    ]
+  },
+  "back-to-tummy-rolling": {
+    "related": [
+      "prone-pivoting",
+      "tummy-time"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Bringing the toy back over her chest draws her attention away from the direction of the roll.",
+      "Finishing each turn for her takes away the chance to try the next part herself.",
+      null
+    ]
+  },
+  "beighton-score": {
+    "related": [
+      "lateral-patellar-dislocation",
+      "anterior-shoulder-dislocation"
+    ],
+    "clue": 4,
+    "reasons": [
+      "The Beighton score leaves out the ankle.",
+      null,
+      "A wobble alone can’t distinguish poor balance control from a loose ankle."
+    ]
+  },
+  "bilevel-positive-airway-pressure": {
+    "related": [
+      "mechanical-insufflation-exsufflation",
+      "duchenne-muscular-dystrophy"
+    ],
+    "clue": 5,
+    "reasons": [
+      null,
+      "A thicker dressing leaves the leak and the pressure from the tight straps unresolved.",
+      "Daytime practice would expose his sore nose to the same pressure for longer."
+    ]
+  },
+  "blount-disease": {
+    "related": [
+      "physiologic-genu-varum",
+      "posteromedial-tibial-bowing"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Blount disease differs from ordinary developmental bowing that can straighten as a child grows.",
+      "The AAOS describes a possible benefit in toddlers and finds bracing ineffective in teenagers.",
+      null
+    ]
+  },
+  "boccia": {
+    "related": [
+      "goalball",
+      "cape"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Changing the distance to the jack leaves the teenager without a way to send the ball.",
+      "The teenager can still choose the target and release time, decisions a partner would take over.",
+      null
+    ]
+  },
+  "bottom-shuffling": {
+    "related": [
+      "hands-and-knees-crawling",
+      "getting-into-sitting"
+    ],
+    "clue": 2,
+    "reasons": [
+      "Moving both legs together can be part of ordinary bottom shuffling.",
+      "Bouncing can be a way for a baby who shuffles to pick up speed.",
+      null
+    ]
+  },
+  "botulinum-toxin-type-a": {
+    "related": [
+      "intrathecal-baclofen",
+      "selective-dorsal-rhizotomy"
+    ],
+    "clue": 2,
+    "reasons": [
+      null,
+      "A fixed schedule ignores how well she can dress now and how much the last injections helped.",
+      "An immediate tone change alone can’t tell the team whether dressing became easier."
+    ]
+  },
+  "bronchiectasis": {
+    "related": [
+      "primary-ciliary-dyskinesia",
+      "cystic-fibrosis"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "Some children’s scans improve, but treating the first infection doesn’t guarantee a normal scan.",
+      "A change in cough alone can’t show whether the airways have returned to their usual width."
+    ]
+  },
+  "bronchiolitis": {
+    "related": [
+      "bronchopulmonary-dysplasia",
+      "asthma"
+    ],
+    "clue": 4,
+    "reasons": [
+      "NICE advises against routine films in a stable infant with typical bronchiolitis, even on a first visit.",
+      null,
+      "Bronchiolitis can look like pneumonia on a chest film, so the image alone could mislead the team."
+    ]
+  },
+  "bronchopulmonary-dysplasia": {
+    "related": [
+      "bronchiolitis",
+      "corrected-age"
+    ],
+    "clue": 2,
+    "reasons": [
+      "An exercise challenge would miss what happens as this baby swallows during a feed.",
+      "A sleep study alone leaves the coughing and oxygen drops during feeds unexplained.",
+      null
+    ]
+  },
+  "cape": {
+    "related": [
+      "pem-cy",
+      "copm"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "Enjoying a familiar activity tells you little about the child’s interest in a sport they’ve never tried.",
+      "An activity count leaves out which new sports the child would like to try."
+    ]
+  },
+  "central-hypotonia": {
+    "related": [
+      "spasticity",
+      "segmental-assessment-trunk-control"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "Guiding the hand through every reach gives the infant little chance to start the movement.",
+      "With enough trunk support, the infant can practise reaching before sitting independently."
+    ]
+  },
+  "cfcs": {
+    "related": [
+      "edacs",
+      "macs"
+    ],
+    "clue": 2,
+    "reasons": [
+      null,
+      "Focusing on speech would miss the exchanges where the child relies on the device.",
+      "A single examiner can’t show how the child communicates with different partners, including siblings."
+    ]
+  },
+  "challenge-module": {
+    "related": [
+      "gmfm",
+      "quality-function-measure"
+    ],
+    "clue": 2,
+    "reasons": [
+      null,
+      "Children with the same total can struggle with different playground tasks.",
+      "The GMFCS level alone can’t pinpoint which playground skill this child finds hardest."
+    ]
+  },
+  "charcot-marie-tooth": {
+    "related": [
+      "chemotherapy-induced-peripheral-neuropathy",
+      "guillain-barre-syndrome"
+    ],
+    "clue": 2,
+    "reasons": [
+      "He can already walk to school, and extra distance won’t help him fasten his shirt.",
+      "Testing his legs again won’t show which fastenings he can manage with his hands.",
+      null
+    ]
+  },
+  "chemotherapy-induced-peripheral-neuropathy": {
+    "related": [
+      "charcot-marie-tooth",
+      "guillain-barre-syndrome"
+    ],
+    "clue": 5,
+    "reasons": [
+      "A goniometer measures joint movement and gives no information about what the toes can feel.",
+      null,
+      "The child could repeat heel raises without showing what they can feel in their feet."
+    ]
+  },
+  "childhood-arterial-ischemic-stroke": {
+    "related": [
+      "early-hand-preference",
+      "constraint-induced-movement-therapy"
+    ],
+    "clue": 4,
+    "reasons": [
+      "A shared running goal alone gives no reason to drop the child’s individual rehabilitation.",
+      "Waiting for independent running would delay the chance to practise that skill with peers.",
+      null
+    ]
+  },
+  "chop-intend": {
+    "related": [
+      "hfmse",
+      "spinal-muscular-atrophy"
+    ],
+    "clue": 3,
+    "reasons": [
+      "Standing time would miss small gains in limb movement when the infant is lying down.",
+      "A walking classification can’t capture changes in an infant who struggles to lift a limb against gravity.",
+      null
+    ]
+  },
+  "clavicle-fracture": {
+    "related": [
+      "anterior-shoulder-dislocation",
+      "erbs-palsy"
+    ],
+    "clue": 2,
+    "reasons": [
+      "The bump is at the healing break, where new bone can form as he regains use of his arm.",
+      null,
+      "A painless bump can be part of normal healing, especially as he uses the arm more."
+    ]
+  },
+  "clubfoot": {
+    "related": [
+      "congenital-vertical-talus",
+      "metatarsus-adductus"
+    ],
+    "clue": 3,
+    "reasons": [
+      null,
+      "The brace helps keep the foot aligned as it grows, even before the baby takes a step.",
+      "The team uses the brace to keep the foot from turning inward again, regardless of shoe size."
+    ]
+  },
+  "co-op-approach": {
+    "related": [
+      "developmental-coordination-disorder",
+      "copm"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Clapping sets the timing for her before she can try an idea of her own.",
+      null,
+      "Copying a demonstration gives her the therapist’s solution to the timing problem she spotted."
+    ]
+  },
+  "coarctation-of-the-aorta": {
+    "related": [
+      "ventricular-septal-defect",
+      "tetralogy-of-fallot"
+    ],
+    "clue": 2,
+    "reasons": [
+      "An oxygen reading at rest leaves the blood pressure response to exercise unknown.",
+      "A brief change in heart rate at rest can’t show how high blood pressure rises during exertion.",
+      null
+    ]
+  },
+  "congenital-curly-toe": {
+    "related": [
+      "adolescent-hallux-valgus",
+      "metatarsus-adductus"
+    ],
+    "clue": 3,
+    "reasons": [
+      "The change in toe position under the tape gives no proof of a fixed contracture.",
+      null,
+      "The curl often returns after taping, and the team also needs to consider symptoms and examination findings."
+    ]
+  },
+  "congenital-muscular-torticollis": {
+    "related": [
+      "positional-plagiocephaly",
+      "tummy-time"
+    ],
+    "clue": 4,
+    "reasons": [
+      "More neck practice leaves the difficulty following a face unexplored.",
+      null,
+      "Waiting for symmetrical neck movement delays assessment of another possible cause of the tilt."
+    ]
+  },
+  "congenital-patellar-dislocation": {
+    "related": [
+      "lateral-patellar-dislocation",
+      "physiologic-genu-valgum"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "Even an axial view may miss a kneecap that’s still made of cartilage.",
+      "Including the whole leg won’t make the baby’s cartilaginous kneecap visible on X-ray."
+    ]
+  },
+  "congenital-radial-head-dislocation": {
+    "related": [
+      "monteggia-fracture-dislocation",
+      "radial-neck-fracture"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "The available evidence gives little reason to expect full forearm rotation after surgery.",
+      "Pain can ease even when the range of motion changes very little."
+    ]
+  },
+  "congenital-scoliosis": {
+    "related": [
+      "adolescent-idiopathic-scoliosis",
+      "scheuermann-kyphosis"
+    ],
+    "clue": 5,
+    "reasons": [
+      "The team uses spinal radiographs to see and measure the curve.",
+      null,
+      "The scan checks how the kidneys developed and gives no measure of rib movement."
+    ]
+  },
+  "congenital-vertical-talus": {
+    "related": [
+      "clubfoot",
+      "flexible-flatfoot"
+    ],
+    "clue": 3,
+    "reasons": [
+      "Holding a corrected foot while it heals describes a later cast after surgery.",
+      "The first casts stretch tight tissues without asking the baby to lift the foot.",
+      null
+    ]
+  },
+  "constraint-induced-movement-therapy": {
+    "related": [
+      "quest",
+      "macs"
+    ],
+    "clue": 5,
+    "reasons": [
+      "Reaching alone gives the child’s other hand no role in opening the box.",
+      null,
+      "An adult holding the box takes over the stabilizing job the child’s other hand could practise."
+    ]
+  },
+  "continuous-passive-motion": {
+    "related": [
+      "koos-child",
+      "tibial-spine-avulsion"
+    ],
+    "clue": 5,
+    "reasons": [
+      "The motor setting tells you how far the device can take the knee without the child’s effort.",
+      "The cycle count gives the number of repetitions regardless of how far the child can move alone.",
+      null
+    ]
+  },
+  "copm": {
+    "related": [
+      "goal-attainment-scaling",
+      "cape"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Replacing his ratings would lose his own account of how the task felt at the start.",
+      null,
+      "A change in score could simply reflect the difference between carrying a tray and cooking."
+    ]
+  },
+  "corrected-age": {
+    "related": [
+      "parca-r",
+      "test-infant-motor-performance"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "That’s the time since birth, before allowing for the eight weeks the baby came early.",
+      "The 32 weeks describe gestation at birth. Corrected age counts from the due date."
+    ]
+  },
+  "crossing-midline": {
+    "related": [
+      "early-hand-preference",
+      "quest"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "Each hand can reach the toy on its own side without crossing the middle of his body.",
+      "Holding a toy at his chest brings his hands together without either one reaching across."
+    ]
+  },
+  "cruising": {
+    "related": [
+      "half-kneel-to-stand",
+      "hands-and-knees-crawling"
+    ],
+    "clue": 3,
+    "reasons": [
+      null,
+      "Moving along the same cushion repeats a skill he can already do with ease.",
+      "Reaching up for the toy lets him stay at the sofa without transferring to another surface."
+    ]
+  },
+  "cystic-fibrosis": {
+    "related": [
+      "primary-ciliary-dyskinesia",
+      "bronchiectasis"
+    ],
+    "clue": 2,
+    "reasons": [
+      "Waiting for infection would miss the chance to collect a sample at this routine review.",
+      null,
+      "A child who can’t spit out sputum can still provide a sample by cough swab without bronchoscopy."
+    ]
+  },
+  "dcdq": {
+    "related": [
+      "developmental-coordination-disorder",
+      "developmental-screening"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "Some pupils with DCD could have a negative screen.",
+      "The clinician needs to interpret the questionnaire alongside the rest of the assessment."
+    ]
+  },
+  "developmental-coordination-disorder": {
+    "related": [
+      "dcdq",
+      "co-op-approach"
+    ],
+    "clue": 3,
+    "reasons": [
+      "Grip exercises alone leave out the timing of catching an incoming ball.",
+      "A balance sequence gives the child little chance to practise catching the ball for the recess game.",
+      null
+    ]
+  },
+  "developmental-dysplasia-hip": {
+    "related": [
+      "pavlik-harness",
+      "hip-surveillance"
+    ],
+    "clue": 3,
+    "reasons": [
+      "The baby’s age matters here because ultrasound can show the position of the hip at six weeks.",
+      "Ultrasound can answer the team’s question about both hips without a CT scan.",
+      null
+    ]
+  },
+  "developmental-screening": {
+    "related": [
+      "parca-r",
+      "motor-regression"
+    ],
+    "clue": 4,
+    "reasons": [
+      "The family can ask for an evaluation while they wait for a diagnosis.",
+      "The state program accepts requests directly from families of children under three.",
+      null
+    ]
+  },
+  "duchenne-muscular-dystrophy": {
+    "related": [
+      "gowers-sign",
+      "nsaa"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Walking ability gives little information about how well he remembers spoken instructions.",
+      "He already struggles with spoken instructions at school and in therapy, regardless of his walking ability.",
+      null
+    ]
+  },
+  "dystonia": {
+    "related": [
+      "spasticity",
+      "hat"
+    ],
+    "clue": 4,
+    "reasons": [
+      "The twisting may disappear at rest, even when it interferes with putting on a sleeve.",
+      "A passive stretch in lying misses the muscle activity that dressing can bring out.",
+      null
+    ]
+  },
+  "early-hand-preference": {
+    "related": [
+      "crossing-midline",
+      "constraint-induced-movement-therapy"
+    ],
+    "clue": 3,
+    "reasons": [
+      null,
+      "Consistently favoring one hand this early warrants referral even if other milestones are on track.",
+      "At nine months corrected age, the baby already meets the referral criterion for early hand preference."
+    ]
+  },
+  "edacs": {
+    "related": [
+      "cfcs",
+      "macs"
+    ],
+    "clue": 2,
+    "reasons": [
+      "Even with full help bringing food to the mouth, the team still needs to assess safety and efficiency.",
+      null,
+      "Needing help to lift food tells you little about what happens once it reaches the mouth."
+    ]
+  },
+  "erbs-palsy": {
+    "related": [
+      "clavicle-fracture",
+      "early-hand-preference"
+    ],
+    "clue": 3,
+    "reasons": [
+      null,
+      "An injury to the upper plexus can still explain the weakness at both the shoulder and elbow.",
+      "A newborn with an upper plexus injury can still grasp a finger."
+    ]
+  },
+  "exercise-induced-bronchoconstriction": {
+    "related": [
+      "exercise-induced-laryngeal-obstruction",
+      "asthma"
+    ],
+    "clue": 3,
+    "reasons": [
+      "Stretching alone leaves out the interval or combination warm-up the ATS recommends.",
+      "The ATS recommends a warm-up before exercise even when the teen feels well at the start.",
+      null
+    ]
+  },
+  "exercise-induced-laryngeal-obstruction": {
+    "related": [
+      "exercise-induced-bronchoconstriction",
+      "asthma"
+    ],
+    "clue": 3,
+    "reasons": [
+      null,
+      "Changing asthma medication would leave the confirmed difficulty at the larynx unaddressed.",
+      "Mucus clearance gives her no practice relaxing her throat and controlling airflow when she runs."
+    ]
+  },
+  "faces-pain-scale-revised": {
+    "related": [
+      "revised-flacc",
+      "koos-child"
+    ],
+    "clue": 3,
+    "reasons": [
+      null,
+      "A smile during conversation can coexist with substantial pain.",
+      "Averaging the two would change the pain intensity the child chose to report."
+    ]
+  },
+  "facioscapulohumeral-dystrophy": {
+    "related": [
+      "sprengel-deformity",
+      "myotonic-dystrophy-type-one"
+    ],
+    "clue": 4,
+    "reasons": [
+      "The gain with support shows how the shoulder blade affects reach and tells us little about grip.",
+      null,
+      "Scapular fixation steadies the shoulder blade without changing the muscles of the face."
+    ]
+  },
+  "fibrous-dysplasia": {
+    "related": [
+      "osteoid-osteoma",
+      "osteochondroma"
+    ],
+    "clue": 4,
+    "reasons": [
+      "The team needs to ask the child how much walking hurts because the scan can’t measure pain.",
+      "A bone scan maps affected sites without showing the tissue under a microscope.",
+      null
+    ]
+  },
+  "fibular-hemimelia": {
+    "related": [
+      "posteromedial-tibial-bowing",
+      "proximal-femoral-focal-deficiency"
+    ],
+    "clue": 3,
+    "reasons": [
+      "An absent ACL can coexist with a knee that stays stable during daily activities.",
+      "Counting toe rays tells the team little about whether the knee gives way when the child walks.",
+      null
+    ]
+  },
+  "flexible-flatfoot": {
+    "related": [
+      "tarsal-coalition",
+      "symptomatic-accessory-navicular"
+    ],
+    "clue": 5,
+    "reasons": [
+      null,
+      "The arches already appear on tiptoe, and the child has no pain or difficulty with play.",
+      "Foot shape alone gives little reason to prescribe stretches for a child who keeps up comfortably."
+    ]
+  },
+  "fms": {
+    "related": [
+      "gmfcs",
+      "pedi-cat"
+    ],
+    "clue": 3,
+    "reasons": [
+      null,
+      "Using walking for every distance would hide the crutches at school and wheelchair on outings.",
+      "An average would lose the link between each distance and the way the child usually gets around."
+    ]
+  },
+  "fontan-circulation": {
+    "related": [
+      "tetralogy-of-fallot",
+      "ventricular-septal-defect"
+    ],
+    "clue": 5,
+    "reasons": [
+      "The calf muscles help blood travel back through the veins toward the lungs.",
+      null,
+      "Muscles can help move blood through the veins even though the circulation still lacks that pump."
+    ]
+  },
+  "friedreich-ataxia": {
+    "related": [
+      "ataxia-telangiectasia",
+      "ataxic-cerebral-palsy"
+    ],
+    "clue": 3,
+    "reasons": [
+      null,
+      "The hearing team needs to match the device to her particular difficulty hearing speech in the gym.",
+      "She can already follow the exercises in a quiet room, so repeating them leaves the hearing difficulty unresolved."
+    ]
+  },
+  "gait-trainer": {
+    "related": [
+      "posterior-walker",
+      "standing-frame"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Both frames already roll easily, and larger wheels leave her trunk unsupported.",
+      "A lighter frame may help with carrying it to class but gives her no extra support as she steps.",
+      null
+    ]
+  },
+  "galeazzi-fracture-dislocation": {
+    "related": [
+      "monteggia-fracture-dislocation",
+      "radial-neck-fracture"
+    ],
+    "clue": 4,
+    "reasons": [
+      "A dislocation at the elbow leaves the wrist growth concern unexplained.",
+      null,
+      "A break in the scaphoid alone doesn’t involve the growth plate at the end of the ulna."
+    ]
+  },
+  "general-movements-assessment": {
+    "related": [
+      "hine",
+      "test-infant-motor-performance"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "The toy prompts each reach, making it harder to see how the baby moves spontaneously.",
+      "Turning toward a voice shows the baby’s response to a cue."
+    ]
+  },
+  "getting-into-sitting": {
+    "related": [
+      "back-to-tummy-rolling",
+      "bottom-shuffling"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Dad helped her up, so we haven’t seen what she can do if he waits.",
+      null,
+      "She stayed seated alone, but Dad steadied her hips on the way up."
+    ]
+  },
+  "gmfcs": {
+    "related": [
+      "gmfm",
+      "fms"
+    ],
+    "clue": 3,
+    "reasons": [
+      "A few unaided steps in therapy may differ from how the child usually gets around.",
+      "A future goal can differ from how the child gets around today.",
+      null
+    ]
+  },
+  "gmfm": {
+    "related": [
+      "gmfcs",
+      "quality-function-measure"
+    ],
+    "clue": 4,
+    "reasons": [
+      "A child can learn to stand from the floor while staying at the same GMFCS level.",
+      "The FMS describes mobility over different distances and can miss progress in getting up from the floor.",
+      null
+    ]
+  },
+  "goal-attainment-scaling": {
+    "related": [
+      "copm",
+      "pedi-cat"
+    ],
+    "clue": 4,
+    "reasons": [
+      "She improved by one section, but a score of +1 would require a third full section without help.",
+      "She needed help only after completing the two sections in the agreed target.",
+      null
+    ]
+  },
+  "goalball": {
+    "related": [
+      "boccia",
+      "cape"
+    ],
+    "clue": 4,
+    "reasons": [
+      "The pupil can already locate the moving ball by sound and needs a fixed point to return to.",
+      null,
+      "A countdown tells the pupil when a throw is coming but gives no location for their feet."
+    ]
+  },
+  "gowers-sign": {
+    "related": [
+      "duchenne-muscular-dystrophy",
+      "half-kneel-to-stand"
+    ],
+    "clue": 5,
+    "reasons": [
+      "Pushing on the thighs helps raise the trunk and tells you little about available ankle movement.",
+      null,
+      "The child uses the hands for support here, and the movement gives no measure of grip strength."
+    ]
+  },
+  "guillain-barre-syndrome": {
+    "related": [
+      "charcot-marie-tooth",
+      "chemotherapy-induced-peripheral-neuropathy"
+    ],
+    "clue": 2,
+    "reasons": [
+      "The therapist can work on standing while the medical team manages the immune attack.",
+      null,
+      "The teenager already needs help to stand and can work on that goal during recovery."
+    ]
+  },
+  "half-kneel-to-stand": {
+    "related": [
+      "cruising",
+      "getting-into-sitting"
+    ],
+    "clue": 5,
+    "reasons": [
+      null,
+      "She would lose the chance to shift her weight forwards onto that foot.",
+      "Lifting her straight away takes over the push she could practise through the front leg."
+    ]
+  },
+  "hands-and-knees-crawling": {
+    "related": [
+      "bottom-shuffling",
+      "prone-pivoting"
+    ],
+    "clue": 4,
+    "reasons": [
+      "He can take the toy where he is without having to move forward.",
+      null,
+      "A toy on the sofa encourages him to stand when the goal is to move on hands and knees."
+    ]
+  },
+  "hat": {
+    "related": [
+      "modified-tardieu-scale",
+      "dystonia"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "Counting only the larger group would leave out a second type of hypertonia present in the arm.",
+      "Positive findings in both groups already support recording a mixed pattern."
+    ]
+  },
+  "hfmse": {
+    "related": [
+      "chop-intend",
+      "mfm32"
+    ],
+    "clue": 1,
+    "reasons": [
+      "Walking distance gives no measure of the arm movements this child can still make.",
+      "The same low total can hide small changes in how the child uses their arms.",
+      null
+    ]
+  },
+  "high-ankle-sprain": {
+    "related": [
+      "lateral-ankle-sprain",
+      "lisfranc-injury"
+    ],
+    "clue": 2,
+    "reasons": [
+      "The relevant pain occurs near the ankle, farther down the leg than the examiner’s fingers.",
+      "Pain at the base of the fifth metatarsal is in the foot, away from the joint between the shin bones.",
+      null
+    ]
+  },
+  "hine": {
+    "related": [
+      "general-movements-assessment",
+      "aims"
+    ],
+    "clue": 4,
+    "reasons": [
+      "A pelvic image can’t show the brain findings the pathway uses alongside the infant’s examination.",
+      null,
+      "Testing nerves in the legs leaves the question of brain injury unanswered."
+    ]
+  },
+  "hip-surveillance": {
+    "related": [
+      "gmfcs",
+      "developmental-dysplasia-hip"
+    ],
+    "clue": 5,
+    "reasons": [
+      null,
+      "Migration of 35% already exceeds the pathway’s referral threshold even when the hip feels comfortable.",
+      "The X-ray meets the referral criterion even if the child’s walking stays the same."
+    ]
+  },
+  "idiopathic-toe-walking": {
+    "related": [
+      "spastic-diplegia",
+      "weight-bearing-lunge-test"
+    ],
+    "clue": 3,
+    "reasons": [
+      "Waiting to see how the child responds to cues delays assessment of the unequal reflexes.",
+      null,
+      "Calf length and stretching leave the brisker reflexes on the left unexplained."
+    ]
+  },
+  "incentive-spirometry": {
+    "related": [
+      "oscillating-positive-expiratory-pressure",
+      "active-cycle-of-breathing-techniques"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "Waiting for a new infiltrate misses the opportunity to help prevent acute chest syndrome.",
+      "A single measurement on arrival leaves out the preventive use during waking hours."
+    ]
+  },
+  "increased-femoral-anteversion": {
+    "related": [
+      "internal-tibial-torsion",
+      "metatarsus-adductus"
+    ],
+    "clue": 3,
+    "reasons": [
+      null,
+      "The thigh-foot angle helps assess rotation of the shin and leaves hip rotation untested.",
+      "The line from the heel helps assess the shape of the forefoot."
+    ]
+  },
+  "inhaler-spacer": {
+    "related": [
+      "asthma",
+      "exercise-induced-bronchoconstriction"
+    ],
+    "clue": 5,
+    "reasons": [
+      "Extra breaths can’t close the gap around the mouthpiece.",
+      null,
+      "She needs a snug fit over both her nose and mouth to help her breathe in the medicine."
+    ]
+  },
+  "internal-tibial-torsion": {
+    "related": [
+      "increased-femoral-anteversion",
+      "metatarsus-adductus"
+    ],
+    "clue": 3,
+    "reasons": [
+      "Corrective footwear has shown no benefit for this developmental twist of the shin.",
+      "There’s no demonstrated benefit from splinting a twist that usually improves as the child grows.",
+      null
+    ]
+  },
+  "intrathecal-baclofen": {
+    "related": [
+      "botulinum-toxin-type-a",
+      "selective-dorsal-rhizotomy"
+    ],
+    "clue": 3,
+    "reasons": [
+      "A lower tone score alone can’t tell the family whether sitting through a meal will be more comfortable.",
+      "Another child’s experience can’t predict this child’s pain relief or side effects.",
+      null
+    ]
+  },
+  "jones-fracture": {
+    "related": [
+      "lisfranc-injury",
+      "lateral-ankle-sprain"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "The key difference is the limited blood supply where the Jones fracture lies.",
+      "The healing concern is local to the break and gives no reason to assume loss of blood flow to the whole foot."
+    ]
+  },
+  "juvenile-idiopathic-arthritis": {
+    "related": [
+      "osteochondritis-dissecans-knee",
+      "multiple-epiphyseal-dysplasia"
+    ],
+    "clue": 3,
+    "reasons": [
+      null,
+      "The team can adapt activity to current symptoms while medication takes effect.",
+      "The ACR includes children who take medication in its recommendation for physiotherapy."
+    ]
+  },
+  "kicking-a-stationary-ball": {
+    "related": [
+      "overarm-throw",
+      "single-leg-hop"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Getting her toe under the ball would send it up again.",
+      "Dropping the ball turns the ground pass into a punt.",
+      null
+    ]
+  },
+  "koos-child": {
+    "related": [
+      "oxford-ankle-foot-child",
+      "continuous-passive-motion"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Using the daily activities score twice would hide this teenager’s difficulty with sport.",
+      "An average would mask the gap between sport and everyday activities.",
+      null
+    ]
+  },
+  "lateral-ankle-sprain": {
+    "related": [
+      "high-ankle-sprain",
+      "jones-fracture"
+    ],
+    "clue": 4,
+    "reasons": [
+      "She can already tolerate short walks while the swelling settles.",
+      null,
+      "She still limps over that distance even when she slows down."
+    ]
+  },
+  "lateral-patellar-dislocation": {
+    "related": [
+      "congenital-patellar-dislocation",
+      "acl-tear"
+    ],
+    "clue": 4,
+    "reasons": [
+      "The fleck gives no measure of how far the kneecap moved.",
+      null,
+      "Her kneecap is back in place even though a fragment remains in the joint."
+    ]
+  },
+  "limb-sparing-surgery": {
+    "related": [
+      "prosthetic-socket",
+      "chemotherapy-induced-peripheral-neuropathy"
+    ],
+    "clue": 3,
+    "reasons": [
+      null,
+      "Extra writing time leaves her just as little time to reach the next classroom.",
+      "A lighter bag still leaves her the same distance to cover between bells."
+    ]
+  },
+  "lisfranc-injury": {
+    "related": [
+      "jones-fracture",
+      "high-ankle-sprain"
+    ],
+    "clue": 3,
+    "reasons": [
+      "The Achilles tendon attaches at the heel, away from the painful midfoot.",
+      "The bruising here is at the ankle, away from the midfoot where he hurts.",
+      null
+    ]
+  },
+  "macs": {
+    "related": [
+      "quest",
+      "gmfcs"
+    ],
+    "clue": 3,
+    "reasons": [
+      "That one attempt misses the help the child usually needs to get started.",
+      null,
+      "Separate hand scores miss how the child handles objects in everyday tasks."
+    ]
+  },
+  "mallet-finger": {
+    "related": [
+      "volar-plate-injury",
+      "pediatric-trigger-thumb"
+    ],
+    "clue": 3,
+    "reasons": [
+      "Even a brief bend pulls on the healing tendon attachment.",
+      "Holding the middle joint straight still lets the fingertip sag.",
+      null
+    ]
+  },
+  "mechanical-insufflation-exsufflation": {
+    "related": [
+      "bilevel-positive-airway-pressure",
+      "spinal-muscular-atrophy"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Sharing a diagnosis and machine model tells us little about which settings suit each brother.",
+      null,
+      "A weak cough alone cannot tell the team which pressures suit him."
+    ]
+  },
+  "medial-epicondyle-fracture": {
+    "related": [
+      "supracondylar-humerus-fracture",
+      "radial-neck-fracture"
+    ],
+    "clue": 4,
+    "reasons": [
+      "The wrist growth plates give no information about the location of the elbow fragment.",
+      null,
+      "Comparing elbow angles could miss a fragment trapped in a joint that looks straight."
+    ]
+  },
+  "meniscal-tear": {
+    "related": [
+      "acl-tear",
+      "osteochondritis-dissecans-knee"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "He can still straighten his knee fully despite the ache.",
+      "A tired thigh gives no indication that the knee gets stuck."
+    ]
+  },
+  "metatarsus-adductus": {
+    "related": [
+      "clubfoot",
+      "internal-tibial-torsion"
+    ],
+    "clue": 2,
+    "reasons": [
+      "A curved outer border can occur when only the forefoot turns in.",
+      null,
+      "A curve that straightens easily gives no evidence of a fixed ankle position."
+    ]
+  },
+  "mfm32": {
+    "related": [
+      "hfmse",
+      "nsaa"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "D1 tracks standing and transfers, which may change at a different rate from distal skills.",
+      "D2 tracks axial and proximal movements."
+    ]
+  },
+  "modified-tardieu-scale": {
+    "related": [
+      "hat",
+      "spasticity"
+    ],
+    "clue": 5,
+    "reasons": [
+      null,
+      "A gain on the slow stretch would change R2, which stayed the same.",
+      "The therapist moved his foot for both readings, so neither measures active movement."
+    ]
+  },
+  "monteggia-fracture-dislocation": {
+    "related": [
+      "galeazzi-fracture-dislocation",
+      "congenital-radial-head-dislocation"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "Magnifying the bend still leaves the radial head and its joint out of view.",
+      "The base of the thumb is too far from the elbow to show radial head alignment."
+    ]
+  },
+  "motor-regression": {
+    "related": [
+      "developmental-screening",
+      "rett-syndrome"
+    ],
+    "clue": 5,
+    "reasons": [
+      "NICE directs children who lose a motor skill to neurology or a neurodevelopmental service.",
+      null,
+      "A seating clinic could help with support, but the loss of a skill needs specialist assessment."
+    ]
+  },
+  "multiple-epiphyseal-dysplasia": {
+    "related": [
+      "perthes-disease",
+      "achondroplasia"
+    ],
+    "clue": 3,
+    "reasons": [
+      "A hip problem alone can cause pain that the child feels at the knee.",
+      null,
+      "A longer walk can bring out a limp even when only the hips are affected."
+    ]
+  },
+  "myelomeningocele": {
+    "related": [
+      "tethered-cord-syndrome",
+      "sliding-transfer-board"
+    ],
+    "clue": 5,
+    "reasons": [
+      null,
+      "The original sac size tells us little about her current leg strength or how she moves at school.",
+      "Children of the same age can have different neurologic levels and leg strength."
+    ]
+  },
+  "myocarditis": {
+    "related": [
+      "postural-orthostatic-tachycardia-syndrome",
+      "return-to-sport"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Neither a good school day nor past training tells the team whether heart inflammation has settled.",
+      "A resting pulse and a short walk leave ventricular function and possible rhythm problems unassessed.",
+      null
+    ]
+  },
+  "myotonic-dystrophy-type-one": {
+    "related": [
+      "facioscapulohumeral-dystrophy",
+      "duchenne-muscular-dystrophy"
+    ],
+    "clue": 3,
+    "reasons": [
+      "Changing pencil grip would leave his frequent dozing and long naps unexplored.",
+      null,
+      "Daytime sleepiness alone tells the team little about his hand strength."
+    ]
+  },
+  "nsaa": {
+    "related": [
+      "performance-upper-limb",
+      "duchenne-muscular-dystrophy"
+    ],
+    "clue": 2,
+    "reasons": [
+      "The NSAA times a 10-meter run or walk alongside the floor rise.",
+      null,
+      "These tasks leave out the floor rise and the 10-meter run or walk."
+    ]
+  },
+  "oscillating-positive-expiratory-pressure": {
+    "related": [
+      "autogenic-drainage",
+      "active-cycle-of-breathing-techniques"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "More device breaths skip the huff or cough that helps clear mucus once it reaches the larger airways.",
+      "Quiet breathing alone leaves out the clearance step the child learned."
+    ]
+  },
+  "osgood-schlatter-disease": {
+    "related": [
+      "patellofemoral-pain",
+      "sever-disease"
+    ],
+    "clue": 3,
+    "reasons": [
+      null,
+      "The bump can still be present while the player moves comfortably.",
+      "A brief, mild ache gives little reason to keep this player out until growth stops."
+    ]
+  },
+  "osteochondritis-dissecans-knee": {
+    "related": [
+      "meniscal-tear",
+      "osgood-schlatter-disease"
+    ],
+    "clue": 4,
+    "reasons": [
+      "The therapist can assess how far she moves against resistance during strength testing.",
+      null,
+      "She can describe her pain after training, something the scan cannot show."
+    ]
+  },
+  "osteochondroma": {
+    "related": [
+      "osteoid-osteoma",
+      "fibrous-dysplasia"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "The visible bump causes no pain or loss of knee movement here.",
+      "A solitary osteochondroma usually stops growing when the skeleton matures."
+    ]
+  },
+  "osteoid-osteoma": {
+    "related": [
+      "osteochondroma",
+      "fibrous-dysplasia"
+    ],
+    "clue": 3,
+    "reasons": [
+      "Watching the teenager walk shows how well they can load the leg.",
+      null,
+      "The specialist still needs to locate the center of the lesion within the bone."
+    ]
+  },
+  "overarm-throw": {
+    "related": [
+      "kicking-a-stationary-ball",
+      "crossing-midline"
+    ],
+    "clue": 4,
+    "reasons": [
+      "His right foot is on the same side as his throwing arm.",
+      null,
+      "Stepping back takes his left foot away from the target."
+    ]
+  },
+  "oxford-ankle-foot-child": {
+    "related": [
+      "koos-child",
+      "symptomatic-accessory-navicular"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "The physical score excludes the separate question about preferred shoes.",
+      "The questionnaire records shoe choice separately even if it affects play at school."
+    ]
+  },
+  "parca-r": {
+    "related": [
+      "corrected-age",
+      "developmental-screening"
+    ],
+    "clue": 3,
+    "reasons": [
+      "Averaging the scores could hide the toddler’s difficulty with language.",
+      "The non-verbal score alone would leave the toddler’s lower language score out of the report.",
+      null
+    ]
+  },
+  "patellofemoral-pain": {
+    "related": [
+      "osgood-schlatter-disease",
+      "lateral-patellar-dislocation"
+    ],
+    "clue": 4,
+    "reasons": [
+      "A longer warm-up leaves the same amount of painful jumping in this week’s plan.",
+      null,
+      "Stopping all exercise would also rule out the cycling this teen finds comfortable."
+    ]
+  },
+  "pavlik-harness": {
+    "related": [
+      "developmental-dysplasia-hip",
+      "clubfoot"
+    ],
+    "clue": 4,
+    "reasons": [
+      "She can already enjoy supervised tummy time with the harness in place.",
+      null,
+      "Removing the harness for play would interrupt the day-and-night plan from her hip team."
+    ]
+  },
+  "pedi-cat": {
+    "related": [
+      "pem-cy",
+      "fms"
+    ],
+    "clue": 2,
+    "reasons": [
+      "Mobility describes how the teenager gets around.",
+      "Being able to do the steps tells us little about who plans the routine.",
+      null
+    ]
+  },
+  "pediatric-balance-scale": {
+    "related": [
+      "timed-up-and-go",
+      "challenge-module"
+    ],
+    "clue": 4,
+    "reasons": [
+      "She can shift her weight while both feet stay on the floor.",
+      null,
+      "Waiting for a different landing spot would miss the foot lift that ends this attempt."
+    ]
+  },
+  "pediatric-trigger-thumb": {
+    "related": [
+      "mallet-finger",
+      "volar-plate-injury"
+    ],
+    "clue": 5,
+    "reasons": [
+      "The typical catching at the thumb tip usually gives the examiner enough information without MRI.",
+      "The history and exam give no reason here to compare both hands on X-ray.",
+      null
+    ]
+  },
+  "pelvic-apophysitis": {
+    "related": [
+      "osgood-schlatter-disease",
+      "sever-disease"
+    ],
+    "clue": 3,
+    "reasons": [
+      "Pain during the fast run signals that the pace is too much for her now, even if she feels better later.",
+      null,
+      "The added stretches would provoke the same pain while leaving the running load unchanged."
+    ]
+  },
+  "pem-cy": {
+    "related": [
+      "cape",
+      "pedi-cat"
+    ],
+    "clue": 3,
+    "reasons": [
+      "The child already attends lunch every day.",
+      "Daily attendance leaves open how involved the child feels during lunch.",
+      null
+    ]
+  },
+  "performance-upper-limb": {
+    "related": [
+      "nsaa",
+      "mfm32"
+    ],
+    "clue": 1,
+    "reasons": [
+      "The young person may still manage tasks farther down the arm.",
+      null,
+      "A walking assessment would miss what the young person can still do with their arms and hands."
+    ]
+  },
+  "perthes-disease": {
+    "related": [
+      "scfe",
+      "multiple-epiphyseal-dysplasia"
+    ],
+    "clue": 4,
+    "reasons": [
+      "The knee exam looks normal, and pain there can come from the hip.",
+      "Checking the ankle leaves hip rotation and abduction untested.",
+      null
+    ]
+  },
+  "phantom-limb-pain": {
+    "related": [
+      "prosthetic-socket",
+      "faces-pain-scale-revised"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Attributing both pains to friction assumes a cause the young person never described.",
+      null,
+      "Recording only skin soreness would leave out the pain the young person feels in the absent toes."
+    ]
+  },
+  "physiologic-genu-valgum": {
+    "related": [
+      "physiologic-genu-varum",
+      "blount-disease"
+    ],
+    "clue": 4,
+    "reasons": [
+      "The knees already touch in this stance, so the gap is at the ankles.",
+      "The direction the feet point during walking gives a different measure from the ankle gap in standing.",
+      null
+    ]
+  },
+  "physiologic-genu-varum": {
+    "related": [
+      "blount-disease",
+      "physiologic-genu-valgum"
+    ],
+    "clue": 3,
+    "reasons": [
+      null,
+      "A shrinking gap suggests the legs are straightening over time.",
+      "Both legs are improving together at an age when a mild curve can still be typical."
+    ]
+  },
+  "picu-early-mobilization": {
+    "related": [
+      "incentive-spirometry",
+      "tracheostomy-speaking-valve"
+    ],
+    "clue": 2,
+    "reasons": [
+      null,
+      "Rehabilitation can start with movements the child can manage in bed.",
+      "Reaching for a toy in bed tells us little about walking distance after discharge."
+    ]
+  },
+  "positional-plagiocephaly": {
+    "related": [
+      "congenital-muscular-torticollis",
+      "tummy-time"
+    ],
+    "clue": 3,
+    "reasons": [
+      "A toy on the right encourages a turn toward the flat spot.",
+      null,
+      "A toy above the nose gives the baby little reason to turn left."
+    ]
+  },
+  "posterior-walker": {
+    "related": [
+      "gait-trainer",
+      "axillary-crutches"
+    ],
+    "clue": 4,
+    "reasons": [
+      "This puts the frame in front of the child when it needs to follow behind.",
+      null,
+      "Facing the crosspiece turns the child away from the open side of the walker."
+    ]
+  },
+  "posteromedial-tibial-bowing": {
+    "related": [
+      "fibular-hemimelia",
+      "blount-disease"
+    ],
+    "clue": 5,
+    "reasons": [
+      "The dimple cannot tell the team how much the two legs differ in length.",
+      null,
+      "Tracking the direction of the curve alone could miss a growing difference in leg lengths."
+    ]
+  },
+  "postural-orthostatic-tachycardia-syndrome": {
+    "related": [
+      "myocarditis",
+      "talk-test"
+    ],
+    "clue": 5,
+    "reasons": [
+      null,
+      "Upright running keeps the teen in the position that already makes them lightheaded.",
+      "A fixed schedule leaves no room to adjust the exercise when standing brings on symptoms."
+    ]
+  },
+  "primary-ciliary-dyskinesia": {
+    "related": [
+      "cystic-fibrosis",
+      "bronchiectasis"
+    ],
+    "clue": 4,
+    "reasons": [
+      "A vision check leaves his hearing untested despite the fluid behind his eardrums.",
+      "Going straight to tubes skips the hearing assessment recommended at diagnosis.",
+      null
+    ]
+  },
+  "prone-pivoting": {
+    "related": [
+      "hands-and-knees-crawling",
+      "back-to-tummy-rolling"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "A toy straight ahead gives her a reason to move forward.",
+      "She can already grab a toy that close without turning her body."
+    ]
+  },
+  "prosthetic-socket": {
+    "related": [
+      "phantom-limb-pain",
+      "proximal-femoral-focal-deficiency"
+    ],
+    "clue": 3,
+    "reasons": [
+      null,
+      "Changing the undamaged foot leaves the movement inside the socket unexplained.",
+      "A heavier shoe cannot tell the family whether the socket still fits."
+    ]
+  },
+  "proximal-femoral-focal-deficiency": {
+    "related": [
+      "fibular-hemimelia",
+      "standing-block-test"
+    ],
+    "clue": 2,
+    "reasons": [
+      null,
+      "Shaft length alone tells the team little about how stable the joints are.",
+      "Shoe size gives no measure of ankle stability or foot function."
+    ]
+  },
+  "pulled-elbow": {
+    "related": [
+      "radial-neck-fracture",
+      "monteggia-fracture-dislocation"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "Even with the load shared, both wrists would still take a pull.",
+      "Bending her elbow still leaves her body weight pulling on one arm."
+    ]
+  },
+  "quality-function-measure": {
+    "related": [
+      "gmfm",
+      "challenge-module"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Completing a task can earn the same GMFM score even when the movement becomes steadier.",
+      "Averaging the two scores would hide which aspect of movement improved.",
+      null
+    ]
+  },
+  "quest": {
+    "related": [
+      "macs",
+      "constraint-induced-movement-therapy"
+    ],
+    "clue": 4,
+    "reasons": [
+      "The percentage describes movement quality and has no equivalent developmental age.",
+      null,
+      "A movement quality score alone cannot tell the team how much help the child needs with self-care."
+    ]
+  },
+  "radial-neck-fracture": {
+    "related": [
+      "monteggia-fracture-dislocation",
+      "medial-epicondyle-fracture"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "Bending and straightening the wrist leaves forearm rotation untested.",
+      "Moving the arm out to the side and back misses the rotation he needs to turn the key."
+    ]
+  },
+  "rett-syndrome": {
+    "related": [
+      "motor-regression",
+      "angelman-syndrome"
+    ],
+    "clue": 3,
+    "reasons": [
+      null,
+      "Expecting progress every term overlooks the value of keeping a skill she uses at school.",
+      "Her diagnosis alone gives no reason to drop walking practice that helps her take part."
+    ]
+  },
+  "return-to-sport": {
+    "related": [
+      "talk-test",
+      "acl-tear"
+    ],
+    "clue": 4,
+    "reasons": [
+      "The headache has already returned, so the coach needs to stop the drill now.",
+      null,
+      "Symptoms during a non-contact drill still call for stopping and contacting the healthcare provider."
+    ]
+  },
+  "revised-flacc": {
+    "related": [
+      "faces-pain-scale-revised",
+      "cfcs"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Sticking to the printed list would leave out a sign this parent reliably sees during pain.",
+      null,
+      "One overall rating leaves out observation of the child’s behaviour in each category."
+    ]
+  },
+  "scfe": {
+    "related": [
+      "perthes-disease",
+      "trendelenburg-sign"
+    ],
+    "clue": 3,
+    "reasons": [
+      "The teenager needs to stop putting weight on the leg as soon as the team suspects a slip.",
+      "Waiting a week would delay emergency assessment of a possible slip.",
+      null
+    ]
+  },
+  "scheuermann-kyphosis": {
+    "related": [
+      "adolescent-idiopathic-scoliosis",
+      "congenital-scoliosis"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "The wedged vertebrae are a structural change that exercise cannot reshape.",
+      "Stretching can address tight muscles but cannot show whether the bony curve has progressed."
+    ]
+  },
+  "segmental-assessment-trunk-control": {
+    "related": [
+      "pediatric-balance-scale",
+      "central-hypotonia"
+    ],
+    "clue": 3,
+    "reasons": [
+      "The child stays upright at rest, which shows static control at this support level.",
+      "The child maintains alignment during the voluntary head turn that tests active control.",
+      null
+    ]
+  },
+  "selective-dorsal-rhizotomy": {
+    "related": [
+      "intrathecal-baclofen",
+      "botulinum-toxin-type-a"
+    ],
+    "clue": 5,
+    "reasons": [
+      "The operation is irreversible even if walking stays the same after rehabilitation.",
+      null,
+      "Lower muscle tone alone cannot predict how independently the child will walk in the long term."
+    ]
+  },
+  "self-propelled-manual-wheelchair": {
+    "related": [
+      "tilt-in-space-wheelchair",
+      "sliding-transfer-board"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "Both wheels move forward together, keeping the chair on a straight path.",
+      "With the left wheel moving more slowly, the chair turns left."
+    ]
+  },
+  "sever-disease": {
+    "related": [
+      "osgood-schlatter-disease",
+      "pelvic-apophysitis"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Both X-rays can look alike even if only one heel hurts.",
+      null,
+      "The growth plate can also be visible in a heel that feels fine."
+    ]
+  },
+  "single-leg-hop": {
+    "related": [
+      "two-foot-jump",
+      "skipping-step-hop"
+    ],
+    "clue": 5,
+    "reasons": [
+      "Putting his left foot down breaks the sequence of hops on his right foot.",
+      "Holding his arms and free leg still limits how much he can use them for balance.",
+      null
+    ]
+  },
+  "six-minute-walk-test": {
+    "related": [
+      "timed-up-and-go",
+      "talk-test"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Fewer turns on a longer course could change the distance she covers.",
+      null,
+      "Following the therapist’s pace takes away her choice of walking speed."
+    ]
+  },
+  "skipping-step-hop": {
+    "related": [
+      "single-leg-hop",
+      "two-foot-jump"
+    ],
+    "clue": 4,
+    "reasons": [
+      null,
+      "Testing distance on a single hop leaves out the rhythm of repeated step–hops.",
+      "Keeping one foot in front leaves out the changes of side she needs for skipping."
+    ]
+  },
+  "sliding-transfer-board": {
+    "related": [
+      "self-propelled-manual-wheelchair",
+      "tilt-in-space-wheelchair"
+    ],
+    "clue": 4,
+    "reasons": [
+      "The pad cushions her landing but leaves her thighs exposed as she slides.",
+      null,
+      "Grip socks help her feet stay put while her thighs still rub against the board."
+    ]
+  },
+  "spastic-diplegia": {
+    "related": [
+      "spasticity",
+      "idiopathic-toe-walking"
+    ],
+    "clue": 3,
+    "reasons": [
+      "His arms could still be affected even if his legs show more difficulty.",
+      "Diplegia here describes greater involvement of both legs, without specifying a weaker side.",
+      null
+    ]
+  },
+  "spasticity": {
+    "related": [
+      "dystonia",
+      "modified-tardieu-scale"
+    ],
+    "clue": 4,
+    "reasons": [
+      "The teenager relies on stiffness to stand, so the team needs to consider transfers before reducing tone.",
+      null,
+      "A leg that moves more freely during a stretch may still provide less support during a transfer."
+    ]
+  },
+  "spinal-muscular-atrophy": {
+    "related": [
+      "chop-intend",
+      "hfmse"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Focusing on grip overlooks the shift in trunk alignment that persists after repositioning.",
+      null,
+      "She leans in several seats, which makes a fault in one chair unlikely to explain the change."
+    ]
+  },
+  "sprengel-deformity": {
+    "related": [
+      "facioscapulohumeral-dystrophy",
+      "adolescent-idiopathic-scoliosis"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Therapy can help the child reach farther while the shoulder blade stays raised.",
+      "Stretching cannot remove a structural connection between the shoulder blade and spine.",
+      null
+    ]
+  },
+  "standing-block-test": {
+    "related": [
+      "proximal-femoral-focal-deficiency",
+      "trendelenburg-sign"
+    ],
+    "clue": 5,
+    "reasons": [
+      "Leveling her pelvis measures the effect of the whole leg and cannot isolate the shinbone.",
+      null,
+      "A single measurement today gives no information about how each leg will grow."
+    ]
+  },
+  "standing-frame": {
+    "related": [
+      "gait-trainer",
+      "tilt-in-space-wheelchair"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Joining in art class gives the school frame a separate purpose from bone protection.",
+      null,
+      "His inability to walk already puts him at risk and warrants a plan now."
+    ]
+  },
+  "step-over-step-stair-climbing": {
+    "related": [
+      "half-kneel-to-stand",
+      "single-leg-hop"
+    ],
+    "clue": 5,
+    "reasons": [
+      "Changing the starting foot between flights tells us little about where each foot lands on the next stair.",
+      "A pause tells us about timing and leaves the foot placement unclear.",
+      null
+    ]
+  },
+  "supracondylar-humerus-fracture": {
+    "related": [
+      "medial-epicondyle-fracture",
+      "radial-neck-fracture"
+    ],
+    "clue": 3,
+    "reasons": [
+      "Grip and hand preference leave blood flow and the function of each nerve unchecked.",
+      "Finger movement and overhead reach would miss the circulation check the hand needs after this injury.",
+      null
+    ]
+  },
+  "symptomatic-accessory-navicular": {
+    "related": [
+      "flexible-flatfoot",
+      "tarsal-coalition"
+    ],
+    "clue": 2,
+    "reasons": [
+      "Both arches are equally low, yet only the left foot hurts.",
+      "The right foot has a similar bone without any pain.",
+      null
+    ]
+  },
+  "talk-test": {
+    "related": [
+      "six-minute-walk-test",
+      "exercise-induced-bronchoconstriction"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Counting the whole lesson includes the time she sits between turns.",
+      "Leaving out the walk misses the moderate effort she makes when she can talk but cannot sing.",
+      null
+    ]
+  },
+  "tarsal-coalition": {
+    "related": [
+      "flexible-flatfoot",
+      "symptomatic-accessory-navicular"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Arch height describes the foot’s shape and leaves the suspected fibrous bridge unexplored.",
+      null,
+      "Another scan focused on bone could still miss a bridge made of fibrous tissue."
+    ]
+  },
+  "test-infant-motor-performance": {
+    "related": [
+      "aims",
+      "general-movements-assessment"
+    ],
+    "clue": 3,
+    "reasons": [
+      "A parent’s estimate cannot replace seeing the baby respond to the standardized positions.",
+      null,
+      "Another rating of spontaneous movement still leaves out the responses to handling."
+    ]
+  },
+  "tethered-cord-syndrome": {
+    "related": [
+      "myelomeningocele",
+      "motor-regression"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Past brace comfort tells us little about changes in spinal cord function alongside the new weakness.",
+      null,
+      "Her early school walking distance gives no indication of other functions that may be changing now."
+    ]
+  },
+  "tetralogy-of-fallot": {
+    "related": [
+      "ventricular-septal-defect",
+      "fontan-circulation"
+    ],
+    "clue": 2,
+    "reasons": [
+      null,
+      "The leak here is through the pulmonary valve, so the extra blood returns to the right ventricle.",
+      "Checking the aortic arch would miss the extra volume entering the right ventricle."
+    ]
+  },
+  "tibial-spine-avulsion": {
+    "related": [
+      "acl-tear",
+      "meniscal-tear"
+    ],
+    "clue": 4,
+    "reasons": [
+      "A side view can show bone position but cannot measure how strongly the quadriceps contracts.",
+      "A normal-looking joint space still leaves open the possibility of a meniscal injury.",
+      null
+    ]
+  },
+  "tilt-in-space-wheelchair": {
+    "related": [
+      "self-propelled-manual-wheelchair",
+      "standing-frame"
+    ],
+    "clue": 5,
+    "reasons": [
+      "Tilt explains the seat slope but leaves the angle between the seat and backrest unchanged.",
+      "Recline explains the wider angle but leaves the seat slope unchanged.",
+      null
+    ]
+  },
+  "timed-up-and-go": {
+    "related": [
+      "six-minute-walk-test",
+      "pediatric-balance-scale"
+    ],
+    "clue": 5,
+    "reasons": [
+      "She could reach the star sooner simply by getting up faster.",
+      null,
+      "She could finish sooner by turning or sitting down more quickly."
+    ]
+  },
+  "toddler-fracture": {
+    "related": [
+      "pulled-elbow",
+      "perthes-disease"
+    ],
+    "clue": 3,
+    "reasons": [
+      null,
+      "A change at the hip would leave the tender spot on the shin unexplained.",
+      "A loose fragment inside the knee would give no evidence of healing at the tender spot on the shin."
+    ]
+  },
+  "tracheostomy-speaking-valve": {
+    "related": [
+      "cfcs",
+      "picu-early-mobilization"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Voice volume tells the team too little about whether air can escape around the tube.",
+      "A longer trial would leave a possible blockage in the path of exhaled air unchecked.",
+      null
+    ]
+  },
+  "trendelenburg-sign": {
+    "related": [
+      "standing-block-test",
+      "perthes-disease"
+    ],
+    "clue": 5,
+    "reasons": [
+      "The left side drops while the right leg supports her weight.",
+      null,
+      "The right leg supports her, but the abductors are the muscles that help hold the opposite side up."
+    ]
+  },
+  "tummy-time": {
+    "related": [
+      "positional-plagiocephaly",
+      "prone-pivoting"
+    ],
+    "clue": 4,
+    "reasons": [
+      "This newborn can already manage brief supervised play while head control develops.",
+      "One long session asks more of the baby than they can comfortably manage right now.",
+      null
+    ]
+  },
+  "two-foot-jump": {
+    "related": [
+      "single-leg-hop",
+      "skipping-step-hop"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Holding her arms overhead leaves out the swing that can help her move forward.",
+      null,
+      "By the time she lands, the chance to add to the push from her legs has passed."
+    ]
+  },
+  "ventricular-septal-defect": {
+    "related": [
+      "tetralogy-of-fallot",
+      "coarctation-of-the-aorta"
+    ],
+    "clue": 5,
+    "reasons": [
+      "The small defect and reassuring findings give no reason to limit this student to stretching after assessment.",
+      null,
+      "These findings allow the cardiologist to consider running while the defect is still open."
+    ]
+  },
+  "visual-timetable": {
+    "related": [
+      "cfcs",
+      "co-op-approach"
+    ],
+    "clue": 3,
+    "reasons": [
+      null,
+      "He already follows the photos and knows when to take his turn.",
+      "Moving the group a few steps back still leaves the bouncing balls in the same room."
+    ]
+  },
+  "volar-plate-injury": {
+    "related": [
+      "mallet-finger",
+      "pediatric-trigger-thumb"
+    ],
+    "clue": 3,
+    "reasons": [
+      null,
+      "Curling the finger toward the palm moves it in the opposite direction from the original injury.",
+      "Turning the forearm leaves out the backward bend at the finger joint that the splint limits."
+    ]
+  },
+  "weight-bearing-lunge-test": {
+    "related": [
+      "lateral-ankle-sprain",
+      "modified-tardieu-scale"
+    ],
+    "clue": 4,
+    "reasons": [
+      "Comparing the two distances would still tell us little about how his right foot lands when he walks.",
+      null,
+      "The foot can start rolling outward even while the knee-to-wall distance stays the same."
+    ]
+  }
+}

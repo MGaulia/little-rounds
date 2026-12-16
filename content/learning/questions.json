@@ -1,0 +1,1553 @@
+{
+  "aac-backup-for-pool": {
+    "related": [
+      "modelling-aac-during-active-play",
+      "auditory-scanning-with-one-signal"
+    ],
+    "reasons": [
+      "A plan made before the session doesn’t give him a way to say ‘stop’ once he’s at the pool.",
+      null,
+      "His parent can describe his usual favourites, but he can tell the team what he wants today."
+    ]
+  },
+  "acl-hop-landing-quality": {
+    "related": [
+      "acl-tear",
+      "ankle-instability-balance-training"
+    ],
+    "reasons": [
+      "The distances match even though he repeatedly loses control on the injured side.",
+      "Averaging more distances still leaves the stiff landings out of the decision.",
+      null
+    ]
+  },
+  "active-play-during-chemotherapy": {
+    "related": [
+      "chemotherapy-induced-peripheral-neuropathy",
+      "limb-sparing-surgery"
+    ],
+    "reasons": [
+      "Her team has cleared her to join in under supervision even while she feels tired.",
+      null,
+      "A full routine from a good day may be too much when her energy dips."
+    ]
+  },
+  "afo-foot-support-sitting": {
+    "related": [
+      "hinged-afo-equinus-control",
+      "ankle-foot-orthosis"
+    ],
+    "reasons": [
+      "His feet slip during lessons, so a standing trial alone would miss the problem in his chair.",
+      null,
+      "His GMFCS level won’t tell his dad whether his feet stay comfortable on the supports."
+    ]
+  },
+  "ais-brace-growth-review": {
+    "related": [
+      "ais-in-brace-image-purpose",
+      "ais-exercises-during-bracing"
+    ],
+    "reasons": [
+      "Extra hours won’t tell the team whether the brace still corrects her curve where intended.",
+      "The change in where the brace sits already warrants a fit check, even if she feels fine.",
+      null
+    ]
+  },
+  "ais-exercises-during-bracing": {
+    "related": [
+      "ais-group-exercise-individualization",
+      "adolescent-idiopathic-scoliosis"
+    ],
+    "reasons": [
+      null,
+      "A longer exercise session doesn’t replace any of her prescribed brace hours.",
+      "Her team kept the exercises in her plan so she can practise throughout brace treatment."
+    ]
+  },
+  "ais-group-exercise-individualization": {
+    "related": [
+      "ais-exercises-during-bracing",
+      "ais-brace-growth-review"
+    ],
+    "reasons": [
+      "Age alone can’t guide the correction when their curves bend in different directions.",
+      null,
+      "Comfort alone can’t tell her which correction fits her own curve and treatment phase."
+    ]
+  },
+  "ais-in-brace-image-purpose": {
+    "related": [
+      "ais-brace-growth-review",
+      "adolescent-idiopathic-scoliosis"
+    ],
+    "reasons": [
+      "Her team needs to follow the curve over time without the brace to judge lasting change.",
+      "The X-ray captures a moment at fitting and gives no record of last week’s wear time.",
+      null
+    ]
+  },
+  "ankle-instability-balance-training": {
+    "related": [
+      "lateral-ankle-sprain",
+      "weight-bearing-lunge-test"
+    ],
+    "reasons": [
+      "She already walks comfortably in a straight line but still struggles to balance on one leg.",
+      null,
+      "Waiting for balance to return delays practice of the very skill she finds difficult."
+    ]
+  },
+  "auditory-scanning-with-one-signal": {
+    "related": [
+      "confirming-eye-pointing",
+      "aac-backup-for-pool"
+    ],
+    "reasons": [
+      null,
+      "Maya can’t reliably signal ‘no’ today, so she could get stuck on the first game.",
+      "Maya can still signal her own choice, which might be different from her usual favourite."
+    ]
+  },
+  "birth-plexus-active-movement-record": {
+    "related": [
+      "birth-plexus-home-passive-motion-purpose",
+      "birth-plexus-one-month-referral"
+    ],
+    "reasons": [
+      null,
+      "An adult can bend the elbow through its available range even if the baby can’t bend it alone.",
+      "Hand size tells the team little about which arm and hand movements the baby has regained."
+    ]
+  },
+  "birth-plexus-fracture-assessment": {
+    "related": [
+      "erbs-palsy",
+      "clavicle-fracture"
+    ],
+    "reasons": [
+      "The baby’s arm is already painful and swollen at birth, before weeks of disuse could have passed.",
+      null,
+      "Assuming a nerve injury alone could miss a fracture causing pain when the arm moves."
+    ]
+  },
+  "birth-plexus-home-passive-motion-purpose": {
+    "related": [
+      "birth-plexus-active-movement-record",
+      "erbs-palsy"
+    ],
+    "reasons": [
+      "When the family moves her arm for her, they can’t measure how much force she produces on her own.",
+      null,
+      "Her joints can stay mobile even while her muscles are weak, so the team still needs to track active movement."
+    ]
+  },
+  "birth-plexus-one-month-referral": {
+    "related": [
+      "erbs-palsy",
+      "birth-plexus-fracture-assessment"
+    ],
+    "reasons": [
+      "The Canadian pathway calls for assessment at one month if recovery is incomplete, before a surgical decision is due.",
+      "The baby still can’t bend or straighten the elbow actively despite the return of some finger movement.",
+      null
+    ]
+  },
+  "bronchiectasis-confirmation-child": {
+    "related": [
+      "bronchiectasis",
+      "bronchiectasis-exacerbation-clearance"
+    ],
+    "reasons": [
+      "A culture can identify bacteria but can’t show whether the bronchi have widened.",
+      null,
+      "Slow airflow tells the team about lung function without showing the shape of the airways."
+    ]
+  },
+  "bronchiectasis-exacerbation-clearance": {
+    "related": [
+      "bronchiectasis-confirmation-child",
+      "active-cycle-of-breathing-techniques"
+    ],
+    "reasons": [
+      null,
+      "The extra mucus needs attention during the flare, while he’s still taking antibiotics.",
+      "Coughing up some sputum doesn’t mean he can clear the increased amount without help."
+    ]
+  },
+  "bronchiolitis-feeding-nasal-secretions": {
+    "related": [
+      "bronchiolitis",
+      "bronchiolitis-weak-cough-assessment"
+    ],
+    "reasons": [
+      "A continuing cough alone doesn’t justify routine deep suction for a blocked nose.",
+      "The blockage is already interrupting feeds, which is reason enough to consider superficial suction.",
+      null
+    ]
+  },
+  "bronchiolitis-weak-cough-assessment": {
+    "related": [
+      "bronchiolitis-feeding-nasal-secretions",
+      "mechanical-insufflation-exsufflation"
+    ],
+    "reasons": [
+      "A fixed course assumes percussion is suitable before the team has assessed his weaker cough.",
+      null,
+      "His spinal muscular atrophy and weaker cough may make clearance harder than in uncomplicated bronchiolitis."
+    ]
+  },
+  "camsa-skill-and-time": {
+    "related": [
+      "motor-assessment-after-drowning",
+      "acl-hop-landing-quality"
+    ],
+    "reasons": [
+      "The faster trial could score lower overall because she earned fewer movement points.",
+      "Combining her best scores from different runs could credit a performance she never achieved.",
+      null
+    ]
+  },
+  "carry-a-skill-into-childcare": {
+    "related": [
+      "dressing-finish-the-last-step",
+      "child-care-leg-brace-help"
+    ],
+    "reasons": [
+      "She can already stand from the chair at home and still needs a chance to try at nursery.",
+      "Both chairs are the same height, and the adult at nursery lifts her before she can try.",
+      null
+    ]
+  },
+  "cf-clearance-independent-choice": {
+    "related": [
+      "cf-huff-coaching",
+      "autogenic-drainage"
+    ],
+    "reasons": [
+      "She’s already missing sessions because the usual routine no longer fits her school day.",
+      null,
+      "A device’s complexity tells her little about how well she can clear mucus on her own."
+    ]
+  },
+  "cf-football-camp-fluid-salt": {
+    "related": [
+      "cf-sport-clearance-plan",
+      "type-one-diabetes-after-sport"
+    ],
+    "reasons": [
+      "Water replaces fluid but won’t replace the salt she loses through sweat during hot matches.",
+      null,
+      "The club’s drink may supply a different amount of salt than she needs on match days."
+    ]
+  },
+  "cf-huff-coaching": {
+    "related": [
+      "active-cycle-of-breathing-techniques",
+      "cf-infant-airway-clearance-position"
+    ],
+    "reasons": [
+      null,
+      "Pursing her lips narrows the opening when a huff needs an open mouth.",
+      "Gasping draws air in, whereas a huff moves air out."
+    ]
+  },
+  "cf-infant-airway-clearance-position": {
+    "related": [
+      "cystic-fibrosis",
+      "cf-clearance-independent-choice"
+    ],
+    "reasons": [
+      "The guidance for babies under two still applies when there are no signs of reflux.",
+      null,
+      "Her mother can use the supported positions the team taught her for the lower areas too."
+    ]
+  },
+  "cf-sport-clearance-plan": {
+    "related": [
+      "cf-football-camp-fluid-salt",
+      "cf-ward-exercise-access"
+    ],
+    "reasons": [
+      null,
+      "Coughing during training doesn’t show that football has met his prescribed clearance needs.",
+      "He can keep the fitness benefits of football while fitting clearance into his day."
+    ]
+  },
+  "cf-ward-exercise-access": {
+    "related": [
+      "cf-sport-clearance-plan",
+      "active-play-during-chemotherapy"
+    ],
+    "reasons": [
+      "The team can assess her on the ward and arrange different times for the teenagers to cycle.",
+      "Matching culture results don’t remove the need for separate exercise arrangements to prevent cross-infection.",
+      null
+    ]
+  },
+  "checking-device-access-through-tilt": {
+    "related": [
+      "mount-assessment-in-classroom",
+      "tilt-in-space-wheelchair"
+    ],
+    "reasons": [
+      null,
+      "She can already reach the words upright, and rearranging them won’t bring the screen closer when she tilts.",
+      "Pointing at a desk won’t show how the mount moves relative to her hand as she tilts."
+    ]
+  },
+  "child-care-leg-brace-help": {
+    "related": [
+      "carry-a-skill-into-childcare",
+      "preschool-age-peer-group"
+    ],
+    "reasons": [
+      "Staff know the brief routine and can help while another adult supervises the group.",
+      null,
+      "Leaving the brace off interrupts her prescribed routine even though staff can help her put it back on."
+    ]
+  },
+  "child-led-movement-game": {
+    "related": [
+      "cp-infant-action-consequence",
+      "infant-play-squat-to-reach"
+    ],
+    "reasons": [
+      "Returning to the cars overlooks her invitation to play ball with him.",
+      "A series of demonstrations gives her little chance to take the next turn.",
+      null
+    ]
+  },
+  "clinic-reserve-accessible-exam-room": {
+    "related": [
+      "wheelchair-side-transfer-room",
+      "family-interpreter-therapy-plan"
+    ],
+    "reasons": [
+      null,
+      "Coming early still leaves her waiting for a table the clinic already knows she needs.",
+      "The planned hip measurement requires her to lie down."
+    ]
+  },
+  "clubfoot-cast-slipped-toes-hidden": {
+    "related": [
+      "clubfoot-tenotomy-residual-equinus",
+      "clubfoot-heel-seating-red-mark"
+    ],
+    "reasons": [
+      null,
+      "Even a calm baby can have a slipped cast when toes that were visible disappear.",
+      "Measuring above the cast won’t tell the family whether the foot inside is still in position."
+    ]
+  },
+  "clubfoot-heel-seating-red-mark": {
+    "related": [
+      "clubfoot-cast-slipped-toes-hidden",
+      "clubfoot"
+    ],
+    "reasons": [
+      "Watching how the legs kick together misses the heel sliding inside the boot.",
+      null,
+      "Changing how the legs move relative to each other leaves the fit at the sore heel unchecked."
+    ]
+  },
+  "clubfoot-tenotomy-residual-equinus": {
+    "related": [
+      "clubfoot",
+      "clubfoot-heel-seating-red-mark"
+    ],
+    "reasons": [
+      "The forefoot has already improved, and the remaining restriction is at the ankle.",
+      "The team uses the final cast to hold the new ankle position after releasing the heel cord.",
+      null
+    ]
+  },
+  "communication-keyguard-trial": {
+    "related": [
+      "mount-assessment-in-classroom",
+      "checking-device-access-through-tilt"
+    ],
+    "reasons": [
+      "The tablet is already secure, and a mat underneath gives her palm nowhere to rest on top.",
+      "Clearer pictures still leave symbols exposed to accidental touches from her palm.",
+      null
+    ]
+  },
+  "concussion-classroom-notes": {
+    "related": [
+      "concussion-neck-dizziness-rehab",
+      "para-sport-exertion-assessment"
+    ],
+    "reasons": [
+      null,
+      "Extra time still leaves her doing the copying that brings on her headache.",
+      "Transcribing at home gives her another writing task when she can already follow the spoken lesson."
+    ]
+  },
+  "concussion-neck-dizziness-rehab": {
+    "related": [
+      "return-to-sport",
+      "meningitis-balance-rehabilitation"
+    ],
+    "reasons": [
+      "Conditioning alone leaves both her neck pain and the dizziness on head turns unaddressed.",
+      null,
+      "Waiting for pain to settle delays work on the vestibular problem her assessment already identified."
+    ]
+  },
+  "confirming-eye-pointing": {
+    "related": [
+      "auditory-scanning-with-one-signal",
+      "modelling-aac-during-active-play"
+    ],
+    "reasons": [
+      "Her last glance could be part of looking through the options.",
+      "Looking at the swing twice doesn’t tell you how she confirms a choice.",
+      null
+    ]
+  },
+  "cp-bone-density-after-fracture": {
+    "related": [
+      "dmd-back-pain-vertebral-fracture",
+      "hip-surveillance"
+    ],
+    "reasons": [
+      null,
+      "His first low-impact fracture already meets the NICE criterion for considering a scan.",
+      "His fracture history and inability to walk still raise concern even with normal vitamin D."
+    ]
+  },
+  "cp-first-mealtime-assessment": {
+    "related": [
+      "edacs",
+      "cp-slow-weight-gain"
+    ],
+    "reasons": [
+      "The history and meal observation help the team decide what a swallow study could clarify.",
+      "Timing meals alone leaves the coughing with drinks and swallowing safety unassessed.",
+      null
+    ]
+  },
+  "cp-infant-action-consequence": {
+    "related": [
+      "child-led-movement-game",
+      "first-powered-wheelchair-play"
+    ],
+    "reasons": [
+      null,
+      "If the adult starts the music on a schedule, her own tap has no effect on when it plays.",
+      "Guiding every press takes away her chance to start the tune with a movement she can already make."
+    ]
+  },
+  "cp-movement-changes-with-growth": {
+    "related": [
+      "spastic-diplegia",
+      "hip-surveillance"
+    ],
+    "reasons": [
+      "Finding it harder to keep pace after a growth spurt doesn’t mean the original injury has spread.",
+      "As the teenager grows taller, walking can take more effort even with a stable brain injury.",
+      null
+    ]
+  },
+  "cp-pain-assessment-communication": {
+    "related": [
+      "revised-flacc",
+      "cp-primary-sleep-positioning-system"
+    ],
+    "reasons": [
+      "Her father can describe changes he sees more reliably than he can guess a number she would choose.",
+      null,
+      "Stiffness alone can miss the changes in behaviour her father recognises during transfers."
+    ]
+  },
+  "cp-primary-sleep-positioning-system": {
+    "related": [
+      "cp-pain-assessment-communication",
+      "cp-movement-changes-with-growth"
+    ],
+    "reasons": [
+      "Even a short trial would use the system solely for settling, which NICE advises against.",
+      null,
+      "Good support during the day doesn’t establish a need for positioning at night."
+    ]
+  },
+  "cp-slow-weight-gain": {
+    "related": [
+      "cp-first-mealtime-assessment",
+      "down-syndrome-height-chart"
+    ],
+    "reasons": [
+      "An old height paired with today’s weight may give a misleading picture of her current growth.",
+      "Her slower weight gain and her parents’ concerns already warrant a review of her food intake.",
+      null
+    ]
+  },
+  "cp-vision-beyond-acuity": {
+    "related": [
+      "cvi-contrast-target-for-reaching",
+      "newborn-hearing-pass-later-concern"
+    ],
+    "reasons": [
+      null,
+      "She already finds single symbols, so repeating that task could miss her difficulty in a busy room.",
+      "The classroom difficulty warrants further assessment to establish which aspects of vision are involved."
+    ]
+  },
+  "cranial-orthosis-growth-space": {
+    "related": [
+      "positional-plagiocephaly",
+      "plagiocephaly-motor-delay-independent-assessment"
+    ],
+    "reasons": [
+      "Padding the gap would take up the space left for the flatter area to grow into.",
+      "The gap sits over the flatter part of the skull to guide head growth.",
+      null
+    ]
+  },
+  "cvi-contrast-target-for-reaching": {
+    "related": [
+      "cp-vision-beyond-acuity",
+      "cp-infant-action-consequence"
+    ],
+    "reasons": [
+      "Steadying his arm leaves the ring just as hard to spot against the pattern.",
+      "Handing him the ring removes his chance to find it by looking.",
+      null
+    ]
+  },
+  "dcd-agree-first-therapy-goal": {
+    "related": [
+      "dcd-rate-priorities-and-satisfaction",
+      "co-op-approach"
+    ],
+    "reasons": [
+      "Choosing the dance straight away leaves her dad out of deciding which goal to tackle first.",
+      null,
+      "A chance to practise together is worth discussing alongside what dancing with friends means to her."
+    ]
+  },
+  "dcd-impact-on-everyday-tasks": {
+    "related": [
+      "dcdq",
+      "dcd-with-adhd"
+    ],
+    "reasons": [
+      "The time for one test item can’t show which everyday activities she misses.",
+      null,
+      "Her best balance score tells the team little about the help she needs at home or school."
+    ]
+  },
+  "dcd-preschool-repeat-assessment": {
+    "related": [
+      "dcd-impact-on-everyday-tasks",
+      "developmental-coordination-disorder"
+    ],
+    "reasons": [
+      "At four, a single low score can’t establish that the motor difficulty persists over time.",
+      "Canadian guidance calls for at least three months between assessments at age four.",
+      null
+    ]
+  },
+  "dcd-rate-priorities-and-satisfaction": {
+    "related": [
+      "copm",
+      "dcd-agree-first-therapy-goal"
+    ],
+    "reasons": [
+      null,
+      "A motor test won’t capture how satisfied she feels with changing for swimming or carrying her tray.",
+      "A gross motor classification doesn’t let her rate her own performance and satisfaction for each goal."
+    ]
+  },
+  "dcd-with-adhd": {
+    "related": [
+      "dcd-impact-on-everyday-tasks",
+      "dcd-preschool-repeat-assessment"
+    ],
+    "reasons": [
+      "His ADHD diagnosis can stand while the team assesses him for DCD.",
+      null,
+      "Good attention during testing still leaves the team to check daily impact and other possible causes."
+    ]
+  },
+  "dmd-afo-wear-timing": {
+    "related": [
+      "dmd-preventive-stretching",
+      "ankle-foot-orthosis"
+    ],
+    "reasons": [
+      "A stretch with each step differs from the sustained stretch his team is planning.",
+      null,
+      "His ankle movement is already decreasing while he walks independently, so the team can consider night use now."
+    ]
+  },
+  "dmd-back-pain-vertebral-fracture": {
+    "related": [
+      "dmd-fracture-seating-plan",
+      "cp-bone-density-after-fracture"
+    ],
+    "reasons": [
+      null,
+      "A vertebral fracture can happen without a fall, even if a seating change helps him feel better.",
+      "A previous bone density result can’t settle the cause of his new back pain."
+    ]
+  },
+  "dmd-cough-strength-measure": {
+    "related": [
+      "mechanical-insufflation-exsufflation",
+      "dmd-sleep-symptoms"
+    ],
+    "reasons": [
+      "Forced vital capacity measures exhaled volume, so it won’t tell his dad how fast air moves during a cough.",
+      null,
+      "Quiet breathing gives no measure of the airflow he can generate when he coughs."
+    ]
+  },
+  "dmd-fracture-seating-plan": {
+    "related": [
+      "dmd-back-pain-vertebral-fracture",
+      "rehab-plan-before-multilevel-surgery"
+    ],
+    "reasons": [
+      "He may need different seating and help with transfers before he even gets home.",
+      "His leg may need support in a new position immediately after surgery, well before outpatient review.",
+      null
+    ]
+  },
+  "dmd-preventive-stretching": {
+    "related": [
+      "dmd-afo-wear-timing",
+      "dmd-submaximal-activity"
+    ],
+    "reasons": [
+      "Waiting for measurable loss misses the opportunity to start while his ankles still move through their full range.",
+      null,
+      "The family can learn a preventive routine well before stiffness affects his walking."
+    ]
+  },
+  "dmd-raised-tray-schoolwork": {
+    "related": [
+      "dmd-upper-limb-follow-up",
+      "play-table-knee-clearance"
+    ],
+    "reasons": [
+      "Raising the book leaves him with the same tiring lift to get his forearm onto the desk.",
+      null,
+      "A thicker grip changes how he holds the pencil but leaves the writing surface just as far away."
+    ]
+  },
+  "dmd-sleep-symptoms": {
+    "related": [
+      "bilevel-positive-airway-pressure",
+      "dmd-cough-strength-measure"
+    ],
+    "reasons": [
+      "His oxygen level while awake can’t rule out a breathing problem during sleep.",
+      "His morning headaches and sleepiness already warrant assessment without waiting for a change in spirometry.",
+      null
+    ]
+  },
+  "dmd-submaximal-activity": {
+    "related": [
+      "dmd-preventive-stretching",
+      "talk-test"
+    ],
+    "reasons": [
+      null,
+      "Duchenne guidance advises against repeatedly loading his muscles as they lengthen during step-downs.",
+      "Even a short race puts him under high resistance when his team cleared him for comfortable cycling."
+    ]
+  },
+  "dmd-upper-limb-follow-up": {
+    "related": [
+      "performance-upper-limb",
+      "dmd-raised-tray-schoolwork"
+    ],
+    "reasons": [
+      "An assessment of walking skills won’t track how well he can reach for school materials.",
+      "The time it takes to get up from the floor tells him little about how his arm function is changing.",
+      null
+    ]
+  },
+  "down-syndrome-height-chart": {
+    "related": [
+      "down-syndrome-ordinary-school-pe",
+      "cp-slow-weight-gain"
+    ],
+    "reasons": [
+      "The two charts compare her with different groups of children, so the gap between centiles can mislead.",
+      null,
+      "The team already has both heights and dates and can plot them together now."
+    ]
+  },
+  "down-syndrome-ordinary-school-pe": {
+    "related": [
+      "jia-knee-flare-school-pe",
+      "down-syndrome-height-chart"
+    ],
+    "reasons": [
+      "A screening X-ray is a poor predictor of whether he’ll develop an upper neck problem.",
+      null,
+      "His review found no warning signs that would warrant delaying ordinary school sport for specialist clearance."
+    ]
+  },
+  "dressing-finish-the-last-step": {
+    "related": [
+      "hand-burn-splint-break",
+      "carry-a-skill-into-childcare"
+    ],
+    "reasons": [
+      "Hearing the steps while Dad dresses him gives him no chance to pull up his own shorts.",
+      null,
+      "This leaves him with an early step he finds hard and gives Dad the part he can already finish."
+    ]
+  },
+  "eilo-exercise-laryngoscopy": {
+    "related": [
+      "exercise-induced-laryngeal-obstruction",
+      "exercise-induced-bronchoconstriction"
+    ],
+    "reasons": [
+      "Resting spirometry can’t show what happens to her voice box at peak effort.",
+      "Her larynx may look normal by the time she’s resting and the sound has stopped.",
+      null
+    ]
+  },
+  "elbow-motion-after-cast": {
+    "related": [
+      "supracondylar-humerus-fracture",
+      "wrist-buckle-routine-followup"
+    ],
+    "reasons": [
+      "Keeping the elbow still prevents the everyday movement that usually helps stiffness ease after cast removal.",
+      null,
+      "Some stiffness just after the cast comes off is common and usually improves without formal therapy."
+    ]
+  },
+  "family-interpreter-therapy-plan": {
+    "related": [
+      "clinic-reserve-accessible-exam-room",
+      "child-care-leg-brace-help"
+    ],
+    "reasons": [
+      "Her daughter knows the family well, but the clinic can provide a qualified interpreter for this complex visit.",
+      "A demonstration and summary leave the parent without the two-way discussion she needs to ask questions.",
+      null
+    ]
+  },
+  "fasd-relay-practice": {
+    "related": [
+      "visual-timetable",
+      "prader-willi-school-physio-rewards"
+    ],
+    "reasons": [
+      null,
+      "She could follow your lead at every turn without knowing where to go on her own.",
+      "She can already repeat the words, and the team needs to see whether she can carry out the sequence herself."
+    ]
+  },
+  "febrile-child-cannot-bear-weight": {
+    "related": [
+      "scfe",
+      "toddler-fracture"
+    ],
+    "reasons": [
+      "A painful hip with fever and new refusal to stand needs emergency assessment for a possible joint infection.",
+      null,
+      "Early blood tests can be normal, so waiting for an abnormal result could delay emergency care."
+    ]
+  },
+  "first-powered-wheelchair-play": {
+    "related": [
+      "cp-infant-action-consequence",
+      "playground-surface-propulsion"
+    ],
+    "reasons": [
+      "A cone course asks her to steer through turns while she’s still learning what each push does.",
+      "To follow another child she would already need to know how to steer on purpose.",
+      null
+    ]
+  },
+  "friedreich-gait-aid-and-fear-of-falling": {
+    "related": [
+      "friedreich-ataxia",
+      "friedreich-monitor-transfers-after-walking-loss"
+    ],
+    "reasons": [
+      "Fear of falling is already keeping her out of the school hall even though she hasn’t fallen.",
+      null,
+      "Her diagnosis alone can’t tell the team how much support she needs while using the balance she still has."
+    ]
+  },
+  "friedreich-monitor-transfers-after-walking-loss": {
+    "related": [
+      "sliding-transfer-board",
+      "friedreich-gait-aid-and-fear-of-falling"
+    ],
+    "reasons": [
+      null,
+      "Her old walking speed cannot show how much help she needs to get into bed now.",
+      "A strength score misses how she balances and uses the space between her chair and bed."
+    ]
+  },
+  "gym-equipment-wheelchair-position": {
+    "related": [
+      "play-table-knee-clearance",
+      "wheelchair-side-transfer-room"
+    ],
+    "reasons": [
+      null,
+      "She wants to exercise from her chair, so space for a bench transfer tells her little about reaching the handle.",
+      "She might have room to turn in the aisle but still be unable to line up with the cable."
+    ]
+  },
+  "hand-burn-splint-break": {
+    "related": [
+      "orthosis-for-one-task",
+      "dressing-finish-the-last-step"
+    ],
+    "reasons": [
+      "She can already scoop yogurt, so a real spoonful gives her a chance to feed herself.",
+      "She wants to practise using the spoon with her right hand, which would be busy holding the bowl.",
+      null
+    ]
+  },
+  "headache-new-unsteady-walk": {
+    "related": [
+      "childhood-arterial-ischemic-stroke",
+      "febrile-child-cannot-bear-weight"
+    ],
+    "reasons": [
+      null,
+      "Waiting until tomorrow delays assessment of a sudden change in his walking.",
+      "The sudden loss of balance with a headache already warrants immediate referral."
+    ]
+  },
+  "hemophilia-school-karate": {
+    "related": [
+      "youth-hockey-body-checking",
+      "down-syndrome-ordinary-school-pe"
+    ],
+    "reasons": [
+      "Sparring still involves contact, even with pads, and his team has yet to assess that risk.",
+      null,
+      "He can practise solo sequences with his friends and skip the optional sparring."
+    ]
+  },
+  "high-risk-cp-begin-intervention": {
+    "related": [
+      "infant-cp-pathway-without-mri",
+      "infant-cp-general-movements"
+    ],
+    "reasons": [
+      "The family can start working on reaching while the team clarifies the motor subtype.",
+      null,
+      "Waiting for the sitting milestone delays help with a skill the family wants to practise now."
+    ]
+  },
+  "hinged-afo-equinus-control": {
+    "related": [
+      "ankle-foot-orthosis",
+      "afo-foot-support-sitting"
+    ],
+    "reasons": [
+      "His good control of hip and knee extension supports the hinged option in the NICE guidance on equinus.",
+      "For this boy’s equinus, NICE links the choice to how well he can actively straighten his hips and knees.",
+      null
+    ]
+  },
+  "infant-cp-general-movements": {
+    "related": [
+      "general-movements-assessment",
+      "infant-cp-pathway-without-mri"
+    ],
+    "reasons": [
+      null,
+      "The Alberta scale tracks gross motor development across four positions and does not specifically assess fidgety movements.",
+      "The GMFM tracks changes in gross motor tasks, leaving the baby’s fidgety movements unassessed."
+    ]
+  },
+  "infant-cp-pathway-without-mri": {
+    "related": [
+      "hine",
+      "high-risk-cp-begin-intervention"
+    ],
+    "reasons": [
+      "Neither the birth score nor a play diary provides a scored neurological examination at nine months.",
+      "Both tests look at earlier stages of development and would miss the baby’s current neurological findings.",
+      null
+    ]
+  },
+  "infant-play-squat-to-reach": {
+    "related": [
+      "half-kneel-to-stand",
+      "new-walker-uses-crawling-on-grass"
+    ],
+    "reasons": [
+      null,
+      "This invites a sideways step along the sofa while she stays upright.",
+      "She can reach a high toy by standing tall without bending her knees."
+    ]
+  },
+  "jia-eye-screening-when-well": {
+    "related": [
+      "juvenile-idiopathic-arthritis",
+      "jia-knee-flare-school-pe"
+    ],
+    "reasons": [
+      null,
+      "She could read the chart even with early eye inflammation.",
+      "The inflammation can begin without pain or redness."
+    ]
+  },
+  "jia-knee-flare-school-pe": {
+    "related": [
+      "jia-eye-screening-when-well",
+      "jia-transition-readiness"
+    ],
+    "reasons": [
+      "Even a short turn involves repeated landings that hurt her swollen knee.",
+      null,
+      "She can join her classmates by turning the rope while jumping still hurts."
+    ]
+  },
+  "jia-transition-readiness": {
+    "related": [
+      "jia-knee-flare-school-pe",
+      "juvenile-idiopathic-arthritis"
+    ],
+    "reasons": [
+      "She can manage her exercises yet still need help knowing whom to call during a flare.",
+      null,
+      "Starting now gives her time to practise contacting the team before she transfers."
+    ]
+  },
+  "measuring-head-circumference": {
+    "related": [
+      "positional-flattening-clinical-diagnosis",
+      "suspected-craniosynostosis-referral-before-imaging"
+    ],
+    "reasons": [
+      "Shorter readings would pull the average below the greatest circumference.",
+      null,
+      "The brim may sit above or below the widest part of the baby’s head."
+    ]
+  },
+  "meningitis-balance-rehabilitation": {
+    "related": [
+      "pediatric-balance-scale",
+      "headache-new-unsteady-walk"
+    ],
+    "reasons": [
+      "The team already knows he needs help on stairs and can practise safely with supervision.",
+      null,
+      "He needs the stairs from his first day back, and the team has already cleared him for supervised practice."
+    ]
+  },
+  "mitochondrial-myopathy-before-training": {
+    "related": [
+      "dmd-submaximal-activity",
+      "myocarditis"
+    ],
+    "reasons": [
+      "Neither a resting ECG nor pulse checks show how well his heart pumps.",
+      "His referral leaves open whether an echocardiogram has checked the structure and pumping of his heart.",
+      null
+    ]
+  },
+  "modelling-aac-during-active-play": {
+    "related": [
+      "aac-backup-for-pool",
+      "confirming-eye-pointing"
+    ],
+    "reasons": [
+      "Asking him to find the picture tests him before he sees how a parent can use it to start a turn.",
+      null,
+      "By the time he sees the picture, the chance to connect it with another roll has passed."
+    ]
+  },
+  "motor-assessment-after-drowning": {
+    "related": [
+      "camsa-skill-and-time",
+      "challenge-module"
+    ],
+    "reasons": [
+      "His six-minute walking distance tells you about endurance but leaves hopping and quick turns untested.",
+      "He may get around the house independently and still struggle to change direction in a game.",
+      null
+    ]
+  },
+  "mount-assessment-in-classroom": {
+    "related": [
+      "checking-device-access-through-tilt",
+      "communication-keyguard-trial"
+    ],
+    "reasons": [
+      "He plays in a different chair, so a device he can reach at clinic may be out of reach at the game table.",
+      "An age-based height leaves his own reach and view of the game untested.",
+      null
+    ]
+  },
+  "new-walker-uses-crawling-on-grass": {
+    "related": [
+      "hands-and-knees-crawling",
+      "motor-regression"
+    ],
+    "reasons": [
+      null,
+      "He still walks across the living room every day and has just walked across the clinic.",
+      "He can still explore the grass comfortably by crawling when the ground feels unfamiliar."
+    ]
+  },
+  "newborn-hearing-pass-later-concern": {
+    "related": [
+      "developmental-screening",
+      "cp-vision-beyond-acuity"
+    ],
+    "reasons": [
+      "A newborn screen can miss mild difficulties, and hearing can change after birth.",
+      null,
+      "Missing a voice behind her warrants follow-up but cannot establish hearing loss in either ear."
+    ]
+  },
+  "oi-infant-nappy-change": {
+    "related": [
+      "oi-mobility-for-school-trip",
+      "cp-bone-density-after-fracture"
+    ],
+    "reasons": [
+      null,
+      "Even a small lift by the ankles puts force through his fragile leg bones.",
+      "Using his thighs as levers places the lifting force on his legs."
+    ]
+  },
+  "oi-mobility-for-school-trip": {
+    "related": [
+      "fms",
+      "oi-infant-nappy-change"
+    ],
+    "reasons": [
+      "The longer distances could leave her too tired to reach the exhibits she came to see.",
+      null,
+      "She still walks comfortably between classrooms and wants to walk part of the museum route."
+    ]
+  },
+  "orthosis-for-one-task": {
+    "related": [
+      "hand-burn-splint-break",
+      "afo-foot-support-sitting"
+    ],
+    "reasons": [
+      null,
+      "Stretching falls outside the goal the team set for this orthosis.",
+      "Waiting until evening leaves her without support if she paints during the school day."
+    ]
+  },
+  "para-sport-exertion-assessment": {
+    "related": [
+      "return-to-sport",
+      "concussion-classroom-notes"
+    ],
+    "reasons": [
+      "A seated checklist alone misses how her symptoms respond as her effort rises.",
+      "Pushing the chair faster increases the teammate’s workload and tells us little about hers.",
+      null
+    ]
+  },
+  "pelvic-avulsion-after-sprint": {
+    "related": [
+      "pelvic-apophysitis",
+      "spondylolysis-start-rehabilitation"
+    ],
+    "reasons": [
+      "Even if he can walk to class, the sudden crack and new bony tenderness still need assessment.",
+      null,
+      "A flexibility test cannot settle whether he pulled a bone fragment loose during the sprint."
+    ]
+  },
+  "pews-intercostal-recession": {
+    "related": [
+      "resting-breath-count",
+      "stridor-quiet-observation"
+    ],
+    "reasons": [
+      "The chart scores oxygen saturation separately, so a reading in the usual range cannot lower the rating for recession.",
+      null,
+      "The only sign here is intercostal recession, which this chart places in the moderate category."
+    ]
+  },
+  "plagiocephaly-motor-delay-independent-assessment": {
+    "related": [
+      "plagiocephaly-sleep-pillow",
+      "aims"
+    ],
+    "reasons": [
+      null,
+      "His poor head control needs attention now, even if the flat area changes later.",
+      "The amount of flattening cannot tell the team how well he controls his head."
+    ]
+  },
+  "plagiocephaly-sleep-pillow": {
+    "related": [
+      "tummy-time",
+      "positional-plagiocephaly"
+    ],
+    "reasons": [
+      "The pillow still creates a sleep hazard beneath a fitted sheet.",
+      "Adding the pillow after he falls asleep still puts him at risk during sleep.",
+      null
+    ]
+  },
+  "play-table-knee-clearance": {
+    "related": [
+      "gym-equipment-wheelchair-position",
+      "dmd-raised-tray-schoolwork"
+    ],
+    "reasons": [
+      "A wider path leaves the panel blocking his knees at the table.",
+      "Approaching from the side puts the pieces beside him when he wants to build with both hands straight ahead.",
+      null
+    ]
+  },
+  "playground-ramp-to-friends": {
+    "related": [
+      "playground-surface-propulsion",
+      "trail-cross-slope-walker"
+    ],
+    "reasons": [
+      "Using a transfer platform would mean leaving her chair behind.",
+      null,
+      "A step-free route for an adult could still leave her without room to turn her chair on the deck."
+    ]
+  },
+  "playground-surface-propulsion": {
+    "related": [
+      "playground-ramp-to-friends",
+      "self-propelled-manual-wheelchair"
+    ],
+    "reasons": [
+      null,
+      "He still manages his other routes, and the gym floor leaves the tricky bend untested.",
+      "His difficulty starts while turning on the way to the swings, before he reaches the seats."
+    ]
+  },
+  "pool-ramp-aquatic-chair": {
+    "related": [
+      "playground-ramp-to-friends",
+      "aac-backup-for-pool"
+    ],
+    "reasons": [
+      "His power chair needs to stay dry regardless of how wide the ramp is.",
+      "A handrail still leaves him with a ramp he cannot walk down.",
+      null
+    ]
+  },
+  "positional-flattening-clinical-diagnosis": {
+    "related": [
+      "suspected-craniosynostosis-referral-before-imaging",
+      "cranial-orthosis-growth-space"
+    ],
+    "reasons": [
+      "Her history and the typical head shape already give the team enough information for the diagnosis.",
+      null,
+      "The team can recognise the typical outline and ear position without CT measurements."
+    ]
+  },
+  "prader-willi-school-physio-rewards": {
+    "related": [
+      "swimming-progress-without-weight-loss",
+      "fasd-relay-practice"
+    ],
+    "reasons": [
+      null,
+      "An earlier snack makes the agreed snack time depend on how he does on the course.",
+      "An extra piece of fruit changes the snack his family and school agreed on."
+    ]
+  },
+  "preschool-age-peer-group": {
+    "related": [
+      "child-care-leg-brace-help",
+      "carry-a-skill-into-childcare"
+    ],
+    "reasons": [
+      "A motor test age overlooks how he can join the four-year-olds’ activities with the support already there.",
+      "He can take part with his friends now, even while his speech develops.",
+      null
+    ]
+  },
+  "pressure-ulcer-support-surface": {
+    "related": [
+      "spina-bifida-independent-skin-check",
+      "tilt-in-space-wheelchair"
+    ],
+    "reasons": [
+      "Folded towels can interfere with the way the foam mattress spreads pressure.",
+      "She still needs someone to help her turn, even on a mattress that changes where she bears weight.",
+      null
+    ]
+  },
+  "preterm-follow-up-after-ivh": {
+    "related": [
+      "preterm-late-parca-r-assessment",
+      "preterm-infant-ready-to-interact"
+    ],
+    "reasons": [
+      "One movement review misses the ongoing checks of feeding and communication that she also needs.",
+      null,
+      "Her grade 3 bleed warrants closer follow-up even before a missed milestone."
+    ]
+  },
+  "preterm-infant-ready-to-interact": {
+    "related": [
+      "preterm-follow-up-after-ivh",
+      "test-infant-motor-performance"
+    ],
+    "reasons": [
+      "Opening his eyes briefly during care gives little indication that he feels ready to engage.",
+      "He may still be drowsy at the scheduled time and more alert at another point in the day.",
+      null
+    ]
+  },
+  "preterm-late-parca-r-assessment": {
+    "related": [
+      "parca-r",
+      "corrected-age"
+    ],
+    "reasons": [
+      null,
+      "Even the oldest scoring band falls short of the child’s current age.",
+      "The parents are describing what their child can do now, beyond the age range for PARCA-R."
+    ]
+  },
+  "preterm-school-difficulties-after-follow-up": {
+    "related": [
+      "preterm-follow-up-after-ivh",
+      "stroke-reassess-at-school-transition"
+    ],
+    "reasons": [
+      "The early checks could miss difficulties that only emerge as school activities become more complex.",
+      "His birth history alone cannot establish an attention disorder or explain why he loses track of games.",
+      null
+    ]
+  },
+  "rehab-plan-before-multilevel-surgery": {
+    "related": [
+      "surgery-gait-functional-assessment",
+      "spasticity-treatment-baseline"
+    ],
+    "reasons": [
+      null,
+      "The family needs to know where she can do rehabilitation while they weigh the decision about surgery.",
+      "Her usual exercises alone tell the family little about what support she will need after surgery."
+    ]
+  },
+  "resting-breath-count": {
+    "related": [
+      "pews-intercostal-recession",
+      "wheeze-choking-history"
+    ],
+    "reasons": [
+      null,
+      "Crying changes the breathing pattern even if you count for the full minute.",
+      "Averaging the two periods still includes breaths altered by crying."
+    ]
+  },
+  "sci-neurological-versus-vertebral-level": {
+    "related": [
+      "sci-report-limb-motor-scores",
+      "sci-pinprick-discrimination"
+    ],
+    "reasons": [
+      "C6 describes the injury to the bone, while the neurological level comes from the four examination findings.",
+      null,
+      "C8 reflects the right side alone and misses the more rostral C7 findings on the left."
+    ]
+  },
+  "sci-pinprick-discrimination": {
+    "related": [
+      "sci-preexisting-weakness-on-worksheet",
+      "sci-neurological-versus-vertebral-level"
+    ],
+    "reasons": [
+      null,
+      "A score of 1 requires him to tell sharp from dull before comparing intensity with his cheek.",
+      "Feeling each contact falls short of the sharp–dull distinction needed for normal pinprick sensation."
+    ]
+  },
+  "sci-preexisting-weakness-on-worksheet": {
+    "related": [
+      "sci-report-limb-motor-scores",
+      "sci-pinprick-discrimination"
+    ],
+    "reasons": [
+      "Entering 5 would replace the wrist extension score of 2 that the examiner observed.",
+      "The examiner could test wrist extension despite the old nerve injury.",
+      null
+    ]
+  },
+  "sci-report-limb-motor-scores": {
+    "related": [
+      "sci-neurological-versus-vertebral-level",
+      "sci-preexisting-weakness-on-worksheet"
+    ],
+    "reasons": [
+      null,
+      "A combined total hides that the improvement came from the arms while leg scores stayed the same.",
+      "One muscle grade cannot show how the arm and leg totals changed between visits."
+    ]
+  },
+  "sma-newborn-motor-baseline": {
+    "related": [
+      "chop-intend",
+      "sma-stable-motor-scores"
+    ],
+    "reasons": [
+      "The SMN2 copy number cannot show how the baby moves today.",
+      null,
+      "Waiting would leave the team without a measure of how the baby moved before the family noticed a change."
+    ]
+  },
+  "sma-stable-motor-scores": {
+    "related": [
+      "hfmse",
+      "sma-newborn-motor-baseline"
+    ],
+    "reasons": [
+      "Keeping skills he had been losing may matter to him even without a new milestone.",
+      "Stable scores so far cannot predict whether he will keep those abilities permanently.",
+      null
+    ]
+  },
+  "spasticity-treatment-baseline": {
+    "related": [
+      "botulinum-toxin-type-a",
+      "modified-tardieu-scale"
+    ],
+    "reasons": [
+      "Tone alone leaves out how far she can move her arm and how she gets it into a sleeve.",
+      null,
+      "Without observing dressing beforehand, the team would have no starting point for comparing that task."
+    ]
+  },
+  "spina-bifida-independent-skin-check": {
+    "related": [
+      "spina-bifida-pool-footwear",
+      "pressure-ulcer-support-surface"
+    ],
+    "reasons": [
+      "A cushion can look intact while a change in her skin goes unseen.",
+      null,
+      "She could miss a change in skin colour if she waits to feel a difference first."
+    ]
+  },
+  "spina-bifida-pool-footwear": {
+    "related": [
+      "spina-bifida-independent-skin-check",
+      "pool-ramp-aquatic-chair"
+    ],
+    "reasons": [
+      null,
+      "Taking the shoes off on the steps leaves his soles exposed to scrapes on the pool floor.",
+      "Checking his feet afterward could reveal a scrape but would leave his soles unprotected in the pool."
+    ]
+  },
+  "spondylolysis-start-rehabilitation": {
+    "related": [
+      "scheuermann-kyphosis",
+      "pelvic-avulsion-after-sprint"
+    ],
+    "reasons": [
+      null,
+      "Athletes who started supervised therapy sooner had better early results for pain and function in the trial.",
+      "Athletes in both trial groups paused sport, including those who started rehabilitation early."
+    ]
+  },
+  "strength-for-bus-step": {
+    "related": [
+      "step-over-step-stair-climbing",
+      "goal-attainment-scaling"
+    ],
+    "reasons": [
+      "He already has enough knee movement for the step and needs help generating force to push up.",
+      null,
+      "Walking speed and distance on level ground tell us little about his ability to push up onto the bus."
+    ]
+  },
+  "stridor-quiet-observation": {
+    "related": [
+      "resting-breath-count",
+      "eilo-exercise-laryngoscopy"
+    ],
+    "reasons": [
+      "A cough cannot tell the team whether the sound persists as the child breathes in quietly.",
+      null,
+      "You already heard the sound during crying and still need to know whether it continues at rest."
+    ]
+  },
+  "stroke-reassess-at-school-transition": {
+    "related": [
+      "stroke-school-day-fatigue",
+      "preterm-school-difficulties-after-follow-up"
+    ],
+    "reasons": [
+      null,
+      "Walking speed alone misses the planning involved in gathering kit and finding the next class on time.",
+      "His need for help organising the school day can change even while his walking stays stable."
+    ]
+  },
+  "stroke-rehabilitation-beyond-first-year": {
+    "related": [
+      "constraint-induced-movement-therapy",
+      "stroke-reassess-at-school-transition"
+    ],
+    "reasons": [
+      "She may still benefit from a chance to practise steadying the bowl two years after her stroke.",
+      null,
+      "She can already take part in training, so the team can assess the task with her now."
+    ]
+  },
+  "stroke-school-day-fatigue": {
+    "related": [
+      "stroke-reassess-at-school-transition",
+      "stroke-rehabilitation-beyond-first-year"
+    ],
+    "reasons": [
+      "A full timetable would leave her struggling with the fatigue that already limits her afternoons.",
+      "She can already manage morning lessons and would miss those while waiting.",
+      null
+    ]
+  },
+  "surgery-gait-functional-assessment": {
+    "related": [
+      "rehab-plan-before-multilevel-surgery",
+      "strength-for-bus-step"
+    ],
+    "reasons": [
+      "Repeating the measurements at rest still leaves the team without a view of her walking.",
+      "Her GMFCS level alone gives too little detail about the way she walks between lessons.",
+      null
+    ]
+  },
+  "suspected-craniosynostosis-referral-before-imaging": {
+    "related": [
+      "positional-flattening-clinical-diagnosis",
+      "measuring-head-circumference"
+    ],
+    "reasons": [
+      "Waiting for the X-ray report delays the specialist assessment that should guide the imaging choice.",
+      null,
+      "The ridge and changing skull shape already raise concern for craniosynostosis, so a trial would delay urgent review."
+    ]
+  },
+  "suspected-scaphoid-negative-xray": {
+    "related": [
+      "wrist-buckle-routine-followup",
+      "galeazzi-fracture-dislocation"
+    ],
+    "reasons": [
+      null,
+      "The focal tenderness calls for early review even if grip strength seems normal.",
+      "A trial of gripping without the splint leaves the wrist unprotected while a fracture is still possible."
+    ]
+  },
+  "swimming-progress-without-weight-loss": {
+    "related": [
+      "goal-attainment-scaling",
+      "talk-test"
+    ],
+    "reasons": [
+      "She already has a sign of progress in the extra half length she can swim.",
+      null,
+      "She can track how far she swims while enjoying time in the pool with her friends."
+    ]
+  },
+  "torticollis-associated-hip-assessment": {
+    "related": [
+      "developmental-dysplasia-hip",
+      "torticollis-discharge-visible-tilt"
+    ],
+    "reasons": [
+      "The team checks for associated hip dysplasia even when both legs seem comfortable.",
+      null,
+      "The hip examination checks for dysplasia and cannot predict her future neck rotation."
+    ]
+  },
+  "torticollis-discharge-visible-tilt": {
+    "related": [
+      "congenital-muscular-torticollis",
+      "torticollis-associated-hip-assessment"
+    ],
+    "reasons": [
+      null,
+      "The team looks for age-appropriate skills, and he already meets his five-month milestones.",
+      "His rotation has recovered, but the tilt remains visible when he sits with support."
+    ]
+  },
+  "trail-cross-slope-walker": {
+    "related": [
+      "playground-surface-propulsion",
+      "posterior-walker"
+    ],
+    "reasons": [
+      "Other visitors’ times tell her little about the sideways tilt that makes steering hard.",
+      "A trail can gain very little height yet tilt sharply across its width.",
+      null
+    ]
+  },
+  "type-one-diabetes-after-sport": {
+    "related": [
+      "cf-football-camp-fluid-salt",
+      "mitochondrial-myopathy-before-training"
+    ],
+    "reasons": [
+      "Glucose can drop hours later even without a low during the ride.",
+      null,
+      "A long steady ride can also lead to a delayed drop, sometimes overnight."
+    ]
+  },
+  "wheelchair-side-transfer-room": {
+    "related": [
+      "clinic-reserve-accessible-exam-room",
+      "sliding-transfer-board"
+    ],
+    "reasons": [
+      "The wall would still block her usual approach at any table height.",
+      null,
+      "She could make the transfer independently from her usual side once the team moves the table."
+    ]
+  },
+  "wheeze-choking-history": {
+    "related": [
+      "asthma",
+      "stridor-quiet-observation"
+    ],
+    "reasons": [
+      "Family history leaves out what the nursery worker saw just as the cough began.",
+      null,
+      "The cough began suddenly today, so the witness can help most by describing what happened at that moment."
+    ]
+  },
+  "wrist-buckle-routine-followup": {
+    "related": [
+      "suspected-scaphoid-negative-xray",
+      "elbow-motion-after-cast"
+    ],
+    "reasons": [
+      "This stable fracture usually needs no repeat X-ray when recovery goes as expected.",
+      "The fracture is stable, so a routine check for displacement adds little while she recovers as expected.",
+      null
+    ]
+  },
+  "youth-hockey-body-checking": {
+    "related": [
+      "return-to-sport",
+      "hemophilia-school-karate"
+    ],
+    "reasons": [
+      null,
+      "A skills course still leaves players facing checks during games, and earlier exposure has no proven protective effect.",
+      "Limiting checks to one period still exposes players to contact that the lower-risk leagues removed from games."
+    ]
+  }
+}

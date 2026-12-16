@@ -18,7 +18,13 @@ After you solve the case or reveal the answer, choose a response to the clinical
 | [Practice](https://playlittlerounds.com/#practice) | Pick any published puzzle by its opening question, or draw a random case by topic. |
 | [Clinic Q&A](https://playlittlerounds.com/#questions) | Choose a next step, then read the rationale and its source. You can practice these questions independently of the daily puzzle. |
 
-The first collection has **40 cases, 200 clues and 40 clinical questions**. Progress stays in the browser you use to play. The game runs without an account or backend.
+In **Practice**, start a session of 5, 10 or 20 clinical decisions. Missed questions come first, followed by new ones. Pause and resume in this browser, or retry the questions you missed from the summary. The daily score and streak stay unchanged.
+
+- **Review mistakes** keeps missed decisions separate from unsolved puzzles. Getting one right removes it from the list.
+- **Bookmarks** saves a puzzle or a single clinical decision for later.
+- **Daily archive** lets you play earlier cases as practice. A date uses the case saved in this browser when available.
+
+Each answer review explains the other choices. Compare a wrong guess with the distinguishing clues from both puzzles, or try a related case. Progress stays in this browser. The game runs without an account or backend.
 
 ## Clinical content
 

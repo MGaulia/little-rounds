@@ -13,7 +13,7 @@ DIST = ROOT / "dist"
 LAUNCHER = ROOT / ".agents/skills/impeccable/scripts" / (
     "impeccable.cmd" if os.name == "nt" else "impeccable"
 )
-ROUTES = ("home", "daily", "practice", "questions", "sources")
+ROUTES = ("home", "daily", "practice", "questions", "sources", "sessions", "bookmarks", "review", "archive")
 
 
 def detect(*targets):

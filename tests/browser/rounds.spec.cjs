@@ -155,3 +155,135 @@ test('a blocked draft save warns next to the field and keeps the round playable'
   await expect(page.locator('#result-heading')).toHaveText(answer);
   await expect(warning).toHaveCount(1);
 });
+
+async function answerDecision(page, correct) {
+  const id = await page.locator('.clinic-choice').first().getAttribute('data-case');
+  const key = await page.evaluate(id =>
+    (Rounds.byId.get(id) || Rounds.questions.find(item => item.id === id)).followup.correct, id);
+  await page.locator('.clinic-choice').nth(correct ? key : (key + 1) % 3).click();
+  await expect(page.locator('#clinic-feedback')).toBeVisible();
+  return id;
+}
+
+test('an interrupted question session preserves the first result and retries just the miss', async ({ page }) => {
+  await page.goto('/#practice');
+  await page.getByRole('link', { name: 'Question sessions' }).click();
+  const total = await page.evaluate(() => Rounds.byId.size + Rounds.questionIds.length - 1);
+  await expect(page.locator('#session-size')).toContainText(`${total} questions`);
+  await checkScreen(page, 'session setup');
+  await page.locator('[data-action=start-session]').click();
+  await expect(page.locator('h1')).toHaveText('Question 1 of 5');
+  const missed = await answerDecision(page, false);
+  await expect(page.locator('.chosen-answer .choice-why')).not.toBeEmpty();
+  await page.locator('.answer-review summary').click();
+  await expect(page.locator('.answer-review .choice-why')).toHaveCount(2);
+  await page.locator('.bookmark').click();
+  await checkScreen(page, 'answered session question');
+  await page.getByText('Pause session').click();
+  await page.reload();
+  await page.locator('.resume-session').click();
+  await expect(page.locator('.chosen-answer')).toBeVisible();
+  await expect(page.locator('.bookmark')).toHaveAttribute('aria-pressed', 'true');
+  const advance = page.locator('[data-action=advance-session]');
+  for (let i = 2; i <= 5; i++) {
+    await advance.click();
+    await expect(page.locator('h1')).toHaveText(`Question ${i} of 5`);
+    await answerDecision(page, true);
+  }
+  await advance.click();
+  await expect(page.locator('.page-heading')).toContainText('4 of 5 correct');
+  await expect(page.locator('.session-result')).toHaveCount(5);
+  await checkScreen(page, 'session summary');
+  await page.getByRole('button', { name: 'Retry missed questions' }).click();
+  await expect(page.locator('h1')).toHaveText('Question 1 of 1');
+  await expect(page.locator('#clinic-feedback')).toHaveCount(0);
+  expect(await answerDecision(page, true)).toBe(missed);
+  await advance.click();
+  await page.goto('/#review');
+  await expect(page.locator('main')).toContainText('No mistakes');
+  expect(await page.evaluate(id => JSON.parse(localStorage['little-rounds-questions-v1']).answers[id], missed))
+    .not.toBe(await page.evaluate(id => JSON.parse(localStorage['little-rounds-study-v1']).latest[id], missed));
+  await page.goto('/#bookmarks');
+  await expect(page.locator('button[data-action=single-question]')).toHaveAttribute('data-case', missed);
+  await page.locator('.remove-bookmark').click();
+  await expect(page.locator('.study-list')).toHaveCount(0);
+});
+
+test('an archive replay, a related puzzle and a blind review leave Daily untouched', async ({ page }) => {
+  await openAnkleCase(page);
+  const field = page.locator('#answer-field');
+  await field.fill('High ankle sprain');
+  await field.press('Enter');
+  await field.fill('Lateral ankle sprain');
+  await field.press('Enter');
+  await answerDecision(page, false);
+  const original = await page.evaluate(() => JSON.parse(localStorage['little-rounds-v1']).daily);
+  await page.locator('.round-recap > summary').click();
+  await page.locator('.comparisons summary').click();
+  await expect(page.locator('.comparisons')).toContainText('This case · Lateral ankle sprain');
+  await expect(page.locator('.comparisons')).toContainText('High ankle sprain');
+  await page.locator('.bookmark').click();
+  const related = page.locator('.related button');
+  const id = await related.getAttribute('data-case');
+  await related.click();
+  await expect(page.locator('#answer-field')).toBeVisible();
+  expect(await page.evaluate(() => JSON.parse(localStorage['little-rounds-v1']).practice.id)).toBe(id);
+  await field.fill('draft');
+  await page.goto('/#archive');
+  await expect(page.locator('#past-0')).toContainText('Dec 13, 2026');
+  await checkScreen(page, 'archive');
+  await page.locator('#past-0').click();
+  await page.getByRole('button', { name: 'Keep current round' }).click();
+  await page.locator('#past-0').click();
+  await page.getByRole('button', { name: 'Start new round' }).click();
+  await expect(page.locator('#case-title')).toBeVisible();
+  await page.goto('/#bookmarks');
+  await expect(page.locator('.study-list [data-action=pick-practice]')).toHaveAttribute('data-case', 'lateral-ankle-sprain');
+  await page.goto('/#review');
+  await checkScreen(page, 'review mistakes');
+  await page.locator('[data-action=single-question]').click();
+  await expect(page.locator('#clinic-feedback')).toHaveCount(0);
+  expect(await answerDecision(page, true)).toBe('lateral-ankle-sprain');
+  await page.goto('/#daily');
+  await expect(page.locator('.chosen-answer')).toBeVisible();
+  expect(await page.evaluate(() => JSON.parse(localStorage['little-rounds-v1']).daily)).toEqual(original);
+});
+
+test('session setup survives another tab, avoids unfinished puzzles and warns before replacement', async ({ page, context }) => {
+  await page.goto('/#practice');
+  await page.evaluate(() => {
+    const item = Rounds.byId.get('gmfm');
+    localStorage.setItem('little-rounds-v1', JSON.stringify({ practice: { id: item.id, actions: [null] } }));
+    localStorage.setItem('little-rounds-questions-v1', JSON.stringify({ answers: { gmfm: (item.followup.correct + 1) % 3 } }));
+  });
+  await page.reload();
+  await page.goto('/#sessions');
+  const set = page.locator('#session-set');
+  await set.selectOption('assessment');
+  await page.locator('input[value="20"]').check();
+  const other = await context.newPage();
+  await other.clock.setFixedTime(new Date('2026-12-14T20:00:00Z'));
+  await other.goto('/#daily');
+  await other.locator('[data-action=skip]').click();
+  await other.goto('/#practice');
+  await expect(set).toHaveValue('assessment');
+  await expect(page.locator('input[value="20"]')).toBeChecked();
+  await page.locator('[data-action=start-session]').click();
+  await expect(other.locator('.resume-session')).toContainText('1 of 20');
+  const ids = await page.evaluate(() => JSON.parse(localStorage['little-rounds-study-v1']).session.ids);
+  expect(new Set(ids).size).toBe(20);
+  expect(ids).not.toContain('gmfm');
+  await page.goto('/#sessions');
+  await page.addStyleTag({ content: 'html {font-size: 200%}' });
+  await page.locator('input[value="10"]').check();
+  await page.locator('[data-action=start-session]').click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.getByRole('button', { name: 'Keep session' }).click();
+  await expect(page.locator('.resume-session')).toContainText('1 of 20');
+  await page.locator('[data-action=start-session]').click();
+  await page.locator('[data-action=replace-session]').click();
+  await expect(page.locator('h1')).toHaveText('Question 1 of 10');
+  await expect(other.locator('.resume-session')).toContainText('1 of 10');
+  await checkScreen(page, 'enlarged session');
+  await other.close();
+});
