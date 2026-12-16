@@ -42,6 +42,7 @@ test('a correct guess and its score stay visible on solve and resume', async ({ 
   await page.getByRole('button', { name: 'Guess', exact: true }).click();
   for (const state of ['solved', 'resumed']) {
     if (state === 'resumed') await page.reload();
+    await expect(page.locator(state === 'solved' ? '#result-heading' : '#clinic-prompt')).toBeFocused();
     await expect(page.locator('#clinic-prompt')).toBeVisible();
     await expect(page.locator('#result-heading')).toHaveText('Lateral ankle sprain');
     await expect(page.locator('.result-kicker')).toContainText('1 of 5');
@@ -52,6 +53,51 @@ test('a correct guess and its score stay visible on solve and resume', async ({ 
   await page.locator('.clinic-choice').first().click();
   await expect(page.locator('[data-action=share]')).toBeVisible();
   await checkScreen(page, 'completed');
+});
+
+test('suggestions keep the clue readable even when the keyboard takes up space', async ({ page, isMobile }) => {
+  await openAnkleCase(page);
+  await page.evaluate(() => document.fonts.ready);
+  const field = page.getByRole('combobox');
+  const first = page.getByRole('option').first();
+  const clue = page.locator('.active-clue .clue-text');
+  const list = page.getByRole('listbox');
+  await field.fill('a');
+  for (const height of [page.viewportSize().height, 380]) {
+    await page.setViewportSize({ width: page.viewportSize().width, height });
+    await expect(clue).toBeInViewport({ ratio: 1 });
+    await expect(field).toBeInViewport({ ratio: 1 });
+    await expect(first).toBeInViewport({ ratio: 1 });
+    const input = await field.boundingBox();
+    expect((await list.boundingBox()).y).toBeGreaterThanOrEqual(input.y + input.height);
+  }
+  await field.press('ArrowUp');
+  await expect(page.getByRole('option').last()).toBeInViewport({ ratio: 1 });
+  await expect(clue).toBeInViewport({ ratio: 1 });
+  await field.press('ArrowDown');
+  const choice = await first.innerText();
+  if (isMobile) await first.tap();
+  else await first.click();
+  await expect(field).toHaveValue(choice);
+  await expect(list).toBeHidden();
+  await expect(page.locator('#current-clue')).toHaveText('Clue 1 of 5');
+});
+
+test('a resumed follow-up brings the question into view at double text size', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await openAnkleCase(page);
+  const field = page.getByRole('combobox');
+  await field.fill('Lateral ankle sprain');
+  await field.press('Enter');
+  await page.goto('/#home');
+  await page.addStyleTag({ content: 'html { font-size: 200% }' });
+  await page.locator('.st-launch').click();
+  const prompt = page.locator('#clinic-prompt');
+  await expect(prompt).toBeFocused();
+  await expect(prompt).toBeInViewport();
+  expect((await prompt.boundingBox()).y).toBeLessThan(70);
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.clinic-choice').first()).toBeFocused();
 });
 
 test('navigation, search and Clinic recovery remain accessible', async ({ page }) => {
