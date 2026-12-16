@@ -436,7 +436,8 @@ for (const mode of ['daily', 'practice']) {
       assert(!page.includes(target.answer));
       for (const clue of target.clues.slice(step + 1)) assert(!page.includes(clue.text));
 
-      assert.equal((page.match(/was incorrect\./g) || []).length, Math.min(step, wrong.length));
+      assert.equal((rows.join('').match(/was incorrect\./g) || []).length, Math.min(step, wrong.length));
+      assert.equal((visible.match(/was incorrect\./g) || []).length, Number(step > 0 && step <= wrong.length));
       for (const [index, row] of rows.entries()) {
         const clue = target.clues[index];
         assert(row.includes(`Clue ${index + 1} of ${target.clues.length}`));
@@ -953,6 +954,7 @@ test('a fifth incorrect guess names the miss, while a deliberate reveal does not
       assert.match(game.page(), /Unsolved · 5 of 5 attempts used/);
       assert.match(game.page(), /Your last guess, High ankle sprain, was incorrect/);
     }
+    assert.doesNotMatch(game.page(), /class="(?:result-kicker )?solved"/);
     game.pick(id, game.rounds.byId.get(id).followup.correct);
     const result = game.reload().page();
     assert.match(result, /class="decision-question">[^<]+\?<\/h2>/);

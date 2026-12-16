@@ -1,0 +1,65 @@
+const { test, expect } = require('@playwright/test');
+
+test.beforeEach(async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-14T20:00:00Z'));
+  await page.addInitScript(() => {
+    const key = 'little-rounds-v1';
+    if (!localStorage.getItem(key)) {
+      const daily = { '2026-12-14': { id: 'lateral-ankle-sprain', actions: [] } };
+      localStorage.setItem(key, JSON.stringify({ daily }));
+    }
+  });
+  await page.goto('/#daily');
+});
+
+test('attempts distinguish guesses from skips and each miss appears once', async ({ page }) => {
+  const marks = page.locator('.attempt-marks > span');
+  const next = page.getByRole('button', { name: 'Next clue' });
+  await expect(marks).toHaveCount(5);
+  await expect(marks.first()).toHaveClass('current');
+  await expect(next).toHaveAccessibleDescription('5 attempts left. A clue uses 1.');
+
+  const field = page.getByRole('combobox');
+  await field.fill('High ankle sprain');
+  await field.press('Enter');
+  await expect(marks.first()).toHaveClass('missed');
+  await expect(marks.nth(1)).toHaveClass('current');
+  await expect(next).toHaveAccessibleDescription('4 attempts left. A clue uses 1.');
+  await expect(page.locator('#announcer')).toContainText('4 attempts left.');
+  const verdict = page.getByText('High ankle sprain was incorrect.', { exact: true }).filter({ visible: true });
+  await expect(verdict).toHaveCount(1);
+  await page.locator('.clue-history summary').click();
+  await expect(verdict).toHaveCount(1);
+  await expect(page.locator('.clue-history .guess-feedback')).toBeVisible();
+
+  await next.click();
+  await page.reload();
+  await expect(marks.first()).toHaveClass('missed');
+  await expect(marks.nth(1)).toHaveClass('skipped');
+  await expect(marks.nth(2)).toHaveClass('current');
+  await expect(next).toHaveAccessibleDescription('3 attempts left. A clue uses 1.');
+  await page.locator('.round-help [data-action=help]').click();
+  await expect(page.getByRole('dialog')).toContainText('You have five attempts.');
+  await page.keyboard.press('Escape');
+  await next.click();
+  await next.click();
+  await expect(marks.last()).toHaveClass('current');
+  await expect(page.locator('#announcer')).toContainText('1 attempt left.');
+  await expect(page.locator('[data-action=skip]')).toHaveAccessibleDescription('Uses your last attempt.');
+  await page.locator('[data-action=skip]').click();
+  await page.locator('[data-action=finish]').click();
+  await expect(page.locator('#identification')).toContainText('Answer revealed');
+  await expect(page.locator('.solved')).toHaveCount(0);
+  await expect(marks).toHaveCount(0);
+});
+
+test('enlarged attempt marks reflow and a correct guess gets success feedback', async ({ page }) => {
+  await page.addStyleTag({ content: 'html {font-size:200%}' });
+  await page.locator('[data-action=skip]').click();
+  await expect(page.locator('.attempt-marks .skipped')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
+  await page.getByRole('combobox').fill('Lateral ankle sprain');
+  await page.getByRole('combobox').press('Enter');
+  await expect(page.locator('#identification.solved')).toContainText('Solved in 2 of 5');
+  await expect(page.locator('.round-steps .solved')).toBeVisible();
+});

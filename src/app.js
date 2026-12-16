@@ -49,6 +49,7 @@
     search: '<circle cx="10.5" cy="10.5" r="6.7"/><path d="m15.5 15.5 4.8 4.8"/>',
     check: '<path d="m4 12 5 5L20 6"/>',
     x: '<path d="m6 6 12 12M18 6 6 18"/>',
+    skip: '<path d="m5 6 6 6-6 6m8-12 6 6-6 6"/>',
     flag: '<path d="M5 21V4c5-3 9 3 15 0v10c-6 3-10-3-15 0"/>',
     down: '<path d="m6 9 6 6 6-6"/>',
     copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h4"/>',
@@ -254,7 +255,7 @@
     const lastMiss = !solved && rounds.byId.get(current.actions.at(-1));
     return `<header class="case-heading round-outcome">
       <p class="edition-line">${edition}${complete ? ' · Round complete' : ''}</p>
-      <p class="result-kicker" id="identification">${icon(solved ? 'check' : 'flag', 16)}Identification · ${roundOutcome(current)}</p>
+      <p class="result-kicker${solved ? ' solved' : ''}" id="identification">${icon(solved ? 'check' : 'flag', 16)}Identification · ${roundOutcome(current)}</p>
       <h1 tabindex="-1" id="result-heading" aria-describedby="identification${lastMiss ? ' final-miss' : ''}">${esc(puzzle.answer)}</h1>
       ${lastMiss ? `<p class="last-guess" id="final-miss">Your last guess, ${esc(lastMiss.answer)}, was incorrect.</p>` : ''}
       ${complete ? '' : `<details class="recap"><summary>Review the original case</summary><p>${caseText(puzzle.question)}</p></details>`}
@@ -262,10 +263,13 @@
   }
 
   function roundSteps() {
-    const identified = rounds.done(current);
+    const finished = rounds.done(current);
+    const solved = rounds.won(current);
+    const firstState = !finished ? 'aria-current="step"' : solved ? 'class="solved"' : '';
+    const firstStep = finished ? icon(solved ? 'check' : 'flag', 14) : '1';
     return `<ol class="round-steps" role="list" aria-label="Round steps">
-      <li ${identified ? 'class="step-complete"' : 'aria-current="step"'}><span aria-hidden="true">${identified ? icon('check', 14) : '1'}</span>Identify the answer${identified ? '<span class="sr"> (complete)</span>' : ''}</li>
-      <li ${identified ? 'aria-current="step"' : ''}><span aria-hidden="true">2</span>Case follow-up</li>
+      <li ${firstState}><span aria-hidden="true">${firstStep}</span>Identify the answer${finished ? `<span class="sr"> (${roundOutcome(current)})</span>` : ''}</li>
+      <li ${finished ? 'aria-current="step"' : ''}><span aria-hidden="true">2</span>Case follow-up</li>
     </ol>`;
   }
 
@@ -277,18 +281,32 @@
     return `<small class="attempt-status guess-feedback"><strong>${answer}</strong> was incorrect.</small>`;
   }
 
+  function attemptMarks() {
+    const marks = puzzle.clues.map((_, index) => {
+      if (index > current.actions.length) return '<span></span>';
+      if (index === current.actions.length) return '<span class="current"></span>';
+      return current.actions[index] === null
+        ? `<span class="skipped">${icon('skip', 14)}</span>`
+        : `<span class="missed">${icon('x', 14)}</span>`;
+    });
+    return `<span class="attempt-marks" aria-hidden="true">${marks.join('')}</span>`;
+  }
+
   function clueBoard(count) {
     const rows = puzzle.clues.slice(0, count).map((clue, index) => {
       const focusTarget = index === count - 1 ? ' id="current-clue" tabindex="-1"' : '';
       return `<li${focusTarget ? ' class="active-clue"' : ''}>
-        <div class="clue-header"><h2${focusTarget}>Clue ${index + 1} of ${puzzle.clues.length}</h2>
-          <span class="clue-label">${esc(clue.label)}</span></div>
+        <div class="clue-header">
+          <div class="clue-title"><h2${focusTarget}>Clue ${index + 1} of ${puzzle.clues.length}</h2>
+            <span class="clue-label">${esc(clue.label)}</span></div>
+          ${focusTarget ? attemptMarks() : ''}
+        </div>
         <p class="clue-text">${esc(clue.text)}</p>${attemptStatus(current.actions[index])}
       </li>`;
     });
     const active = rows.pop();
     const lastGuess = rounds.byId.get(current.actions.at(-1));
-    const feedback = lastGuess ? `<p class="last-guess">Previous guess: ${esc(lastGuess.answer)} · Incorrect</p>` : '';
+    const feedback = lastGuess ? `<p class="last-guess"><strong>${esc(lastGuess.answer)}</strong> was incorrect.</p>` : '';
     const history = rows.length ? `<details class="recap clue-history"><summary>Earlier clues (${rows.length})</summary>
       <ol class="clue-list" role="list" aria-label="Earlier clues">${rows.join('')}</ol></details>` : '';
     return `${history}${feedback}<ol class="clue-list" start="${count}" role="list" aria-label="Current clue">${active}</ol>`;
@@ -305,8 +323,14 @@
 
   const skipPuzzleButton = '<button type="button" class="secondary" data-action="skip-puzzle">Skip this puzzle</button>';
 
+  function attemptsLeft() {
+    const remaining = puzzle.clues.length - current.actions.length;
+    return remaining === 1 ? '1 attempt left.' : `${remaining} attempts left.`;
+  }
+
   function answerPanel() {
     const count = rounds.revealed(current);
+    const last = count === puzzle.clues.length;
     return `${clueBoard(count)}
       <section class="answer-panel" aria-label="Make a guess">
         <form id="guess-form" autocomplete="off">
@@ -320,12 +344,15 @@
         </form>
         <div class="skip-line">
           <span class="clue-step">
-            <button type="button" class="text-btn" data-action="skip" aria-describedby="skip-cost">${count === puzzle.clues.length ? 'Reveal answer' : 'Next clue'}</button>
-            <small id="skip-cost">${count === puzzle.clues.length ? 'Uses your last attempt.' : 'Uses one attempt.'}</small>
+            <button type="button" class="text-btn" data-action="skip" aria-describedby="skip-cost">${last ? 'Reveal answer' : 'Next clue'}</button>
+            <small id="skip-cost">${last ? 'Uses your last attempt.' : `${attemptsLeft()} A clue uses 1.`}</small>
           </span>
           ${page === 'play' ? skipPuzzleButton : ''}</div>
-        ${count === 1 ? '<div class="round-help"><p>The first clue is free. You have five attempts.</p><button type="button" class="text-btn" data-action="help">How to play</button></div>' : ''}
-        ${views.bookmark('cases', puzzle.id)}
+        <div class="round-help">
+          ${count === 1 ? '<p>The first clue is free.</p>' : ''}
+          <button type="button" class="text-btn" data-action="help">How to play</button>
+          ${views.bookmark('cases', puzzle.id)}
+        </div>
       </section>`;
   }
 
@@ -1151,7 +1178,7 @@
     } else {
       const msg = id === null ? 'Another clue revealed.' : 'That guess is incorrect.';
       const i = rounds.revealed(current);
-      say(`${msg} ${puzzle.clues[i-1].text}`);
+      say(`${msg} ${attemptsLeft()} ${puzzle.clues[i-1].text}`);
       $('.active-clue').dataset.arrival = 'true';
       $('#current-clue').focus({ preventScroll: true });
       keepRoundControlsInView($('.last-guess') || $('.active-clue'), $('.skip-line'));
