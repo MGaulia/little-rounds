@@ -167,7 +167,7 @@ body:is([data-page="daily"], [data-page="play"]) #main { max-width: 48rem; }
 .cover-result .incorrect .icon { color: var(--rust); }
 .cover-result + .st-case-actions { align-self: start; }
 @container (width > 42rem) {
-  .edition-head:has(+ .cover-result) h1 { font-size: clamp(3rem, 7cqi, 5.7rem); }
+  .edition-head:has(+ .cover-result) h1 { font-size: clamp(2.45rem, 7cqi, 5.7rem); }
 }
 .case-context { display: block; text-wrap: pretty; }
 .case-ask { display: block; margin-top: .38em; font: 760 1em/1.22 var(--display); text-wrap: balance; }
