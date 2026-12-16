@@ -160,6 +160,15 @@ body:is([data-page="daily"], [data-page="play"]) #main { max-width: 48rem; }
 }
 .edition-head time { color: var(--action); font-weight: 600; font-size: var(--size-control); }
 .cover-case { margin-bottom: 1rem; font-size: clamp(1.125rem, 1.7vw, 1.3rem); line-height: 1.45; }
+.cover-result { align-self: end; line-height: 1.55; }
+.cover-result p { display: flex; gap: .5rem; text-wrap: balance; }
+.cover-result .icon { width: 1rem; height: 1rem; margin-top: calc(.775em - .5rem); stroke-width: 2.5; }
+.cover-result .correct .icon { color: var(--positive); }
+.cover-result .incorrect .icon { color: var(--rust); }
+.cover-result + .st-case-actions { align-self: start; }
+@container (width > 42rem) {
+  .edition-head:has(+ .cover-result) h1 { font-size: clamp(2.45rem, 7cqi, 5.7rem); }
+}
 .case-context { display: block; text-wrap: pretty; }
 .case-ask { display: block; margin-top: .38em; font: 760 1em/1.22 var(--display); text-wrap: balance; }
 .cover-case .case-ask { font-size: clamp(1.3rem, 2.3vw, 1.7rem); line-height: 1.32; }

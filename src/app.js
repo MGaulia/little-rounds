@@ -201,18 +201,34 @@
     return round.actions.at(-1) === null ? 'Answer revealed · 5 of 5 attempts used' : 'Unsolved · 5 of 5 attempts used';
   }
 
+  function homeResult(round, item) {
+    const solved = rounds.won(round);
+    const identification = solved ? `Identified in ${round.actions.length} of 5 attempts` : roundOutcome(round);
+    // Earlier saves can predate the follow-up. Never infer a verdict from Clinic Q&A.
+    const correct = round.followupAnswer === item.followup.correct;
+    const followup = Number.isInteger(round.followupAnswer) ? `<p class="${correct ? 'correct' : 'incorrect'}">
+      ${icon(correct ? 'check' : 'x', 16)}${correct ? 'Follow-up correct' : 'Follow-up incorrect'}</p>` : '';
+    return `<div class="cover-case cover-result">
+      <p class="${solved ? 'correct' : 'unsolved'}">${icon(solved ? 'check' : 'flag', 16)}<strong>${identification}</strong></p>
+      ${followup}
+    </div>`;
+  }
+
   function home() {
     const daily = state.daily[today] || { id: rounds.dailyCase(today).id, actions: [] };
     const item = rounds.byId.get(daily.id);
     const date = new Date(today + 'T12:00:00').toLocaleDateString('en-US', {
       weekday: 'long', month: 'long', day: 'numeric'
     });
+    const complete = rounds.complete(daily);
     let action = 'Play the daily round';
     let progress = 'Up to five clues and one case decision.';
-    if (rounds.done(daily)) {
-      const complete = rounds.complete(daily);
-      action = complete ? 'View today’s result' : 'Continue to the follow-up';
-      progress = complete ? `Round complete · ${roundOutcome(daily)}` : roundOutcome(daily);
+    if (complete) {
+      action = 'View today’s result';
+      progress = 'New round at midnight, your time.';
+    } else if (rounds.done(daily)) {
+      action = 'Continue to the follow-up';
+      progress = roundOutcome(daily);
     } else if (daily.actions.length || readDraft('daily', daily).trim()) {
       action = 'Resume the daily round';
       progress = `Clue ${rounds.revealed(daily)} of 5`;
@@ -222,10 +238,10 @@
         <div class="cover-art" aria-hidden="true"></div>
         <div class="cover-copy">
           <div class="edition-head">
-            <h1 id="st-home-title">Daily round</h1>
+            <h1 id="st-home-title">${complete ? 'Round complete' : 'Daily round'}</h1>
             <time datetime="${today}">${esc(date)}</time>
           </div>
-          <p class="cover-case">${caseText(item.question)}</p>
+          ${complete ? homeResult(daily, item) : `<p class="cover-case">${caseText(item.question)}</p>`}
           <div class="st-case-actions">
             <a class="st-launch" href="#daily">${action}${icon('arrow', 17)}</a>
             <p class="st-how">${progress}</p>
