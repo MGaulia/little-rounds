@@ -20,13 +20,19 @@ test('the published page embeds its scripts, styles and logo', () => {
   assert.doesNotMatch(html, /class="case-art"|__HERO_IMAGE__/);
 });
 
-test('the homepage previews the daily case and offers the appropriate action without changing progress', () => {
+test('Home previews the daily case until completion and offers the appropriate action without changing progress', () => {
   const game = openGame();
   const item = game.rounds.dailyCase(game.rounds.dayKey());
   function checkHome(action) {
     const page = game.page();
     assert.deepEqual(game.currentNav(), ['home']);
-    assert(caseCopy(page).includes(item.question));
+    if (action === 'View today’s result') {
+      assert(!caseCopy(page).includes(item.question));
+      assert.match(page, /Identified in 2 of 5 attempts/);
+      assert.match(page, /Follow-up correct/);
+    } else {
+      assert(caseCopy(page).includes(item.question));
+    }
     assert(page.includes(`href="#daily">${action}`));
     assert.doesNotMatch(page, /id="guess-form"|class="result-panel"/);
     for (const mode of ['practice', 'questions', 'sources']) {
@@ -56,7 +62,7 @@ test('the homepage previews the daily case and offers the appropriate action wit
   revisit('Continue to the follow-up', 'Solved in 2 of 5');
   assert.match(game.page(), /Choose an answer to finish the round/);
   game.pick(item.id, item.followup.correct);
-  revisit('View today’s result', 'Round complete · Solved in 2 of 5');
+  revisit('View today’s result', 'New round at midnight, your time.');
   assert.match(game.page(), /Round complete/);
 });
 
@@ -895,7 +901,9 @@ test('completed daily and practice rounds from older saves keep their completion
   const reopened = game.reload();
   const beforeHome = new Map(reopened.storage);
   reopened.navigate('home');
-  assert(caseCopy(reopened.page()).includes(legacy.question));
+  assert(!caseCopy(reopened.page()).includes(legacy.question));
+  assert.match(reopened.page(), /Identified in 1 of 5 attempts/);
+  assert.doesNotMatch(reopened.page(), /Follow-up/);
   assert.match(reopened.page(), /View today’s result/);
   assert.deepEqual(reopened.storage, beforeHome);
   reopened.navigate('daily');
@@ -986,7 +994,8 @@ test('a failed draft save warns immediately and the player can finish in memory'
   submitGuess(game, item.answer);
   game.pick(item.id, item.followup.correct);
   game.navigate('home');
-  assert.match(game.page(), /Round complete · Solved in 1 of 5/);
+  assert.match(game.page(), /Round complete/);
+  assert.match(game.page(), /Identified in 1 of 5 attempts/);
   assert.doesNotMatch(game.page(), /Keep this tab open/);
 });
 

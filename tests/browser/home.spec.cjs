@@ -1,0 +1,58 @@
+const { test, expect } = require('@playwright/test');
+const { AxeBuilder } = require('@axe-core/playwright');
+
+test('Home separates the daily outcomes without spoilers until local midnight', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-15T07:59:00Z')); // Dec 14 in Los Angeles
+  await page.goto('/#daily');
+  const item = await page.evaluate(() => Rounds.dailyCase(Rounds.dayKey()));
+  await page.locator('[data-action=skip]').click();
+  const field = page.getByRole('combobox');
+  await field.fill(item.answer);
+  await field.press('Enter');
+  await page.locator('.clinic-choice').nth((item.followup.correct + 1) % 3).click();
+
+  await page.goto('/#home');
+  const cover = page.getByRole('region', { name: 'Round complete' });
+  await expect(cover).toContainText('Identified in 2 of 5 attempts');
+  await expect(cover).toContainText('Follow-up incorrect');
+  await expect(cover).toContainText('New round at midnight, your time.');
+  await expect(cover).not.toContainText(item.answer);
+  await expect(cover).not.toContainText(item.followup.options[item.followup.correct]);
+  await expect(cover.getByRole('link')).toHaveCount(1);
+  const result = cover.getByRole('link', { name: 'View today’s result' });
+  await expect(result).toBeInViewport({ ratio: 1 });
+  const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(scan.violations).toEqual([]);
+
+  await result.press('Enter');
+  await expect(page.locator('#result-heading')).toHaveText(item.answer);
+  await expect(page.locator('.chosen-answer strong')).toHaveText('Case follow-up · Incorrect');
+  await page.goto('/#home');
+  await page.clock.setFixedTime(new Date('2026-12-15T08:00:00Z'));
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await expect(cover).toBeHidden();
+  await expect(page.getByRole('link', { name: 'Play the daily round' })).toBeVisible();
+});
+
+test('a correct follow-up does not turn a revealed or unsolved case into a win', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-14T20:00:00Z'));
+  await page.goto('/');
+  for (const outcome of ['Answer revealed', 'Unsolved']) {
+    await page.evaluate(reveal => {
+      const date = Rounds.dayKey();
+      const item = Rounds.dailyCase(date);
+      const miss = Rounds.cases.find(c => c.id !== item.id);
+      const actions = [null, null, null, null, reveal ? null : miss.id];
+      const daily = { [date]: { id: item.id, actions, followupAnswer: item.followup.correct } };
+      localStorage.setItem('little-rounds-v1', JSON.stringify({ daily }));
+    }, outcome === 'Answer revealed');
+    await page.reload();
+    await page.addStyleTag({ content: 'html { font-size: 200% }' });
+    await page.evaluate(() => document.fonts.ready);
+    const cover = page.getByRole('region', { name: 'Round complete' });
+    await expect(cover).toContainText(outcome);
+    await expect(cover).toContainText('Follow-up correct');
+    await expect(cover).not.toContainText('Identified in');
+    expect(await cover.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+  }
+});
