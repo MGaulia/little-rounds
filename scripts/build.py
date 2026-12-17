@@ -142,6 +142,7 @@ def page_head(path, hosted):
         discovery = (f'<link rel="canonical" href="{url}">\n'
                      f'  <script type="application/ld+json">{data}</script>')
         if path == "/":
+            discovery += '\n  <meta name="google-site-verification" content="QocEVUC0Ta_x7lbZ-fRD24_BFb3zkUHuo8mwYmCUg8c" />'
             discovery += '\n  <link rel="help" href="/how-to-play/">'
     return Template((SOURCE / "page-head.html").read_text(encoding="utf-8")).substitute(
         title=escape(title), description=escape(description), url=url, discovery=discovery,

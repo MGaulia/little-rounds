@@ -47,12 +47,15 @@ test.describe('Public pages without JavaScript', () => {
       const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
       expect(data['@graph']).toContainEqual(expect.objectContaining({ url: origin + path, name: title, description }));
       await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon.svg');
+      const verification = page.locator('head meta[name="google-site-verification"]');
       if (path === '/') {
+        await expect(verification).toHaveAttribute('content', /\S/);
         expect(data['@graph']).toContainEqual(expect.objectContaining({
           '@type': 'WebSite', name: 'Little Rounds', url: origin + '/',
         }));
         await expect(page.locator(`main a[href="${guide}"]`)).toBeVisible();
       } else {
+        await expect(verification).toHaveCount(0);
         await expect(page.locator('header a[href="/#daily"]')).toBeVisible();
         await expect(page.locator('main a[href="/#daily"]')).toBeVisible();
         await expect(page.locator('main a[href="/#practice"]')).toBeVisible();
