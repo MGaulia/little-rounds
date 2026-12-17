@@ -47,7 +47,10 @@ test.describe('Public pages without JavaScript', () => {
       const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
       const webPage = data['@graph'].find(item => item['@type'] === 'WebPage');
       expect(data['@graph']).toContainEqual(expect.objectContaining({ url: origin + path, name: title, description }));
-      await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon.svg');
+      await expect(page.locator('head link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute('href', '/favicon.svg');
+      const searchIcon = page.locator('head link[rel="icon"][type="image/png"]');
+      await expect(searchIcon).toHaveAttribute('href', '/icon-192.png');
+      await expect(searchIcon).toHaveAttribute('sizes', '192x192');
       const verification = page.locator('head meta[name="google-site-verification"]');
       if (path === '/') {
         await expect(page.locator('.masthead .st-nav')).toBeHidden();
