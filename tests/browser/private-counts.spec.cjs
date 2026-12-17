@@ -7,13 +7,13 @@ const endpoint = 'https://little-rounds-counts.mgmgmgmgmgmgmgmgmg.chatgpt.site/c
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-14T20:00:00Z'));
   // Exercise the production origin without contacting either public service.
-  await page.route('**/*', route => {
+  await page.context().route('**/*', route => {
     const request = route.request();
     const url = new URL(request.url());
     if (request.method() !== 'GET' || ![game, 'https://preview.playlittlerounds.com'].includes(url.origin)) {
       return route.abort();
     }
-    return route.fulfill({ path: path.join('dist', url.pathname === '/' ? 'index.html' : url.pathname) });
+    return route.fulfill({ path: path.join('dist', url.pathname, url.pathname.endsWith('/') ? 'index.html' : '') });
   });
   await page.addInitScript(() => {
     const fetch = window.fetch;
@@ -27,6 +27,24 @@ test.beforeEach(async ({ page }) => {
       async writeText() { if (window.denyCopy) throw new Error('Copy denied'); }
     } });
   });
+});
+
+test('the public guide explains the counts and both ways to opt out', async ({ page }) => {
+  await page.goto(game);
+  const href = await page.locator('link[rel="privacy-policy"]').getAttribute('href');
+  await page.locator('#menu-toggle').press('Enter');
+  await page.getByRole('button', { name: 'How to play' }).press('Enter');
+  const privacy = page.getByRole('link', { name: /Privacy and how to opt out/ });
+  await expect(privacy).toHaveAttribute('href', href);
+  const tab = page.waitForEvent('popup');
+  await privacy.press('Enter');
+  const guide = await tab;
+  await expect(guide).toHaveURL(game + '/how-to-play/#privacy');
+  await expect(guide.locator('#privacy')).toBeInViewport();
+  await expect(guide.locator('main')).toContainText('Global Privacy Control or Do Not Track');
+  await guide.close();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await checkCounts(page);
 });
 
 async function checkCounts(page, ...names) {

@@ -175,6 +175,7 @@ def page_head(path, hosted):
         if path == "/":
             discovery += '\n  <meta name="google-site-verification" content="QocEVUC0Ta_x7lbZ-fRD24_BFb3zkUHuo8mwYmCUg8c" />'
             discovery += '\n  <link rel="help" href="/how-to-play/">'
+            discovery += '\n  <link rel="privacy-policy" href="/how-to-play/#privacy">'
     return Template((SOURCE / "page-head.html").read_text(encoding="utf-8")).substitute(
         title=escape(title), description=escape(description), url=url, discovery=discovery,
         favicon="/favicon.svg" if hosted else asset_uri("mark.svg", "image/svg+xml"),

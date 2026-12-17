@@ -606,6 +606,7 @@ a:is(.primary,.secondary) { display: inline-flex; justify-content: center; align
 .rules li::marker { color: var(--action); font-weight: 700; }
 .modal-note { border-top: 1px solid var(--line); padding-top: .85rem; color: var(--muted); font-size: var(--size-control); line-height: 1.5; }
 #dialog-content > .modal-note { margin: 1rem 0 0; }
+.privacy-link { display: block; width: fit-content; margin-top: .65rem; }
 .modal-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.2rem; }
 #share-copy { display: block; width: 100%; margin-top: .55rem; padding: .65rem; resize: vertical; font: inherit; }
 .stat-grid {

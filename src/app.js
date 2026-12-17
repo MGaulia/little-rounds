@@ -1367,7 +1367,7 @@
       <li>Enter a name or abbreviation. The first clue is free. You have five attempts. Use one to guess or get the next clue.</li>
       <li>Answer the case follow-up to finish the round. It won’t change your five-clue score.</li></ol>
       <p class="modal-note">A new Daily round starts at local midnight. In Practice, you can skip a whole puzzle and draw another. Only completed rounds count toward your statistics. In Clinic Q&amp;A, choose an answer to a clinical scenario.</p>
-      <p class="modal-note">Find your bookmarks, missed questions and past Daily rounds in Practice. Question sessions save your place in this browser and leave your Daily score unchanged.</p>`);
+      <p class="modal-note">Find your bookmarks, missed questions and past Daily rounds in Practice. Question sessions save your place in this browser and leave your Daily score unchanged.${rounds.questionFile ? ' <a class="privacy-link" href="/how-to-play/#privacy" target="_blank" rel="noopener noreferrer">Privacy and how to opt out<span class="sr"> (opens in a new tab)</span></a>' : ''}</p>`);
   }
 
   function statistics() {
