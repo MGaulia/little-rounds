@@ -45,16 +45,24 @@ test.describe('Public pages without JavaScript', () => {
       await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', origin + path);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', origin + path);
       const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+      const webPage = data['@graph'].find(item => item['@type'] === 'WebPage');
       expect(data['@graph']).toContainEqual(expect.objectContaining({ url: origin + path, name: title, description }));
       await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon.svg');
       const verification = page.locator('head meta[name="google-site-verification"]');
       if (path === '/') {
+        expect(webPage.mainEntity).toMatchObject({
+          '@type': 'Game', '@id': origin + '/#game', isAccessibleForFree: true,
+          subjectOf: { '@id': origin + guide },
+        });
         await expect(verification).toHaveAttribute('content', /\S/);
         expect(data['@graph']).toContainEqual(expect.objectContaining({
           '@type': 'WebSite', name: 'Little Rounds', url: origin + '/',
         }));
         await expect(page.locator(`main a[href="${guide}"]`)).toBeVisible();
       } else {
+        expect(webPage.about['@id']).toBe(origin + '/#game');
+        await expect(page.locator('main')).toContainText('Independent clinical review is pending');
+        await expect(page.locator('main a[href="/#sources"]')).toBeVisible();
         await expect(verification).toHaveCount(0);
         await expect(page.locator('header a[href="/#daily"]')).toBeVisible();
         await expect(page.locator('main a[href="/#daily"]')).toBeVisible();

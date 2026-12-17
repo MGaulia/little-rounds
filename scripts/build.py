@@ -116,7 +116,7 @@ PAGES = {
     ),
     "/how-to-play/": (
         "How to play Little Rounds · Pediatric physiotherapy puzzle",
-        "Learn how clues, guesses and follow-up questions work in Little Rounds. Walk through an example score and see how the daily puzzle compares with Wordle.",
+        "Learn how to play Little Rounds, a free daily pediatric physiotherapy puzzle. See a sample case, how scoring works and how it compares with Wordle.",
     ),
 }
 
@@ -133,11 +133,17 @@ def page_head(path, hosted):
             "isPartOf": {"@id": site_id},
         }
         graph = [page]
+        game_id = ORIGIN + "/#game"
         if path == "/":
             graph.append({"@type": "WebSite", "@id": site_id, "url": url, "name": "Little Rounds"})
             page["mainEntity"] = {
-                "@type": "Game", "name": "Little Rounds", "url": url, "description": description,
+                "@type": "Game", "@id": game_id, "name": "Little Rounds", "url": url,
+                "description": description, "isAccessibleForFree": True, "inLanguage": "en",
+                "audience": {"@type": "Audience", "audienceType": "Pediatric physical therapists and students"},
+                "subjectOf": {"@id": ORIGIN + "/how-to-play/"},
             }
+        else:
+            page.update({"@id": url, "about": {"@id": game_id}})
         data = json_bytes({"@context": "https://schema.org", "@graph": graph}).decode("utf-8")
         discovery = (f'<link rel="canonical" href="{url}">\n'
                      '  <link rel="manifest" href="/manifest.webmanifest">\n'

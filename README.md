@@ -1,12 +1,14 @@
 <img src="src/assets/mark.svg" width="48" height="48" alt="">
 
-# Little Rounds
+# Little Rounds · Daily pediatric physiotherapy puzzle
 
 **[Play Little Rounds](https://playlittlerounds.com/)** · [How to play](https://playlittlerounds.com/how-to-play/)
 
-Little Rounds is a free daily pediatric physiotherapy puzzle for physiotherapists, physical therapists and students. Each fictional case starts with a question a family might bring to an appointment. Use up to five clues to identify a condition, assessment or clinical concept, then decide what you would do next for the child.
+Little Rounds is a free clinical reasoning game for pediatric physical therapists, physiotherapists and students. It runs in a phone or desktop browser without an account.
 
-Like Wordle, Little Rounds gives everyone the same daily puzzle and lets you share your score without spoiling the answer. The clues come from the child’s story and examination. You can play in your browser without an account.
+Each fictional case opens with a family’s question. A parent might describe a child who has to hold on to a desk to pick up a dropped pencil. Use up to five clues to identify the assessment, condition or equipment, then choose what you would do next for that child.
+
+Like Wordle, Little Rounds has a daily puzzle and a spoiler-free score you can share. You can also practice by topic, from motor development and orthopedics to neurorehabilitation and cardiorespiratory care.
 
 ## Playing a round
 
