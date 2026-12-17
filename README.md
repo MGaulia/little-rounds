@@ -2,7 +2,7 @@
 
 # Little Rounds
 
-**Play at [playlittlerounds.com](https://playlittlerounds.com/).**
+**[Play Little Rounds](https://playlittlerounds.com/)** · [How to play](https://playlittlerounds.com/how-to-play/) · [About the cases](https://playlittlerounds.com/about/)
 
 A daily five-clue puzzle for pediatric physiotherapists. A round starts with the kind of question a family might bring to an appointment. Read the case notes, name the condition, assessment or clinical concept, then answer a question about what you would do next.
 

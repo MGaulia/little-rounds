@@ -74,11 +74,17 @@ The build writes a local, self-contained `index.html`. Commit the sources. Pull 
 
 For the transition from branch publishing, a maintainer must select **Settings → Pages → Source → GitHub Actions** when adopting the Pages workflow. Its deployment job runs on `main`; draft question branches only build and test.
 
+## Search visibility
+
+Build the hosted site with `python3 scripts/build.py --hosted --output dist/index.html`. Its homepage, `/how-to-play/` and `/about/` have readable HTML, distinct titles and canonical URLs. Keep the public pages in `PAGES` in `scripts/build.py` in sync with the footer links and `tests/browser/discovery.spec.cjs`. The sitemap excludes game states such as `/#daily`.
+
+Site owners can verify `https://playlittlerounds.com/` in [Google Search Console](https://search.google.com/search-console/welcome). If you choose URL prefix and HTML tag, publish Google's verification meta tag in the hosted homepage head and leave it there after verification. Submit [sitemap.xml](https://playlittlerounds.com/sitemap.xml) and inspect the homepage URL to check indexing, the last crawl and the canonical URL Google selected.
+
 ## Review an interface change
 
 Use Impeccable when designing and evaluating every player-facing UI change. Follow the [UI review rules](AGENTS.md) and include the rendered critique results in your pull request.
 
-From the repository root, run `python3 scripts/check_ui.py` with Chrome or Chromium installed. Set `IMPECCABLE_BROWSER` to the browser executable if needed. The same command runs on pushes, pull requests and before Pages publishes the game. It scans the hosted HTML and the five main screens and four practice destinations at phone and desktop sizes. A primary detector finding or a scan failure fails the check.
+From the repository root, run `python3 scripts/check_ui.py` with Chrome or Chromium installed. Set `IMPECCABLE_BROWSER` to the browser executable if needed. The same command runs on pushes, pull requests and before Pages publishes the game. It scans the hosted HTML, both guides, the five main screens and four practice destinations at phone and desktop sizes. A primary detector finding or a scan failure fails the check.
 
 ## Browser checks
 
