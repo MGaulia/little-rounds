@@ -38,7 +38,7 @@ window.createStudyViews = function createStudyViews(deps) {
     const saved = study.data[kind].includes(id);
     const noun = kind === 'cases' ? 'case' : 'question';
     return `<button type="button" class="text-btn bookmark" data-action="bookmark" data-kind="${kind}" data-case="${esc(id)}"
-      aria-pressed="${saved}">${icon('bookmark')}${saved ? 'Bookmarked' : 'Bookmark ' + noun}</button>`;
+      aria-pressed="${saved}">${icon('bookmark')}<span>${saved ? 'Bookmarked' : 'Bookmark ' + noun}</span></button>`;
   }
 
   function refreshBookmark(button) {
@@ -185,7 +185,7 @@ window.createStudyViews = function createStudyViews(deps) {
     }
     if (index === ids.length) return summary(session);
     return `<header class="session-top"><h1>Question ${index + 1} of ${ids.length}</h1><a class="text-btn" href="#practice">Pause session</a></header>
-      ${choicesPanel(question(ids[index]), false, session)}`;
+      ${choicesPanel(question(ids[index]), session)}`;
   }
 
   function page(name, state, today, answers, protectedId) {

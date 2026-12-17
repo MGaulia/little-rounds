@@ -36,6 +36,7 @@ $styles
         <a class="brand st-brand" href="#home" data-nav="home"><img src="$icon" width="36" height="36" alt="">Little Rounds</a>
         <span class="brand-context">Pediatric physiotherapy</span>
       </div>
+      <div id="round-progress" hidden></div>
       <nav class="st-nav" aria-label="Main navigation">
         <div class="nav-pages">
           <a href="#daily" data-nav="daily">Daily round</a>
@@ -43,12 +44,17 @@ $styles
           <a href="#questions" data-nav="questions">Clinic Q&amp;A</a>
           <a href="#sources" data-nav="sources">Sources</a>
         </div>
+        <div id="round-bookmark" hidden></div>
         <details id="site-menu">
-          <summary id="menu-toggle"><span>Menu</span><svg class="menu-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+          <summary id="menu-toggle"><span>Menu</span><svg class="menu-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="more-icon" aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><circle cx="4.5" cy="12" r="1.85"/><circle cx="12" cy="12" r="1.85"/><circle cx="19.5" cy="12" r="1.85"/></svg></summary>
           <div class="menu-links">
-            <button type="button" data-action="help">How to play</button>
-            <button type="button" data-action="stats">Your statistics</button>
-            <button type="button" data-action="about">About the evidence</button>
+            <div id="round-menu" hidden></div>
+            <button type="button" id="menu-navigation" aria-controls="menu-destinations" aria-expanded="false" hidden>Navigation and help</button>
+            <div id="menu-destinations">
+              <button type="button" data-action="help">How to play</button>
+              <button type="button" data-action="stats">Your statistics</button>
+              <button type="button" data-action="about">About the evidence</button>
+            </div>
           </div>
         </details>
       </nav>

@@ -43,8 +43,8 @@
     "clue": 4,
     "reasons": [
       null,
-      "A longer shoe can still squeeze the bumps across the forefoot.",
-      "The narrow toe box would keep pressing on the painful spots even with a stiffer sole."
+      "A longer shoe can still press on the bunions if it’s too narrow.",
+      "A stiffer sole won’t stop a narrow toe box from pressing on the bunions."
     ]
   },
   "adolescent-idiopathic-scoliosis": {
@@ -547,7 +547,7 @@
     "clue": 4,
     "reasons": [
       null,
-      "That’s the time since birth, before allowing for the eight weeks the baby came early.",
+      "Subtract the eight weeks the baby came early from the 24 weeks since birth.",
       "The 32 weeks describe gestation at birth. Corrected age counts from the due date."
     ]
   },
@@ -728,7 +728,7 @@
     "reasons": [
       null,
       "A smile during conversation can coexist with substantial pain.",
-      "Averaging the two would change the pain intensity the child chose to report."
+      "Averaging the child’s rating with the therapist’s impression would change the child’s pain score."
     ]
   },
   "facioscapulohumeral-dystrophy": {
@@ -800,7 +800,7 @@
     "reasons": [
       "The calf muscles help blood travel back through the veins toward the lungs.",
       null,
-      "Muscles can help move blood through the veins even though the circulation still lacks that pump."
+      "Leg muscles help blood return through the veins even without a ventricle pumping it to the lungs."
     ]
   },
   "friedreich-ataxia": {
@@ -847,7 +847,7 @@
     "clue": 4,
     "reasons": [
       null,
-      "The toy prompts each reach, making it harder to see how the baby moves spontaneously.",
+      "Moving a toy prompts the baby to reach, making spontaneous movements harder to see.",
       "Turning toward a voice shows the baby’s response to a cue."
     ]
   },
@@ -943,7 +943,7 @@
     "clue": 5,
     "reasons": [
       null,
-      "She would lose the chance to shift her weight forwards onto that foot.",
+      "Moving her front foot back takes away the chance to shift her weight forwards onto it.",
       "Lifting her straight away takes over the push she could practise through the front leg."
     ]
   },
@@ -954,7 +954,7 @@
     ],
     "clue": 4,
     "reasons": [
-      "He can take the toy where he is without having to move forward.",
+      "Handing him the toy gives him no reason to crawl forward to reach it.",
       null,
       "A toy on the sofa encourages him to stand when the goal is to move on hands and knees."
     ]
@@ -979,7 +979,7 @@
     "clue": 1,
     "reasons": [
       "Walking distance gives no measure of the arm movements this child can still make.",
-      "The same low total can hide small changes in how the child uses their arms.",
+      "A low HFMSE score can stay the same even as the child’s arm function changes.",
       null
     ]
   },
@@ -1148,7 +1148,7 @@
     "reasons": [
       "She can already tolerate short walks while the swelling settles.",
       null,
-      "She still limps over that distance even when she slows down."
+      "She still limps on longer walks even when she slows down."
     ]
   },
   "lateral-patellar-dislocation": {
@@ -1183,7 +1183,7 @@
     "clue": 3,
     "reasons": [
       "The Achilles tendon attaches at the heel, away from the painful midfoot.",
-      "The bruising here is at the ankle, away from the midfoot where he hurts.",
+      "Bruising confined to the outer ankle is away from the painful midfoot.",
       null
     ]
   },
@@ -1194,7 +1194,7 @@
     ],
     "clue": 3,
     "reasons": [
-      "That one attempt misses the help the child usually needs to get started.",
+      "One independent attempt in the clinic misses the help the child usually needs to get started.",
       null,
       "Separate hand scores miss how the child handles objects in everyday tasks."
     ]
@@ -1243,7 +1243,7 @@
     "clue": 4,
     "reasons": [
       null,
-      "He can still straighten his knee fully despite the ache.",
+      "A knee that straightens fully despite pain on the stairs has no block to extension.",
       "A tired thigh gives no indication that the knee gets stuck."
     ]
   },
@@ -1364,7 +1364,7 @@
     "reasons": [
       "The NSAA times a 10-meter run or walk alongside the floor rise.",
       null,
-      "These tasks leave out the floor rise and the 10-meter run or walk."
+      "Timing single-leg standing and sitting down leaves out the floor rise and the 10-meter run or walk."
     ]
   },
   "oscillating-positive-expiratory-pressure": {
@@ -1411,7 +1411,7 @@
     "clue": 4,
     "reasons": [
       null,
-      "The visible bump causes no pain or loss of knee movement here.",
+      "A visible bump alone gives little reason to consider removal if knee motion is full and painless.",
       "A solitary osteochondroma usually stops growing when the skeleton matures."
     ]
   },
@@ -1532,7 +1532,7 @@
     "reasons": [
       "Pain during the fast run signals that the pace is too much for her now, even if she feels better later.",
       null,
-      "The added stretches would provoke the same pain while leaving the running load unchanged."
+      "Adding painful stretches leaves the running load that triggers her symptoms unchanged."
     ]
   },
   "pem-cy": {
@@ -1604,7 +1604,7 @@
     "reasons": [
       null,
       "A shrinking gap suggests the legs are straightening over time.",
-      "Both legs are improving together at an age when a mild curve can still be typical."
+      "A mild curve that’s improving in both legs at 20 months can still be typical."
     ]
   },
   "picu-early-mobilization": {
@@ -1638,7 +1638,7 @@
     ],
     "clue": 4,
     "reasons": [
-      "This puts the frame in front of the child when it needs to follow behind.",
+      "Standing behind the crosspiece puts the frame in front of the child.",
       null,
       "Facing the crosspiece turns the child away from the open side of the walker."
     ]
@@ -1688,7 +1688,7 @@
     "reasons": [
       null,
       "A toy straight ahead gives her a reason to move forward.",
-      "She can already grab a toy that close without turning her body."
+      "She can grab a toy within easy reach without turning her body."
     ]
   },
   "prosthetic-socket": {
@@ -1723,8 +1723,8 @@
     "clue": 4,
     "reasons": [
       null,
-      "Even with the load shared, both wrists would still take a pull.",
-      "Bending her elbow still leaves her body weight pulling on one arm."
+      "Lifting her by both wrists still pulls on her arms.",
+      "Lifting her by one forearm still pulls on that arm even with the elbow bent."
     ]
   },
   "quality-function-measure": {
@@ -1735,7 +1735,7 @@
     "clue": 4,
     "reasons": [
       "Completing a task can earn the same GMFM score even when the movement becomes steadier.",
-      "Averaging the two scores would hide which aspect of movement improved.",
+      "Averaging stability and alignment would hide which aspect of movement improved.",
       null
     ]
   },
@@ -1855,7 +1855,7 @@
     "clue": 4,
     "reasons": [
       null,
-      "Both wheels move forward together, keeping the chair on a straight path.",
+      "Pushing both rims forward at the same speed keeps the chair moving straight.",
       "With the left wheel moving more slowly, the chair turns left."
     ]
   },
@@ -1914,7 +1914,7 @@
     ],
     "clue": 4,
     "reasons": [
-      "The pad cushions her landing but leaves her thighs exposed as she slides.",
+      "A pad on the wheelchair seat cushions her landing but leaves her thighs exposed as she slides.",
       null,
       "Grip socks help her feet stay put while her thighs still rub against the board."
     ]
@@ -2118,9 +2118,9 @@
     ],
     "clue": 5,
     "reasons": [
-      "She could reach the star sooner simply by getting up faster.",
+      "Getting up faster could shorten the time from leaving the seat to touching the star.",
       null,
-      "She could finish sooner by turning or sitting down more quickly."
+      "A faster turn or quicker return to sitting could shorten the trip back from the star."
     ]
   },
   "toddler-fracture": {
@@ -2192,7 +2192,7 @@
     "reasons": [
       "The small defect and reassuring findings give no reason to limit this student to stretching after assessment.",
       null,
-      "These findings allow the cardiologist to consider running while the defect is still open."
+      "This student’s small restrictive defect and reassuring findings allow the cardiologist to consider running before closure."
     ]
   },
   "visual-timetable": {
@@ -2226,7 +2226,7 @@
     ],
     "clue": 4,
     "reasons": [
-      "Comparing the two distances would still tell us little about how his right foot lands when he walks.",
+      "Comparing left and right knee-to-wall distances tells us little about how the right foot lands when he walks.",
       null,
       "The foot can start rolling outward even while the knee-to-wall distance stays the same."
     ]

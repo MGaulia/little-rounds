@@ -45,14 +45,107 @@ test('a correct guess and its score stay visible on solve and resume', async ({ 
     await expect(page.locator(state === 'solved' ? '#result-heading' : '#clinic-prompt')).toBeFocused();
     await expect(page.locator('#clinic-prompt')).toBeVisible();
     await expect(page.locator('#result-heading')).toHaveText('Lateral ankle sprain');
-    await expect(page.locator('.result-kicker')).toContainText('1 of 5');
+    await expect(page.locator('#identification')).toContainText('Identified in 1 of 5');
     await checkScreen(page, state);
     await expect(page.locator('#result-heading')).toBeInViewport({ ratio: 1 });
     await expect(page.locator('.result-kicker')).toBeInViewport({ ratio: 1 });
   }
-  await page.locator('.clinic-choice').first().click();
+  await answerDecision(page, true);
+  await expect(page.locator('#followup-step')).toHaveText('Follow-up correct');
+  await expect(page.locator('main')).not.toContainText(/follow-up correct/i);
   await expect(page.locator('[data-action=share]')).toBeVisible();
   await checkScreen(page, 'completed');
+});
+
+test('Practice keeps the verdict in the header and the clinical details in Case notes', async ({ page }) => {
+  await page.addInitScript(() => {
+    const practice = { id: 'adolescent-hallux-valgus', actions: [] };
+    localStorage.setItem('little-rounds-v1', JSON.stringify({ practice }));
+  });
+  await page.goto('/#play');
+  const field = page.getByRole('combobox');
+  await field.fill('Adolescent hallux valgus');
+  await field.press('Enter');
+  const { question, feedback, source } = await page.evaluate(() => {
+    const item = Rounds.byId.get('adolescent-hallux-valgus');
+    return {
+      question: item.followup.casePrompt,
+      feedback: Rounds.learning[item.id].reasons[1],
+      source: item.sources[item.followup.source].url
+    };
+  });
+  await expect(page.locator('#clinic-prompt')).toHaveText(question);
+  await expect(page.locator('main')).not.toContainText('Choose an answer to finish');
+  await expect(page.locator('main .clinic-choice')).toHaveCount(3);
+  expect((await page.locator('#clinic-prompt').boundingBox()).width).toBeLessThanOrEqual(720);
+  await expect(page.locator('#round-bookmark .bookmark')).toHaveAccessibleName('Bookmark case');
+  await page.locator('#round-bookmark .bookmark').click();
+  await expect(page.locator('#round-bookmark .bookmark')).toHaveAttribute('aria-pressed', 'true');
+  const toggle = page.locator('#menu-toggle');
+  const menu = page.locator('#site-menu');
+  const skip = menu.getByRole('button', { name: 'Skip this puzzle' });
+  await toggle.press('Enter');
+  await skip.click();
+  await page.getByRole('button', { name: 'Keep playing' }).click();
+  await expect(toggle).toBeFocused();
+  await expect(page.locator('#clinic-prompt')).toHaveText(question);
+
+  await page.locator('main .clinic-choice').nth(1).press('Enter');
+  await expect(page.locator('#followup-step')).toHaveText('Follow-up incorrect');
+  await expect(page.locator('#identification.solved')).toBeVisible();
+  await expect(page.locator('main')).not.toContainText(/incorrect|Case notes|Suggest a correction/i);
+  await expect(page.locator('.decision-reason')).toHaveText(feedback);
+  await expect(page.locator('.decision-status')).toHaveText('Best first step');
+  await expect(page.locator('.takeaway')).toContainText('more room across the forefoot');
+  await expect(page.locator('#round-bookmark .bookmark')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.review-note')).toBeHidden();
+  await expect(page.locator('main .source-links')).toHaveCount(0);
+  await toggle.press('Enter');
+  await expect(skip).toHaveCount(0);
+  await expect(menu.locator('.review-note')).toContainText('Independent clinical review pending');
+  await expect(menu.getByRole('link', { name: /Suggest a correction/ }))
+    .toHaveAttribute('href', /template=clinical-correction\.md/);
+  await checkScreen(page, 'completed round menu');
+
+  await menu.getByRole('button', { name: /Case notes/ }).press('Enter');
+  const notes = page.getByRole('dialog', { name: 'Case notes' });
+  await expect(notes).toBeVisible();
+  const link = page.locator(`a[href="${source}"]`);
+  await expect(link).toHaveCount(1);
+  await expect(link).toBeVisible();
+  await expect(notes.getByText(/one size longer/).filter({ visible: true })).toHaveCount(1);
+  await notes.locator('.answer-review summary').click();
+  await expect(notes.locator('#review-prompt')).toHaveText(question);
+  await expect(notes.locator('.clinic-choice:disabled')).toHaveCount(3);
+  await expect(notes.locator('.choice-why')).toHaveCount(2);
+  await checkScreen(page, 'Case notes and answer review');
+  await page.keyboard.press('Escape');
+  await expect(toggle).toBeFocused();
+  await page.getByRole('button', { name: 'Next puzzle' }).click();
+  await expect(page.locator('#case-title')).toBeFocused();
+  await expect(page.locator('#followup-step')).toHaveCount(0);
+});
+
+test('a factual correction names the missed value and keeps navigation reachable at 200%', async ({ page }) => {
+  await page.addInitScript(() => {
+    const practice = { id: 'corrected-age', actions: ['corrected-age'], followupAnswer: null };
+    localStorage.setItem('little-rounds-v1', JSON.stringify({ practice }));
+  });
+  await page.goto('/#play');
+  await page.getByRole('button', { name: '24 weeks' }).click();
+  await expect(page.locator('.decision-status')).toHaveText('Best answer');
+  await expect(page.locator('.takeaway')).toContainText('16 weeks');
+  await expect(page.locator('.decision-reason')).toContainText('24 weeks');
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.addStyleTag({ content: 'html {font-size:200%}' });
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1024);
+  await page.locator('#menu-toggle').click();
+  await page.getByRole('button', { name: 'Navigation and help' }).click();
+  await page.getByRole('link', { name: 'Sources', exact: true }).click();
+  await expect(page).toHaveURL(/#sources$/);
+  await expect(page.locator('#round-progress')).toBeHidden();
+  await expect(page.locator('#round-menu')).toBeHidden();
 });
 
 test('suggestions keep the clue readable even when the keyboard takes up space', async ({ page, isMobile }) => {
@@ -176,11 +269,11 @@ test('a different answer type needs confirmation and the new verdict is visible'
   await expect(page.locator('#form-error')).toBeInViewport({ ratio: 1 });
   await field.fill('Lateral ankle sprain');
   await field.press('Enter');
-  await expect(page.locator('.result-kicker')).toContainText('Solved in 1 of 5');
+  await expect(page.locator('.result-kicker')).toContainText('Identified in 1 of 5');
   const correct = await page.evaluate(() => Rounds.byId.get('lateral-ankle-sprain').followup.correct);
   await page.locator('.clinic-choice').nth((correct + 1) % 3).click();
-  const verdict = page.locator('.chosen-answer strong');
-  await expect(verdict).toHaveText('Case follow-up · Incorrect');
+  const verdict = page.locator('#followup-step');
+  await expect(verdict).toHaveText('Follow-up incorrect');
   await expect(verdict).toBeInViewport({ ratio: 1 });
 });
 
@@ -264,11 +357,13 @@ test('an archive replay, a related puzzle and a blind review leave Daily untouch
   await field.press('Enter');
   await answerDecision(page, false);
   const original = await page.evaluate(() => JSON.parse(localStorage['little-rounds-v1']).daily);
+  await page.locator('.bookmark').click();
+  await page.locator('#menu-toggle').click();
+  await page.locator('[data-action=case-notes]').click();
   await page.locator('.round-recap > summary').click();
   await page.locator('.comparisons summary').click();
   await expect(page.locator('.comparisons')).toContainText('This case · Lateral ankle sprain');
   await expect(page.locator('.comparisons')).toContainText('High ankle sprain');
-  await page.locator('.bookmark').click();
   const related = page.locator('.related button');
   const id = await related.getAttribute('data-case');
   await related.click();
@@ -291,7 +386,7 @@ test('an archive replay, a related puzzle and a blind review leave Daily untouch
   await expect(page.locator('#clinic-feedback')).toHaveCount(0);
   expect(await answerDecision(page, true)).toBe('lateral-ankle-sprain');
   await page.goto('/#daily');
-  await expect(page.locator('.chosen-answer')).toBeVisible();
+  await expect(page.locator('#followup-step')).toHaveText('Follow-up incorrect');
   expect(await page.evaluate(() => JSON.parse(localStorage['little-rounds-v1']).daily)).toEqual(original);
 });
 

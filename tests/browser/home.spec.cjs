@@ -26,7 +26,7 @@ test('Home separates the daily outcomes without spoilers until local midnight', 
 
   await result.press('Enter');
   await expect(page.locator('#result-heading')).toHaveText(item.answer);
-  await expect(page.locator('.chosen-answer strong')).toHaveText('Case follow-up · Incorrect');
+  await expect(page.locator('#followup-step')).toHaveText('Follow-up incorrect');
   await page.goto('/#home');
   await page.clock.setFixedTime(new Date('2026-12-15T08:00:00Z'));
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));

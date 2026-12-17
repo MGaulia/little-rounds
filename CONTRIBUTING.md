@@ -43,7 +43,7 @@ Publish each question in full with its content PR. When Pages deploys, all five-
 
 ## Learning notes
 
-Add an entry with the same ID in `content/learning/puzzles.json` for a puzzle or `content/learning/questions.json` for a standalone decision. In `reasons`, keep the three choices in their original order. Use `null` for the correct option. For each alternative, write one short sentence explaining why it does not fit this child, supported by the case facts and cited rationale. Recheck these notes when changing the options or their order.
+Add an entry with the same ID in `content/learning/puzzles.json` for a puzzle or `content/learning/questions.json` for a standalone decision. In `reasons`, keep the three choices in their original order. Use `null` for the correct option. For each alternative, write one short sentence explaining why it does not fit this child, supported by the case facts and cited rationale. In Daily and Practice, each reason appears below the best answer while the selected option is in Case notes. Name the alternative if a pronoun could point to the wrong answer. Recheck these notes when changing the options or their order.
 
 Choose two distinct `related` IDs that teach a useful comparison or next step. Puzzles link to other puzzles. For a puzzle, set `clue` to the number (1–5) of the most useful distinguishing finding. Compare the two cases in the built game and check that the clinical sources still support the contrast.
 

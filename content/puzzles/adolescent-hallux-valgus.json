@@ -45,13 +45,13 @@
   "followup": {
     "prompt": "A teenager with hallux valgus has pain only where narrow school shoes press on the bumps at the base of each big toe. What would you try first?",
     "options": [
-      "Check the fit and trial shoes with adequate room across the forefoot",
-      "Choose a shoe one size longer without checking its width at the metatarsal heads",
-      "Use a rigid sole to limit big-toe motion while keeping the same narrow toe box"
+      "Check the fit and try shoes with more room across the forefoot",
+      "Try a shoe one size longer without checking the width",
+      "Try a stiffer sole with the same narrow toe box"
     ],
     "correct": 0,
-    "rationale": "Assessing shoe fit and reducing pressure at the medial prominence directly address the reported symptoms. Comfortable joint motion makes a stiff sole aimed at painful joint movement a less relevant first change.",
+    "rationale": "A wider toe box takes pressure off the bunions.",
     "source": 0,
-    "casePrompt": "Pain occurs only where narrow shoes press on the prominences. What is the most directly targeted first step?"
+    "casePrompt": "If the bunions hurt only where narrow shoes press, what would you try first?"
   }
 }
