@@ -66,6 +66,18 @@ Use the [NBME Item-Writing Guide](https://info.nbme.org/rs/552-QHC-046/images/NB
 
 Run `python3 scripts/review_questions.py` to list candidates by ID. A length difference of at least 25% between the two longest choices, or 65% character similarity between the opening and first clue, prompts a review. These are local screening thresholds. Flags are advisory and cannot determine medical accuracy.
 
+## Repository guide
+
+| Path | Contents |
+| --- | --- |
+| [content/cases/](content/cases/) | Topic banks. Each case includes its clues, accepted names, follow-up question and references. |
+| `content/puzzles/<id>.json` | New five-clue cases, one per file. Each is playable in Practice. |
+| `content/questions/<id>.json` | Standalone Clinic Q&A decisions, one per file. |
+| [content/rotation.json](content/rotation.json), `content/editions/YYYY-MM-DD.json` | Historical Daily orders for older rounds. New puzzles enter the live catalog on deployment. |
+| [src/](src/) | Page template, game rules, interface, styles and artwork. |
+| [scripts/build.py](scripts/build.py) | Builds the self-contained HTML page for local play and GitHub Pages. |
+| [tests/](tests/) | Checks for case structure, scoring, keyboard selection, saved games and clinical Q&A. |
+
 ## Build and check
 
 Edit the files under `src/` for interface or game-rule changes. From the repository root, run:
@@ -76,9 +88,13 @@ node --test tests/game.cjs
 python3 scripts/build.py --check
 ```
 
-The build writes a local, self-contained `index.html`. Commit the sources. Pull requests build the page and run the gameplay checks. The Pages workflow builds the site from reviewed changes on `main`. For a clinical change, include the supporting reference in the pull request so a reviewer can check it alongside the wording.
+The build writes a self-contained `index.html`. Open it directly or run `python3 -m http.server 8000 --bind 127.0.0.1` and visit [localhost](http://127.0.0.1:8000/). Commit only the sources. For clinical changes, include the supporting reference in the pull request.
 
-For the transition from branch publishing, a maintainer must select **Settings → Pages → Source → GitHub Actions** when adopting the Pages workflow. Its deployment job runs on `main`; draft question branches only build and test.
+## Publishing changes
+
+Keep work in a draft while it needs edits. For ready pull requests opened by the repository owner from this repository into `main`, [Auto-merge our PRs](.github/workflows/auto-merge.yml) enables squash auto-merge. GitHub requires the `check` job to pass. Forks and other authors do not enter this workflow.
+
+[Publish game](.github/workflows/pages.yml) deploys `main`. If GitHub skips the push event for an automated merge, the workflow checks for an existing deployment before starting one. [Check live game](docs/monitoring.md) verifies production. Passing automated checks does not constitute independent clinical review.
 
 ## Search visibility
 
