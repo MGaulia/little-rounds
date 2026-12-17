@@ -2,10 +2,7 @@ const { test, expect } = require('@playwright/test');
 const { AxeBuilder } = require('@axe-core/playwright');
 
 const origin = 'https://playlittlerounds.com';
-const guides = [
-  { path: '/how-to-play/', content: /Wordle/i, destination: '/#daily' },
-  { path: '/about/', content: /independent (?:clinical )?review.*pending/i, destination: '/#sources' },
-];
+const guide = '/how-to-play/';
 
 async function checkWidth(page) {
   await page.evaluate(() => document.fonts.ready);
@@ -28,13 +25,14 @@ test.describe('Public pages without JavaScript', () => {
       return Array.from(doc.getElementsByTagNameNS('http://www.sitemaps.org/schemas/sitemap/0.9', 'loc'),
         loc => loc.textContent);
     }, await sitemap.text());
-    const pages = [{ path: '/', content: /pediatric physiotherapy/i }, ...guides];
+    const pages = [{ path: '/', content: /pediatric physiotherapy/i }, { path: guide, content: /Wordle/i }];
     expect(urls.sort()).toEqual(pages.map(({ path }) => origin + path).sort());
     const titles = new Set();
     const descriptions = new Set();
     for (const { path, content } of pages) {
       const response = await page.goto(path);
       expect(response.status()).toBe(200);
+      await expect(page.locator('footer')).toHaveCount(0);
       await expect(page.locator('main h1')).toBeVisible();
       expect(await page.locator('main').innerText()).toMatch(content);
       await expect(page).toHaveTitle(/Little Rounds/);
@@ -53,36 +51,46 @@ test.describe('Public pages without JavaScript', () => {
         expect(data['@graph']).toContainEqual(expect.objectContaining({
           '@type': 'WebSite', name: 'Little Rounds', url: origin + '/',
         }));
-        for (const guide of guides) await expect(page.locator(`footer a[href="${guide.path}"]`)).toBeVisible();
+        await expect(page.locator(`main a[href="${guide}"]`)).toBeVisible();
       } else {
-        await expect(page.locator('footer a[href="/#daily"]')).toBeVisible();
+        await expect(page.locator('header a[href="/#daily"]')).toBeVisible();
+        await expect(page.locator('main a[href="/#daily"]')).toBeVisible();
+        await expect(page.locator('main a[href="/#practice"]')).toBeVisible();
       }
       await checkWidth(page);
     }
-    expect(titles.size).toBe(3);
-    expect(descriptions.size).toBe(3);
+    expect(titles.size).toBe(pages.length);
+    expect(descriptions.size).toBe(pages.length);
   });
 });
 
-test('Home keeps its descriptive title and keyboard links from the guides reach the game', async ({ page }) => {
-  await page.goto('/');
-  // The initial title and the social title match even with scripting disabled.
+test('The standalone guide opens the game by keyboard without adding links to play or Home', async ({ page }) => {
+  await page.goto(guide);
+  await expect(page.locator('footer')).toHaveCount(0);
+  await checkWidth(page);
+  const result = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(result.violations).toEqual([]);
+
+  const extras = page.locator(`footer, body a[href="${guide}"], body a[href="/about/"]`);
+  await page.locator('main a[href="/#daily"]').press('Enter');
+  await expect(page).toHaveURL('/#daily');
+  await expect(page.getByRole('combobox')).toBeVisible();
+  await expect(extras).toHaveCount(0);
+  await page.locator('a[data-nav="home"]').press('Enter');
+  await expect(page).toHaveURL('/#home');
+  await expect(page.locator('.st-launch')).toBeVisible();
+  await expect(extras).toHaveCount(0);
   const title = await page.locator('meta[property="og:title"]').getAttribute('content');
   expect(title).toMatch(/daily pediatric physiotherapy puzzle/i);
-  for (const { path, destination } of guides) {
-    await expect(page).toHaveTitle(title);
-    const link = page.locator(`footer a[href="${path}"]`);
-    await expect(link).toBeVisible();
-    await link.press('Enter');
-    await expect(page).toHaveURL(path);
-    await checkWidth(page);
-    const result = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
-    expect(result.violations).toEqual([]);
-    await page.locator(`a[href="${destination}"]`).first().press('Enter');
-    await expect(page).toHaveURL(destination);
-    await expect(page.locator('footer')).toBeHidden();
-    await page.goto('/#home');
-    await expect(page).toHaveTitle(title);
-  }
+  await expect(page).toHaveTitle(title);
+  await expect(page.locator('head link[rel="help"]')).toHaveAttribute('href', guide);
+
+  await page.goto('/');
+  await expect(page).toHaveTitle(title);
+  await expect(extras).toHaveCount(0);
+  await page.goto(guide);
+  await page.locator('main a[href="/#practice"]').press('Enter');
+  await expect(page).toHaveURL('/#practice');
+  await expect(extras).toHaveCount(0);
 });

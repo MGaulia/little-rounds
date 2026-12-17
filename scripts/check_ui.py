@@ -14,7 +14,6 @@ LAUNCHER = ROOT / ".agents/skills/impeccable/scripts" / (
     "impeccable.cmd" if os.name == "nt" else "impeccable"
 )
 ROUTES = ("home", "daily", "practice", "questions", "sources", "sessions", "bookmarks", "review", "archive")
-GUIDES = ("how-to-play", "about")
 
 
 def detect(*targets):
@@ -31,7 +30,7 @@ def main():
         [sys.executable, "scripts/build.py", "--hosted", "--output", "dist/index.html"],
         cwd=ROOT, check=True,
     )
-    detect("dist/index.html", *(f"dist/{guide}/index.html" for guide in GUIDES))
+    detect("dist/index.html", "dist/how-to-play/index.html")
 
     handler = partial(SimpleHTTPRequestHandler, directory=str(DIST))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
@@ -40,9 +39,9 @@ def main():
         try:
             origin = f"http://127.0.0.1:{server.server_port}"
             urls = [f"{origin}/#{route}" for route in ROUTES]
-            urls.extend(f"{origin}/{guide}/" for guide in GUIDES)
+            urls.append(f"{origin}/how-to-play/")
             for viewport in ("390x844", "1440x900"):
-                print(f"Impeccable at {viewport}: {', '.join(ROUTES + GUIDES)}", flush=True)
+                print(f"Impeccable at {viewport}: {', '.join(ROUTES)}, how-to-play", flush=True)
                 detect("--viewport", viewport, *urls)
         finally:
             server.shutdown()

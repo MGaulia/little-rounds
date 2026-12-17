@@ -118,10 +118,6 @@ PAGES = {
         "How to play Little Rounds · Pediatric physiotherapy puzzle",
         "Learn how clues, guesses and follow-up questions work in Little Rounds. Walk through an example score and see how the daily puzzle compares with Wordle.",
     ),
-    "/about/": (
-        "About the cases · Little Rounds",
-        "Explore the pediatric physical therapy topics in Little Rounds, where case explanations come from, the clinical review status and how to suggest a correction.",
-    ),
 }
 
 
@@ -132,7 +128,7 @@ def page_head(path, hosted):
     if hosted:
         site_id = ORIGIN + "/#website"
         page = {
-            "@type": "AboutPage" if path == "/about/" else "WebPage",
+            "@type": "WebPage",
             "name": title, "url": url, "description": description, "inLanguage": "en",
             "isPartOf": {"@id": site_id},
         }
@@ -145,6 +141,8 @@ def page_head(path, hosted):
         data = json_bytes({"@context": "https://schema.org", "@graph": graph}).decode("utf-8")
         discovery = (f'<link rel="canonical" href="{url}">\n'
                      f'  <script type="application/ld+json">{data}</script>')
+        if path == "/":
+            discovery += '\n  <link rel="help" href="/how-to-play/">'
     return Template((SOURCE / "page-head.html").read_text(encoding="utf-8")).substitute(
         title=escape(title), description=escape(description), url=url, discovery=discovery,
         favicon="/favicon.svg" if hosted else asset_uri("mark.svg", "image/svg+xml"),
@@ -153,17 +151,7 @@ def page_head(path, hosted):
     ).rstrip()
 
 
-def site_footer(current):
-    links = {"/#daily": "Play the daily round", "/how-to-play/": "How to play", "/about/": "About the cases"}
-    del links["/#daily" if current == "/" else current]
-    footer = Template((SOURCE / "site-footer.html").read_text(encoding="utf-8"))
-    return footer.substitute(links="\n".join(
-        f'      <a href="{href}">{text}</a>'
-        for href, text in links.items()
-    ))
-
-
-def public_assets(catalog, fonts, styles):
+def public_assets(fonts, styles):
     """Only public documents belong in the sitemap. Game states share the home URL."""
     sitemap = "\n".join(f"  <url><loc>{ORIGIN}{path}</loc></url>" for path in PAGES)
     assets = {
@@ -173,17 +161,10 @@ def public_assets(catalog, fonts, styles):
                         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                         f'{sitemap}\n</urlset>\n').encode(),
     }
-    count = len(catalog["puzzles"]) + sum(len(bank) for bank in catalog["banks"].values())
-    template = Template((SOURCE / "guide.html").read_text(encoding="utf-8"))
-    for path in PAGES:
-        if path == "/":
-            continue
-        slug = path.strip("/")
-        content = Template((SOURCE / f"{slug}.html").read_text(encoding="utf-8"))
-        assets[f"{slug}/index.html"] = template.substitute(
-            head=page_head(path, True), fonts=fonts, styles=styles, footer=site_footer(path),
-            content=content.substitute(case_count=count),
-        ).encode("utf-8")
+    guide = Template((SOURCE / "how-to-play.html").read_text(encoding="utf-8"))
+    assets["how-to-play/index.html"] = guide.substitute(
+        head=page_head("/how-to-play/", True), fonts=fonts, styles=styles,
+    ).encode("utf-8")
     return assets
 
 
@@ -223,9 +204,10 @@ def build(hosted=False):
     fonts = "\n".join(font_rules)
     styles = (SOURCE / "styles.css").read_text(encoding="utf-8")
     if hosted:
-        assets.update(public_assets(catalog, fonts, styles))
+        assets.update(public_assets(fonts, styles))
     page = template.substitute(
-        head=page_head("/", hosted), footer=site_footer("/") if hosted else "",
+        head=page_head("/", hosted),
+        help_link=' <a href="/how-to-play/">Read how to play</a>.' if hosted else "",
         cover=cover if hosted else asset_uri(cover, "image/webp"),
         icon=asset_uri("mark.svg", "image/svg+xml"),
         fireworks=(SOURCE / "assets" / "round-fireworks.svg").read_text(encoding="utf-8"),
