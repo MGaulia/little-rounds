@@ -28,6 +28,10 @@ $styles
   text-wrap: balance; margin-block: 2rem .625rem;
 }
 .guide p + p { margin-top: .75rem; }
+.guide blockquote {
+  margin: 1rem 0; padding: 1.25rem; background: var(--case-fill);
+  border-radius: var(--radius-panel); font-size: 1.125rem; line-height: 1.5;
+}
 .guide-note {
   margin-top: 1.5rem; padding: clamp(1.25rem, 3vw, 1.75rem);
   background: var(--clue-fill); border-radius: var(--radius-panel);
@@ -65,11 +69,13 @@ $styles
   <main id="main" tabindex="-1">
     <article>
       <h1>How to play Little Rounds</h1>
-      <p class="guide-intro">Little Rounds is a free daily pediatric physiotherapy puzzle for clinicians and students. Read a family’s question, use up to five clues and decide what you’d do next for the child.</p>
+      <p class="guide-intro">Little Rounds is a free daily puzzle dedicated to pediatric physiotherapy. Each day, use up to five clues to solve a fictional case about a child. Then choose what you’d do next.</p>
 
-      <h2>Make your first guess</h2>
-      <p>Each case starts with a free clue. A parent might tell you their child holds on to a desk to pick up a dropped pencil. Which assessment could you use to check the child’s balance?</p>
-      <p>The label above the box tells you what to name. Type a name or abbreviation, or pick a suggestion. Then select <strong>Guess</strong>.</p>
+      <h2 id="sample-case">A sample case</h2>
+      <blockquote>“$sample_question”</blockquote>
+      <p><strong>First clue</strong> $sample_clue</p>
+      <p>Here you’re looking for an assessment. Other rounds ask you to name a condition or a piece of equipment.</p>
+      <p>In the game, type a name or abbreviation, or pick a suggestion. Then select <strong>Guess</strong>.</p>
 
       <h2>How scoring works</h2>
       <p>You have up to five attempts. Fewer attempts mean a better score. Each guess or use of <strong>Next clue</strong> costs one attempt.</p>
@@ -88,6 +94,9 @@ $styles
       <p>After a correct guess, select <strong>Continue to follow-up</strong>. If you reveal the answer or run out of attempts, you’ll go straight to the question.</p>
       <p>Choose what you’d do next for the child. You’ll see the reasoning behind the best answer. The follow-up completes the round without changing your score.</p>
       <p><a class="guide-play" href="/#daily">Play the daily round</a></p>
+
+      <h2>Who is it for?</h2>
+      <p>Pediatric physical therapists and physiotherapy students can play alone or compare decisions in class before reading the explanation.</p>
 
       <h2>How is it like Wordle?</h2>
       <p>Everyone gets the same puzzle each day. Each clue tells you more about the child. You can copy your result without giving away the answer.</p>
