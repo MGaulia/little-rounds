@@ -140,6 +140,9 @@ def page_head(path, hosted):
             }
         data = json_bytes({"@context": "https://schema.org", "@graph": graph}).decode("utf-8")
         discovery = (f'<link rel="canonical" href="{url}">\n'
+                     '  <link rel="manifest" href="/manifest.webmanifest">\n'
+                     '  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n'
+                     '  <meta name="apple-mobile-web-app-title" content="Little Rounds">\n'
                      f'  <script type="application/ld+json">{data}</script>')
         if path == "/":
             discovery += '\n  <meta name="google-site-verification" content="QocEVUC0Ta_x7lbZ-fRD24_BFb3zkUHuo8mwYmCUg8c" />'
@@ -162,6 +165,19 @@ def public_assets(fonts, styles):
                         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                         f'{sitemap}\n</urlset>\n').encode(),
     }
+    # Both public pages install the same game, independent of the current puzzle or guide URL.
+    icons = [
+        {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+        {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
+        {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    ]
+    assets["manifest.webmanifest"] = json_bytes({
+        "name": "Little Rounds", "short_name": "Little Rounds", "description": PAGES["/"][1],
+        "id": "/", "start_url": "/", "scope": "/", "display": "standalone",
+        "theme_color": "#fffcff", "background_color": "#fffcff", "icons": icons,
+    })
+    for name in ["apple-touch-icon.png", *(icon["src"].lstrip("/") for icon in icons)]:
+        assets[name] = (SOURCE / "assets" / name).read_bytes()
     guide = Template((SOURCE / "how-to-play.html").read_text(encoding="utf-8"))
     assets["how-to-play/index.html"] = guide.substitute(
         head=page_head("/how-to-play/", True), fonts=fonts, styles=styles,
