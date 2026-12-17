@@ -347,6 +347,10 @@ test('the list gives matches priority over the typing hint when the visible view
   assert.equal(hint.style.order, '1');
   assert(!list.hidden);
   assert.equal(game.element('#answer-field').attrs['aria-expanded'], 'true');
+  // Enlarged text can wrap the hint to several lines above the keyboard.
+  hint.rect = { top: 100, bottom: 210, height: 110 };
+  game.viewportChange('resize', { offsetTop: 0, height: 470 });
+  assert.equal(hint.style.order, '1');
   game.viewportChange('resize', { offsetTop: 0, height: 750 });
   assert.equal(hint.style.order, '');
   game.key('Escape');
@@ -402,7 +406,7 @@ test('daily and practice ask for a name without giving away a narrow clinical ca
     const game = openGame(storage, '#play');
     const target = game.rounds.byId.get(id);
     assert(game.page().includes(`<label for="answer-field">${prompt}</label>`), id);
-    assert.match(game.page(), /class="edition-line">Mixed practice</);
+    assert.equal(game.element('.brand-context').textContent, 'Mixed practice');
     game.input('answer-field', target.aliases[0] || target.answer);
     const options = game.element('#answer-list').innerHTML;
     assert(options.includes(target.answer), id);
@@ -432,6 +436,10 @@ for (const mode of ['daily', 'practice']) {
     const wrong = game.rounds.cases.filter(item => item.id !== target.id).slice(0, 2);
     for (let step = 0; step < target.clues.length; step++) {
       const page = game.page();
+      assert.doesNotMatch(page, /class="round-steps"|data-action="(?:bookmark|help|skip-puzzle)"|The first clue is free/);
+      assert.match(progress(game), /Identify/);
+      assert.doesNotMatch(game.element('#round-menu').innerHTML, /data-action="case-notes"/);
+      assert(game.element('#round-bookmark').innerHTML.includes(`data-case="${target.id}"`));
       const visible = page.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, '');
       const lists = visible.match(/<ol class="clue-list"[^>]*>[\s\S]*?<\/ol>/g) || [];
       assert.equal(lists.length, 1);
@@ -697,14 +705,17 @@ test('practice excludes the daily answer, confirms revealing it and resumes its 
   assert.equal(game.saved().completedPractice, 1);
   game.action('next-practice');
   assert.notEqual(game.saved().practice.id, id);
-  for (const selector of ['#round-progress', '#round-menu', '#round-bookmark']) {
-    assert.equal(game.element(selector).innerHTML, '', selector);
-  }
+  assert.match(progress(game), /Identify/);
+  assert.doesNotMatch(progress(game), /Identified|Answer revealed|Follow-up (?:in)?correct/);
+  assert.doesNotMatch(game.element('#round-menu').innerHTML, /case-notes|clinical-correction/);
+  assert.match(game.element('#round-menu').innerHTML, /data-action="skip-puzzle"/);
+  assert(game.element('#round-bookmark').innerHTML.includes(`data-case="${game.saved().practice.id}"`));
 });
 
 test('skipping a practice puzzle starts an unseen case in the same topic without scoring the skipped case', () => {
   const game = openGame(new Map(), '#daily');
   assert.doesNotMatch(game.page(), /data-action="skip-puzzle"/);
+  assert.doesNotMatch(game.element('#round-menu').innerHTML, /data-action="skip-puzzle"/);
   game.action('skip');
   const daily = game.saved().daily;
   const todayId = daily[game.rounds.dayKey()].id;
@@ -714,8 +725,8 @@ test('skipping a practice puzzle starts an unseen case in the same topic without
 
   function skipPuzzle() {
     const previous = game.saved();
-    const controls = previous.practice.followupAnswer === null ? game.element('#round-menu').innerHTML : game.page();
-    assert.match(controls, /data-action="skip-puzzle"/);
+    assert.doesNotMatch(game.page(), /data-action="skip-puzzle"/);
+    assert.match(game.element('#round-menu').innerHTML, /data-action="skip-puzzle"/);
     game.action('skip-puzzle');
     if (previous.practice.actions.length) {
       assert.deepEqual(game.saved(), previous);
