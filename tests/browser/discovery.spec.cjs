@@ -12,6 +12,22 @@ async function checkWidth(page) {
 test.describe('Public pages without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
+  test('Privacy and the guide link to each other with a keyboard and enlarged text', async ({ page }) => {
+    await page.goto(guide);
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    await checkWidth(page);
+    await page.getByRole('link', { name: 'Privacy', exact: true }).press('Enter');
+    await expect(page).toHaveURL(guide + '#privacy');
+    await expect(page.getByRole('heading', { name: /Privacy/ })).toBeInViewport();
+    await checkWidth(page);
+    await page.keyboard.press('Tab');
+    const back = page.getByRole('link', { name: 'Back to the guide' });
+    await expect(back).toBeFocused();
+    await back.press('Enter');
+    await expect(page.locator('h1')).toBeInViewport();
+    await expect(page.getByRole('link', { name: 'Privacy', exact: true })).toBeInViewport();
+  });
+
   test('The sitemap lists the readable public pages with their canonical URLs', async ({ page, request }) => {
     const robots = await request.get('/robots.txt');
     expect(robots.ok()).toBe(true);

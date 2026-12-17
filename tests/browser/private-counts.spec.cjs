@@ -40,8 +40,13 @@ test('the public guide explains the counts and both ways to opt out', async ({ p
   await privacy.press('Enter');
   const guide = await tab;
   await expect(guide).toHaveURL(game + '/how-to-play/#privacy');
-  await expect(guide.locator('#privacy')).toBeInViewport();
-  await expect(guide.locator('main')).toContainText('Global Privacy Control or Do Not Track');
+  const section = guide.locator('#privacy');
+  await expect(section.getByRole('heading', { name: /Privacy/ })).toBeInViewport();
+  await expect(section.getByText(/Global Privacy Control or Do Not Track/)).toBeInViewport();
+  // Fragment scrolling rounds to whole pixels, while text layout can end at a fractional pixel.
+  await expect.poll(() => section.evaluate(el => Math.abs(el.getBoundingClientRect().top))).toBeLessThan(1);
+  await expect(section).toContainText('without cookies or player IDs');
+  await expect(section).toContainText('IP address');
   await guide.close();
   await expect(page.getByRole('dialog')).toBeVisible();
   await checkCounts(page);
