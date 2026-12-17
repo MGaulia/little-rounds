@@ -174,7 +174,7 @@ A short clinical case sheet for pediatric physiotherapists. Start with the famil
 
 ## Colors
 
-Use plum for actions, peach for the case and blue for the current clue. In Daily and Practice, label both outcomes in the header. Use green for a correct follow-up and blue to explain a missed choice. Reserve rust for actual errors. Clinic Q&A shows the selected answer and the correct answer separately. Use faint rules as dividers and darker edges on controls.
+Use plum for actions, peach for the case and blue for the current clue. In Daily and Practice, mark both steps in the header and put the verdict beside the answer. Use green for a correct answer and blue to explain a missed choice. Reserve rust for actual errors. Clinic Q&A shows the selected answer and the correct answer separately. Use faint rules as dividers and darker edges on controls.
 
 ## Typography
 
@@ -198,7 +198,8 @@ Use fully rounded primary actions, softer corners on fields and panels, and the 
 
 - **Current clue.** Group the current clue number, label, and text on a blue background. Keep earlier observations and attempts in a chronological disclosure. A brief tint change marks a new clue, with the same final state under reduced motion.
 - **Guess controls.** Group the answer label, input, Guess and Next clue. Put How to play and the practice skip in the three-dot menu. Keep abbreviation and attempt guidance in the rules and accessible control descriptions. Keep suggestions in the visible viewport and explain how to recover from an invalid guess.
-- **Clinical choices.** After a round, show the best answer and one explanation. The three-dot menu holds the clinical review notice, correction link and Case notes. Put the selected answer, full choice review and evidence in Case notes, with the designated source first.
+- **Correct identification.** On a fresh solve, show “Correct!”, the answer and a single Continue to follow-up action. A brief burst of play equipment settles around the checkmark. Show the resting artwork for reduced motion. Reveals, missed identifications and resumed rounds go directly to the follow-up.
+- **Clinical choices.** Lead with the follow-up verdict. On a miss, keep the selected choice above the best answer and one explanation. The three-dot menu holds the clinical review notice, correction link and Case notes. Keep the full choice review and evidence in Case notes, with the designated source first.
 - **Sources.** Pair references with publishers and let people clear active filters.
 - **Focus.** Provide a visible outline and at least 44px targets for frequently used controls.
 

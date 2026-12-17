@@ -18,6 +18,16 @@ function progress(game) {
   return caseCopy(game.element('#round-progress').innerHTML);
 }
 
+function assertFreshSolve(game, item) {
+  const page = game.page();
+  assert.match(page, /<h1\b[^>]*id="result-heading"[^>]*>Correct!<\/h1>/);
+  assert(page.indexOf('id="identified-answer"') > page.indexOf('Correct!'));
+  assert(page.includes(item.answer));
+  assert.match(page, /data-action="continue-followup"[^>]*>Continue to follow-up/);
+  assert.doesNotMatch(page, /id="(?:guess-form|clinic-prompt|clinic-feedback)"|data-clinic-option|data-action="share"/);
+  assert.doesNotMatch(progress(game), /id="followup-step"[^>]*aria-current="step"/);
+}
+
 function caseNotes(game) {
   assert.match(game.element('#round-menu').innerHTML, /data-action="case-notes"/);
   game.action('case-notes');
@@ -369,6 +379,8 @@ test('Guess stays in place while tapping below open suggestions', () => {
   assert(!list.hidden);
   game.clickElement(guess);
   game.submit();
+  assertFreshSolve(game, item);
+  game.action('continue-followup');
   assert.match(game.page(), /id="clinic-prompt"/);
 });
 
@@ -478,7 +490,10 @@ test('the finished recap includes all five clues and only the attempts actually 
     const target = game.rounds.dailyCase(game.rounds.dayKey());
     for (let i = 0; i < skips; i++) game.action('skip');
     submitGuess(game, target.answer);
+    assertFreshSolve(game, target);
     const resumed = game.reload();
+    assert.match(resumed.page(), /id="clinic-prompt"/);
+    assert.doesNotMatch(resumed.page(), /data-action="continue-followup"/);
     assert(progress(resumed).includes(`Identified in ${skips + 1} of 5`));
     assert.doesNotMatch(resumed.page(), /class="clue-list"/);
     const notes = caseNotes(resumed);
@@ -510,10 +525,14 @@ function assertFollowupLayout(game, nextAction, answered) {
   assert.equal(menu.includes('data-action="skip-puzzle"'), !answered && nextAction === 'next-practice');
   assert.doesNotMatch(page, /Choose an answer to finish the round|class="case-layout"|class="round-steps"/);
   assert.doesNotMatch(page, /class="explanation"|class="source-links"|data-action="case-notes"|clinical-correction\.md/);
-  assert.doesNotMatch(page, /round-recap|data-action="(?:skip-puzzle|bookmark)"|class="chosen-answer"|Follow-up (?:in)?correct/);
+  assert.doesNotMatch(page, /round-recap|data-action="(?:skip-puzzle|bookmark|continue-followup)"|class="chosen-answer"/);
+  assert.doesNotMatch(steps, /Follow-up (?:in)?correct/);
   if (answered) {
     assert.match(page, /round-complete/);
-    assert.equal((steps.match(/Follow-up (?:in)?correct/g) || []).length, 1);
+    assert.equal((page.match(/Follow-up (?:in)?correct/g) || []).length, 1);
+    const missed = page.includes('Follow-up incorrect');
+    assert.match(steps, missed ? /id="followup-step"[^>]*class="incorrect"/ : /id="followup-step"[^>]*class="solved"/);
+    assert.equal(page.includes('id="picked-answer"'), missed);
     assert.doesNotMatch(page, /id="clinic-prompt"|data-clinic-option/);
     const feedback = page.indexOf('id="clinic-feedback"');
     const takeaway = page.indexOf('class="takeaway"');
@@ -522,7 +541,7 @@ function assertFollowupLayout(game, nextAction, answered) {
     assert(followup < feedback && feedback < takeaway && takeaway < reason && reason < actions);
   } else {
     assert.match(steps, /<li[^>]*id="followup-step"[^>]*aria-current="step"/);
-    assert.doesNotMatch(steps, /Follow-up (?:in)?correct/);
+    assert.doesNotMatch(page, /Follow-up (?:in)?correct/);
     assert.match(page, /round-pending/);
     assert.match(page, /id="clinic-prompt"/);
     assert.equal((page.match(/data-clinic-option=/g) || []).length, 3);
@@ -546,6 +565,7 @@ test('reopening Case notes preserves the case, choices, attempts and full citati
   submitGuess(game, other.answer);
   game.action('skip');
   submitGuess(game, item.answer);
+  game.action('continue-followup');
   game.pick(item.id, item.followup.correct);
   const reopened = game.reload();
   assert.match(progress(reopened), /Identified in 3 of 5/);
@@ -576,11 +596,16 @@ test('a missed decision explains the selected option and cites its designated so
   assert.notEqual(q.source, 0);
   game.pick(id, 0);
   const reopened = game.reload();
-  assert.match(progress(reopened), /Follow-up incorrect/);
   const page = reopened.page();
-  assert(page.includes(q.options[q.correct]));
+  const heading = page.match(/<h1\b[^>]*id="result-heading"[^>]*>([\s\S]*?)<\/h1>/);
+  assert.equal(heading[1].replace(/<[^>]+>/g, '').trim(), 'Follow-up incorrect');
+  const verdict = page.indexOf('Follow-up incorrect');
+  const chosen = page.indexOf('You chose A');
+  const picked = page.indexOf(q.options[0]);
+  const best = page.indexOf(q.options[q.correct]);
+  assert(verdict < chosen && chosen < picked && picked < best);
+  assert.equal(page.split(q.options[0]).length - 1, 1);
   assert(page.includes(game.rounds.learning[id].reasons[0]));
-  assert(!page.includes(q.options[0]));
   assert(!page.includes(q.rationale));
   const notes = caseNotes(reopened);
   assert(notes.includes(q.options[0]));
@@ -602,12 +627,19 @@ for (const mode of ['daily', 'practice']) {
       const stats = () => game.rounds.stats(game.saved().daily, today);
       const nextAction = isDaily ? 'open-practice' : 'next-practice';
       assert.doesNotMatch(game.page(), /Follow-up on this case/);
-      if (solve) submitGuess(game, item.answer);
-      else {
+      if (solve) {
+        submitGuess(game, item.answer);
+        assertFreshSolve(game, item);
+        assert.equal(current().followupAnswer, null);
+        const before = new Map(game.storage);
+        game.action('continue-followup');
+        assert.deepEqual(game.storage, before);
+      } else {
         for (let i = 0; i < 5; i++) game.action('skip');
         game.action('finish');
       }
 
+      assertFollowupLayout(game, nextAction, false);
       game = game.reload();
       assert.equal(current().followupAnswer, null);
       assert.equal(game.rounds.complete(current()), false);
@@ -627,15 +659,18 @@ for (const mode of ['daily', 'practice']) {
       // A wrong follow-up still finishes a solved case. A right one does not turn a reveal into a solve.
       const choice = solve ? wrong : correct;
       game.pick(item.id, choice);
-      assert.match(progress(game), choice === correct ? /Follow-up correct/ : /Follow-up incorrect/);
+      assert.match(game.page(), choice === correct ? /Follow-up correct!/ : /Follow-up incorrect/);
       assert.equal(current().followupAnswer, choice);
       assert.equal(game.answers().answers[item.id], choice);
       assert.equal(game.rounds.complete(current()), true);
       assertFollowupLayout(game, nextAction, true);
 
+      game.pick(item.id, (choice + 1) % item.followup.options.length);
       staleTab.pick(item.id, (choice + 1) % item.followup.options.length);
       game = game.reload();
       assert.equal(current().followupAnswer, choice);
+      assert.equal(game.study.data.latest[item.id], choice);
+      assert.equal(game.study.data.identification[item.id], solve);
       assertFollowupLayout(game, nextAction, true);
       assert.equal(stats().played, isDaily ? 1 : 0);
       assert.equal(stats().won, isDaily && solve ? 1 : 0);
@@ -644,6 +679,33 @@ for (const mode of ['daily', 'practice']) {
     });
   }
 }
+
+test('a final-attempt win waits for Continue and a stale Continue preserves another tab’s follow-up', () => {
+  const id = 'adolescent-hallux-valgus';
+  const practice = { id, actions: [null, null, null, null] };
+  const game = openGame(new Map([['little-rounds-v1', JSON.stringify({ practice })]]), '#play');
+  const item = game.rounds.byId.get(id);
+  submitGuess(game, 'hallux valgus');
+  assertFreshSolve(game, item);
+  assert.match(progress(game), /Identified in 5 of 5/);
+  assert.equal(game.saved().completedPractice, 0);
+  const saved = new Map(game.storage);
+  game.pick(id, item.followup.correct);
+  assert.deepEqual(game.storage, saved);
+  assertFreshSolve(game, item);
+
+  const otherTab = game.reload();
+  assertFollowupLayout(otherTab, 'next-practice', false);
+  otherTab.pick(id, 1);
+  const completed = new Map(game.storage);
+  game.action('continue-followup');
+  assert.deepEqual(game.storage, completed);
+  assert.equal(game.saved().completedPractice, 1);
+  assert.equal(game.saved().practice.followupAnswer, 1);
+  assertFollowupLayout(game, 'next-practice', true);
+  assert.match(game.page(), /You chose B/);
+  assert(game.page().includes(item.followup.options[1]));
+});
 
 test('the cough-machine case continues the family story while Clinic Q&A retains its standalone prompt', () => {
   const id = 'mechanical-insufflation-exsufflation';
@@ -661,6 +723,7 @@ test('the cough-machine case continues the family story while Clinic Q&A retains
   game.pick(id, standaloneChoice);
   game.navigate('play');
   submitGuess(game, item.answer);
+  game.action('continue-followup');
   assert(caseCopy(game.page()).includes(casePrompt));
   assert(!caseCopy(game.page()).includes(prompt));
   assert.doesNotMatch(game.page(), /id="clinic-feedback"/);
@@ -676,7 +739,7 @@ test('the cough-machine case continues the family story while Clinic Q&A retains
   game.navigate('play');
   assert.equal(game.saved().completedPractice, 1);
   assert.equal(game.saved().practice.followupAnswer, correct);
-  assert.match(progress(game), /Follow-up correct/);
+  assert.match(game.page(), /Follow-up correct!/);
 });
 
 test('practice excludes the daily answer, confirms revealing it and resumes its pending follow-up', () => {
@@ -814,6 +877,7 @@ test('Next puzzle in a stale tab resumes the newer practice round without discar
   game.practice();
   const first = game.rounds.byId.get(game.saved().practice.id);
   submitGuess(game, first.answer);
+  game.action('continue-followup');
   game.pick(first.id, first.followup.correct);
   const staleTab = game.reload();
 
@@ -977,7 +1041,7 @@ test('completed daily and practice rounds from older saves keep their completion
   assert.match(reopened.page(), /id="clinic-prompt"/);
   reopened.pick(practice.id, reopened.rounds.byId.get(practice.id).followup.correct);
   assertFollowupLayout(reopened, 'next-practice', true);
-  assert.match(progress(reopened), /Follow-up correct/);
+  assert.match(reopened.page(), /Follow-up correct!/);
   assert.deepEqual(reopened.answers().answers, clinicAnswers);
   reopened.navigate('practice');
   reopened.practice();
@@ -1023,10 +1087,12 @@ test('a fifth incorrect guess names the miss, while a deliberate reveal does not
       assert.match(game.page(), /Your last guess, High ankle sprain, was incorrect/);
     }
     assert.doesNotMatch(progress(game), /Identified/);
+    assert.doesNotMatch(game.page(), /data-action="continue-followup"/);
+    assert.match(game.page(), /id="clinic-prompt"/);
     const item = game.rounds.byId.get(id);
     game.pick(id, item.followup.correct);
     const result = game.reload();
-    assert.match(progress(result), /Follow-up correct/);
+    assert.match(result.page(), /Follow-up correct!/);
     assert.match(progress(result), reveal ? /Answer revealed/ : /Unsolved/);
     assert.doesNotMatch(progress(result), /Identified/);
     assert(caseCopy(caseNotes(result)).includes(item.followup.casePrompt || item.followup.prompt));
@@ -1042,6 +1108,7 @@ test('statistics explain attempt costs and wait for a solved day before drawing 
   assert.doesNotMatch(dialog(), /class="dist"/);
   game.action('close');
   submitGuess(game, item.answer);
+  game.action('continue-followup');
   game.pick(item.id, item.followup.correct);
   game.action('stats');
   assert.match(dialog(), /Attempts on solved days/);
@@ -1056,6 +1123,7 @@ test('a failed draft save warns immediately and the player can finish in memory'
   game.input('answer-field', 'a');
   assert.match(game.element('#storage-warning').textContent, /Keep this tab open/);
   submitGuess(game, item.answer);
+  game.action('continue-followup');
   game.pick(item.id, item.followup.correct);
   game.navigate('home');
   assert.match(game.page(), /Round complete/);

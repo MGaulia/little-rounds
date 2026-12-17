@@ -143,6 +143,7 @@ def build(hosted=False):
     page = template.substitute(
         cover=cover if hosted else asset_uri(cover, "image/webp"),
         icon=asset_uri("mark.svg", "image/svg+xml"),
+        fireworks=(SOURCE / "assets" / "round-fireworks.svg").read_text(encoding="utf-8"),
         fonts="\n".join(font_rules),
         styles=(SOURCE / "styles.css").read_text(encoding="utf-8"),
         catalog=json_bytes(catalog).decode("utf-8"),
