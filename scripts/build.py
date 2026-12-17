@@ -168,6 +168,7 @@ def page_head(path, hosted):
             page.update({"@id": url, "about": {"@id": game_id}})
         data = json_bytes({"@context": "https://schema.org", "@graph": graph}).decode("utf-8")
         discovery = (f'<link rel="canonical" href="{url}">\n'
+                     '  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">\n'
                      '  <link rel="manifest" href="/manifest.webmanifest">\n'
                      '  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n'
                      '  <meta name="apple-mobile-web-app-title" content="Little Rounds">\n'
