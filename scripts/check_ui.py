@@ -30,16 +30,18 @@ def main():
         [sys.executable, "scripts/build.py", "--hosted", "--output", "dist/index.html"],
         cwd=ROOT, check=True,
     )
-    detect("dist/index.html")
+    detect("dist/index.html", "dist/how-to-play/index.html")
 
     handler = partial(SimpleHTTPRequestHandler, directory=str(DIST))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         worker = Thread(target=server.serve_forever, daemon=True)
         worker.start()
         try:
-            urls = [f"http://127.0.0.1:{server.server_port}/#{route}" for route in ROUTES]
+            origin = f"http://127.0.0.1:{server.server_port}"
+            urls = [f"{origin}/#{route}" for route in ROUTES]
+            urls.append(f"{origin}/how-to-play/")
             for viewport in ("390x844", "1440x900"):
-                print(f"Impeccable at {viewport}: {', '.join(ROUTES)}", flush=True)
+                print(f"Impeccable at {viewport}: {', '.join(ROUTES)}, how-to-play", flush=True)
                 detect("--viewport", viewport, *urls)
         finally:
             server.shutdown()

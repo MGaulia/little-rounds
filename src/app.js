@@ -3,6 +3,7 @@
   const rounds = window.Rounds;
   const $ = sel => document.querySelector(sel);
   const main = $('#main');
+  const homeTitle = document.title;
   const overlay = $('#overlay');
   const siteMenu = $('#site-menu');
   const destinations = $('#menu-destinations');
@@ -1070,8 +1071,8 @@
       renderSourceRows();
     } else main.innerHTML = game();
     updateMasthead();
-    document.title =
-      `${{home:'Home',daily:'Daily round',play:'Practice round',practice:'Practice',questions:'Clinic Q&A',sources:'Sources',...views.titles}[page]} · Little Rounds`;
+    document.title = page === 'home' ? homeTitle :
+      `${{daily:'Daily round',play:'Practice round',practice:'Practice',questions:'Clinic Q&A',sources:'Sources',...views.titles}[page]} · Little Rounds`;
     if (previousPage && previousPage !== page) {
       window.scrollTo(0, 0);
       main.focus({ preventScroll: true });

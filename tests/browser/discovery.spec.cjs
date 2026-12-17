@@ -1,0 +1,96 @@
+const { test, expect } = require('@playwright/test');
+const { AxeBuilder } = require('@axe-core/playwright');
+
+const origin = 'https://playlittlerounds.com';
+const guide = '/how-to-play/';
+
+async function checkWidth(page) {
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
+}
+
+test.describe('Public pages without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('The sitemap lists the readable public pages with their canonical URLs', async ({ page, request }) => {
+    const robots = await request.get('/robots.txt');
+    expect(robots.ok()).toBe(true);
+    const rules = await robots.text();
+    expect(rules).toContain('Sitemap: ' + origin + '/sitemap.xml');
+    expect(rules).not.toMatch(/^Disallow:\s*\//im);
+    const sitemap = await request.get('/sitemap.xml');
+    expect(sitemap.ok()).toBe(true);
+    const urls = await page.evaluate(xml => {
+      const doc = new DOMParser().parseFromString(xml, 'application/xml');
+      return Array.from(doc.getElementsByTagNameNS('http://www.sitemaps.org/schemas/sitemap/0.9', 'loc'),
+        loc => loc.textContent);
+    }, await sitemap.text());
+    const pages = [{ path: '/', content: /pediatric physiotherapy/i }, { path: guide, content: /Wordle/i }];
+    expect(urls.sort()).toEqual(pages.map(({ path }) => origin + path).sort());
+    const titles = new Set();
+    const descriptions = new Set();
+    for (const { path, content } of pages) {
+      const response = await page.goto(path);
+      expect(response.status()).toBe(200);
+      await expect(page.locator('footer')).toHaveCount(0);
+      await expect(page.locator('main h1')).toBeVisible();
+      expect(await page.locator('main').innerText()).toMatch(content);
+      await expect(page).toHaveTitle(/Little Rounds/);
+      const title = await page.title();
+      await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
+      titles.add(title);
+      const description = await page.locator('meta[name="description"]').getAttribute('content');
+      expect(description).toMatch(/\S/);
+      descriptions.add(description);
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', origin + path);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', origin + path);
+      const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+      expect(data['@graph']).toContainEqual(expect.objectContaining({ url: origin + path, name: title, description }));
+      await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon.svg');
+      if (path === '/') {
+        expect(data['@graph']).toContainEqual(expect.objectContaining({
+          '@type': 'WebSite', name: 'Little Rounds', url: origin + '/',
+        }));
+        await expect(page.locator(`main a[href="${guide}"]`)).toBeVisible();
+      } else {
+        await expect(page.locator('header a[href="/#daily"]')).toBeVisible();
+        await expect(page.locator('main a[href="/#daily"]')).toBeVisible();
+        await expect(page.locator('main a[href="/#practice"]')).toBeVisible();
+      }
+      await checkWidth(page);
+    }
+    expect(titles.size).toBe(pages.length);
+    expect(descriptions.size).toBe(pages.length);
+  });
+});
+
+test('The standalone guide opens the game by keyboard without adding links to play or Home', async ({ page }) => {
+  await page.goto(guide);
+  await expect(page.locator('footer')).toHaveCount(0);
+  await checkWidth(page);
+  const result = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(result.violations).toEqual([]);
+
+  const extras = page.locator(`footer, body a[href="${guide}"], body a[href="/about/"]`);
+  await page.locator('main a[href="/#daily"]').press('Enter');
+  await expect(page).toHaveURL('/#daily');
+  await expect(page.getByRole('combobox')).toBeVisible();
+  await expect(extras).toHaveCount(0);
+  await page.locator('a[data-nav="home"]').press('Enter');
+  await expect(page).toHaveURL('/#home');
+  await expect(page.locator('.st-launch')).toBeVisible();
+  await expect(extras).toHaveCount(0);
+  const title = await page.locator('meta[property="og:title"]').getAttribute('content');
+  expect(title).toMatch(/daily pediatric physiotherapy puzzle/i);
+  await expect(page).toHaveTitle(title);
+  await expect(page.locator('head link[rel="help"]')).toHaveAttribute('href', guide);
+
+  await page.goto('/');
+  await expect(page).toHaveTitle(title);
+  await expect(extras).toHaveCount(0);
+  await page.goto(guide);
+  await page.locator('main a[href="/#practice"]').press('Enter');
+  await expect(page).toHaveURL('/#practice');
+  await expect(extras).toHaveCount(0);
+});

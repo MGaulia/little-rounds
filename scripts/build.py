@@ -5,6 +5,7 @@ import base64
 import hashlib
 import json
 from datetime import date
+from html import escape
 from pathlib import Path
 from string import Template
 
@@ -107,6 +108,66 @@ def json_bytes(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").encode("utf-8")
 
 
+ORIGIN = "https://playlittlerounds.com"
+PAGES = {
+    "/": (
+        "Little Rounds · Daily pediatric physiotherapy puzzle",
+        "Solve a daily pediatric physiotherapy puzzle with up to five clues, then choose the next step in a fictional case. Play free without an account.",
+    ),
+    "/how-to-play/": (
+        "How to play Little Rounds · Pediatric physiotherapy puzzle",
+        "Learn how clues, guesses and follow-up questions work in Little Rounds. Walk through an example score and see how the daily puzzle compares with Wordle.",
+    ),
+}
+
+
+def page_head(path, hosted):
+    title, description = PAGES[path]
+    url = ORIGIN + path
+    discovery = ""
+    if hosted:
+        site_id = ORIGIN + "/#website"
+        page = {
+            "@type": "WebPage",
+            "name": title, "url": url, "description": description, "inLanguage": "en",
+            "isPartOf": {"@id": site_id},
+        }
+        graph = [page]
+        if path == "/":
+            graph.append({"@type": "WebSite", "@id": site_id, "url": url, "name": "Little Rounds"})
+            page["mainEntity"] = {
+                "@type": "Game", "name": "Little Rounds", "url": url, "description": description,
+            }
+        data = json_bytes({"@context": "https://schema.org", "@graph": graph}).decode("utf-8")
+        discovery = (f'<link rel="canonical" href="{url}">\n'
+                     f'  <script type="application/ld+json">{data}</script>')
+        if path == "/":
+            discovery += '\n  <link rel="help" href="/how-to-play/">'
+    return Template((SOURCE / "page-head.html").read_text(encoding="utf-8")).substitute(
+        title=escape(title), description=escape(description), url=url, discovery=discovery,
+        favicon="/favicon.svg" if hosted else asset_uri("mark.svg", "image/svg+xml"),
+        image=ORIGIN + "/little-rounds.jpg?v=soft-blocks",
+        alt="Little Rounds, a daily puzzle for pediatric physios. A child jumps to catch a red ball.",
+    ).rstrip()
+
+
+def public_assets(fonts, styles):
+    """Only public documents belong in the sitemap. Game states share the home URL."""
+    sitemap = "\n".join(f"  <url><loc>{ORIGIN}{path}</loc></url>" for path in PAGES)
+    assets = {
+        "favicon.svg": (SOURCE / "assets" / "mark.svg").read_bytes(),
+        "robots.txt": f"User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\n".encode(),
+        "sitemap.xml": ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                        f'{sitemap}\n</urlset>\n').encode(),
+    }
+    guide = Template((SOURCE / "how-to-play.html").read_text(encoding="utf-8"))
+    assets["how-to-play/index.html"] = guide.substitute(
+        head=page_head("/how-to-play/", True), fonts=fonts, styles=styles,
+    ).encode("utf-8")
+    return assets
+
+
 def build(hosted=False):
     catalog = load_catalog()
     catalog["learning"] = load_learning(catalog)
@@ -128,7 +189,7 @@ def build(hosted=False):
         if hosted:
             for path in (font_path, license_path):
                 assets[path] = (SOURCE / "assets" / path).read_bytes()
-            url = font_path
+            url = "/" + font_path
         else:
             url = asset_uri(font_path, "font/woff2")
         font_rules.append(
@@ -140,12 +201,17 @@ def build(hosted=False):
     cover = "cover.webp"
     if hosted:
         assets[cover] = (SOURCE / "assets" / cover).read_bytes()
+    fonts = "\n".join(font_rules)
+    styles = (SOURCE / "styles.css").read_text(encoding="utf-8")
+    if hosted:
+        assets.update(public_assets(fonts, styles))
     page = template.substitute(
+        head=page_head("/", hosted),
+        help_link=' <a href="/how-to-play/">Read how to play</a>.' if hosted else "",
         cover=cover if hosted else asset_uri(cover, "image/webp"),
         icon=asset_uri("mark.svg", "image/svg+xml"),
         fireworks=(SOURCE / "assets" / "round-fireworks.svg").read_text(encoding="utf-8"),
-        fonts="\n".join(font_rules),
-        styles=(SOURCE / "styles.css").read_text(encoding="utf-8"),
+        fonts=fonts, styles=styles,
         catalog=json_bytes(catalog).decode("utf-8"),
         engine=(SOURCE / "engine.js").read_text(encoding="utf-8"),
         study="\n".join((SOURCE / file).read_text(encoding="utf-8") for file in ("study.js", "study-view.js")),
