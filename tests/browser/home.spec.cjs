@@ -9,7 +9,10 @@ test('Home separates the daily outcomes without spoilers until local midnight', 
   const field = page.getByRole('combobox');
   await field.fill(item.answer);
   await field.press('Enter');
-  await page.locator('.clinic-choice').nth((item.followup.correct + 1) % 3).click();
+  await expect(page.locator('#identified-answer')).toHaveText(item.answer);
+  await page.getByRole('button', { name: 'Continue to follow-up' }).click();
+  const missed = (item.followup.correct + 1) % 3;
+  await page.locator('.clinic-choice').nth(missed).click();
 
   await page.goto('/#home');
   const cover = page.getByRole('region', { name: 'Round complete' });
@@ -25,8 +28,10 @@ test('Home separates the daily outcomes without spoilers until local midnight', 
   expect(scan.violations).toEqual([]);
 
   await result.press('Enter');
-  await expect(page.locator('#result-heading')).toHaveText(item.answer);
-  await expect(page.locator('#followup-step')).toHaveText('Follow-up incorrect');
+  await expect(page.locator('#result-heading')).toHaveText('Follow-up incorrect');
+  await expect(page.locator('#picked-answer')).toContainText(item.followup.options[missed]);
+  await expect(page.locator('#followup-step.incorrect')).toHaveText('Follow-up');
+  await expect(page.locator('.round-fireworks')).toHaveCount(0);
   await page.goto('/#home');
   await page.clock.setFixedTime(new Date('2026-12-15T08:00:00Z'));
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));

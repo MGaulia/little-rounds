@@ -54,8 +54,21 @@ test('attempts distinguish guesses from skips and each miss appears once', async
   await expect(page.getByRole('dialog')).toContainText('You’ll see the answer and a follow-up question.');
   await page.locator('[data-action=finish]').click();
   await expect(page.locator('#identification')).toContainText('Answer revealed');
+  await expect(page.locator('#clinic-prompt')).toBeVisible();
+  await expect(page.locator('.round-fireworks, [data-action=continue-followup]')).toHaveCount(0);
   await expect(page.locator('.solved')).toHaveCount(0);
   await expect(marks).toHaveCount(0);
+});
+
+test('an incorrect final guess goes straight to the decision without celebrating', async ({ page }) => {
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next clue' }).click();
+  const field = page.getByRole('combobox');
+  await field.fill('High ankle sprain');
+  await field.press('Enter');
+  await expect(page.locator('#identification')).toContainText('Unsolved');
+  await expect(page.locator('#final-miss')).toContainText('High ankle sprain');
+  await expect(page.locator('#clinic-prompt')).toBeVisible();
+  await expect(page.locator('.round-fireworks, [data-action=continue-followup]')).toHaveCount(0);
 });
 
 test('enlarged attempt marks reflow and a correct guess gets success feedback', async ({ page }) => {
@@ -67,4 +80,17 @@ test('enlarged attempt marks reflow and a correct guess gets success feedback', 
   await page.getByRole('combobox').press('Enter');
   await expect(page.locator('#identification.solved')).toContainText('Identified in 2 of 5');
   await expect(page.locator('.round-steps .solved')).toBeVisible();
+  await expect(page.locator('#result-heading')).toHaveText('Correct!');
+  await expect(page.locator('#identified-answer')).toHaveText('Lateral ankle sprain');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
+});
+
+test('a short viewport fits the celebration and Continue together', async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 360 });
+  await page.evaluate(() => document.fonts.ready);
+  const field = page.getByRole('combobox');
+  await field.fill('Lateral ankle sprain');
+  await field.press('Enter');
+  await expect(page.locator('.round-fireworks svg')).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('button', { name: 'Continue to follow-up' })).toBeInViewport({ ratio: 1 });
 });

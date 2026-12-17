@@ -31,7 +31,7 @@ async function openAnkleCase(page) {
   await page.goto('/#daily');
 }
 
-test('a correct guess and its score stay visible on solve and resume', async ({ page }) => {
+test('a correct guess pauses for recognition and a reload resumes at the follow-up', async ({ page }) => {
   await openAnkleCase(page);
   const field = page.getByRole('combobox');
   await field.fill('ankle');
@@ -40,19 +40,35 @@ test('a correct guess and its score stay visible on solve and resume', async ({ 
   await expect(page.getByRole('listbox')).toBeHidden();
   await field.fill('Lateral ankle sprain');
   await page.getByRole('button', { name: 'Guess', exact: true }).click();
-  for (const state of ['solved', 'resumed']) {
-    if (state === 'resumed') await page.reload();
-    await expect(page.locator(state === 'solved' ? '#result-heading' : '#clinic-prompt')).toBeFocused();
-    await expect(page.locator('#clinic-prompt')).toBeVisible();
-    await expect(page.locator('#result-heading')).toHaveText('Lateral ankle sprain');
-    await expect(page.locator('#identification')).toContainText('Identified in 1 of 5');
-    await checkScreen(page, state);
-    await expect(page.locator('#result-heading')).toBeInViewport({ ratio: 1 });
-    await expect(page.locator('.result-kicker')).toBeInViewport({ ratio: 1 });
-  }
+  const heading = page.locator('#result-heading');
+  const fireworks = page.locator('.round-fireworks');
+  await expect(heading).toHaveText('Correct!');
+  await expect(heading).toBeFocused();
+  await expect(heading).toHaveAccessibleDescription(/Lateral ankle sprain/);
+  await expect(heading).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('#identified-answer')).toHaveText('Lateral ankle sprain');
+  await expect(page.locator('#identification')).toContainText('Identified in 1 of 5');
+  await expect(page.locator('.result-kicker')).toBeInViewport({ ratio: 1 });
+  await expect(fireworks).toHaveAttribute('aria-hidden', 'true');
+  expect(await fireworks.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+  await expect(page.locator('#clinic-prompt, .clinic-choice')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Continue to follow-up' })).toBeVisible();
+  await checkScreen(page, 'solved with reduced motion');
+
+  await page.reload();
+  await expect(fireworks).toHaveCount(0);
+  await expect(page.locator('#clinic-prompt')).toBeFocused();
+  await expect(page.locator('#clinic-prompt')).toBeVisible();
+  await expect(heading).toHaveText('Lateral ankle sprain');
+  await expect(heading).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('#identification')).toContainText('Identified in 1 of 5');
+  await expect(page.locator('.result-kicker')).toBeInViewport({ ratio: 1 });
+  await checkScreen(page, 'resumed');
   await answerDecision(page, true);
-  await expect(page.locator('#followup-step')).toHaveText('Follow-up correct');
-  await expect(page.locator('main')).not.toContainText(/follow-up correct/i);
+  await expect(heading).toHaveText('Follow-up correct!');
+  await expect(heading).toBeFocused();
+  await expect(page.locator('#followup-step.solved')).toHaveText('Follow-up');
+  await expect(page.locator('#picked-answer, .round-fireworks')).toHaveCount(0);
   await expect(page.locator('[data-action=share]')).toBeVisible();
   await checkScreen(page, 'completed');
 });
@@ -94,26 +110,45 @@ test('Practice keeps the guessing area clear and moves round tools to the header
   await page.getByRole('button', { name: 'Keep playing' }).click();
   await expect(field).toHaveValue('trigger');
   await field.fill('trigger thumb');
-  await field.press('Enter');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  // Sample in the submit task so short animations cannot finish during a test round trip.
+  const count = await page.locator('#guess-form').evaluate(form => {
+    form.requestSubmit();
+    return document.querySelector('.round-fireworks').getAnimations({ subtree: true }).length;
+  });
+  expect(count).toBeGreaterThan(0);
+  await expect(page.locator('#result-heading')).toBeFocused();
+  await expect(page.locator('#identified-answer')).toHaveText('Pediatric trigger thumb');
+  await expect(page.locator('#clinic-prompt')).toHaveCount(0);
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Continue to follow-up' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#clinic-prompt')).toBeFocused();
+  await expect(page.locator('.round-fireworks')).toHaveCount(0);
   await expect(header.locator('#followup-step')).toHaveAttribute('aria-current', 'step');
   await expect(header.locator('#round-bookmark .bookmark')).toHaveAttribute('aria-pressed', 'true');
   await toggle.click();
   await expect(header.getByRole('button', { name: /Case notes/ })).toBeVisible();
 });
 
-test('Practice keeps the verdict in the header and the clinical details in Case notes', async ({ page }) => {
+test('Practice shows the missed choice before the best answer and keeps sources in Case notes', async ({ page }) => {
   await page.addInitScript(() => {
     const practice = { id: 'adolescent-hallux-valgus', actions: [] };
-    localStorage.setItem('little-rounds-v1', JSON.stringify({ practice }));
+    if (!localStorage.getItem('little-rounds-v1')) {
+      localStorage.setItem('little-rounds-v1', JSON.stringify({ practice }));
+    }
   });
   await page.goto('/#play');
   const field = page.getByRole('combobox');
   await field.fill('Adolescent hallux valgus');
   await field.press('Enter');
-  const { question, feedback, source } = await page.evaluate(() => {
+  await expect(page.locator('#result-heading')).toHaveText('Correct!');
+  await page.getByRole('button', { name: 'Continue to follow-up' }).click();
+  const { question, choice, feedback, source } = await page.evaluate(() => {
     const item = Rounds.byId.get('adolescent-hallux-valgus');
     return {
       question: item.followup.casePrompt,
+      choice: item.followup.options[1],
       feedback: Rounds.learning[item.id].reasons[1],
       source: item.sources[item.followup.source].url
     };
@@ -135,15 +170,29 @@ test('Practice keeps the verdict in the header and the clinical details in Case 
   await expect(page.locator('#clinic-prompt')).toHaveText(question);
 
   await page.locator('main .clinic-choice').nth(1).press('Enter');
-  await expect(page.locator('#followup-step')).toHaveText('Follow-up incorrect');
+  const verdict = page.locator('#result-heading');
+  const picked = page.locator('#picked-answer');
+  await expect(verdict).toHaveText('Follow-up incorrect');
+  await expect(verdict).toBeFocused();
+  await expect(verdict).toHaveAccessibleDescription(/You chose B.*one size longer/);
+  await expect(page.locator('#followup-step.incorrect')).toHaveText('Follow-up');
   await expect(page.locator('#identification.solved')).toBeVisible();
-  await expect(page.locator('main')).not.toContainText(/incorrect|Case notes|Suggest a correction/i);
+  await expect(page.locator('main')).not.toContainText(/Case notes|Suggest a correction/i);
+  await expect(picked).toContainText('You chose B');
+  await expect(picked).toContainText(choice);
+  expect((await verdict.boundingBox()).y).toBeLessThan((await picked.boundingBox()).y);
+  expect((await picked.boundingBox()).y).toBeLessThan((await page.locator('.decision-status').boundingBox()).y);
   await expect(page.locator('.decision-reason')).toHaveText(feedback);
   await expect(page.locator('.decision-status')).toHaveText('Best first step');
   await expect(page.locator('.takeaway')).toContainText('more room across the forefoot');
   await expect(page.locator('#round-bookmark .bookmark')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.review-note')).toBeHidden();
   await expect(page.locator('main .source-links')).toHaveCount(0);
+  await checkScreen(page, 'missed follow-up');
+  await page.reload();
+  await expect(verdict).toHaveText('Follow-up incorrect');
+  await expect(picked).toContainText(choice);
+  await expect(page.locator('.round-fireworks, main .clinic-choice')).toHaveCount(0);
   await toggle.press('Enter');
   await expect(skip).toHaveCount(0);
   await expect(menu.locator('.review-note')).toContainText('Independent clinical review pending');
@@ -316,9 +365,11 @@ test('a different answer type needs confirmation and the new verdict is visible'
   await field.fill('Lateral ankle sprain');
   await field.press('Enter');
   await expect(page.locator('.result-kicker')).toContainText('Identified in 1 of 5');
+  await expect(page.locator('#result-heading')).toBeInViewport({ ratio: 1 });
+  await page.getByRole('button', { name: 'Continue to follow-up' }).click();
   const correct = await page.evaluate(() => Rounds.byId.get('lateral-ankle-sprain').followup.correct);
   await page.locator('.clinic-choice').nth((correct + 1) % 3).click();
-  const verdict = page.locator('#followup-step');
+  const verdict = page.locator('#result-heading');
   await expect(verdict).toHaveText('Follow-up incorrect');
   await expect(verdict).toBeInViewport({ ratio: 1 });
 });
@@ -337,6 +388,8 @@ test('a blocked draft save warns next to the field and keeps the round playable'
   const answer = await page.evaluate(() => Rounds.dailyCase(Rounds.dayKey()).answer);
   await field.fill(answer);
   await field.press('Enter');
+  await expect(page.locator('#identified-answer')).toHaveText(answer);
+  await page.getByRole('button', { name: 'Continue to follow-up' }).click();
   await expect(page.locator('#result-heading')).toHaveText(answer);
   await expect(warning).toHaveCount(1);
 });
@@ -401,6 +454,7 @@ test('an archive replay, a related puzzle and a blind review leave Daily untouch
   await field.press('Enter');
   await field.fill('Lateral ankle sprain');
   await field.press('Enter');
+  await page.getByRole('button', { name: 'Continue to follow-up' }).click();
   await answerDecision(page, false);
   const original = await page.evaluate(() => JSON.parse(localStorage['little-rounds-v1']).daily);
   await page.locator('.bookmark').click();
@@ -432,7 +486,7 @@ test('an archive replay, a related puzzle and a blind review leave Daily untouch
   await expect(page.locator('#clinic-feedback')).toHaveCount(0);
   expect(await answerDecision(page, true)).toBe('lateral-ankle-sprain');
   await page.goto('/#daily');
-  await expect(page.locator('#followup-step')).toHaveText('Follow-up incorrect');
+  await expect(page.locator('#result-heading')).toHaveText('Follow-up incorrect');
   expect(await page.evaluate(() => JSON.parse(localStorage['little-rounds-v1']).daily)).toEqual(original);
 });
 

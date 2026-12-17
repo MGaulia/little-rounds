@@ -759,7 +759,7 @@ a:is(.primary,.secondary) { display: inline-flex; justify-content: center; align
 [data-stage] #site-menu[open] #menu-toggle { background: var(--tint); }
 #round-bookmark svg { width: 21px; height: 21px; }
 #round-progress { min-width: 0; }
-[data-stage="guess"] #followup-step { color: var(--muted); }
+[data-stage="guess"] #followup-step, #followup-step.upcoming { color: var(--muted); }
 #round-progress li { font: 650 1rem/1.35 var(--body); letter-spacing: -.01em; min-width: min-content; }
 #round-progress li > span[aria-hidden] { flex: none; width: 1.75rem; height: 1.75rem; }
 #round-progress .revealed > span:last-child::first-letter { text-transform: uppercase; }
@@ -812,6 +812,53 @@ body[data-stage="decision"] #main { max-width: 45rem; padding-top: clamp(2.35rem
 .result-actions { gap: .6rem 1.5rem; margin-top: 1.75rem; }
 .result-actions button { display: inline-flex; align-items: center; gap: .55rem; }
 .result-actions .primary { min-height: 52px; gap: .9rem; font: 670 1.08rem/1.3 var(--display); }
+
+/* A fresh identification stays on screen until the player is ready. */
+.correct-guess { text-align: center; padding-top: clamp(.5rem, 2vh, 2rem); }
+.round-fireworks { width: min(100%, 31.5rem); max-width: 100svh; margin: 0 auto .82rem; }
+.round-fireworks svg { display: block; width: 100%; height: auto; }
+.correct-guess #result-heading {
+  margin: 0; color: var(--positive); font: 790 min(24cqi, clamp(3.45rem, 7vw, 4.75rem))/1.04 var(--display);
+  letter-spacing: -.04em;
+}
+#identified-answer {
+  margin-top: .65rem; font: 680 clamp(1.44rem, 3.4vw, 2rem)/1.17 var(--display);
+  letter-spacing: -.022em; text-wrap: balance;
+}
+.correct-guess .primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: .7em;
+  margin-top: 2rem; padding-block: .78rem; min-height: 48px; max-width: 100%;
+  font: 680 1.04rem/1.35 var(--display); text-wrap: balance;
+}
+#result-heading.followup-verdict {
+  display: flex; align-items: center; gap: .8rem; margin-bottom: 1rem; color: var(--positive);
+  font: 740 1.5rem/1.22 var(--display); letter-spacing: -.015em;
+}
+#result-heading.missed {
+  color: var(--rust); gap: 1.1rem; font: 770 clamp(1.95rem, 3.5vw, 2.6rem)/1.08 var(--display);
+  letter-spacing: -.035em;
+}
+.followup-verdict > span {
+  flex: none; display: grid; place-items: center; width: 2.6rem; aspect-ratio: 1;
+  border-radius: 50%; background: var(--positive-fill);
+}
+.followup-verdict.missed > span { width: 3.8rem; background: var(--negative-fill); }
+.followup-verdict .icon { width: 61%; height: 61%; stroke-width: 2.45; }
+#picked-answer { margin-bottom: 1.65rem; font: 500 1.22rem/1.44 var(--body); text-wrap: pretty; }
+#picked-answer strong { font-weight: 720; }
+
+@container (max-width: 39rem) {
+  .round-fireworks { margin-bottom: .45rem; }
+  .correct-guess .primary { margin-top: 1.65rem; }
+  #result-heading.missed { gap: .8rem; margin-bottom: .9rem; font-size: clamp(var(--case-mobile-min), 7.35vw, var(--case-mobile-max)); }
+  .followup-verdict.missed > span { width: 2.68rem; }
+  #picked-answer { font-size: 1.07rem; margin-bottom: 1.35rem; }
+}
+@container (max-width: 16rem) {
+  #result-heading.followup-verdict { flex-direction: column; align-items: flex-start; font-size: min(var(--case-mobile-min), 21cqi); }
+  #identified-answer { font-size: 1.1rem; }
+}
+
 
 #overlay:has(.case-notes) {
   height: 100%; max-height: 100%; width: min(31.25rem, 100%); max-width: 100%; margin: 0 0 0 auto;
@@ -891,6 +938,8 @@ body[data-stage="decision"] #main { max-width: 45rem; padding-top: clamp(2.35rem
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .followup-verdict.missed[data-arrival] > span { animation: verdict-arrival 170ms ease-out; }
+  @keyframes verdict-arrival { from { transform: scale(.82); } }
   .active-clue[data-arrival] { animation: clue-arrival 220ms cubic-bezier(.2, .65, .3, 1); }
   @keyframes clue-arrival { from { background: var(--surface-hover); } to { background: var(--clue-fill); } }
 }
