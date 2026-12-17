@@ -43,3 +43,8 @@ jobs:
     steps:
       - id: publish
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+
+  # A deployment dispatched with GITHUB_TOKEN can suppress workflow_run events.
+  verify:
+    needs: deploy
+    uses: ./.github/workflows/monitor.yml
