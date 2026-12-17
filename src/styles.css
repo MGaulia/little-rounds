@@ -108,6 +108,7 @@ button, label, summary { line-height: 1.35; }
 #site-menu { position: relative; margin-inline-start: auto; }
 @media (scripting: none) {
   .masthead .st-nav { display: none; }
+  noscript { display: block; }
 }
 #menu-toggle {
   display: flex; align-items: center; gap: 9px; min-height: 44px; padding: .5rem .55rem;
