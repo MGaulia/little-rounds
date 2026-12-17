@@ -75,6 +75,27 @@
   const say = txt => {
     $('#announcer').textContent = txt;
   };
+
+  const countEndpoint = 'https://little-rounds-counts.mgmgmgmgmgmgmgmgmg.chatgpt.site/count';
+  const countNames = new Set([
+    'daily_start', 'daily_solved', 'daily_revealed', 'daily_correct', 'daily_incorrect', 'daily_copy',
+    'practice_start', 'practice_solved', 'practice_revealed', 'practice_correct', 'practice_incorrect', 'practice_copy',
+    'clinic_correct', 'clinic_incorrect'
+  ]);
+
+  // Count completed actions only. Never queue a request or send player or case data.
+  async function countAction(name) {
+    if (!countNames.has(name) || !rounds.questionFile || location.origin !== 'https://playlittlerounds.com') return;
+    try {
+      if (navigator.onLine === false || navigator.globalPrivacyControl) return;
+      if ([navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack].some(value => value === '1' || value === 'yes')) return;
+      await fetch(countEndpoint, {
+        method: 'POST', body: name, headers: { 'Content-Type': 'text/plain' },
+        credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error', keepalive: true
+      });
+    } catch { /* Counting is optional and must never interrupt play. */ }
+  }
+
   const fresh = () => ({
     daily: {},
     practice: null,
@@ -760,6 +781,8 @@
     if (page === 'session') {
       if (id === protectedDaily() || !study.answer(id, pick)) return sessionChanged();
       saveClinic(id, pick);
+      const item = rounds.byId.get(id) || rounds.questions.find(question => question.id === id);
+      if (item) countAction(pick === item.followup.correct ? 'clinic_correct' : 'clinic_incorrect');
       drawQuestion('#clinic-feedback');
       return;
     }
@@ -777,6 +800,8 @@
     }
     study.record(item, pick);
     saveClinic(id, pick);
+    const mode = page === 'questions' ? 'clinic' : page === 'daily' ? 'daily' : 'practice';
+    countAction(mode + (pick === item.followup.correct ? '_correct' : '_incorrect'));
     drawQuestion(page === 'questions' ? '#clinic-feedback' : '#result-heading');
   }
 
@@ -1256,6 +1281,9 @@
     writeDraft(page, current, '');
     practiceNotice = '';
     save();
+    const mode = page === 'daily' ? 'daily' : 'practice';
+    if (current.actions.length === 1) countAction(mode + '_start');
+    if (rounds.done(current)) countAction(mode + (rounds.won(current) ? '_solved' : '_revealed'));
     if (rounds.won(current)) celebratingRound = current;
     render();
     if (current === celebratingRound) {
@@ -1339,7 +1367,7 @@
       <li>Enter a name or abbreviation. The first clue is free. You have five attempts. Use one to guess or get the next clue.</li>
       <li>Answer the case follow-up to finish the round. It won’t change your five-clue score.</li></ol>
       <p class="modal-note">A new Daily round starts at local midnight. In Practice, you can skip a whole puzzle and draw another. Only completed rounds count toward your statistics. In Clinic Q&amp;A, choose an answer to a clinical scenario.</p>
-      <p class="modal-note">Find your bookmarks, missed questions and past Daily rounds in Practice. Question sessions save your place in this browser and leave your Daily score unchanged.</p>`);
+      <p class="modal-note">Find your bookmarks, missed questions and past Daily rounds in Practice. Question sessions save your place in this browser and leave your Daily score unchanged.${rounds.questionFile ? ' <a class="privacy-link" href="/how-to-play/#privacy" target="_blank" rel="noopener noreferrer">Privacy and how to opt out<span class="sr"> (opens in a new tab)</span></a>' : ''}</p>`);
   }
 
   function statistics() {
@@ -1367,6 +1395,7 @@
       '\nhttps://playlittlerounds.com/';
     try {
       await navigator.clipboard.writeText(msg);
+      countAction(isDaily ? 'daily_copy' : 'practice_copy');
       const status = $('#share-state');
       if (status) status.textContent = 'Result and game link copied without spoilers.';
     } catch {
