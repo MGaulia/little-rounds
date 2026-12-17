@@ -106,6 +106,9 @@ button, label, summary { line-height: 1.35; }
   content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: currentColor;
 }
 #site-menu { position: relative; margin-inline-start: auto; }
+@media (scripting: none) {
+  .masthead .st-nav { display: none; }
+}
 #menu-toggle {
   display: flex; align-items: center; gap: 9px; min-height: 44px; padding: .5rem .55rem;
   list-style: none; color: var(--ink); font-size: var(--size-control); font-weight: 600;

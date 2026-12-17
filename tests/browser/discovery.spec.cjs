@@ -50,6 +50,7 @@ test.describe('Public pages without JavaScript', () => {
       await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/favicon.svg');
       const verification = page.locator('head meta[name="google-site-verification"]');
       if (path === '/') {
+        await expect(page.locator('.masthead .st-nav')).toBeHidden();
         expect(webPage.mainEntity).toMatchObject({
           '@type': 'Game', '@id': origin + '/#game', isAccessibleForFree: true,
           subjectOf: { '@id': origin + guide },
