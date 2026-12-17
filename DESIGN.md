@@ -131,6 +131,8 @@ rounded:
   field: "12px"
   panel: "18px"
   sheet: "26px"
+  decision: "22px"
+  choice: "15px"
   action: "999px"
   meter: "2px"
   circle: "50%"
@@ -172,17 +174,17 @@ A short clinical case sheet for pediatric physiotherapists. Start with the famil
 
 ## Colors
 
-Use plum for actions, peach for the case and blue for the current clue. Show an incorrect choice in a separate warm panel before the green panel with the correct answer and its source. Label each outcome in words. Use faint rules as dividers and darker edges on controls.
+Use plum for actions, peach for the case and blue for the current clue. In Daily and Practice, label both outcomes in the header. Use green for a correct follow-up and blue to explain a missed choice. Reserve rust for actual errors. Clinic Q&A shows the selected answer and the correct answer separately. Use faint rules as dividers and darker edges on controls.
 
 ## Typography
 
 Bricolage Grotesque sets headings, questions and key labels. DM Sans sets clues, controls, and citations. The fonts are local and included in the offline build.
 
-Set the scenario more quietly than the question it leads to. Keep body text in sentence case, allow clinical names to wrap, and hold prose near 68 characters across.
+Keep the family’s opening scenario quieter than its question. Give the clinical context and question equal emphasis during a round follow-up. Keep body text in sentence case, allow clinical names to wrap, and hold prose near 68 characters across.
 
 ## Layout
 
-On Home, frame the daily case with the foam play equipment photo and put the other three modes directly below. During play, keep the case beside the current clue and guess controls on wide screens. Stack them in reading order when space is tight or the text is enlarged. Show steps in order and open a resumed follow-up at the decision. Practice, Clinic Q&A, and Sources put filters near their results.
+On Home, frame the daily case with the foam play equipment photo and put the other three modes directly below. During play, keep the case beside the current clue and guess controls on wide screens. Stack them in reading order when space is tight or the text is enlarged. For follow-ups, move progress and the bookmark to the header. Keep one centered column up to 45rem wide. Open a resumed follow-up at the decision. Practice, Clinic Q&A, and Sources put filters near their results.
 
 ## Elevation & Depth
 
@@ -196,7 +198,7 @@ Use fully rounded primary actions, softer corners on fields and panels, and the 
 
 - **Current clue.** Group the current clue number, label, and text on a blue background. Keep earlier observations and attempts in a chronological disclosure. A brief tint change marks a new clue, with the same final state under reduced motion.
 - **Guess controls.** Group label, input, and action. Keep suggestions in the visible viewport and explain how to recover from an invalid guess.
-- **Clinical choices.** Lead with the player’s outcome and show the selected answer. Explain the correct clinical decision and link its source with the publisher. Keep the full choice list available for review.
+- **Clinical choices.** After a round, show the best answer and one explanation. The three-dot menu holds the clinical review notice, correction link and Case notes. Put the selected answer, full choice review and evidence in Case notes, with the designated source first.
 - **Sources.** Pair references with publishers and let people clear active filters.
 - **Focus.** Provide a visible outline and at least 44px targets for frequently used controls.
 

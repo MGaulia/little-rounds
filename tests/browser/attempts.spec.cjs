@@ -61,6 +61,6 @@ test('enlarged attempt marks reflow and a correct guess gets success feedback', 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
   await page.getByRole('combobox').fill('Lateral ankle sprain');
   await page.getByRole('combobox').press('Enter');
-  await expect(page.locator('#identification.solved')).toContainText('Solved in 2 of 5');
+  await expect(page.locator('#identification.solved')).toContainText('Identified in 2 of 5');
   await expect(page.locator('.round-steps .solved')).toBeVisible();
 });
