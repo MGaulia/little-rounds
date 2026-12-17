@@ -1,8 +1,16 @@
 const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
 const { existsSync, readdirSync, readFileSync } = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
 const { html, catalog, openGame } = require('./browser.cjs');
+
+// Simulate another release through the real build mapping without editing the case files.
+function release(data) {
+  const script = 'import json,sys\nfrom scripts.build import choice_keys\nprint(json.dumps(choice_keys(json.load(sys.stdin))))';
+  const keys = execFileSync('python3', ['-c', script], { cwd: path.join(__dirname, '..'), input: JSON.stringify(data) });
+  return JSON.stringify({ ...data, choiceKeys: JSON.parse(keys) });
+}
 
 function submitGuess(game, answer) {
   game.input('answer-field', answer);
@@ -193,7 +201,7 @@ test('new case files appear in practice, guesses and Clinic Q&A', () => {
     topic: 'Cardiorespiratory', category: 'Assessment', question: 'Which fixture assessment fits?'
   };
   const previous = openGame();
-  const data = JSON.stringify({ ...catalog, puzzles: [...catalog.puzzles, item] });
+  const data = release({ ...catalog, puzzles: [...catalog.puzzles, item] });
   // Keep the practice draw deterministic if the topic already contains other cases.
   const storage = new Map([['little-rounds-v1', JSON.stringify({ seen: Array.from(previous.rounds.byId.keys()) })]]);
   const game = openGame(storage, '#practice', data);
@@ -660,15 +668,16 @@ for (const mode of ['daily', 'practice']) {
       const choice = solve ? wrong : correct;
       game.pick(item.id, choice);
       assert.match(game.page(), choice === correct ? /Follow-up correct!/ : /Follow-up incorrect/);
-      assert.equal(current().followupAnswer, choice);
-      assert.equal(game.answers().answers[item.id], choice);
+      const choiceKey = game.rounds.choiceKey(item.id, choice);
+      assert.equal(current().followupAnswer, choiceKey);
+      assert.equal(game.answers().answers[item.id], choiceKey);
       assert.equal(game.rounds.complete(current()), true);
       assertFollowupLayout(game, nextAction, true);
 
       game.pick(item.id, (choice + 1) % item.followup.options.length);
       staleTab.pick(item.id, (choice + 1) % item.followup.options.length);
       game = game.reload();
-      assert.equal(current().followupAnswer, choice);
+      assert.equal(current().followupAnswer, choiceKey);
       assert.equal(game.study.data.latest[item.id], choice);
       assert.equal(game.study.data.identification[item.id], solve);
       assertFollowupLayout(game, nextAction, true);
@@ -936,7 +945,7 @@ test('clinic choices cite the rationale, support retries and keep an independent
     assert.doesNotMatch(game.page(), /id="clinic-feedback"/);
     const wrong = (q.correct + 1) % q.options.length;
     game.pick(item.id, wrong);
-    assert.equal(game.answers().answers[item.id], wrong);
+    assert.equal(game.answers().answers[item.id], game.rounds.choiceKey(item.id, wrong));
     assert.match(game.page(), /class="chosen-answer"><strong>Your answer · Incorrect/);
     assert.match(game.page(), /Correct answer/);
     assert(game.page().includes(item.sources[q.source].url.replace(/&/g, '&amp;')));
@@ -944,7 +953,7 @@ test('clinic choices cite the rationale, support retries and keep an independent
     assert.equal(game.answers().answers[item.id], undefined);
     game.pick(item.id, q.correct);
     assert.match(game.page(), /class="decision-status">Your answer · Correct/);
-    assert.equal(game.answers().answers[item.id], q.correct);
+    assert.equal(game.answers().answers[item.id], game.rounds.choiceKey(item.id, q.correct));
   }
   assert.equal(Object.keys(game.answers().answers).length, items.length);
   game = game.reload();
@@ -975,7 +984,7 @@ test('standalone questions join their sets, retain mixed progress and stay out o
     sources: legacy.sources,
     followup: { ...legacy.followup, prompt: 'Which next step belongs to the fixture decision?' }
   };
-  const data = JSON.stringify({ ...catalog, questions: [...catalog.questions, item] });
+  const data = release({ ...catalog, questions: [...catalog.questions, item] });
   // A device with an in-progress word puzzle and an answer from the original clinic deck.
   baseline.action('skip');
   const wordSave = baseline.storage.get('little-rounds-v1');
@@ -998,13 +1007,126 @@ test('standalone questions join their sets, retain mixed progress and stay out o
   assert.equal(game.answers().id, item.id);
   assert(caseCopy(game.page()).includes(item.followup.prompt));
   assert.match(game.page(), /class="decision-status">Your answer · Correct/);
-  assert.deepEqual(game.answers().answers, { ...oldAnswers, [item.id]: item.followup.correct });
+  const choiceKey = game.rounds.choiceKey(item.id, item.followup.correct);
+  assert.equal(typeof choiceKey, 'string');
+  assert.deepEqual(game.answers().answers, { ...oldAnswers, [item.id]: choiceKey });
   game.action('retry-clinic', item.id);
   assert.deepEqual(game.answers().answers, oldAnswers);
   assert.equal(game.storage.get('little-rounds-v1'), wordSave);
   assert.equal(game.rounds.dailyCase(today).id, daily.id);
   assert.deepEqual(Array.from(game.rounds.cases, c => c.id), Array.from(baseline.rounds.cases, c => c.id));
   assert.equal(game.rounds.byId.has(item.id), false);
+});
+
+function rotateChoices(data, item) {
+  const q = item.followup;
+  const order = [2, 0, 1];
+  q.options = order.map(i => q.options[i]);
+  q.correct = order.indexOf(q.correct);
+  const notes = data.learning[item.id];
+  if (notes) notes.reasons = order.map(i => notes.reasons[i]);
+}
+
+test('published choices survive a reorder in Daily, Practice, Clinic, review and session history', () => {
+  const date = '2026-12-14';
+  const extra = 'aac-backup-for-pool';
+  const daily = { [date]: { id: 'gmfm', actions: ['gmfm'], followupAnswer: 2 } };
+  const practice = { id: 'aims', actions: ['aims'], followupAnswer: 0 };
+  const answers = { gmfm: 2, aims: 0, [extra]: 2 };
+  const session = { ids: Object.keys(answers), picks: Object.values(answers), index: 3 };
+  const storage = new Map([
+    ['little-rounds-v1', JSON.stringify({ daily, practice, completedPractice: 1 })],
+    ['little-rounds-questions-v1', JSON.stringify({ set: 'all', id: extra, answers })],
+    ['little-rounds-study-v1', JSON.stringify({ latest: answers, session })]
+  ]);
+  const data = structuredClone(catalog);
+  const items = data.banks.assessments.concat(data.questions).filter(item => session.ids.includes(item.id));
+  for (const item of items) rotateChoices(data, item);
+  const game = openGame(storage, '#daily', release(data), date);
+  assert.match(game.page(), /Follow-up correct!/);
+  game.navigate('play');
+  assert.match(game.page(), /Follow-up incorrect/);
+  assert.match(game.page(), /You chose B<\/strong> · Grasping and transferring objects/);
+  game.navigate('questions');
+  assert.match(game.page(), /Your answer · Incorrect<\/strong> Ask his parent/);
+  game.navigate('review');
+  assert(game.page().includes(`data-case="${extra}"`));
+  assert(game.page().includes('data-case="aims"'));
+  assert(!game.page().includes('data-case="gmfm"'));
+  game.navigate('session');
+  assert.match(game.page(), /You got 1 of 3 correct/);
+  assert.deepEqual(Array.from(game.study.data.session.picks), [0, 1, 0]);
+
+  // A retry and unrelated saves in the newer release still write the original keys.
+  game.navigate('questions');
+  game.action('retry-clinic', extra);
+  game.pick(extra, 2);
+  assert.deepEqual(game.answers().answers, { ...answers, [extra]: 1 });
+  assert.deepEqual(JSON.parse(storage.get(game.study.key)).session, session);
+  game.navigate('practice');
+  game.practice();
+  assert.deepEqual(game.saved().daily, daily);
+  assert.match(openGame(storage, '#questions', undefined, date).page(), /Your answer · Correct/);
+});
+
+test('new choice keys survive reordering and a save before the Clinic download', () => {
+  const data = structuredClone(catalog);
+  const item = { ...structuredClone(data.questions[0]), id: 'fixture-new-choice-keys' };
+  data.questions.push(item);
+  const storage = new Map();
+  const game = openGame(storage, '#questions', release(data));
+  game.change('clinic-set', 'all');
+  game.action('jump-clinic', item.id);
+  game.pick(item.id, item.followup.correct);
+  const key = game.answers().answers[item.id];
+  assert.equal(typeof key, 'string');
+  assert.equal(game.rounds.choiceIndex(item.id, 0), undefined);
+  assert.equal(game.rounds.choiceIndex('removed-question', 0), undefined);
+  rotateChoices(data, item);
+  const reordered = release(data);
+  const hosted = JSON.parse(reordered);
+  hosted.questionIds = hosted.questions.map(q => q.id);
+  delete hosted.questions;
+  const beforeFetch = openGame(storage, '#daily', JSON.stringify(hosted));
+  const puzzle = beforeFetch.rounds.dailyCase(beforeFetch.rounds.dayKey());
+  submitGuess(beforeFetch, puzzle.answer);
+  beforeFetch.action('continue-followup');
+  beforeFetch.pick(puzzle.id, puzzle.followup.correct);
+  assert.equal(beforeFetch.answers().answers[item.id], key);
+  const reopened = openGame(storage, '#questions', reordered);
+  assert.equal(reopened.study.data.latest[item.id], item.followup.correct);
+  assert.match(reopened.page(), /Your answer · Correct/);
+});
+
+test('retired choices keep round credit and requeue only affected session questions', () => {
+  const date = '2026-12-14';
+  const data = structuredClone(catalog);
+  const gmfm = data.banks.assessments.find(item => item.id === 'gmfm');
+  gmfm.followup.options[2] = 'Replacement choice';
+  const daily = { [date]: { id: 'gmfm', actions: ['gmfm'], followupAnswer: 2 } };
+  const answers = { gmfm: 2, aims: 1 };
+  const session = { ids: ['gmfm', 'aims'], picks: [2, 1], index: 2 };
+  const storage = new Map([
+    ['little-rounds-v1', JSON.stringify({ daily })],
+    ['little-rounds-questions-v1', JSON.stringify({ set: 'all', id: 'gmfm', answers })],
+    ['little-rounds-study-v1', JSON.stringify({ latest: answers, session })]
+  ]);
+  const game = openGame(storage, '#daily', release(data), date);
+  assert.doesNotMatch(game.page(), /id="clinic-feedback"/);
+  assert.match(game.page(), /data-action="share"/);
+  assert.equal(game.rounds.complete(game.rounds.cleanRound(daily[date])), true);
+  game.navigate('questions');
+  assert.doesNotMatch(game.page(), /id="clinic-feedback"/);
+  assert.equal(game.study.data.latest.gmfm, undefined);
+  assert.equal(game.study.data.latest.aims, 1);
+  assert.deepEqual(Array.from(game.study.data.session.ids), ['aims', 'gmfm']);
+  assert.deepEqual(Array.from(game.study.data.session.picks), [1]);
+  assert.equal(game.study.data.session.index, 1);
+  game.navigate('session');
+  game.pick('gmfm', 2);
+  assert.equal(typeof game.answers().answers.gmfm, 'string');
+  assert.match(game.reload().page(), /Your answer · Correct/);
+  assert.doesNotMatch(openGame(storage, '#questions', undefined, date).page(), /id="clinic-feedback"/);
 });
 
 test('completed daily and practice rounds from older saves keep their completion and counts', () => {

@@ -108,6 +108,28 @@ def json_bytes(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").encode("utf-8")
 
 
+def choice_keys(catalog):
+    """Keep published numeric keys stable. New options use a key independent of position."""
+    legacy = read_json(CONTENT / "legacy-choices.json")
+    changed = {}
+    items = [case for bank in catalog["banks"].values() for case in bank]
+    for item in items + catalog["puzzles"] + catalog["questions"]:
+        key = item["id"]
+        original = legacy.get(key, [])
+        question = item["followup"]
+        keys = []
+        for index, text in enumerate(question["options"]):
+            # A changed verdict must not silently regrade the original response.
+            identity = [key, text, index == question["correct"]]
+            digest = hashlib.sha256(json_bytes(identity)).hexdigest()[:16]
+            keys.append(original.index(digest) if digest in original else digest)
+        if len(keys) != 3 or len(set(keys)) != 3:
+            raise ValueError(f"{key} needs three distinct choice keys")
+        if keys != [0, 1, 2]:
+            changed[key] = keys
+    return changed
+
+
 ORIGIN = "https://playlittlerounds.com"
 PAGES = {
     "/": (
@@ -194,6 +216,8 @@ def public_assets(fonts, styles):
 def build(hosted=False):
     catalog = load_catalog()
     catalog["learning"] = load_learning(catalog)
+    # Progress can be saved before the standalone Clinic questions are fetched.
+    catalog["choiceKeys"] = choice_keys(catalog)
     assets = {}
     if hosted:
         assets["little-rounds.jpg"] = (SOURCE / "assets" / "little-rounds.jpg").read_bytes()

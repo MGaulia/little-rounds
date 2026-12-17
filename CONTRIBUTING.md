@@ -47,6 +47,12 @@ Add an entry with the same ID in `content/learning/puzzles.json` for a puzzle or
 
 Choose two distinct `related` IDs that teach a useful comparison or next step. Puzzles link to other puzzles. For a puzzle, set `clue` to the number (1–5) of the most useful distinguishing finding. Compare the two cases in the built game and check that the clinical sources still support the contrast.
 
+### Preserve saved answers
+
+When reordering published choices, move each option and its reason together and update `correct`. Keep the item ID and option text unchanged. The build matches saved choices by item ID, exact text and whether the choice was correct. New questions need no extra fields. Leave `content/legacy-choices.json` unchanged. It records the original choice order for browsers that saved only a number.
+
+Changing the text or verdict of a choice retires that choice, even for a punctuation edit. Players keep completed round credit and can answer the revised question again. Sessions bring back affected questions and keep the other answers. Use a new item ID for a different clinical decision.
+
 When a release changes the Daily order, preserve affected past dates in the `archive` map of `content/rotation.json` using the previously published IDs. Previously played dates use each player's own saved ID first. This map only affects replays.
 
 ## Item-writing checklist

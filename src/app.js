@@ -118,7 +118,8 @@
 
   function save() {
     try {
-      localStorage.setItem(key, JSON.stringify(state));
+      const daily = Object.fromEntries(Object.entries(state.daily).map(([date, round]) => [date, rounds.storedRound(round)]));
+      localStorage.setItem(key, JSON.stringify({ ...state, daily, practice: rounds.storedRound(state.practice) }));
     } catch {
       storageAvailable = false;
       warnAboutStorage();
@@ -463,14 +464,10 @@
     } catch {
       raw = null;
     }
-    const answers = Object.create(null);
-    for (const [id, choice] of Object.entries(raw?.answers || {})) {
-      if (clinicIds.has(id) && Number.isInteger(choice) && choice >= 0 && choice < 3) answers[id] = choice;
-    }
     return {
       set: Object.hasOwn(questionSets, raw?.set) ? raw.set : 'everyday',
       id: clinicIds.has(raw?.id) ? raw.id : null,
-      answers
+      answers: rounds.readAnswers(raw?.answers)
     };
   }
   const study = window.createStudy(rounds, warnAboutStorage);
@@ -484,7 +481,7 @@
     if (id && choice === undefined) delete clinic.answers[id];
     else if (id && clinic.answers[id] === undefined) clinic.answers[id] = choice;
     try {
-      localStorage.setItem(clinicKey, JSON.stringify(clinic));
+      localStorage.setItem(clinicKey, JSON.stringify({ ...clinic, answers: rounds.storedAnswers(clinic.answers) }));
     } catch {
       clinicStored = false;
       warnAboutStorage();

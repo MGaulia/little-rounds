@@ -13,9 +13,28 @@ window.createStudy = function createStudy(rounds, warn) {
     if (!Array.isArray(raw?.ids) || !Array.isArray(raw.picks)) return null;
     const { ids, picks, index } = raw;
     if (!ids.length || ids.length > 20 || validIds(ids, questions).length !== ids.length ||
-        !picks.every(validPick) || picks.length > ids.length ||
+        picks.length > ids.length || !picks.every(rounds.validChoiceKey) ||
         !Number.isInteger(index) || index < 0 || index > picks.length || picks.length > index + 1) return null;
-    return { ids, picks, index };
+    // Requeue retired choices without losing the other answers or advancing past feedback.
+    const answered = [], remaining = [], choices = [];
+    let position = 0;
+    for (const [i, id] of ids.entries()) {
+      const choice = rounds.choiceIndex(id, picks[i]);
+      if (choice === undefined) {
+        remaining.push(id);
+      } else {
+        answered.push(id);
+        choices.push(choice);
+        if (i < index) position++;
+      }
+    }
+    return { ids: answered.concat(remaining), picks: choices, index: position };
+  }
+
+  function storedSession(session) {
+    if (!session) return null;
+    const picks = session.picks.map((index, i) => rounds.choiceKey(session.ids[i], index));
+    return { ...session, picks };
   }
 
   function read() {
@@ -27,7 +46,7 @@ window.createStudy = function createStudy(rounds, warn) {
       cases: validIds(raw?.cases, rounds.byId),
       questions: validIds(raw?.questions, questions),
       identification: entries(raw?.identification, rounds.byId, value => typeof value === 'boolean'),
-      latest: entries(raw?.latest, questions, validPick),
+      latest: rounds.readAnswers(raw?.latest),
       session: restoreSession(raw?.session)
     };
   }
@@ -42,7 +61,9 @@ window.createStudy = function createStudy(rounds, warn) {
     if (expected !== undefined && JSON.stringify(data.session) !== JSON.stringify(expected)) return false;
     change(data);
     try {
-      localStorage.setItem(key, JSON.stringify(data));
+      localStorage.setItem(key, JSON.stringify({
+        ...data, latest: rounds.storedAnswers(data.latest), session: storedSession(data.session)
+      }));
     } catch {
       writable = false;
       warn();
