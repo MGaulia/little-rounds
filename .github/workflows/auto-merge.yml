@@ -1,0 +1,77 @@
+name: Auto-merge our PRs
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, ready_for_review, synchronize]
+  workflow_run:
+    workflows: [Check game]
+    types: [completed]
+    branches-ignore: [main]
+
+permissions: {}
+
+jobs:
+  merge:
+    if: >-
+      github.event_name == 'pull_request_target' &&
+      !github.event.pull_request.draft &&
+      github.event.pull_request.user.id == github.event.repository.owner.id &&
+      github.event.pull_request.head.repo.id == github.event.repository.id
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # Both triggers use trusted workflow code. Never check out or run PR code here.
+      - name: Enable native squash auto-merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          EXPECTED: ${{ github.event.pull_request.head.sha }}
+        run: |
+          pr=$(gh pr view "$PR" --json state,isDraft,headRefOid,baseRefName,autoMergeRequest)
+          if jq -e --arg sha "$EXPECTED" '
+            .state == "OPEN" and .baseRefName == "main" and .headRefOid == $sha
+            and (.isDraft | not) and .autoMergeRequest == null
+          ' <<<"$pr" >/dev/null; then
+            gh pr merge "$PR" --auto --squash --match-head-commit "$EXPECTED"
+          fi
+
+  publish:
+    # A merge by GITHUB_TOKEN can suppress the normal push deployment. Check after
+    # enrollment (already green) and after CI finishes, including successful reruns.
+    needs: merge
+    if: >-
+      !cancelled() && (needs.merge.result == 'success' ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.id == github.event.repository.id))
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    concurrency: publish-if-missing-${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha }}
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: write
+    steps:
+      - name: Publish only the matching merge at the tip of main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EXPECTED: ${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha }}
+          OWNER_ID: ${{ github.event.repository.owner.id }}
+          REPO_ID: ${{ github.event.repository.id }}
+        run: |
+          sleep 15
+          head=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
+          prs=$(gh api "repos/$GH_REPO/commits/$head/pulls")
+          jq -e --arg sha "$EXPECTED" --arg head "$head" --argjson owner "$OWNER_ID" --argjson repo "$REPO_ID" '
+            any(.[]; .merged_at != null and .merge_commit_sha == $head and .base.ref == "main"
+              and .user.id == $owner and .head.repo.id == $repo and .head.sha == $sha)
+          ' <<<"$prs" >/dev/null || exit 0
+          runs=$(gh api "repos/$GH_REPO/actions/workflows/pages.yml/runs?head_sha=$head" --jq .total_count)
+          if [[ "$runs" == 0 ]]; then
+            gh workflow run pages.yml --ref main
+          fi
