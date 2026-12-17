@@ -38,9 +38,13 @@ test('attempts distinguish guesses from skips and each miss appears once', async
   await expect(marks.nth(1)).toHaveClass('skipped');
   await expect(marks.nth(2)).toHaveClass('current');
   await expect(next).toHaveAccessibleDescription('3 attempts left. A clue uses 1.');
-  await page.locator('.round-help [data-action=help]').click();
+  const toggle = page.locator('#menu-toggle');
+  await toggle.press('Enter');
+  await expect(page.locator('#site-menu [data-action=skip-puzzle]')).toHaveCount(0);
+  await page.getByRole('button', { name: 'How to play' }).click();
   await expect(page.getByRole('dialog')).toContainText('You have five attempts.');
   await page.keyboard.press('Escape');
+  await expect(toggle).toBeFocused();
   await next.click();
   await next.click();
   await expect(marks.last()).toHaveClass('current');

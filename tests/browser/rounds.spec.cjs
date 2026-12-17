@@ -57,6 +57,50 @@ test('a correct guess and its score stay visible on solve and resume', async ({ 
   await checkScreen(page, 'completed');
 });
 
+test('Practice keeps the guessing area clear and moves round tools to the header', async ({ page }) => {
+  await page.addInitScript(() => {
+    const practice = { id: 'pediatric-trigger-thumb', actions: [] };
+    localStorage.setItem('little-rounds-v1', JSON.stringify({ practice }));
+  });
+  await page.goto('/#play');
+  const header = page.getByRole('banner');
+  const main = page.getByRole('main');
+  const field = page.getByRole('combobox', { name: 'Name the condition' });
+  await expect(main.locator('#case-title')).toContainText('When my toddler opens their hand');
+  await expect(header.locator('.brand-context')).toHaveText('Mixed practice');
+  await expect(header.locator('#round-progress [aria-current=step]')).toContainText('Identify');
+  await expect(header.locator('#followup-step')).toContainText('Follow-up');
+  await expect(main).not.toContainText(/Identify the answer|Case follow-up|The first clue is free|How to play|Bookmark case|Skip this puzzle/);
+  await expect(field).toHaveAccessibleDescription(/abbreviation/i);
+  await expect(page.getByRole('button', { name: 'Next clue' })).toHaveAccessibleDescription(/5 attempts left/);
+  // The descriptions remain available to assistive technology without taking up a line.
+  await expect(page.locator('#answer-format')).toBeHidden();
+  await expect(page.locator('#skip-cost')).toBeHidden();
+  await checkScreen(page, 'first practice clue');
+
+  const bookmark = header.getByRole('button', { name: 'Bookmark case' });
+  await bookmark.click();
+  await field.fill('trigger');
+  await field.press('Escape');
+  const toggle = header.locator('#menu-toggle');
+  await toggle.click();
+  await expect(header.locator('[data-action=case-notes]')).toHaveCount(0);
+  await header.getByRole('button', { name: 'How to play' }).click();
+  await expect(page.getByRole('dialog', { name: 'How to play' })).toContainText('The first clue is free.');
+  await page.keyboard.press('Escape');
+  await expect(toggle).toBeFocused();
+  await toggle.click();
+  await header.getByRole('button', { name: 'Skip this puzzle' }).click();
+  await page.getByRole('button', { name: 'Keep playing' }).click();
+  await expect(field).toHaveValue('trigger');
+  await field.fill('trigger thumb');
+  await field.press('Enter');
+  await expect(header.locator('#followup-step')).toHaveAttribute('aria-current', 'step');
+  await expect(header.locator('#round-bookmark .bookmark')).toHaveAttribute('aria-pressed', 'true');
+  await toggle.click();
+  await expect(header.getByRole('button', { name: /Case notes/ })).toBeVisible();
+});
+
 test('Practice keeps the verdict in the header and the clinical details in Case notes', async ({ page }) => {
   await page.addInitScript(() => {
     const practice = { id: 'adolescent-hallux-valgus', actions: [] };
@@ -123,7 +167,9 @@ test('Practice keeps the verdict in the header and the clinical details in Case 
   await expect(toggle).toBeFocused();
   await page.getByRole('button', { name: 'Next puzzle' }).click();
   await expect(page.locator('#case-title')).toBeFocused();
-  await expect(page.locator('#followup-step')).toHaveCount(0);
+  await expect(page.locator('#round-progress [aria-current=step]')).toContainText('Identify');
+  await expect(page.locator('#followup-step')).not.toContainText(/correct/i);
+  await expect(page.locator('[data-action=case-notes]')).toHaveCount(0);
 });
 
 test('a factual correction names the missed value and keeps navigation reachable at 200%', async ({ page }) => {

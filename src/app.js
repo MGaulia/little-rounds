@@ -7,6 +7,7 @@
   const siteMenu = $('#site-menu');
   const destinations = $('#menu-destinations');
   const navigation = $('#menu-navigation');
+  const helpButton = $('#site-menu [data-action="help"]');
   let positionNavigation;
   if (window.ResizeObserver) {
     const nav = $('.st-nav');
@@ -267,8 +268,8 @@
   function roundSteps() {
     if (!rounds.done(current)) {
       return `<ol class="round-steps" role="list" aria-label="Round steps">
-        <li aria-current="step"><span aria-hidden="true">1</span>Identify the answer</li>
-        <li><span aria-hidden="true">2</span>Case follow-up</li>
+        <li aria-current="step"><span aria-hidden="true">1</span>Identify</li>
+        <li id="followup-step"><span aria-hidden="true">2</span>Follow-up</li>
       </ol>`;
     }
     const solved = rounds.won(current);
@@ -290,22 +291,30 @@
   }
 
   function updateMasthead() {
-    const decision = (page === 'play' || page === 'daily') && rounds.done(current);
-    document.body.dataset.stage = decision ? 'decision' : '';
-    $('.brand-context').textContent = decision ? editionName() : 'Pediatric physiotherapy';
+    const inRound = page === 'play' || page === 'daily';
+    const guessing = inRound && !rounds.done(current);
+    if (inRound) document.body.dataset.stage = guessing ? 'guess' : 'decision';
+    else delete document.body.dataset.stage;
+    $('.brand-context').textContent = inRound ? editionName() : 'Pediatric physiotherapy';
     const progress = $('#round-progress');
     const actions = $('#round-menu');
     const bookmark = $('#round-bookmark');
-    progress.hidden = actions.hidden = bookmark.hidden = navigation.hidden = !decision;
-    destinations.hidden = decision;
+    progress.hidden = actions.hidden = bookmark.hidden = navigation.hidden = !inRound;
+    destinations.hidden = inRound;
+    navigation.textContent = guessing ? 'Navigation' : 'Navigation and help';
     navigation.setAttribute('aria-expanded', 'false');
+    // Keep the rules one tap inside the menu while the player is guessing.
+    const helpAnchor = guessing ? actions : $('#site-menu [data-action="stats"]');
+    if (helpButton.parentElement !== helpAnchor.parentElement) helpAnchor.before(helpButton);
     positionNavigation?.();
-    progress.innerHTML = decision ? roundSteps() : '';
-    bookmark.innerHTML = decision ? views.bookmark('cases', puzzle.id) : '';
-    actions.innerHTML = decision ? `
+    progress.innerHTML = inRound ? roundSteps() : '';
+    bookmark.innerHTML = inRound ? views.bookmark('cases', puzzle.id) : '';
+    const skip = page === 'play' && !rounds.complete(current) ? skipPuzzleButton : '';
+    // Case notes contain the answer and must not enter the DOM until identification ends.
+    actions.innerHTML = inRound && !guessing ? `
       <button type="button" data-action="case-notes" aria-haspopup="dialog">${icon('book', 20)}Case notes and source${puzzle.sources.length > 1 ? 's' : ''}${icon('arrow', 16)}</button>
-      ${page === 'play' && !rounds.complete(current) ? skipPuzzleButton : ''}
-      ${reviewNote}` : '';
+      ${skip}
+      ${reviewNote}` : skip;
   }
 
   function attemptStatus(guess) {
@@ -355,7 +364,7 @@
       <ol class="clue-recap">${rows}</ol>${compareGuesses()}</details>`;
   }
 
-  const skipPuzzleButton = '<button type="button" class="secondary" data-action="skip-puzzle">Skip this puzzle</button>';
+  const skipPuzzleButton = `<button type="button" data-action="skip-puzzle">Skip this puzzle${icon('skip', 20)}</button>`;
 
   function attemptsLeft() {
     const remaining = puzzle.clues.length - current.actions.length;
@@ -365,11 +374,12 @@
   function answerPanel() {
     const count = rounds.revealed(current);
     const last = count === puzzle.clues.length;
+    const cost = last ? 'Uses your last attempt.' : `${attemptsLeft()} A clue uses 1.`;
     return `${clueBoard(count)}
       <section class="answer-panel" aria-label="Make a guess">
         <form id="guess-form" autocomplete="off">
-          <div class="guess-label"><label for="answer-field">${guessPrompts.get(puzzle.category) || 'Name the clinical term'}</label>
-            <span id="answer-format">You can use an abbreviation.</span></div>
+          <label for="answer-field">${guessPrompts.get(puzzle.category) || 'Name the clinical term'}</label>
+          <span id="answer-format" hidden>You can use an abbreviation.</span>
           <div class="answer-line"><div class="combo"><input id="answer-field" name="answer-field" type="text" role="combobox" aria-autocomplete="list" aria-controls="answer-list" aria-expanded="false" aria-describedby="answer-format" enterkeyhint="go" spellcheck="false" maxlength="140" value="${esc(readDraft(page, current))}">
             <div id="form-error" class="form-error" role="status"></div>
             <p id="answer-hint" class="answer-hint" role="status"></p>
@@ -377,15 +387,8 @@
             <button class="primary" type="submit">Guess</button></div>
         </form>
         <div class="skip-line">
-          <span class="clue-step">
-            <button type="button" class="text-btn" data-action="skip" aria-describedby="skip-cost">${last ? 'Reveal answer' : 'Next clue'}</button>
-            <small id="skip-cost">${last ? 'Uses your last attempt.' : `${attemptsLeft()} A clue uses 1.`}</small>
-          </span>
-          ${page === 'play' ? skipPuzzleButton : ''}</div>
-        <div class="round-help">
-          ${count === 1 ? '<p>The first clue is free.</p>' : ''}
-          <button type="button" class="text-btn" data-action="help">How to play</button>
-          ${views.bookmark('cases', puzzle.id)}
+          <button type="button" class="text-btn" data-action="skip" aria-describedby="skip-cost" title="${cost}">${last ? 'Reveal answer' : 'Next clue'}</button>
+          <span id="skip-cost" hidden>${cost}</span>
         </div>
       </section>`;
   }
@@ -851,11 +854,9 @@
     if (rounds.done(current)) return followup(practice);
     return `<div class="case-layout">
       <header class="case-heading">
-        <p class="edition-line">${esc(editionName())}</p>
         <h1 id="case-title" tabindex="-1">${caseText(puzzle.question)}</h1>
       </header>
       <div class="case-work">
-        ${roundSteps()}
         ${practice && practiceNotice ? `<p class="practice-notice" role="status">${esc(practiceNotice)}</p>` : ''}
         ${answerPanel()}
       </div>
@@ -1089,7 +1090,9 @@
     // the typing hint when the software keyboard reduces the visible height.
     const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
     const height = viewportHeight - 24;
-    $('#answer-hint').style.order = viewportHeight < 450 ? '1' : '';
+    const hint = $('#answer-hint');
+    const tallHint = hint.getBoundingClientRect().height > viewportHeight * .15;
+    hint.style.order = viewportHeight < 450 || tallHint ? '1' : '';
     const field = $('#answer-field');
     const clue = $('.active-clue .clue-text');
     const top = list.getBoundingClientRect().top;
