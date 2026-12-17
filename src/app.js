@@ -499,8 +499,9 @@
       render();
       $('#clinic-load')?.focus();
     }
+    let response;
     try {
-      const response = await fetch(rounds.questionFile);
+      response = await fetch(rounds.questionFile);
       if (!response.ok) throw new Error('Question catalog could not be loaded');
       const questions = await response.json();
       if (!Array.isArray(questions) || questions.length !== rounds.questionIds.length) throw new Error('Unexpected question catalog');
@@ -508,7 +509,8 @@
       rounds.questions = questions;
       clinicLoad = 'ready';
     } catch {
-      clinicLoad = 'error';
+      // A release can retire the hashed file named in an older tab's HTML.
+      clinicLoad = [404, 410].includes(response?.status) ? 'stale' : 'error';
     }
     if (needsQuestions(page)) {
       const restoreFocus = document.activeElement?.id === 'clinic-load';
@@ -610,11 +612,22 @@
   }
 
   function catalogLoading() {
-    const error = clinicLoad === 'error';
+    let message = 'Loading clinic questions…';
+    let recovery = '';
+    if (clinicLoad === 'stale') {
+      message = 'This tab can’t load the latest questions.';
+      // Leave in-memory drafts and progress intact if saving failed.
+      recovery = storageWarning.textContent
+        ? `<div class="clinic-bottom"><a class="secondary" href="#${page}" target="_blank" rel="noopener" aria-describedby="clinic-load-status">Open in a new tab</a></div>`
+        : '<button type="button" class="secondary" data-action="reload-page" aria-describedby="clinic-load-status">Reload page</button>';
+    } else if (clinicLoad === 'error') {
+      message = 'Clinic questions couldn’t load. Check your connection and try again.';
+      recovery = '<button type="button" class="secondary" data-action="reload-clinic" aria-describedby="clinic-load-status">Try again</button>';
+    }
     return `<header class="page-heading"><h1>${views.titles[page] || 'Clinic Q&amp;A'}</h1></header>
         <section id="clinic-load" class="empty-state" tabindex="-1" aria-label="Question catalog">
-          <p role="status">${error ? 'The question catalog couldn’t load. Check your connection and try again.' : 'Loading clinic questions…'}</p>
-          ${error ? '<button type="button" class="secondary" data-action="reload-clinic">Try again</button>' : ''}
+          <p id="clinic-load-status" role="status">${message}</p>
+          ${recovery}
         </section>`;
   }
 
@@ -1664,6 +1677,7 @@
       $('#source-q').focus();
     }
     if (action === 'reload-clinic') loadClinicQuestions();
+    if (action === 'reload-page') location.reload();
     if (action === 'jump-clinic') jumpClinic(e.target.closest('[data-case]').dataset.case);
     if (action === 'more-clinic') {
       const firstNew = clinicListSize;
