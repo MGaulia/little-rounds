@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const { AxeBuilder } = require('@axe-core/playwright');
 
+const sample = require('../../content/puzzles/pediatric-balance-scale.json');
 const origin = 'https://playlittlerounds.com';
 const guide = '/how-to-play/';
 
@@ -81,6 +82,9 @@ test.describe('Public pages without JavaScript', () => {
         await expect(page.locator(`main a[href="${guide}"]`)).toBeVisible();
       } else {
         expect(webPage.about['@id']).toBe(origin + '/#game');
+        await expect(page.locator('main blockquote')).toContainText(sample.question);
+        await expect(page.locator('main')).toContainText(sample.clues[0].text);
+        await expect(page.locator('main')).not.toContainText(sample.answer);
         await expect(page.locator('main')).toContainText('Independent clinical review is pending');
         await expect(page.locator('main a[href="/#sources"]')).toBeVisible();
         await expect(verification).toHaveCount(0);
@@ -93,6 +97,26 @@ test.describe('Public pages without JavaScript', () => {
     expect(titles.size).toBe(pages.length);
     expect(descriptions.size).toBe(pages.length);
   });
+});
+
+test('Help links to the sample in the original HTML and opens it without losing the game', async ({ page }) => {
+  await page.goto('/#daily');
+  const link = page.locator('dialog a[href="/how-to-play/#sample-case"]');
+  await expect(link).toHaveCount(1);
+  await expect(link).toBeHidden();
+  await page.getByRole('combobox').fill('bal');
+  await page.keyboard.press('Escape');
+  await page.locator('#menu-toggle').press('Enter');
+  await page.getByRole('button', { name: 'How to play' }).press('Enter');
+  await expect(link).toBeVisible();
+  const opened = page.waitForEvent('popup');
+  await link.press('Enter');
+  const tab = await opened;
+  await expect(tab).toHaveURL(guide + '#sample-case');
+  await expect(tab.getByRole('heading', { name: 'A sample case' })).toBeInViewport();
+  await tab.close();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('combobox')).toHaveValue('bal');
 });
 
 test('The standalone guide opens the game by keyboard without adding links to play or Home', async ({ page }) => {

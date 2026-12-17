@@ -5,6 +5,8 @@
   const main = $('#main');
   const homeTitle = document.title;
   const overlay = $('#overlay');
+  // Keep the guide links in the initial HTML. Other dialogs reuse this container.
+  const helpContents = $('#dialog-content').innerHTML;
   const siteMenu = $('#site-menu');
   const destinations = $('#menu-destinations');
   const navigation = $('#menu-navigation');
@@ -1362,14 +1364,6 @@
     overlay.scrollTop = 0;
   }
 
-  function help() {
-    dialog('How to play', `<ol class="rules"><li>Read the case and its first clue. The guess field tells you what to name, such as an injury or an assessment.</li>
-      <li>Enter a name or abbreviation. The first clue is free. You have five attempts. Use one to guess or get the next clue.</li>
-      <li>Answer the case follow-up to finish the round. It won’t change your five-clue score.</li></ol>
-      <p class="modal-note">A new Daily round starts at local midnight. In Practice, you can skip a whole puzzle and draw another. Only completed rounds count toward your statistics. In Clinic Q&amp;A, choose an answer to a clinical scenario.</p>
-      <p class="modal-note">Find your bookmarks, missed questions and past Daily rounds in Practice. Question sessions save your place in this browser and leave your Daily score unchanged.${rounds.questionFile ? ' <a class="privacy-link" href="/how-to-play/#privacy" target="_blank" rel="noopener noreferrer">Privacy and how to opt out<span class="sr"> (opens in a new tab)</span></a>' : ''}</p>`);
-  }
-
   function statistics() {
     const s = rounds.stats(state.daily, today);
     const distribution = s.won ? `<ol class="dist" role="list">${s.distribution.map((n,i) =>
@@ -1719,7 +1713,7 @@
     }
     if (action === 'next-clinic') nextClinic();
     if (action === 'retry-clinic') retryClinic(e.target.closest('[data-case]').dataset.case);
-    if (action === 'help') help();
+    if (action === 'help') dialog('How to play', helpContents);
     if (action === 'stats') statistics();
     if (action === 'about') dialog('About these cases',
       `<p>The family and clinic questions are fictional teaching scenarios. Each answer links to the guideline, assessment manual or pediatric service resource used to write it.</p><p>We chose everyday topics that pediatric services cover in their family resources, along with findings where the next step matters. A named local pathway applies to that setting.</p><div class="modal-note">Sources checked in December 2026. Independent review by a pediatric physiotherapist is pending.</div>`

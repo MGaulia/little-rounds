@@ -134,11 +134,11 @@ ORIGIN = "https://playlittlerounds.com"
 PAGES = {
     "/": (
         "Little Rounds · Daily pediatric physiotherapy puzzle",
-        "Solve a daily pediatric physiotherapy puzzle with up to five clues, then choose the next step in a fictional case. Play free without an account.",
+        "Little Rounds is a free daily puzzle dedicated to pediatric physiotherapy. Solve a fictional case in up to five clues, then choose the next step for the child.",
     ),
     "/how-to-play/": (
         "How to play Little Rounds · Pediatric physiotherapy puzzle",
-        "Learn how to play Little Rounds, a free daily pediatric physiotherapy puzzle. See a sample case, how scoring works and how it compares with Wordle.",
+        "Read a family’s question and the first clue from Little Rounds. See how guesses affect your score and what happens in the follow-up.",
     ),
 }
 
@@ -209,7 +209,9 @@ def public_assets(fonts, styles):
     for name in ["apple-touch-icon.png", *(icon["src"].lstrip("/") for icon in icons)]:
         assets[name] = (SOURCE / "assets" / name).read_bytes()
     guide = Template((SOURCE / "how-to-play.html").read_text(encoding="utf-8"))
+    sample = read_json(CONTENT / "puzzles" / "pediatric-balance-scale.json")
     assets["how-to-play/index.html"] = guide.substitute(
+        sample_question=escape(sample["question"]), sample_clue=escape(sample["clues"][0]["text"]),
         head=page_head("/how-to-play/", True), fonts=fonts, styles=styles,
     ).encode("utf-8")
     return assets
@@ -257,6 +259,13 @@ def build(hosted=False):
     page = template.substitute(
         head=page_head("/", hosted),
         help_link=' <a href="/how-to-play/">Read how to play</a>.' if hosted else "",
+        guide_links=(
+            '<p class="guide-links">'
+            '<a href="/how-to-play/#sample-case" target="_blank" rel="noopener noreferrer">Sample case and scoring'
+            '<span class="sr"> (opens in a new tab)</span></a>'
+            '<a href="/how-to-play/#privacy" target="_blank" rel="noopener noreferrer">Privacy and how to opt out'
+            '<span class="sr"> (opens in a new tab)</span></a></p>'
+        ) if hosted else "",
         cover=cover if hosted else asset_uri(cover, "image/webp"),
         icon=asset_uri("mark.svg", "image/svg+xml"),
         fireworks=(SOURCE / "assets" / "round-fireworks.svg").read_text(encoding="utf-8"),
