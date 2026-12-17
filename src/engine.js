@@ -1,7 +1,9 @@
 /* A round has up to five clue actions and a follow-up. A null action is a skipped clue. */
 (() => {
-  const { banks, rotation, learning = {}, puzzles = [], questions = [], questionFile, questionIds = questions.map(item => item.id) } =
-    JSON.parse(document.querySelector('#case-data').textContent);
+  const {
+    banks, rotation, learning = {}, choiceKeys = {}, puzzles = [], questions = [],
+    questionFile, questionIds = questions.map(item => item.id)
+  } = JSON.parse(document.querySelector('#case-data').textContent);
   const byId = new Map([...Object.values(banks).flat(), ...puzzles].map(item => [item.id, item]));
   const assessmentIds = new Set(banks.assessments.map(item => item.id));
   for (const puzzle of puzzles) {
@@ -93,6 +95,35 @@
     return cases.find(item => names.get(item.id).includes(term));
   }
 
+  // Use current option positions in memory, stable choice keys in storage.
+  // The build omits unchanged questions whose keys match the original ABC order.
+  const originalKeys = [0, 1, 2];
+  const keysById = new Map();
+  for (const id of [...byId.keys(), ...questionIds]) {
+    keysById.set(id, Object.hasOwn(choiceKeys, id) ? choiceKeys[id] : originalKeys);
+  }
+  const choiceKey = (id, index) => keysById.get(id)?.[index];
+  const validChoiceKey = key => originalKeys.includes(key) || (typeof key === 'string' && /^[0-9a-f]{16}$/.test(key));
+  function choiceIndex(id, key) {
+    const index = keysById.get(id)?.indexOf(key);
+    return index >= 0 ? index : undefined;
+  }
+  function readAnswers(raw) {
+    const answers = Object.create(null);
+    for (const [id, key] of Object.entries(raw || {})) {
+      const index = choiceIndex(id, key);
+      if (index !== undefined) answers[id] = index;
+    }
+    return answers;
+  }
+  function storedAnswers(answers) {
+    return Object.fromEntries(Object.entries(answers).map(([id, index]) => [id, choiceKey(id, index)]));
+  }
+  function storedRound(round) {
+    if (!Number.isInteger(round?.followupAnswer)) return round;
+    return { ...round, followupAnswer: choiceKey(round.id, round.followupAnswer) };
+  }
+
   function cleanRound(obj) {
     if (!obj || !byId.has(obj.id) || !Array.isArray(obj.actions)) return null;
     const actions = [];
@@ -103,8 +134,10 @@
     }
     const round = { id: obj.id, actions };
     if (done(round) && Object.hasOwn(obj, 'followupAnswer')) {
-      const answer = obj.followupAnswer;
-      round.followupAnswer = Number.isInteger(answer) && answer >= 0 && answer < 3 ? answer : null;
+      const key = obj.followupAnswer;
+      // A retired choice keeps completion credit like a pre-follow-up round,
+      // without assigning a verdict to a different answer.
+      round.followupAnswer = validChoiceKey(key) ? choiceIndex(obj.id, key) : null;
     }
     return round;
   }
@@ -155,6 +188,12 @@
     normalized,
     matches,
     exact,
+    choiceKey,
+    choiceIndex,
+    validChoiceKey,
+    readAnswers,
+    storedAnswers,
+    storedRound,
     cleanRound,
     won,
     done,
