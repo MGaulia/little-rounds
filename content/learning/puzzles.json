@@ -991,7 +991,7 @@
     "clue": 2,
     "reasons": [
       "The relevant pain occurs near the ankle, farther down the leg than the examiner’s fingers.",
-      "Pain at the base of the fifth metatarsal is in the foot, away from the joint between the shin bones.",
+      "Pain at the base of the fifth metatarsal is in the foot, away from the distal tibiofibular syndesmosis.",
       null
     ]
   },
@@ -1484,7 +1484,7 @@
     "reasons": [
       "She can already enjoy supervised tummy time with the harness in place.",
       null,
-      "Removing the harness for play would interrupt the day-and-night plan from her hip team."
+      "Removing the harness for play would interrupt her prescribed wear schedule."
     ]
   },
   "pedi-cat": {
@@ -2226,9 +2226,9 @@
     ],
     "clue": 4,
     "reasons": [
-      "Comparing left and right knee-to-wall distances tells us little about how the right foot lands when he walks.",
+      "Comparing left and right toe-to-wall distances tells us little about how the right foot lands when he walks.",
       null,
-      "The foot can start rolling outward even while the knee-to-wall distance stays the same."
+      "The foot can start rolling outward even while the toe-to-wall distance stays the same."
     ]
   }
 }

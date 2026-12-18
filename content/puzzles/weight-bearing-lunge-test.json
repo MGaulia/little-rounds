@@ -49,7 +49,7 @@
     }
   ],
   "followup": {
-    "prompt": "An eight-year-old treated for a right clubfoot can still reach the same knee-to-wall distance as at his last visit. His dad has noticed that the foot now rolls onto its outer edge when he walks. What should the physiotherapist do next?",
+    "prompt": "An eight-year-old returns for review after treatment for right clubfoot. His toe-to-wall distance on the weight-bearing lunge test is unchanged. His dad has noticed that the foot now rolls onto its outer edge when he walks. What should the physiotherapist do next?",
     "options": [
       "Measure the left ankle too and use the difference between the two distances to explain the rolling.",
       "Watch him walk, check how the right foot moves and discuss the new change with his clubfoot team.",

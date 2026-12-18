@@ -6,7 +6,7 @@
   ],
   "question": "Is it time to discuss a bone density scan after one fracture?",
   "followup": {
-    "prompt": "A nine-year-old with cerebral palsy cannot walk. He has recovered from a broken thigh bone, which his team confirmed was his first low-impact fracture. His vitamin D level is normal. At physio, his dad asks if it’s time for a first bone density scan. What does NICE advise?",
+    "prompt": "A nine-year-old with cerebral palsy cannot walk. He has recovered from his first low-impact fracture, which involved the femur. His vitamin D level is normal. During physiotherapy, his dad asks if it’s time for a first bone density scan. What does NICE advise?",
     "options": [
       "Consider a bone density scan with specialist guidance after this fracture.",
       "Wait for a second low-impact fracture before considering a scan.",
