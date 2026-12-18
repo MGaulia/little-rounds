@@ -4,16 +4,16 @@
     "referrals",
     "gait"
   ],
-  "question": "What changes the plan for a young sprinter with sitting-bone pain?",
+  "question": "What changes the plan for a young sprinter with pain over the ischial tuberosity?",
   "followup": {
-    "prompt": "A 15-year-old sprinter has had an occasional ache near the sitting bone after training. Today he felt a sudden crack and sharp pain there as he accelerated. He stopped immediately and now limps, with tenderness directly over the bone. Which next step best addresses the change?",
+    "prompt": "A 15-year-old sprinter has had an occasional ache near the ischial tuberosity after training. Today he felt a sudden crack and sharp pain there as he accelerated. He stopped immediately and now limps, with tenderness directly over the bone. Which next step best addresses the change?",
     "options": [
       "Restart his previous hamstring program at a lower load once he can walk to class",
-      "Arrange prompt medical review and pelvic X-rays for a possible avulsion",
+      "Arrange prompt medical review and pelvic X-rays for a possible avulsion fracture",
       "Use a hamstring flexibility test to decide whether he can return to sprint drills"
     ],
     "correct": 1,
-    "rationale": "A growing athlete can pull a fragment from a pelvic muscle attachment during a forceful contraction. The abrupt crack and new focal pain during acceleration change the picture from an exercise-related ache. A pelvic X-ray can help identify an avulsion.",
+    "rationale": "A forceful hamstring contraction can pull a fragment of bone from the ischial tuberosity in a growing athlete. A sudden crack, sharp pain and focal tenderness raise concern for an avulsion fracture. A pelvic X-ray can help identify it.",
     "source": 0
   },
   "sources": [

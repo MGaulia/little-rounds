@@ -23,14 +23,14 @@
     },
     {
       "label": "Other systems",
-      "text": "The team has also investigated recurrent chest infections and prominent fine blood vessels on the whites of her eyes."
+      "text": "The team has also investigated recurrent chest infections and prominent fine vessels in the bulbar conjunctiva."
     },
     {
       "label": "Genetics",
       "text": "The genetics service identified disease-causing changes in both copies of ATM, a gene involved in repairing damaged DNA."
     }
   ],
-  "explanation": "Ataxia-telangiectasia can cause progressive childhood incoordination, abnormal eye movements, dilated surface vessels and immune dysfunction. The features need not all develop together. If a child initially thought to have cerebral palsy loses an established skill, such as independent walking, NICE recommends referral to pediatric neurology.",
+  "explanation": "Ataxia-telangiectasia can cause progressive childhood ataxia, abnormal eye movements, conjunctival telangiectasias and immune dysfunction. These features can appear at different times. If a child initially thought to have cerebral palsy loses an established skill, such as independent walking, NICE recommends referral to pediatric neurology.",
   "sources": [
     {
       "org": "U.S. National Library of Medicine",
@@ -49,11 +49,11 @@
     }
   ],
   "followup": {
-    "prompt": "A physiotherapist notices that a girl who used to walk across the gym unaided now holds the wall. Her parents ask whether the absence of prominent blood vessels in her eyes rules out ataxia-telangiectasia. What should the therapist explain?",
+    "prompt": "When a girl first became unsteady, her examination showed no conjunctival telangiectasias. Her parents ask whether that finding ruled out ataxia-telangiectasia at the time. What should the physiotherapist explain?",
     "options": [
-      "The eye vessels can appear later or never become visible, so their absence early does not exclude the condition.",
-      "The characteristic eye vessels must appear before the walking difficulty for this diagnosis to fit.",
-      "The absence of the eye vessels at the first visit distinguishes an acquired coordination problem from an inherited one."
+      "The diagnosis is still possible. These ocular signs can appear later or never develop.",
+      "These ocular signs must appear before the first gait changes for the diagnosis to fit.",
+      "The absence of these ocular signs at the first visit distinguishes acquired from inherited ataxia."
     ],
     "correct": 0,
     "rationale": "Walking can deteriorate before the characteristic eye findings appear, and some people never develop them. A therapist who sees a child lose a previously acquired walking skill should report the change to the medical team.",

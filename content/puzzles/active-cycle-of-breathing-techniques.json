@@ -12,7 +12,7 @@
   "clues": [
     {
       "label": "Independence",
-      "text": "An older child can practise this sequence using their breathing alone."
+      "text": "Older children can practice this sequence using their breathing alone."
     },
     {
       "label": "Recovery",
@@ -24,14 +24,14 @@
     },
     {
       "label": "Clearance",
-      "text": "Open-mouth forced breaths move secretions toward the larger airways."
+      "text": "Forced expirations through an open mouth move mucus toward the larger airways."
     },
     {
       "label": "Sequence",
       "text": "Breathing control, chest expansion exercises and huffing are combined and repeated."
     }
   ],
-  "explanation": "The active cycle of breathing techniques alternates relaxed control, thoracic expansion and forced expiration. These parts have different jobs within the same airway-clearance session.",
+  "explanation": "The active cycle of breathing techniques combines breathing control, thoracic expansion exercises and huffing (forced expiration). Deep breaths help air reach behind the mucus. Huffing moves it toward the larger airways.",
   "sources": [
     {
       "org": "Cystic Fibrosis Foundation",

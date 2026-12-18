@@ -19,11 +19,11 @@
       },
       {
         "label": "Movement detail",
-        "text": "For each skill, look at the infant's posture, where weight is supported, and which movements lift against gravity."
+        "text": "For each item, the examiner observes weight-bearing, posture and antigravity movements."
       },
       {
         "label": "Positions",
-        "text": "The examiner watches the infant in four positions. These are lying on the tummy, lying on the back, sitting, and standing."
+        "text": "The examiner observes the infant in four positions. These are prone, supine, sitting and standing."
       },
       {
         "label": "Development",
@@ -44,14 +44,14 @@
       }
     ],
     "followup": {
-      "prompt": "You have watched an infant move on their tummy and back during an Alberta Infant Motor Scale assessment. What else is part of the observation?",
+      "prompt": "You’ve observed an infant in prone and supine during an Alberta Infant Motor Scale assessment. What else should you observe?",
       "options": [
         "Grasping and transferring objects",
         "Movement in sitting and standing",
         "Feeding and visual tracking"
       ],
       "correct": 1,
-      "rationale": "The AIMS covers four positions. Watching the infant in sitting and standing as well as on the floor helps capture a wider range of gross motor skills.",
+      "rationale": "You’ve seen how the infant moves in prone and supine. Sitting and standing are the other two positions the AIMS uses to assess gross motor skills.",
       "source": 0
     }
   },

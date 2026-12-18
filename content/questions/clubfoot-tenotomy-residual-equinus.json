@@ -4,16 +4,16 @@
     "gait",
     "everyday"
   ],
-  "question": "The front of her foot looks straighter. Why discuss the heel cord?",
+  "question": "The forefoot looks straighter. Why discuss the Achilles tendon?",
   "followup": {
-    "prompt": "After serial Ponseti casts, a baby’s forefoot position has improved. At the next visit the orthopaedic team explains that a tight Achilles tendon still prevents the ankle from coming up adequately and proposes a tenotomy. The parents ask which part of the remaining problem this addresses. What would you tell them?",
+    "prompt": "A baby’s forefoot position has improved after serial Ponseti casts for clubfoot. The orthopedic team proposes an Achilles tenotomy before the final cast. Her parents ask what the procedure is meant to correct. What would you tell them?",
     "options": [
       "It is primarily to turn the forefoot outward by lengthening the inside of the foot.",
       "It strengthens the smaller calf as the baby works against the final cast.",
-      "It releases the tight heel cord so the ankle can come up into the corrected position."
+      "It releases the tight tendon so her ankle can bend upward more easily."
     ],
     "correct": 2,
-    "rationale": "Forefoot correction and ankle dorsiflexion are different parts of the correction. A heel-cord tenotomy addresses residual tightness at the ankle; the treating team then holds the corrected position in a final cast.",
+    "rationale": "The forefoot position has improved, but ankle dorsiflexion is still limited. Achilles tenotomy addresses this residual equinus. The final cast holds the corrected position.",
     "source": 0
   },
   "sources": [

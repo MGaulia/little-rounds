@@ -44,14 +44,14 @@
     }
   ],
   "followup": {
-    "prompt": "A teen with a closed, aligned mallet finger injury is following the hand team’s continuous splint plan. When cleaning the skin, how can the teen protect the healing tendon?",
+    "prompt": "A teen with a closed, aligned mallet finger injury wears a splint continuously as prescribed. How can the teen protect the healing tendon while cleaning the skin?",
     "options": [
       "Bend the fingertip briefly to check that it has not stiffened.",
       "Keep the middle joint straight and let the fingertip relax.",
       "Keep the end joint supported straight even while the splint is off."
     ],
     "correct": 2,
-    "rationale": "Letting the fingertip sag pulls at the healing tendon attachment. The team can show how to support the tip while checking and cleaning the skin.",
+    "rationale": "Letting the fingertip sag pulls at the healing tendon attachment. The clinician managing the splint can show the teen how to support the fingertip during skin care.",
     "source": 0
   }
 }

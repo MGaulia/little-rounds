@@ -2,8 +2,22 @@
 // For example, "thigh pain" has a different meaning from a finding in the femur.
 const rules = [
   [/\bthigh[\s-]*bones?\b/i, 'Name the femur or the specific part described in the source.'],
-  [/\bshin[\s-]*bones\b/i, 'Identify the bones involved, such as the tibia and fibula.'],
-  [/\bhip[\s-]+teams?\b/i, 'Name the responsible service or describe the prescribed plan.'],
+  [/\bshin[\s-]*bones?\b/i, 'Identify the bones involved, such as the tibia and fibula.'],
+  [/\b(?:hip|hand|brace|scoliosis|hearing|birth|clubfoot)[\s-]+teams?\b/i, 'Name the responsible service or describe the prescribed plan.'],
+  [/\bbirth[\s-]+plexus[\s-]+injur(?:y|ies)\b/i, 'Specify neonatal brachial plexus injury.'],
+  [/\bproductive[\s-]+infections?\b/i, 'Describe the cough or sputum.'],
+  [/\bfront[\s-]+mounted[\s-]+walkers?\b/i, 'Check whether the support is anterior or posterior.'],
+  [/\bmotor[\s-]+test[\s-]+age\b/i, 'Use the name of the score in the assessment manual.'],
+];
+
+// Preserve the family’s language in openings. Clinical prose should use the source’s term.
+const clinicalRules = [
+  ...rules,
+  [/\b(?:upper[\s-]+arm[\s-]+bones?|tail[\s-]*bones?|sitting[\s-]+bones?|inner[\s-]+ankle[\s-]+bones?)\b/i,
+    'Identify the anatomical structure or landmark.'],
+  [/\b(?:eye[\s-]+vessels?|voice[\s-]+box|knee[\s-]+test[\s-]+points?)\b/i,
+    'Name the specific finding, structure or examination point.'],
+  [/\bcough[\s-]+machines?\b/i, 'Use the device name and distinguish it from the technique.'],
 ];
 
 function terminologyFindings(item, notes) {
@@ -11,7 +25,7 @@ function terminologyFindings(item, notes) {
   function check(field, text) {
     if (!text) return;
     const normalized = text.normalize('NFKC').replace(/[‐‑‒–—]/g, '-');
-    for (const [pattern, guidance] of rules) {
+    for (const [pattern, guidance] of field === 'question' ? rules : clinicalRules) {
       const match = normalized.match(pattern);
       if (match) findings.push(`${item.id} ${field} “${match[0]}” — ${guidance}`);
     }

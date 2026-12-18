@@ -23,7 +23,7 @@
     },
     {
       "label": "Slow stretch",
-      "text": "Moving his foot very slowly, she measures how far his ankle can bend."
+      "text": "The therapist moves his ankle very slowly into dorsiflexion to measure the full passive range of motion."
     },
     {
       "label": "Fast stretch",
@@ -34,7 +34,7 @@
       "text": "She records the angle of the catch as R1 and the end of the slow stretch as R2."
     }
   ],
-  "explanation": "The Modified Tardieu Scale records how a muscle responds to stretches at different speeds. It distinguishes the point where the calf catches during a fast stretch from the full range available during a slow stretch.",
+  "explanation": "The Modified Tardieu Scale records how a muscle responds to stretches at different speeds. Here, R1 is the ankle angle at the catch during fast passive dorsiflexion. R2 is the angle at the end of slow passive dorsiflexion.",
   "sources": [
     {
       "org": "Shirley Ryan AbilityLab, Rehabilitation Measures Database",
@@ -48,7 +48,7 @@
     }
   ],
   "followup": {
-    "prompt": "A physiotherapist repeats the Modified Tardieu assessment of a child’s calf with his knee in the same position. R2 is unchanged. R1 is now closer to R2. What do the measurements show?",
+    "prompt": "A physiotherapist repeats the Modified Tardieu Scale assessment of a child’s ankle plantar flexors with his knee in the same position. R2 is unchanged. R1 is now closer to R2. What do the measurements show?",
     "casePrompt": "At his next visit, she repeats the assessment with his knee in the same position. R2 is unchanged. R1 is now closer to R2. What do the measurements show?",
     "options": [
       "The catch was nearer the end of his range on the fast stretch.",

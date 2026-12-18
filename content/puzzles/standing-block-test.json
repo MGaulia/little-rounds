@@ -54,14 +54,14 @@
     }
   ],
   "followup": {
-    "prompt": "A nine-year-old had a right shin fracture several years ago. Today her pelvis is level when she stands with boards under her right foot. What can the physiotherapist tell her family from this test alone?",
+    "prompt": "A nine-year-old fractured her right tibia several years ago. Today her pelvis is level when she stands with boards under her right foot. What can the physiotherapist tell her family from this test alone?",
     "options": [
-      "The board height measures how much shorter her right shinbone is.",
+      "The board height measures how much shorter her right tibia is.",
       "The board height estimates the difference between her two legs in standing.",
       "The board height predicts the difference between her legs when she finishes growing."
     ],
     "correct": 1,
-    "rationale": "The therapist measured the height needed to level her pelvis today. The old fracture makes the shin worth checking, but locating a difference in the bones requires separate measurements. Predicting the difference at maturity also requires information about growth.",
+    "rationale": "The therapist measured the height needed to level her pelvis today. The old fracture makes the right tibia worth assessing, but locating a difference in bone length requires separate measurements. Predicting the difference at maturity also requires information about growth.",
     "source": 1
   }
 }
