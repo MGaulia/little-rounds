@@ -15,7 +15,7 @@
   "clues": [
     {
       "label": "Goal",
-      "text": "The team wants more of the child’s outgoing breath to reach the voice box."
+      "text": "The team wants more of her exhaled air to pass through the larynx."
     },
     {
       "label": "Position",
@@ -27,14 +27,14 @@
     },
     {
       "label": "Expiration",
-      "text": "It closes when they breathe out, directing air around the tube and up toward the nose and mouth."
+      "text": "It closes when she breathes out, directing air around the tube and up toward the nose and mouth."
     },
     {
       "label": "Voice",
       "text": "Air moving past the vocal folds can produce sound while the tracheostomy stays in place."
     }
   ],
-  "explanation": "A one-way speaking valve redirects expired air through the upper airway. Children need an appropriate tracheostomy and an adequately patent route for exhalation.",
+  "explanation": "A one-way speaking valve redirects exhaled air through the larynx. The team checks tube compatibility and whether the child can exhale around the tube through the upper airway. The Royal Children’s Hospital lists an inflated cuff as a contraindication. A foam-filled cuff is unsuitable even when deflated.",
   "sources": [
     {
       "org": "American Thoracic Society",

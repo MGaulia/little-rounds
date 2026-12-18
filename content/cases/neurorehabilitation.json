@@ -104,7 +104,7 @@
       "options": [
         "Measure passive elbow range while the child rests",
         "Test resistance to a quick passive stretch in lying",
-        "Watch which muscles work as the child puts on a sleeve"
+        "Observe how the child guides their arm through a sleeve"
       ],
       "correct": 2,
       "rationale": "Purposeful movement can bring out dystonia, including unwanted activity in other muscles. Watching a familiar task shows which part of dressing becomes difficult.",
@@ -195,18 +195,18 @@
       },
       {
         "label": "Examination",
-        "text": "At a visit, the team asks about pain and measures how far each thigh can move away from the midline."
+        "text": "At each visit, the team asks about pain and measures passive hip abduction on each side."
       },
       {
         "label": "Imaging",
-        "text": "The team also uses a front-view pelvic X-ray taken with the child lying on their back."
+        "text": "The team reviews an anteroposterior (AP) pelvic radiograph taken with the child supine in a standardized position."
       },
       {
         "label": "Measurement",
-        "text": "Migration percentage tracks how much of the femoral head extends beyond the outer edge of the socket."
+        "text": "The examiner measures how much of the ossified femoral head lies lateral to Perkin’s line and reports it as a percentage of the head’s ossified width."
       }
     ],
-    "explanation": "Hip surveillance combines repeated clinical checks with standardized pelvic X-rays. Tracking femoral head migration can identify displacement early enough for specialist assessment.",
+    "explanation": "Hip surveillance combines regular clinical examinations with standardized pelvic radiographs. Tracking the migration percentage can reveal hip displacement early enough for specialist assessment.",
     "sources": [
       {
         "org": "AACPDM",
@@ -215,15 +215,15 @@
       }
     ],
     "followup": {
-      "prompt": "A child with cerebral palsy has no hip pain. A standardized pelvic X-ray shows 35% migration. What does the AACPDM hip surveillance pathway recommend?",
-      "casePrompt": "The child has no hip pain. A pelvic X-ray shows a migration percentage of 35%. What does the AACPDM hip surveillance pathway recommend?",
+      "prompt": "A child with cerebral palsy has no hip pain. A standardized anteroposterior pelvic radiograph shows a migration percentage of 35%. What does the AACPDM hip surveillance pathway recommend?",
+      "casePrompt": "The child has no hip pain. A pelvic radiograph shows a migration percentage of 35%. What does the AACPDM hip surveillance pathway recommend?",
       "options": [
         "Refer to a pediatric orthopedic surgeon",
         "Wait for pain before referring",
         "Reassess only if walking ability changes"
       ],
       "correct": 0,
-      "rationale": "In this pathway, migration above 30% warrants orthopedic referral even without pain. The referral is for specialist assessment and does not determine treatment.",
+      "rationale": "The AACPDM pathway recommends referral to a pediatric orthopedic surgeon when the migration percentage exceeds 30%, even without pain. Referral is for assessment and does not determine treatment.",
       "source": 0
     }
   },

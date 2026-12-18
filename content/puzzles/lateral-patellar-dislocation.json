@@ -20,18 +20,18 @@
     },
     {
       "label": "Later appearance",
-      "text": "By the time she is examined, the bulge has gone, but fluid has built up inside the knee joint and the knee is swollen."
+      "text": "By the time she is examined, the bulge has disappeared, but she has a knee effusion."
     },
     {
       "label": "Tenderness",
-      "text": "The inner border of the kneecap and the outer side of the femoral condyle are sore."
+      "text": "The medial border of the patella and the lateral femoral condyle are tender."
     },
     {
       "label": "Movement",
-      "text": "The kneecap slipped out of its groove towards the outside and then slid back in."
+      "text": "The patella slipped laterally out of its groove and then returned on its own."
     }
   ],
-  "explanation": "A kneecap can relocate spontaneously after a lateral dislocation. Swelling and the pattern of tenderness may remain, and articular cartilage or bone can have been damaged.",
+  "explanation": "The patella can reduce spontaneously after a lateral dislocation. Swelling and tenderness may persist, and the injury can damage articular cartilage or bone.",
   "sources": [
     {
       "org": "Royal Children’s Hospital Melbourne",
@@ -45,15 +45,15 @@
     }
   ],
   "followup": {
-    "prompt": "A girl’s kneecap is back in place after a first lateral dislocation. Her X-ray shows a tiny fleck of bone inside the joint. Why does this matter?",
+    "prompt": "A girl’s patella is back in place after a first lateral dislocation. Her X-ray shows a tiny fleck of bone inside the joint. Why does this matter?",
     "options": [
-      "It measures how far the kneecap shifted during the injury.",
+      "It measures how far the patella shifted during the injury.",
       "It may be attached to a larger piece of damaged cartilage.",
-      "It proves the kneecap is still out of its groove."
+      "It proves the patella is still out of its groove."
     ],
     "correct": 1,
-    "rationale": "The bony part of an osteochondral fragment may be small even when the cartilage injury is substantial. Restored kneecap alignment does not exclude that injury.",
+    "rationale": "The bony part of an osteochondral fragment may be small even when the cartilage injury is substantial. Restored patellar alignment does not exclude that injury.",
     "source": 0,
-    "casePrompt": "This is the first time her kneecap has slipped out. It is back in place, but the X-ray shows a tiny fleck of bone inside the joint. Why does the team want to look more closely?"
+    "casePrompt": "Her patella is back in place after her first dislocation, but the X-ray shows a tiny fleck of bone inside the joint. Why does this finding warrant a closer look?"
   }
 }

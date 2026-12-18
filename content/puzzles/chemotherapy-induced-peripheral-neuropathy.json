@@ -20,7 +20,7 @@
     },
     {
       "label": "Everyday tasks",
-      "text": "The child now finds fastening small buttons harder and trips when lifting the front of the feet."
+      "text": "The child now struggles to fasten small buttons. When walking, the child trips as the toes catch the ground during the swing phase."
     },
     {
       "label": "Examination",
@@ -45,7 +45,7 @@
     }
   ],
   "followup": {
-    "prompt": "A child receiving chemotherapy has weak ankles and numb toes. Which additional test would help the therapist assess sensation?",
+    "prompt": "A child receiving chemotherapy has weakness in the muscles around the ankles and numbness in the toes. Which additional test would help the therapist assess sensation?",
     "options": [
       "Measure ankle motion with a goniometer",
       "Test light touch and vibration in the feet",

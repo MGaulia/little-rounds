@@ -23,14 +23,14 @@
     },
     {
       "label": "Location",
-      "text": "The teenager points beyond the end of the remaining leg when describing the pain."
+      "text": "The teenager points beyond the end of the residual limb when describing the pain."
     },
     {
       "label": "Body map",
       "text": "The pain seems to come from part of the limb that was removed."
     }
   ],
-  "explanation": "Pain perceived in the missing part of a limb is phantom limb pain. Pain located in the remaining tissues is described separately. A child may experience both.",
+  "explanation": "Phantom limb pain is felt in the missing part of a limb. Residual limb pain is felt in the part that remains after amputation. A child may experience both.",
   "sources": [
     {
       "org": "St. Jude Children’s Research Hospital",
@@ -39,7 +39,7 @@
     }
   ],
   "followup": {
-    "prompt": "A young person says, “The absent toes feel painfully curled, and the skin on my remaining leg is sore too.” What is the most informative way to document the report?",
+    "prompt": "After a below-knee amputation, a teenager says, “It feels like my missing toes are curled up, and it hurts. The skin at the end of that same leg is sore too.” How should the therapist document these symptoms?",
     "options": [
       "Record both as pain caused by socket friction",
       "Record the toe pain and residual limb soreness separately",

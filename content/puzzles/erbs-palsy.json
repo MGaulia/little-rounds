@@ -22,15 +22,15 @@
     },
     {
       "label": "Shoulder",
-      "text": "The baby does not lift the upper arm out to the side or rotate it outward."
+      "text": "Active shoulder abduction and external rotation are absent on the left."
     },
     {
       "label": "Elbow and forearm",
-      "text": "Active elbow bending and turning the palm upward are also absent."
+      "text": "Active elbow flexion and forearm supination are also absent on the left."
     },
     {
       "label": "Localization",
-      "text": "The team localizes the birth injury to the upper part of the nerve network supplying the arm, predominantly C5–C6."
+      "text": "The findings localize the injury to the upper brachial plexus, predominantly C5–C6."
     }
   ],
   "explanation": "Classic Erb palsy affects the upper brachial plexus. Movement at the shoulder and elbow is impaired while wrist and finger movements can be preserved.",
@@ -47,15 +47,15 @@
     }
   ],
   "followup": {
-    "prompt": "A newborn can grasp a finger but cannot lift the left arm to the side or bend the elbow. The birth team confirms there was no shoulder dystocia. How does that affect your interpretation of the weakness?",
+    "prompt": "A newborn can grasp a finger but cannot actively abduct the left shoulder or flex the left elbow. The delivery record shows no shoulder dystocia. How does that affect your interpretation of the weakness?",
     "options": [
       "A birth injury to the brachial plexus is still possible without shoulder dystocia.",
       "A shoulder joint problem now explains the absent elbow flexion better than a nerve injury.",
       "The preserved grasp and birth history together establish that all the arm nerves are functioning normally."
     ],
     "correct": 0,
-    "rationale": "Shoulder dystocia is a risk factor, but a birth plexus injury can occur without it. The distribution of weakness still requires assessment and follow-up.",
+    "rationale": "Shoulder dystocia is a risk factor, but a neonatal brachial plexus injury can occur without it. The distribution of weakness still requires assessment and follow-up.",
     "source": 0,
-    "casePrompt": "The delivery team confirms there was no shoulder dystocia. How should that history affect the interpretation of the examination?"
+    "casePrompt": "The delivery record shows no shoulder dystocia. How does that history affect your interpretation of the weakness?"
   }
 }

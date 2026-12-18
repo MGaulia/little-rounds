@@ -359,7 +359,7 @@
     ],
     "topic": "Motor development",
     "category": "Movement finding",
-    "question": "A 9-month-old reaches across his body with the same hand for toys on either side. What is this pattern of hand use called?",
+    "question": "At 9 months corrected age, a baby reaches across his body with the same hand for toys on either side. What is this pattern of hand use called?",
     "clues": [
       {
         "label": "Two toys",
@@ -379,7 +379,7 @@
       },
       {
         "label": "Timing",
-        "text": "Consistently favoring the same hand before the first birthday is a reason for developmental assessment."
+        "text": "Consistently favoring one hand before 12 months corrected age warrants referral for developmental assessment."
       }
     ],
     "explanation": "What matters here is how little he uses one hand across several tasks. Tell the developmental team what happens when a toy is offered on either side and when both hands could play together.",
@@ -403,7 +403,7 @@
         "Recheck once the child starts drawing with crayons."
       ],
       "correct": 0,
-      "rationale": "NICE includes a clear hand preference before 12 months corrected age among its reasons for referral. The child can be meeting other milestones.",
+      "rationale": "NICE recommends referral to a child development service for a clear hand preference before 12 months corrected age, even if other milestones are on track.",
       "source": 1
     }
   },
@@ -482,22 +482,22 @@
       },
       {
         "label": "During play",
-        "text": "Check whether the baby can follow a toy as far to the left as to the right."
+        "text": "Use a toy to compare the baby’s active cervical rotation to the left and right."
       },
       {
         "label": "From above",
-        "text": "The back of the head is flatter on the right. The right ear sits a little farther forward."
+        "text": "The right occiput is flattened. The right ear sits slightly anterior to the left."
       },
       {
         "label": "Forehead",
-        "text": "The forehead can look fuller on the same side as the flat spot."
+        "text": "The forehead may be more prominent on the same side as the occipital flattening."
       },
       {
         "label": "Outline",
         "text": "Viewed from above, the outline resembles a parallelogram. Repeated pressure on one side can shape the growing skull this way."
       }
     ],
-    "explanation": "A flat area at the back with the ear shifted forward on that side fits positional plagiocephaly. Checking neck movement matters because a turn preference may keep pressure on the same spot.",
+    "explanation": "Right occipital flattening and a forward shift of the right ear fit positional plagiocephaly. Check cervical rotation because a preference for turning to one side can keep pressure on the same spot.",
     "sources": [
       {
         "org": "Royal Children’s Hospital Melbourne",

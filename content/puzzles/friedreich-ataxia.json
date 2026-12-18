@@ -45,14 +45,14 @@
     }
   ],
   "followup": {
-    "prompt": "A teenager with Friedreich ataxia can follow her balance exercises in a quiet room but misses spoken cues during group practice in the school gym. Audiology has confirmed a hearing difficulty. What could her physiotherapist discuss with her and the hearing team?",
+    "prompt": "A teenager with Friedreich ataxia can follow balance exercises in a quiet room but misses spoken cues in the school gym. Testing confirms a hearing difficulty. What could her physiotherapist discuss with her and the audiology team?",
     "options": [
       "A remote microphone that brings the speaker’s voice to her listening device.",
       "A cochlear implant as the preferred first option for everyone with this diagnosis.",
       "More balance practice as the only response to missed verbal cues."
     ],
     "correct": 0,
-    "rationale": "The guidelines suggest remote-microphone listening devices for people with Friedreich ataxia and auditory deficits. Choice and fitting should be discussed with the hearing team.",
+    "rationale": "The guidelines suggest remote-microphone listening devices for people with Friedreich ataxia and auditory deficits. Discuss device selection and fitting with the teenager and the audiology team.",
     "source": 1
   }
 }

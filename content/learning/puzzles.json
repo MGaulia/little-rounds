@@ -127,8 +127,8 @@
     "clue": 4,
     "reasons": [
       null,
-      "A child can lose walking skills before the eye vessels become visible.",
-      "The eye vessels may never appear in someone with this inherited condition."
+      "A child can lose walking skills before conjunctival telangiectasias appear.",
+      "Some people with this inherited condition never develop conjunctival telangiectasias."
     ]
   },
   "ataxic-cerebral-palsy": {
@@ -463,8 +463,8 @@
     "clue": 4,
     "reasons": [
       null,
-      "Even an axial view may miss a kneecap that’s still made of cartilage.",
-      "Including the whole leg won’t make the baby’s cartilaginous kneecap visible on X-ray."
+      "Even an axial view may miss a patella that’s still made of cartilage.",
+      "Including the whole leg won’t make the baby’s cartilaginous patella visible on X-ray."
     ]
   },
   "congenital-radial-head-dislocation": {
@@ -582,9 +582,9 @@
     ],
     "clue": 2,
     "reasons": [
-      "Waiting for infection would miss the chance to collect a sample at this routine review.",
+      "Waiting for a productive cough would delay sampling at this routine visit.",
       null,
-      "A child who can’t spit out sputum can still provide a sample by cough swab without bronchoscopy."
+      "When sputum is unavailable, the team can collect a cough swab without bronchoscopy."
     ]
   },
   "dcdq": {
@@ -655,7 +655,7 @@
     "clue": 4,
     "reasons": [
       "The twisting may disappear at rest, even when it interferes with putting on a sleeve.",
-      "A passive stretch in lying misses the muscle activity that dressing can bring out.",
+      "A passive stretch with the child lying down can miss twisting that occurs during dressing.",
       null
     ]
   },
@@ -738,9 +738,9 @@
     ],
     "clue": 4,
     "reasons": [
-      "The gain with support shows how the shoulder blade affects reach and tells us little about grip.",
+      "The gain with support shows how the scapula affects reach and tells us little about grip.",
       null,
-      "Scapular fixation steadies the shoulder blade without changing the muscles of the face."
+      "Scapular fixation steadies the scapula without changing the muscles of the face."
     ]
   },
   "fibrous-dysplasia": {
@@ -811,7 +811,7 @@
     "clue": 3,
     "reasons": [
       null,
-      "The hearing team needs to match the device to her particular difficulty hearing speech in the gym.",
+      "The audiology team needs to match the device to her difficulty hearing speech in the gym.",
       "She can already follow the exercises in a quiet room, so repeating them leaves the hearing difficulty unresolved."
     ]
   },
@@ -1015,7 +1015,7 @@
     "clue": 5,
     "reasons": [
       null,
-      "Migration of 35% already exceeds the pathway’s referral threshold even when the hip feels comfortable.",
+      "A migration percentage of 35% already exceeds the referral threshold, even without pain.",
       "The X-ray meets the referral criterion even if the child’s walking stays the same."
     ]
   },
@@ -1074,7 +1074,7 @@
     ],
     "clue": 3,
     "reasons": [
-      "Corrective footwear has shown no benefit for this developmental twist of the shin.",
+      "Corrective footwear has shown no benefit for internal tibial torsion.",
       "There’s no demonstrated benefit from splinting a twist that usually improves as the child grows.",
       null
     ]
@@ -1158,9 +1158,9 @@
     ],
     "clue": 4,
     "reasons": [
-      "The fleck gives no measure of how far the kneecap moved.",
+      "The fleck gives no measure of how far the patella moved.",
       null,
-      "Her kneecap is back in place even though a fragment remains in the joint."
+      "Her patella is back in place even though a fragment remains in the joint."
     ]
   },
   "limb-sparing-surgery": {
@@ -1554,7 +1554,7 @@
     ],
     "clue": 1,
     "reasons": [
-      "The young person may still manage tasks farther down the arm.",
+      "The young person may still be able to perform elbow, wrist or hand tasks.",
       null,
       "A walking assessment would miss what the young person can still do with their arms and hands."
     ]
@@ -1962,8 +1962,8 @@
     ],
     "clue": 4,
     "reasons": [
-      "Therapy can help the child reach farther while the shoulder blade stays raised.",
-      "Stretching cannot remove a structural connection between the shoulder blade and spine.",
+      "Therapy can help the child reach farther while the scapula stays raised.",
+      "Stretching cannot remove a structural connection between the scapula and spine.",
       null
     ]
   },
@@ -1974,7 +1974,7 @@
     ],
     "clue": 5,
     "reasons": [
-      "Leveling her pelvis measures the effect of the whole leg and cannot isolate the shinbone.",
+      "Leveling the pelvis estimates the overall leg length difference and cannot isolate a difference in tibial length.",
       null,
       "A single measurement today gives no information about how each leg will grow."
     ]

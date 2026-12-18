@@ -15,12 +15,12 @@
       "text": "An adolescent reports gradual loss of strength around the shoulders rather than a painful shoulder injury."
     },
     {
-      "label": "Shoulder blades",
-      "text": "When she reaches forward, one shoulder blade sticks out more than the other."
+      "label": "Scapular position",
+      "text": "When she reaches forward, one scapula protrudes more than the other."
     },
     {
       "label": "Overhead reach",
-      "text": "The muscles that hold the shoulder blade against the chest wall are weak, limiting how far she can lift the arm."
+      "text": "The muscles that hold the scapula against the chest wall are weak, limiting how far she can lift the arm."
     },
     {
       "label": "Face",
@@ -50,14 +50,14 @@
     }
   ],
   "followup": {
-    "prompt": "During physiotherapy, a teenager with facioscapulohumeral muscular dystrophy reaches higher when the therapist steadies her shoulder blade. Her specialist is considering scapular fixation. How might the operation help her reach a shelf at school?",
+    "prompt": "During physiotherapy, a teenager with facioscapulohumeral muscular dystrophy reaches higher when the therapist steadies her scapula. Her specialist is considering scapular fixation. How might the operation help her reach a shelf at school?",
     "options": [
       "Strengthen the fingers so they can hold objects for longer.",
       "Give the shoulder muscles a stable base to lift the arm higher.",
       "Correct weak facial muscles by changing the resting posture of the shoulder."
     ],
     "correct": 1,
-    "rationale": "Stabilizing the shoulder blade can let the remaining shoulder muscles lift the arm more effectively. The change in active reach with manual support helps the specialist estimate the possible gain alongside arm strength, progression and surgical risks.",
+    "rationale": "Stabilizing the scapula can let the remaining shoulder muscles lift the arm more effectively. The change in active reach with manual support helps the specialist estimate the possible gain alongside arm strength, progression and surgical risks.",
     "source": 2
   }
 }

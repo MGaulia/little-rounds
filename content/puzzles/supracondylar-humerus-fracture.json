@@ -11,7 +11,7 @@
   "clues": [
     {
       "label": "Mechanism",
-      "text": "A schoolchild falls from playground equipment onto an outstretched hand with her elbow driven backwards."
+      "text": "A schoolchild falls from playground equipment onto an outstretched hand, forcing her elbow into hyperextension."
     },
     {
       "label": "Appearance",
@@ -19,15 +19,15 @@
     },
     {
       "label": "Location",
-      "text": "The break is in the upper-arm bone just above the elbow joint."
+      "text": "The fracture is in the distal humerus just above the elbow joint."
     },
     {
       "label": "Alignment",
-      "text": "On the side-view X-ray the lower fragment has moved backwards."
+      "text": "The lateral radiograph shows posterior displacement of the distal fragment."
     },
     {
       "label": "Radiograph",
-      "text": "A line traced down the front of the upper-arm bone now passes in front of the expected middle of the capitellum."
+      "text": "The anterior humeral line passes in front of the middle third of the capitellum."
     }
   ],
   "explanation": "In the common extension injury, the distal humerus breaks just above its condyles. Displacement can affect the nerves and blood supply to the hand.",

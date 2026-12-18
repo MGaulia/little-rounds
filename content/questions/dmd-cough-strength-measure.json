@@ -13,7 +13,7 @@
       "Record his oxygen saturation while he breathes quietly."
     ],
     "correct": 1,
-    "rationale": "Peak cough flow measures the highest airflow he generates during a cough. Forced vital capacity measures the volume he can exhale. The team interprets cough flow alongside his history of clearing secretions.",
+    "rationale": "Peak cough flow is the highest airflow he generates during a cough. Forced vital capacity is the volume of air he can exhale in a forceful, complete breath out after a maximal inhalation. The respiratory team interprets peak cough flow alongside his ability to clear secretions.",
     "source": 0
   },
   "sources": [

@@ -24,14 +24,14 @@
     },
     {
       "label": "Measurement",
-      "text": "The team measures how much air the athlete can blow out in one second, before exercise and at intervals afterward."
+      "text": "The team measures forced expiratory volume in one second (FEV₁) before exercise and at intervals afterward."
     },
     {
       "label": "Result",
-      "text": "The exercise challenge shows a reproducible fall in airflow as the lower airways temporarily narrow."
+      "text": "The runner has a significant, reproducible fall in FEV₁ from baseline after a standardized exercise challenge."
     }
   ],
-  "explanation": "Exercise-induced bronchoconstriction is identified by a change in lung function during a standardized challenge. Symptoms alone are unreliable.",
+  "explanation": "A significant fall in FEV₁ from baseline after a standardized exercise or hyperpnea challenge supports the diagnosis of exercise-induced bronchoconstriction. Symptoms alone are unreliable.",
   "sources": [
     {
       "org": "American Thoracic Society",

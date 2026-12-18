@@ -5,14 +5,14 @@
   ],
   "question": "Do the prescribed exercises stop when the brace starts?",
   "followup": {
-    "prompt": "A growing teen with idiopathic scoliosis has been doing individualized scoliosis-specific exercises. Her scoliosis team adds a brace and keeps the exercises in her care plan. She asks how the two fit together. Which explanation matches SOSORT guidance?",
+    "prompt": "A teenager with idiopathic scoliosis has been doing individualized scoliosis-specific exercises. Her physician now prescribes a brace. She asks how this changes her exercise plan. Which explanation matches SOSORT guidance?",
     "options": [
       "Continue the exercises and plan with the team how to fit them around brace wear.",
       "Doing a longer exercise session earns an equivalent reduction in prescribed brace hours.",
       "Wait until bracing finishes before doing any scoliosis-specific practice."
     ],
     "correct": 0,
-    "rationale": "SOSORT recommends scoliosis-specific exercises during brace treatment. The team can help her plan both parts of care. Exercise minutes and prescribed brace hours are not interchangeable.",
+    "rationale": "SOSORT recommends physiotherapeutic scoliosis-specific exercises during brace treatment. Her physiotherapist can help her schedule the exercises around the wear time prescribed by her physician. Longer exercise sessions do not reduce her prescribed brace hours.",
     "source": 0
   },
   "sources": [

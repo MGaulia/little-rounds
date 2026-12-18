@@ -19,7 +19,7 @@
     },
     {
       "label": "Flow",
-      "text": "In the usual uncomplicated form, blood crosses from a higher-pressure chamber to a lower-pressure chamber."
+      "text": "With a small defect like this one, blood usually flows through the opening from left to right."
     },
     {
       "label": "Level",
@@ -27,7 +27,7 @@
     },
     {
       "label": "Site",
-      "text": "The ultrasound shows blood crossing the wall that separates the two pumping chambers."
+      "text": "Echocardiography shows blood flowing through an opening in the wall between the ventricles."
     }
   ],
   "explanation": "A ventricular septal defect is an opening between the ventricles. Its size and effect on pulmonary blood flow are more informative than the presence of a murmur alone.",
@@ -49,7 +49,7 @@
     }
   ],
   "followup": {
-    "prompt": "A student has a small restrictive ventricular septal defect, normal heart chamber size, normal pulmonary pressure and oxygen saturation, and no arrhythmia or symptoms. What should the team advise about school sports?",
+    "prompt": "A student has a small restrictive ventricular septal defect. Heart chamber size, pulmonary artery pressure and oxygen saturation are normal. The student has no arrhythmia or symptoms. What should the team advise about school sports?",
     "options": [
       "Limit the student to stretching until the defect closes",
       "Support school sports after the cardiologist’s assessment",

@@ -23,14 +23,14 @@
     },
     {
       "label": "Comparison",
-      "text": "The noise occurs during the exercise test, but lung function does not fall after exercise."
+      "text": "The noise occurs during the exercise test. After exercise, spirometry shows no significant fall in forced expiratory volume in one second (FEV₁)."
     },
     {
       "label": "View",
-      "text": "A flexible camera during running shows the entrance to the voice box narrowing as the athlete breathes in."
+      "text": "Continuous laryngoscopy during exercise shows inspiratory narrowing of her larynx as she runs."
     }
   ],
-  "explanation": "In exercise-induced laryngeal obstruction, the upper airway narrows temporarily during exertion. Tell the respiratory team when the noise starts, whether it occurs on breathing in or out, and how quickly it settles. These observations guide assessment. They cannot confirm the diagnosis, and asthma can coexist.",
+  "explanation": "In exercise-induced laryngeal obstruction, the airway narrows temporarily at or above the vocal folds during exertion. Tell the respiratory team when the noise starts, whether it occurs on breathing in or out, and how quickly it settles. These observations guide assessment. They cannot confirm the diagnosis, and asthma can coexist.",
   "sources": [
     {
       "org": "American Thoracic Society",
@@ -56,7 +56,7 @@
       "Start expiratory mucus-clearance exercises as the main treatment"
     ],
     "correct": 0,
-    "rationale": "A clinician experienced in EILO, often a speech-language therapist, can teach the student how to relax the throat and control airflow during exercise. She can then practise those techniques during running in PE.",
+    "rationale": "A clinician experienced in EILO, often a speech-language therapist, can teach the student how to relax her throat and control airflow during exercise. She can then practice those techniques while running in PE.",
     "source": 0
   }
 }

@@ -23,14 +23,14 @@
     },
     {
       "label": "Transport",
-      "text": "Variants in a gene for a salt channel change the movement of chloride and water across cell surfaces."
+      "text": "Variants in the gene for a chloride channel disrupt chloride transport and alter the movement of water."
     },
     {
       "label": "Confirmation",
-      "text": "After a positive newborn screen, the specialist center measures chloride in sweat."
+      "text": "After a positive newborn screen, the specialist center performs a sweat chloride test."
     }
   ],
-  "explanation": "Cystic fibrosis affects the movement of salt and water. Thick secretions can obstruct airways and pancreatic ducts, linking the respiratory and digestive findings.",
+  "explanation": "In cystic fibrosis, impaired chloride transport through the CFTR channel disrupts the balance of salt and water. Thick secretions can obstruct the airways and pancreatic ducts, linking the respiratory and digestive findings.",
   "sources": [
     {
       "org": "Cystic Fibrosis Foundation",
@@ -44,11 +44,11 @@
     }
   ],
   "followup": {
-    "prompt": "At a routine cystic fibrosis visit, a preschooler feels well but cannot spit out sputum after airway clearance. The team needs a sample for microbiology. What can the physiotherapist arrange with the CF team?",
+    "prompt": "At a routine cystic fibrosis visit, a preschooler feels well but cannot provide a sputum sample after airway clearance. What can the physiotherapist arrange with the cystic fibrosis team to obtain a sample for microbiology?",
     "options": [
-      "Wait for a productive infection before collecting any sample",
+      "Wait for a productive cough before collecting a sample",
       "Collect a cough swab according to local protocol",
-      "Arrange routine bronchoscopy solely because the child cannot spit sputum"
+      "Arrange routine bronchoscopy because sputum is unavailable"
     ],
     "correct": 1,
     "rationale": "NICE includes respiratory secretion sampling at routine reviews. It lists a cough swab or nasopharyngeal aspirate when sputum is unavailable.",

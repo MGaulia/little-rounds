@@ -62,7 +62,7 @@
     "reasons": [
       null,
       "A longer exercise session doesn’t replace any of her prescribed brace hours.",
-      "Her team kept the exercises in her plan so she can practise throughout brace treatment."
+      "Her physiotherapist can help her continue the exercises throughout brace treatment."
     ]
   },
   "ais-group-exercise-individualization": {
@@ -358,7 +358,7 @@
     ],
     "reasons": [
       "The forefoot has already improved, and the remaining restriction is at the ankle.",
-      "The team uses the final cast to hold the new ankle position after releasing the heel cord.",
+      "The final cast holds the corrected ankle position after the Achilles tenotomy.",
       null
     ]
   },
@@ -687,7 +687,7 @@
       "down-syndrome-height-chart"
     ],
     "reasons": [
-      "A screening X-ray is a poor predictor of whether he’ll develop an upper neck problem.",
+      "A baseline neck X-ray cannot reliably predict whether he’ll develop symptoms of craniovertebral instability.",
       null,
       "His review found no warning signs that would warrant delaying ordinary school sport for specialist clearance."
     ]
@@ -709,7 +709,7 @@
       "exercise-induced-bronchoconstriction"
     ],
     "reasons": [
-      "Resting spirometry can’t show what happens to her voice box at peak effort.",
+      "Resting spirometry can’t show whether her larynx narrows at peak effort.",
       "Her larynx may look normal by the time she’s resting and the sound has stopped.",
       null
     ]
@@ -1063,7 +1063,7 @@
     "reasons": [
       "Even if he can walk to class, the sudden crack and new bony tenderness still need assessment.",
       null,
-      "A flexibility test cannot settle whether he pulled a bone fragment loose during the sprint."
+      "A hamstring flexibility test cannot rule out an avulsion fracture."
     ]
   },
   "pews-intercostal-recession": {
@@ -1171,7 +1171,7 @@
       "carry-a-skill-into-childcare"
     ],
     "reasons": [
-      "A motor test age overlooks how he can join the four-year-olds’ activities with the support already there.",
+      "An age-equivalent score alone cannot show how he can join the four-year-olds’ activities with the support already available.",
       "He can take part with his friends now, even while his speech develops.",
       null
     ]

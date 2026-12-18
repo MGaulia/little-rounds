@@ -31,7 +31,7 @@
       "text": "The child stands between the side handles, with the crosspiece behind their body."
     }
   ],
-  "explanation": "In a posterior walker the frame follows the child. Its position distinguishes it from a front-mounted walker, even when both have wheels.",
+  "explanation": "A posterior walker provides support behind the child. An anterior walker provides support in front. Both can have wheels.",
   "sources": [
     {
       "org": "St. Jude Children’s Research Hospital",

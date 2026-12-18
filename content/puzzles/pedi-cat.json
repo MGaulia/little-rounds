@@ -20,7 +20,7 @@
     },
     {
       "label": "Function",
-      "text": "The domains include daily activities, mobility and social or cognitive function."
+      "text": "The three functional domains are Daily Activities, Mobility and Social/Cognitive."
     },
     {
       "label": "Management",
@@ -31,7 +31,7 @@
       "text": "This is the computer-adaptive revision of a paper inventory of pediatric disability published in 1992."
     }
   ],
-  "explanation": "The PEDI-CAT profiles everyday function and includes a separate responsibility domain about managing complex life tasks.",
+  "explanation": "The PEDI-CAT measures everyday function and includes a separate Responsibility domain for managing complex life tasks.",
   "sources": [
     {
       "org": "PEDI-CAT development team · CRE Care",

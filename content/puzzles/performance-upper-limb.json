@@ -47,14 +47,14 @@
     }
   ],
   "followup": {
-    "prompt": "During PUL 2.0 testing, a young person’s entry item indicates that the highest shoulder tasks do not apply. What should guide the remaining assessment?",
+    "prompt": "During PUL 2.0 testing, a young person’s entry score indicates that the high-level shoulder items can be skipped. What should guide the remaining assessment?",
     "options": [
       "End the whole assessment and assign no arm function",
       "Follow the entry-item rules and assess the applicable middle and distal tasks",
       "Use an ambulatory scale in place of assessing the remaining arm function"
     ],
     "correct": 1,
-    "rationale": "The entry item sets the starting level for this upper-limb assessment. Loss of higher shoulder function can coexist with measurable function farther down the limb.",
+    "rationale": "The entry item sets the starting level for the PUL 2.0. A young person who cannot complete the shoulder items may still have measurable elbow, wrist and hand function.",
     "source": 0
   }
 }

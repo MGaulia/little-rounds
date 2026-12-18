@@ -154,6 +154,21 @@ test('terminology checks include alternate prompts and feedback and leave refere
     ['clues[0].text', 'followup.casePrompt', 'followup.options[0]', 'learning.reasons[0]']);
 });
 
+test('terminology distinguishes a family description from clinical findings and specific services', () => {
+  const item = {
+    id: 'language', question: 'My child hurt her tailbone. What should I ask?',
+    followup: { prompt: 'Consult the audiology team.', options: ['Discuss with the brachial plexus team.', 'Demonstrate a heel-cord stretch.'] }
+  };
+  assert.deepEqual(terminologyFindings(item, { reasons: [null] }), []);
+  for (const phrase of ['tailbone', 'brace team', 'hearing team', 'birth plexus injury', 'clubfoot team',
+    'scoliosis team', 'hand team', 'cough machine', 'productive infection', 'front-mounted walker']) {
+    item.followup.rationale = phrase;
+    const findings = terminologyFindings(item, { reasons: [null] });
+    assert.equal(findings.length, 1, phrase);
+    assert.match(findings[0], /language followup.rationale/);
+  }
+});
+
 test('clinic questions have unique IDs, distinct choices and a cited answer', () => {
   const cases = Object.values(catalog.banks).flat().concat(catalog.puzzles);
   const all = cases.concat(catalog.questions);

@@ -15,7 +15,7 @@
     },
     {
       "label": "Site",
-      "text": "Swelling and tenderness are greatest at the middle joint of the finger."
+      "text": "Swelling and tenderness are greatest at the proximal interphalangeal (PIP) joint."
     },
     {
       "label": "Surface",
@@ -49,14 +49,14 @@
     }
   ],
   "followup": {
-    "prompt": "The hand clinic has prescribed a dorsal blocking splint for this child’s injured middle finger joint. What movement is the block intended to limit?",
+    "prompt": "The hand clinic has prescribed a dorsal blocking splint for a child’s injured proximal interphalangeal (PIP) joint. Which movement should the splint limit?",
     "options": [
       "Bending that joint backwards past straight.",
       "Bending the fingertip to touch the palm.",
       "Turning the forearm palm-up."
     ],
     "correct": 0,
-    "rationale": "The block limits hyperextension of the healing middle joint. That is the direction that loaded the volar plate when the ball forced the finger back.",
+    "rationale": "The splint limits hyperextension of the healing PIP joint. The ball forced the finger back in that direction, putting tension on the volar plate.",
     "source": 0
   }
 }

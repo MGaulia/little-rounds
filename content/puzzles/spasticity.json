@@ -44,15 +44,15 @@
     }
   ],
   "followup": {
-    "prompt": "A teenager uses leg stiffness to support a standing transfer. Before a pump trial aimed at reducing tone, what should the PT and family discuss?",
-    "casePrompt": "A teenager relies on leg stiffness to help her stand during transfers. Her team is considering an intrathecal baclofen pump to reduce spasticity. What should they discuss with her and her family?",
+    "prompt": "A teenager relies on leg stiffness to stand during transfers. Her team is considering a test dose of intrathecal baclofen to reduce spasticity. What should the physiotherapist discuss with her and her family?",
+    "casePrompt": "A teenager relies on leg stiffness to stand during transfers. What should the physiotherapist discuss with her and her family before a test dose of intrathecal baclofen to reduce spasticity?",
     "options": [
       "How to eliminate all resistance before checking transfers again.",
       "Whether less tone could make standing transfers harder.",
       "Whether an easier passive stretch guarantees an easier transfer."
     ],
     "correct": 1,
-    "rationale": "Tone can sometimes compensate for weakness. Discuss how a change in tone could affect this specific transfer and balance that possibility against the potential benefits.",
+    "rationale": "Spasticity can sometimes compensate for muscle weakness. Discuss whether reducing spasticity could make standing transfers harder and weigh that risk against the potential benefits.",
     "source": 1
   }
 }
