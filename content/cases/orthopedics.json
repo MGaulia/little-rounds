@@ -354,7 +354,7 @@
     ],
     "topic": "Orthopedics",
     "category": "Developmental variant",
-    "question": "A six-year-old runs with both knees and feet pointing inward. Which variation in the shape of the thigh bones could explain this?",
+    "question": "A six-year-old runs with both knees and feet pointing inward. Which variation in the shape of each femur could explain this?",
     "clues": [
       {
         "label": "Age",
@@ -673,7 +673,7 @@
       },
       {
         "label": "Assessment",
-        "text": "Other causes of anterior knee pain have been assessed. Loading the joint between the kneecap and thigh bone brings on the familiar pain."
+        "text": "Other causes of anterior knee pain have been assessed. Loading the joint between the patella and femur reproduces the pain."
       }
     ],
     "explanation": "The location and the activities that bring the pain on belong together. Stairs, squats and prolonged sitting with a bent knee are familiar triggers. A tender tibial tubercle would point the examination in a different direction.",

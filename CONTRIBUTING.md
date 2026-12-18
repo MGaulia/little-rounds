@@ -61,6 +61,7 @@ Use the [NBME Item-Writing Guide](https://info.nbme.org/rs/552-QHC-046/images/NB
 
 - Read the Clinic Q&A prompt with the choices covered. Can a player identify the decision and the facts needed to make it without playing the original case? Read the in-round version separately.
 - Check that the choices are plausible responses to the same question. Keep their structure and detail comparable. Move teaching detail into the rationale where it belongs. Watch for differences in line count on a phone that could give away the answer.
+- Match the speaker. A parent might describe thigh pain. In a clinical clue, name the structure involved, such as the femur or femoral head. Check the term against the cited source and avoid giving away the answer. Use the same anatomical landmarks and units in the clue, follow-up and feedback.
 - Check that the first clue adds an observation. Preserve accepted spellings, answer keys and saved progress when editing wording.
 - Verify the cited passage for the population and decision. Have a qualified reviewer assess changes to clinical meaning. Record uncertainties in the PR.
 

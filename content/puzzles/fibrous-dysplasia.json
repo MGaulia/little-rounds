@@ -6,7 +6,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Condition",
-  "question": "A child starts limping when the thigh aches on longer walks. The family brings an X-ray report describing a hazy area in the thighbone. Which bone condition fits these findings?",
+  "question": "A child develops thigh pain and a limp on longer walks. The X-ray report describes a hazy area in the femur. Which bone condition fits these findings?",
   "clues": [
     {
       "label": "Pattern",
@@ -14,7 +14,7 @@
     },
     {
       "label": "Site",
-      "text": "The aching area is in the weight-bearing part of the thighbone."
+      "text": "The pain localizes to a weight-bearing area of the femur."
     },
     {
       "label": "Shape",
@@ -38,7 +38,7 @@
     }
   ],
   "followup": {
-    "prompt": "A child with fibrous dysplasia in one thighbone needs a walking assessment. Which information from the team’s bone scan could help the therapist decide what other areas to assess?",
+    "prompt": "A child with fibrous dysplasia of the femur needs a gait assessment. Which finding on the bone scan could help the physiotherapist decide which other areas to assess?",
     "options": [
       "The degree of pain that the femoral lesion causes during walking",
       "The microscopic identity of the tissue in the femoral lesion",
