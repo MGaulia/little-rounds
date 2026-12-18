@@ -31,6 +31,19 @@ async function openAnkleCase(page) {
   await page.goto('/#daily');
 }
 
+test('the opening question stays distinct from the family story at normal and enlarged text sizes', async ({ page }) => {
+  await openAnkleCase(page);
+  const question = page.locator('#case-title .case-ask');
+  const size = page.viewportSize().width <= 640 ? 20 : 27;
+  await expect(question).toHaveCSS('font-size', `${size}px`);
+  await expect(question).toHaveCSS('font-weight', '650');
+  await expect(page.locator('#case-title .case-context')).toHaveCSS('font-weight', '400');
+
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  expect(await question.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThan(size);
+  await checkScreen(page, 'enlarged opening question');
+});
+
 test('a correct guess pauses for recognition and a reload resumes at the follow-up', async ({ page }) => {
   await openAnkleCase(page);
   const field = page.getByRole('combobox');

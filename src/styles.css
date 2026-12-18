@@ -208,7 +208,8 @@ body:is([data-page="daily"], [data-page="play"]) #main { max-width: 48rem; }
   border-radius: var(--radius-panel);
   background: var(--case-fill);
 }
-.case-heading h1 { font: 760 clamp(1.65rem, 3.6vw, 2.125rem)/1.19 var(--display); letter-spacing: -.027em; text-wrap: pretty; }
+.case-heading h1 { font: 650 1.6875rem/1.22 var(--display); letter-spacing: -.027em; text-wrap: pretty; }
+.case-heading .case-ask { font: inherit; margin-top: .47em; }
 .case-heading h1 .case-context { font: 400 clamp(1.05rem, 2.1vw, 1.4rem)/1.45 var(--body); letter-spacing: -.016em; }
 .round-steps {
   display: flex; gap: 1rem; padding: 0; list-style: none; justify-content: center;
@@ -684,7 +685,7 @@ a:is(.primary,.secondary) { display: inline-flex; justify-content: center; align
   #main { padding: 1.15rem 0 3rem; }
   .page-heading { padding-bottom: 1rem; margin-bottom: .85rem; }
   .page-heading p { font-size: var(--size-control); }
-  .case-heading h1 { font-size: clamp(var(--case-mobile-min), 6vw, var(--case-mobile-max)); }
+  .case-heading h1 { font-size: 1.25rem; }
   .clue-list > li { padding: .72rem .75rem; }
   .clue-text { font-size: 1rem; }
   .answer-panel { padding-inline: 0; }
