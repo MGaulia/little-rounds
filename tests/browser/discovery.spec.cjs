@@ -29,6 +29,21 @@ test.describe('Public pages without JavaScript', () => {
     await expect(page.getByRole('link', { name: 'Privacy', exact: true })).toBeInViewport();
   });
 
+  test('The sample shows the follow-up without its answer and explains how to report a correction', async ({ page }) => {
+    await page.goto(guide + '#sample-case');
+    const article = page.getByRole('article');
+    await expect(article).toContainText('When should the therapist stop the timer?');
+    await expect(article).not.toContainText(sample.followup.options[sample.followup.correct]);
+    await expect(article).not.toContainText(sample.followup.rationale);
+    const owner = 'https://github.com/MGaulia';
+    await expect(article.getByRole('link', { name: 'case-writing checklist' }))
+      .toHaveAttribute('href', owner + '/little-rounds/blob/main/CONTRIBUTING.md#item-writing-checklist');
+    await expect(article.getByRole('link', { name: 'MGaulia' })).toHaveAttribute('href', owner);
+    const correction = article.getByRole('link', { name: /suggest a correction on GitHub/i });
+    await expect(correction).toHaveAttribute('href', owner + '/little-rounds/issues/new?template=clinical-correction.md');
+    await expect(article).toContainText(/public\. Leave out patient details\.\s*Sign in to suggest a correction on GitHub/);
+  });
+
   test('The sitemap lists the readable public pages with their canonical URLs', async ({ page, request }) => {
     const robots = await request.get('/robots.txt');
     expect(robots.ok()).toBe(true);
