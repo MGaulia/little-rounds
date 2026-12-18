@@ -10,3 +10,7 @@ Use the repository’s [Impeccable skill](.agents/skills/impeccable/SKILL.md) fo
 6. In the pull request or handoff, record the screens and states reviewed, what Impeccable found, and what changed after review. If the critique found no issues, say which states were checked.
 
 For clinical content edits, run `python3 scripts/review_questions.py` and use the [item-writing checklist](CONTRIBUTING.md#item-writing-checklist) alongside the evidence and gameplay checks. Apply the UI review whenever a content edit also changes how the interface presents or handles that content.
+
+## Clinical terminology
+
+For every new or edited puzzle, Clinic Q&A item or learning note, follow the [clinical terminology checks](CONTRIBUTING.md#clinical-terminology). Check both versions of the prompt, all options and the feedback against the cited passage. Preserve natural family speech and use precise clinical terms in examinations, measurements and explanations. In the PR, identify the supporting passage, any unresolved clinical assumptions and any changed options. Rebuild before running `npm test` so the terminology tests read the current catalog.

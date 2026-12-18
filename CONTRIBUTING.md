@@ -67,6 +67,17 @@ Use the [NBME Item-Writing Guide](https://info.nbme.org/rs/552-QHC-046/images/NB
 
 Run `python3 scripts/review_questions.py` to list candidates by ID. A length difference of at least 25% between the two longest choices, or 65% character similarity between the opening and first clue, prompts a review. These are local screening thresholds. Flags are advisory and cannot determine medical accuracy.
 
+### Clinical terminology
+
+Apply these checks to the opening, clues, answer, explanation, both prompts, every option, rationale and learning notes. Read each follow-up on its own and in the original case.
+
+- **Speaker and structure.** Keep a family’s observations natural. For an examination or image, name the structure in the source. Distinguish a body region from a bone, joint or landmark. If the term would give away the answer, describe an observable finding and teach the term after the reveal.
+- **Who acts.** Name the profession or service responsible for the decision when the source supports it. For example, an orthotist can check a brace fit. If the case only establishes a wear schedule, describe that plan. Avoid inventing a specialty from a body part or device. Keep established multidisciplinary service names.
+- **Measurements and devices.** Check the official assessment name, units, landmarks, age basis, timing and direction of change. Distinguish the device from the technique and a test name from the quantity recorded. Expand unfamiliar abbreviations on first use in each standalone context.
+- **Consistency and evidence.** Keep the child’s pronouns, side, clinical findings and professional roles consistent across fields. Check distractors for accurate terminology even when their proposed action is wrong. Cite the supporting passage in the PR. Do not add a diagnosis, threshold, safety instruction or specialist role just to make wording more specific.
+
+Run `python3 scripts/build.py`, `npm test` and `python3 scripts/review_questions.py`. The [terminology test](tests/terminology.cjs) blocks known recurring phrases in the built catalog and reports the item ID, field and suggested correction. It excludes aliases and bibliographic titles. Review each match in context. When a pattern recurs, add a narrow rule and test it with a problem example and a valid near match. These checks cannot determine clinical accuracy. Follow the [saved answer rules](#preserve-saved-answers) for any edited choices.
+
 ## Repository guide
 
 | Path | Contents |

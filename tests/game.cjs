@@ -3,6 +3,7 @@ const { execFileSync } = require('node:child_process');
 const { existsSync, readdirSync, readFileSync } = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
+const { terminologyFindings } = require('./terminology.cjs');
 const { html, catalog, openGame } = require('./browser.cjs');
 
 // Simulate another release through the real build mapping without editing the case files.
@@ -129,6 +130,28 @@ test('the published catalog includes every puzzle file and each dated edition in
   assert.deepEqual(catalog.puzzles, records('puzzles'));
   assert.deepEqual(catalog.rotation.legacy, rotation.legacy);
   assert.deepEqual(catalog.rotation.editions, [...rotation.editions, ...records('editions')]);
+});
+
+test('clinical terminology covers the original banks, puzzles, Clinic questions and their feedback', () => {
+  const items = [...Object.values(catalog.banks).flat(), ...catalog.puzzles, ...catalog.questions];
+  const findings = items.flatMap(item => terminologyFindings(item, catalog.learning[item.id]));
+  assert.equal(findings.length, 0, findings.join('\n'));
+});
+
+test('terminology checks include alternate prompts and feedback and leave reference titles and aliases alone', () => {
+  const item = {
+    id: 'example', question: 'My child has thigh pain. What could cause this?',
+    aliases: ['thigh bone'], sources: [{ title: 'Thighbone fractures' }],
+    clues: [{ label: 'Site', text: 'The distal femur is tender.' }],
+    followup: { prompt: 'What should the orthopedic team assess?', options: ['Check the hip.'] }
+  };
+  assert.deepEqual(terminologyFindings(item, { reasons: [null] }), []);
+  item.clues[0].text = 'THIGH‑BONE';
+  item.followup.casePrompt = 'What does her hip team advise?';
+  item.followup.options[0] = 'Check both thighbones.';
+  const issues = terminologyFindings(item, { reasons: ['The shin bones are involved.'] });
+  assert.deepEqual(issues.map(issue => issue.split(' ')[1]),
+    ['clues[0].text', 'followup.casePrompt', 'followup.options[0]', 'learning.reasons[0]']);
 });
 
 test('clinic questions have unique IDs, distinct choices and a cited answer', () => {
