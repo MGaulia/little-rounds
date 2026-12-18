@@ -24,7 +24,10 @@ test.beforeEach(async ({ page }) => {
       throw new TypeError('Counter blocked');
     };
     Object.defineProperty(navigator, 'clipboard', { value: {
-      async writeText() { if (window.denyCopy) throw new Error('Copy denied'); }
+      async writeText(text) {
+        if (window.denyCopy) throw new Error('Copy denied');
+        window.copied = text;
+      }
     } });
   });
 });
@@ -80,14 +83,20 @@ test('Daily counts only accepted actions and successful copies even if counting 
   await page.reload();
   await answer(page, false);
   const copy = page.getByRole('button', { name: 'Copy result' });
+  const result = 'Little Rounds · Pediatric physiotherapy puzzle\nDaily #10 · Solved in 1 of 5\n🟩\nhttps://playlittlerounds.com/';
   await page.evaluate(() => { window.denyCopy = true; });
-  await copy.click();
-  await expect(page.locator('#share-copy')).toBeVisible();
+  await copy.press('Enter');
+  const fallback = page.locator('#share-copy');
+  await expect(fallback).toBeFocused();
+  await expect(fallback).toHaveValue(result);
+  expect(await fallback.evaluate(el => el.value.slice(el.selectionStart, el.selectionEnd))).toBe(result);
   await page.keyboard.press('Escape');
+  await expect(copy).toBeFocused();
   await checkCounts(page, 'daily_incorrect');
   await page.evaluate(() => { window.denyCopy = false; });
   await copy.click();
   await expect(page.locator('#share-state')).toContainText('copied');
+  expect(await page.evaluate(() => window.copied)).toBe(result);
   await checkCounts(page, 'daily_incorrect', 'daily_copy');
   await page.reload();
   await expect(copy).toBeVisible();
@@ -110,6 +119,9 @@ test('Practice counts one start across clues and a reload, then the reveal and d
   await page.locator('[data-action=finish]').click();
   await answer(page, true);
   await page.getByRole('button', { name: 'Copy result' }).click();
+  expect(await page.evaluate(() => window.copied)).toBe(
+    'Little Rounds · Pediatric physiotherapy puzzle\nPractice · Unsolved in 5\n⏭⏭⏭⏭⏭\nhttps://playlittlerounds.com/'
+  );
   await checkCounts(page, 'practice_revealed', 'practice_correct', 'practice_copy');
 });
 

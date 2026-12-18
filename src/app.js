@@ -1383,10 +1383,14 @@
   async function copyResult() {
     const count = current.actions.length,
       isDaily = page === 'daily';
-    const msg =
-      `Little Rounds · ${isDaily?'Daily #'+rounds.dailyNumber(today):'Practice'}\n${rounds.won(current)?'Solved in '+count+' of 5':'Unsolved in 5'}\n` +
-      current.actions.map(id => id === null ? '⏭' : id === current.id ? '🟩' : '🟪').join('') +
-      '\nhttps://playlittlerounds.com/';
+    const round = isDaily ? `Daily #${rounds.dailyNumber(today)}` : 'Practice';
+    const score = rounds.won(current) ? `Solved in ${count} of 5` : 'Unsolved in 5';
+    const msg = [
+      'Little Rounds · Pediatric physiotherapy puzzle',
+      `${round} · ${score}`,
+      current.actions.map(id => id === null ? '⏭' : id === current.id ? '🟩' : '🟪').join(''),
+      'https://playlittlerounds.com/'
+    ].join('\n');
     try {
       await navigator.clipboard.writeText(msg);
       countAction(isDaily ? 'daily_copy' : 'practice_copy');
