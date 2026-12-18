@@ -20,7 +20,7 @@
     "typographyMeta": {
       "case-question": {
         "displayName": "Case question",
-        "purpose": "Family question and next decision."
+        "purpose": "Opening question in Daily and Practice rounds."
       },
       "clue": {
         "displayName": "Case note",

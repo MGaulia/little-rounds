@@ -63,8 +63,14 @@ typography:
     letterSpacing: "0em"
   case-question:
     fontFamily: "Bricolage Grotesque"
-    fontSize: "2.125rem"
-    fontWeight: 760
+    fontSize: "1.6875rem"
+    fontWeight: 650
+    lineHeight: 1.22
+    letterSpacing: "-.027em"
+  case-question-mobile:
+    fontFamily: "Bricolage Grotesque"
+    fontSize: "1.25rem"
+    fontWeight: 650
     lineHeight: 1.22
     letterSpacing: "-.027em"
   page-heading:
