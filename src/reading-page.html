@@ -33,6 +33,13 @@ $styles
   margin: 1rem 0; padding: 1.25rem; background: var(--case-fill);
   border-radius: var(--radius-panel); font-size: 1.125rem; line-height: 1.5;
 }
+.guide .recap { margin-top: 1rem; border-bottom: 1px solid var(--line); }
+.guide .recap summary { color: var(--action); padding-inline: 1rem; }
+.guide .recap summary:hover { color: var(--action-hover); text-decoration: underline; text-underline-offset: .18em; }
+.guide .recap[open] { background: var(--clue-fill); border-radius: var(--radius-panel); border-color: transparent; padding-bottom: 1rem; }
+.guide .recap[open] summary { margin-bottom: .5rem; }
+.guide .recap p { padding-inline: 1rem; }
+.guide .recap p:last-child { font-size: var(--size-control); }
 .guide-note {
   margin-top: 1.5rem; padding: clamp(1.25rem, 3vw, 1.75rem);
   background: var(--clue-fill); border-radius: var(--radius-panel);

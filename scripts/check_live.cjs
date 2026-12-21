@@ -6,7 +6,7 @@ const { setTimeout: delay } = require('node:timers/promises');
 const { chromium } = require('@playwright/test');
 
 const home = 'https://playlittlerounds.com/';
-const articles = [home + 'how-to-play/', home + 'about/'];
+const articles = [home + 'how-to-play/', home + 'about/', home + 'examples/'];
 const sitemap = home + 'sitemap.xml';
 
 function checkResponse(response, url, type) {

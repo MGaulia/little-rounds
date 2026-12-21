@@ -2,7 +2,7 @@
 
 Little Rounds is a free daily pediatric physiotherapy puzzle for clinicians and students. No account required.
 
-**[Play today’s round](https://playlittlerounds.com/#daily)** · [How to play](https://playlittlerounds.com/how-to-play/) · [Practice by topic](https://playlittlerounds.com/#practice) · [Clinic Q&A](https://playlittlerounds.com/#questions)
+**[Play today’s round](https://playlittlerounds.com/#daily)** · [How to play](https://playlittlerounds.com/how-to-play/) · [Worked cases](https://playlittlerounds.com/examples/) · [Practice by topic](https://playlittlerounds.com/#practice) · [Clinic Q&A](https://playlittlerounds.com/#questions)
 
 > My eight-year-old can walk around the classroom, but she has to hold on to a desk to pick up a dropped pencil. Which assessment could her physiotherapist use to measure her balance during everyday tasks?
 
