@@ -51,6 +51,10 @@ test.describe('Public pages without JavaScript', () => {
     await page.goto(guide);
     await page.locator('article a[href="/about/"]').press('Enter');
     await expect(page).toHaveURL(about);
+    await checkWidth(page);
+    const brand = await page.locator('header .st-brand').boundingBox();
+    const play = await page.locator('header .st-launch').boundingBox();
+    expect(play.y).toBeLessThan(brand.y + brand.height);
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
     await checkWidth(page);
     await expect(page.locator('h1')).toHaveText('About Little Rounds');
