@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 test('Public pages share one home screen shortcut to the game', async ({ page, request }) => {
   const manifestURL = '/manifest.webmanifest';
-  for (const path of ['/', '/how-to-play/', '/about/']) {
+  for (const path of ['/', '/how-to-play/', '/about/', '/examples/']) {
     await page.goto(path);
     await expect(page.locator('head link[rel="manifest"]')).toHaveAttribute('href', manifestURL);
     await expect(page.locator('head meta[name="apple-mobile-web-app-title"]')).toHaveAttribute('content', 'Little Rounds');

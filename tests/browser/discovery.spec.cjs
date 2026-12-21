@@ -5,6 +5,7 @@ const sample = require('../../content/puzzles/pediatric-balance-scale.json');
 const origin = 'https://playlittlerounds.com';
 const guide = '/how-to-play/';
 const about = '/about/';
+const examples = '/examples/';
 const guideName = 'How to play Little Rounds';
 
 async function checkWidth(page) {
@@ -50,9 +51,39 @@ test.describe('Public pages without JavaScript', () => {
     await page.goto(guide);
     await page.locator('article a[href="/about/"]').press('Enter');
     await expect(page).toHaveURL(about);
+    await checkWidth(page);
+    const brand = await page.locator('header .st-brand').boundingBox();
+    const play = await page.locator('header .st-launch').boundingBox();
+    expect(play.y).toBeLessThan(brand.y + brand.height);
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
     await checkWidth(page);
     await expect(page.locator('h1')).toHaveText('About Little Rounds');
+    await page.getByRole('link', { name: 'How to play', exact: true }).press('Enter');
+    await expect(page).toHaveURL(guide);
+  });
+
+  test('Worked examples reveal independent explanations and sources from the keyboard', async ({ page }) => {
+    await page.goto(guide);
+    await page.locator('article a[href="/examples/"]').press('Enter');
+    await expect(page).toHaveURL(examples);
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    await checkWidth(page);
+    await expect(page.locator('details[open]')).toHaveCount(0);
+    for (const [id, answer, source] of [
+      ['rattle', 'hand-to-hand transfer', 'https://www.cdc.gov/act-early/milestones/9-months.html'],
+      ['cycling', 'Alex reports vigorous effort', 'https://www.cdc.gov/physical-activity-basics/guidelines/children.html'],
+    ]) {
+      const section = page.locator(`section[aria-labelledby="${id}"]`);
+      const summary = section.locator('summary');
+      const width = await summary.evaluate(el => el.offsetWidth);
+      await summary.press('Enter');
+      expect(await summary.evaluate(el => el.offsetWidth)).toBe(width);
+      await expect(section.getByText(answer, { exact: false })).toBeVisible();
+      await expect(section.getByRole('link')).toHaveAttribute('href', source);
+      await checkWidth(page);
+      await summary.press('Space');
+      await expect(section.getByRole('link')).toHaveCount(0);
+    }
     await page.getByRole('link', { name: 'How to play', exact: true }).press('Enter');
     await expect(page).toHaveURL(guide);
   });
@@ -74,6 +105,7 @@ test.describe('Public pages without JavaScript', () => {
       { path: '/', content: /pediatric physiotherapy/i },
       { path: guide, content: /Wordle/i },
       { path: about, content: /free daily pediatric physiotherapy game/i },
+      { path: examples, content: /fictional pediatric physiotherapy cases/i },
     ];
     expect(urls.sort()).toEqual(pages.map(({ path }) => origin + path).sort());
     const titles = new Set();
@@ -122,10 +154,11 @@ test.describe('Public pages without JavaScript', () => {
           await expect(page.locator('main blockquote')).toContainText(sample.question);
           await expect(page.locator('main')).toContainText(sample.clues[0].text);
           await expect(page.locator('main')).toContainText('no letter grid');
-        } else {
+        } else if (path === about) {
           expect(webPage.mainEntity['@id']).toBe(origin + '/#game');
           await expect(page.locator('main a[href="/how-to-play/"]')).toBeVisible();
         }
+        if (path !== examples) await expect(page.locator('main a[href="/examples/"]')).toBeVisible();
         await expect(page.locator('main')).not.toContainText(sample.answer);
         await expect(page.locator('main')).toContainText('Independent clinical review is pending');
         await expect(page.locator('main a[href="/#sources"]')).toBeVisible();
@@ -161,6 +194,19 @@ test('Help links to the sample in the original HTML and opens it without losing 
   await expect(page.getByRole('combobox')).toHaveValue('bal');
 });
 
+test('Both worked examples are accessible and leave game progress alone', async ({ page }) => {
+  await page.goto(examples);
+  await page.locator('#main summary').first().click();
+  await page.locator('#main summary').last().click();
+  await expect(page.locator('details[open]')).toHaveCount(2);
+  await checkWidth(page);
+  const result = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(result.violations).toEqual([]);
+  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  await expect(page.locator('script:not([type="application/ld+json"])')).toHaveCount(0);
+});
+
 test('About is accessible and links directly to the daily round', async ({ page }) => {
   await page.goto(about);
   const result = await new AxeBuilder({ page })
@@ -180,7 +226,7 @@ test('Home and the guide link to each other without adding links during play', a
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   expect(result.violations).toEqual([]);
 
-  const extras = page.locator('footer, body a[href="/about/"]');
+  const extras = page.locator('footer, body a[href="/about/"], body a[href="/examples/"]');
   const help = page.locator(`body a[href="${guide}"]`);
   await page.locator('main a[href="/#daily"]').press('Enter');
   await expect(page).toHaveURL('/#daily');

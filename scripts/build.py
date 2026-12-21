@@ -144,6 +144,10 @@ PAGES = {
         "About Little Rounds · A daily game for pediatric physiotherapists",
         "See how clinicians and students use Little Rounds to practice pediatric physiotherapy, discuss a family’s question and check the evidence behind a decision.",
     ),
+    "/examples/": (
+        "Pediatric physiotherapy case examples · Little Rounds",
+        "Practice clinical reasoning with two fictional cases. Identify a baby’s hand movement and compare two children’s effort on the same bike ride.",
+    ),
 }
 
 
