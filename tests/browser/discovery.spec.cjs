@@ -4,6 +4,7 @@ const { AxeBuilder } = require('@axe-core/playwright');
 const sample = require('../../content/puzzles/pediatric-balance-scale.json');
 const origin = 'https://playlittlerounds.com';
 const guide = '/how-to-play/';
+const guideName = 'How to play Little Rounds';
 
 async function checkWidth(page) {
   await page.evaluate(() => document.fonts.ready);
@@ -94,7 +95,9 @@ test.describe('Public pages without JavaScript', () => {
         expect(data['@graph']).toContainEqual(expect.objectContaining({
           '@type': 'WebSite', name: 'Little Rounds', url: origin + '/',
         }));
-        await expect(page.locator(`main a[href="${guide}"]`)).toBeVisible();
+        const help = page.getByRole('main').getByRole('link', { name: guideName });
+        await expect(help).toHaveAttribute('href', guide);
+        await expect(help).toBeVisible();
       } else {
         expect(webPage.about['@id']).toBe(origin + '/#game');
         await expect(page.locator('main blockquote')).toContainText(sample.question);
@@ -134,7 +137,7 @@ test('Help links to the sample in the original HTML and opens it without losing 
   await expect(page.getByRole('combobox')).toHaveValue('bal');
 });
 
-test('The standalone guide opens the game by keyboard without adding links to play or Home', async ({ page }) => {
+test('Home and the guide link to each other without adding links during play', async ({ page }) => {
   await page.goto(guide);
   await expect(page.locator('footer')).toHaveCount(0);
   await checkWidth(page);
@@ -142,15 +145,19 @@ test('The standalone guide opens the game by keyboard without adding links to pl
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   expect(result.violations).toEqual([]);
 
-  const extras = page.locator(`footer, body a[href="${guide}"], body a[href="/about/"]`);
+  const extras = page.locator('footer, body a[href="/about/"]');
+  const help = page.locator(`body a[href="${guide}"]`);
   await page.locator('main a[href="/#daily"]').press('Enter');
   await expect(page).toHaveURL('/#daily');
   await expect(page.getByRole('combobox')).toBeVisible();
   await expect(extras).toHaveCount(0);
+  await expect(help).toHaveCount(0);
   await page.locator('a[data-nav="home"]').press('Enter');
   await expect(page).toHaveURL('/#home');
   await expect(page.locator('.st-launch')).toBeVisible();
   await expect(extras).toHaveCount(0);
+  await expect(help).toHaveAccessibleName(guideName);
+  await expect(help).toBeVisible();
   const title = await page.locator('meta[property="og:title"]').getAttribute('content');
   expect(title).toMatch(/daily pediatric physiotherapy puzzle/i);
   await expect(page).toHaveTitle(title);
@@ -159,8 +166,18 @@ test('The standalone guide opens the game by keyboard without adding links to pl
   await page.goto('/');
   await expect(page).toHaveTitle(title);
   await expect(extras).toHaveCount(0);
-  await page.goto(guide);
+  await expect(page.getByRole('main')).toContainText('daily pediatric physiotherapy puzzle');
+  await page.addStyleTag({ content: 'html { font-size: 200% }' });
+  await checkWidth(page);
+  await help.press('Enter');
+  await expect(page).toHaveURL(guide);
+  await expect(page.getByRole('heading', { name: guideName })).toBeVisible();
+  await page.locator('header a[href="/"]').press('Enter');
+  await expect(page).toHaveURL('/');
+  await expect(help).toBeVisible();
+  await help.press('Enter');
   await page.locator('main a[href="/#practice"]').press('Enter');
   await expect(page).toHaveURL('/#practice');
   await expect(extras).toHaveCount(0);
+  await expect(help).toHaveCount(0);
 });

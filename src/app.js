@@ -4,6 +4,8 @@
   const $ = sel => document.querySelector(sel);
   const main = $('#main');
   const homeTitle = document.title;
+  // Reuse the description and guide link from the initial HTML on every return to Home.
+  const homeGuide = $('.home-guide')?.outerHTML ?? '';
   const overlay = $('#overlay');
   // Keep the guide links in the initial HTML. Other dialogs reuse this container.
   const helpContents = $('#dialog-content').innerHTML;
@@ -284,7 +286,8 @@
         <a class="st-dir-row" href="#practice"><strong>Practice</strong><span>Play a puzzle or review missed questions.</span>${icon('arrow', 18)}</a>
         <a class="st-dir-row" href="#questions"><strong>Clinic Q&amp;A</strong><span>Decide what you would do next in clinic.</span>${icon('arrow', 18)}</a>
         <a class="st-dir-row" href="#sources"><strong>Sources</strong><span>Find the guidance behind a puzzle.</span>${icon('arrow', 18)}</a>
-      </nav>`;
+      </nav>
+      ${homeGuide}`;
   }
 
   function editionName() {

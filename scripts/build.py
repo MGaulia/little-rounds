@@ -258,7 +258,7 @@ def build(hosted=False):
         assets.update(public_assets(fonts, styles))
     page = template.substitute(
         head=page_head("/", hosted),
-        help_link=' <a href="/how-to-play/">Read how to play</a>.' if hosted else "",
+        help_link='<a href="/how-to-play/">How to play Little Rounds</a>' if hosted else "",
         guide_links=(
             '<p class="guide-links">'
             '<a href="/how-to-play/#sample-case" target="_blank" rel="noopener noreferrer">Sample case and scoring'
