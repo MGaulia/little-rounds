@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+$head
+  <style>
+$fonts
+$styles
+.guide .st-mast-inner, .guide #main { max-width: 42rem; }
+.guide .st-mast-inner { padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.guide .st-launch { text-align: center; justify-content: center; }
+.guide .st-brand:hover { color: var(--link); }
+.guide #main {
+  padding-block: 0; font-size: var(--size-clue); line-height: 1.6;
+  text-wrap: pretty; scroll-margin-top: 0; overflow-wrap: anywhere;
+}
+.guide main a, .guide-link { font-weight: 650; }
+.guide main a:hover, .guide-link:hover { color: var(--action-hover); text-decoration-thickness: 2px; }
+.guide-actions { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
+.guide-link { font-size: var(--size-control); }
+.guide-link, .guide-play, .guide-return { display: inline-flex; align-items: center; min-height: 44px; }
+.guide article, .guide #privacy { padding-block: clamp(2rem, 5vw, 3.5rem); }
+.guide h1, .guide #privacy h2 {
+  margin: 0; font: 780 clamp(2.25rem, 5vw, 3.15rem)/1.06 var(--display);
+  text-wrap: balance; letter-spacing: -.035em;
+}
+.guide-intro { font-size: clamp(1.125rem, 2vw, 1.3rem); line-height: 1.5; margin-top: 1rem; }
+.guide h2, .guide h3 {
+  font: 730 1.55rem/1.2 var(--display); letter-spacing: -.022em;
+  text-wrap: balance; margin-block: 2rem .625rem;
+}
+.guide p + p { margin-top: .75rem; }
+.guide blockquote {
+  margin: 1rem 0; padding: 1.25rem; background: var(--case-fill);
+  border-radius: var(--radius-panel); font-size: 1.125rem; line-height: 1.5;
+}
+.guide-note {
+  margin-top: 1.5rem; padding: clamp(1.25rem, 3vw, 1.75rem);
+  background: var(--clue-fill); border-radius: var(--radius-panel);
+}
+.guide-note h3 { margin-top: 0; }
+.guide-note ol { padding-left: 1.25rem; margin-bottom: .75rem; }
+.guide-note li { padding-left: .25rem; }
+.guide-note li + li { margin-top: .375rem; }
+.guide-note li::marker { font-weight: 700; }
+.guide #privacy { border-top: 1px solid var(--line); scroll-margin-top: 0; }
+.guide #privacy:target { min-height: 100vh; min-height: 100svh; }
+.guide-return { margin-top: 1.25rem; gap: .5rem; }
+@container (max-width: 36rem) {
+  .guide .st-brand { font-size: var(--size-brand-compact); gap: .375rem; }
+  .guide .st-brand img { width: 26px; height: 26px; }
+  .guide .st-launch { font-size: var(--size-note); padding: .625rem .875rem; min-height: 44px; }
+  .guide-link { font-size: var(--size-note); }
+  .guide-actions { column-gap: .875rem; }
+  .guide article, .guide #privacy { font-size: 1rem; }
+}
+@container (max-width: 21rem) {
+  .guide-actions { column-gap: .5rem; }
+  .guide .st-launch { padding-inline: .625rem; }
+  .guide-today { display: none; }
+}
+@media (max-width: 640px) {
+  .guide .st-mast-inner { min-height: 0; padding-block: .75rem; gap: .25rem .5rem; }
+}
+  </style>
+</head>
+<body class="guide">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="guide" class="st-mast-inner">
+    <a class="st-brand" href="/" translate="no"><img src="/favicon.svg" width="36" height="36" alt="">Little Rounds</a>
+    <div class="guide-actions">
+      <a class="guide-link" href="$nav_url">$nav_label</a>
+      <a class="st-launch" href="/#daily" aria-label="Play today’s round"><span>Play<span class="guide-today"> today</span></span></a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+$content
+  </main>
+</body>
+</html>

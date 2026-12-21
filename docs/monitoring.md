@@ -2,7 +2,7 @@
 
 [Check live game](../.github/workflows/monitor.yml) opens [playlittlerounds.com](https://playlittlerounds.com/) in a fresh headless Chrome session every six hours at 00:23, 06:23, 12:23 and 18:23 UTC. [Publish game](../.github/workflows/pages.yml) also calls this check after a successful deployment from main. Open the **verify** job in the publishing run to see its result. To run the check separately, open **Actions → Check live game → Run workflow** on main.
 
-The check opens Daily and Clinic Q&A without making a guess or choosing an answer. It checks the public homepage and guide over HTTPS, parses the sitemap, and checks the question catalog against the file hash and IDs published in the homepage. An uncaught script error or a failed site request can also fail the check. The browser session closes after each attempt. No player data, analytics script, external monitoring service or API key is involved.
+The check opens Daily and Clinic Q&A without making a guess or choosing an answer. It checks the homepage and each public article over HTTPS, verifies the articles’ canonical URLs and sitemap entries, and checks the question catalog against the file hash and IDs published in the homepage. An uncaught script error or a failed site request can also fail the check. The browser session closes after each attempt. No player data, analytics script, external monitoring service or API key is involved.
 
 ## Read a result
 

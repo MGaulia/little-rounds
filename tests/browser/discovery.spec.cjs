@@ -4,6 +4,7 @@ const { AxeBuilder } = require('@axe-core/playwright');
 const sample = require('../../content/puzzles/pediatric-balance-scale.json');
 const origin = 'https://playlittlerounds.com';
 const guide = '/how-to-play/';
+const about = '/about/';
 const guideName = 'How to play Little Rounds';
 
 async function checkWidth(page) {
@@ -45,6 +46,17 @@ test.describe('Public pages without JavaScript', () => {
     await expect(article).toContainText(/public\. Leave out patient details\.\s*Sign in to suggest a correction on GitHub/);
   });
 
+  test('The guide links to About and back at enlarged text sizes', async ({ page }) => {
+    await page.goto(guide);
+    await page.locator('article a[href="/about/"]').press('Enter');
+    await expect(page).toHaveURL(about);
+    await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    await checkWidth(page);
+    await expect(page.locator('h1')).toHaveText('About Little Rounds');
+    await page.getByRole('link', { name: 'How to play', exact: true }).press('Enter');
+    await expect(page).toHaveURL(guide);
+  });
+
   test('The sitemap lists the readable public pages with their canonical URLs', async ({ page, request }) => {
     const robots = await request.get('/robots.txt');
     expect(robots.ok()).toBe(true);
@@ -58,7 +70,11 @@ test.describe('Public pages without JavaScript', () => {
       return Array.from(doc.getElementsByTagNameNS('http://www.sitemaps.org/schemas/sitemap/0.9', 'loc'),
         loc => loc.textContent);
     }, await sitemap.text());
-    const pages = [{ path: '/', content: /pediatric physiotherapy/i }, { path: guide, content: /Wordle/i }];
+    const pages = [
+      { path: '/', content: /pediatric physiotherapy/i },
+      { path: guide, content: /Wordle/i },
+      { path: about, content: /free daily pediatric physiotherapy game/i },
+    ];
     expect(urls.sort()).toEqual(pages.map(({ path }) => origin + path).sort());
     const titles = new Set();
     const descriptions = new Set();
@@ -78,7 +94,8 @@ test.describe('Public pages without JavaScript', () => {
       await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', origin + path);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', origin + path);
       const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-      const webPage = data['@graph'].find(item => item['@type'] === 'WebPage');
+      const webPage = data['@graph'].find(item => item.url === origin + path && item.name === title);
+      expect(webPage['@type']).toBe(path === about ? 'AboutPage' : 'WebPage');
       expect(data['@graph']).toContainEqual(expect.objectContaining({ url: origin + path, name: title, description }));
       await expect(page.locator('head link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute('href', '/favicon.svg');
       const searchIcon = page.locator('head link[rel="icon"][type="image/png"]');
@@ -89,7 +106,8 @@ test.describe('Public pages without JavaScript', () => {
         await expect(page.locator('.masthead .st-nav')).toBeHidden();
         expect(webPage.mainEntity).toMatchObject({
           '@type': 'Game', '@id': origin + '/#game', isAccessibleForFree: true,
-          subjectOf: { '@id': origin + guide },
+          sameAs: 'https://github.com/MGaulia/little-rounds',
+          subjectOf: pages.slice(1).map(({ path }) => ({ '@id': origin + path })),
         });
         await expect(verification).toHaveAttribute('content', /\S/);
         expect(data['@graph']).toContainEqual(expect.objectContaining({
@@ -100,8 +118,14 @@ test.describe('Public pages without JavaScript', () => {
         await expect(help).toBeVisible();
       } else {
         expect(webPage.about['@id']).toBe(origin + '/#game');
-        await expect(page.locator('main blockquote')).toContainText(sample.question);
-        await expect(page.locator('main')).toContainText(sample.clues[0].text);
+        if (path === guide) {
+          await expect(page.locator('main blockquote')).toContainText(sample.question);
+          await expect(page.locator('main')).toContainText(sample.clues[0].text);
+          await expect(page.locator('main')).toContainText('no letter grid');
+        } else {
+          expect(webPage.mainEntity['@id']).toBe(origin + '/#game');
+          await expect(page.locator('main a[href="/how-to-play/"]')).toBeVisible();
+        }
         await expect(page.locator('main')).not.toContainText(sample.answer);
         await expect(page.locator('main')).toContainText('Independent clinical review is pending');
         await expect(page.locator('main a[href="/#sources"]')).toBeVisible();
@@ -135,6 +159,17 @@ test('Help links to the sample in the original HTML and opens it without losing 
   await tab.close();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('combobox')).toHaveValue('bal');
+});
+
+test('About is accessible and links directly to the daily round', async ({ page }) => {
+  await page.goto(about);
+  const result = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(result.violations).toEqual([]);
+  await page.getByRole('link', { name: 'Play today’s round' }).press('Enter');
+  await expect(page).toHaveURL('/#daily');
+  await expect(page.getByRole('combobox')).toBeVisible();
+  await expect(page.locator('body a[href="/about/"]')).toHaveCount(0);
 });
 
 test('Home and the guide link to each other without adding links during play', async ({ page }) => {

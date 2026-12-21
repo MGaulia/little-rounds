@@ -140,6 +140,10 @@ PAGES = {
         "How to play Little Rounds · Pediatric physiotherapy puzzle",
         "Read a family’s question and the first clue from Little Rounds. See how guesses affect your score and what happens in the follow-up.",
     ),
+    "/about/": (
+        "About Little Rounds · A daily game for pediatric physiotherapists",
+        "See how clinicians and students use Little Rounds to practice pediatric physiotherapy, discuss a family’s question and check the evidence behind a decision.",
+    ),
 }
 
 
@@ -150,7 +154,7 @@ def page_head(path, hosted):
     if hosted:
         site_id = ORIGIN + "/#website"
         page = {
-            "@type": "WebPage",
+            "@type": "AboutPage" if path == "/about/" else "WebPage",
             "name": title, "url": url, "description": description, "inLanguage": "en",
             "isPartOf": {"@id": site_id},
         }
@@ -162,10 +166,13 @@ def page_head(path, hosted):
                 "@type": "Game", "@id": game_id, "name": "Little Rounds", "url": url,
                 "description": description, "isAccessibleForFree": True, "inLanguage": "en",
                 "audience": {"@type": "Audience", "audienceType": "Pediatric physical therapists and students"},
-                "subjectOf": {"@id": ORIGIN + "/how-to-play/"},
+                "sameAs": "https://github.com/MGaulia/little-rounds",
+                "subjectOf": [{"@id": ORIGIN + route} for route in PAGES if route != "/"],
             }
         else:
             page.update({"@id": url, "about": {"@id": game_id}})
+            if path == "/about/":
+                page["mainEntity"] = {"@id": game_id}
         data = json_bytes({"@context": "https://schema.org", "@graph": graph}).decode("utf-8")
         discovery = (f'<link rel="canonical" href="{url}">\n'
                      '  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">\n'
@@ -195,7 +202,7 @@ def public_assets(fonts, styles):
                         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                         f'{sitemap}\n</urlset>\n').encode(),
     }
-    # Both public pages install the same game, independent of the current puzzle or guide URL.
+    # All public pages install the same game.
     icons = [
         {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
         {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
@@ -208,12 +215,23 @@ def public_assets(fonts, styles):
     })
     for name in ["apple-touch-icon.png", *(icon["src"].lstrip("/") for icon in icons)]:
         assets[name] = (SOURCE / "assets" / name).read_bytes()
-    guide = Template((SOURCE / "how-to-play.html").read_text(encoding="utf-8"))
-    sample = read_json(CONTENT / "puzzles" / "pediatric-balance-scale.json")
-    assets["how-to-play/index.html"] = guide.substitute(
-        sample_question=escape(sample["question"]), sample_clue=escape(sample["clues"][0]["text"]),
-        head=page_head("/how-to-play/", True), fonts=fonts, styles=styles,
-    ).encode("utf-8")
+    reading_page = Template((SOURCE / "reading-page.html").read_text(encoding="utf-8"))
+    for path in PAGES:
+        if path == "/":
+            continue
+        slug = path.strip("/")
+        content = (SOURCE / f"{slug}.html").read_text(encoding="utf-8")
+        nav_url, nav_label = "/how-to-play/", "How to play"
+        if path == "/how-to-play/":
+            nav_url, nav_label = "#privacy", "Privacy"
+            sample = read_json(CONTENT / "puzzles" / "pediatric-balance-scale.json")
+            content = Template(content).substitute(
+                sample_question=escape(sample["question"]), sample_clue=escape(sample["clues"][0]["text"]),
+            )
+        assets[f"{slug}/index.html"] = reading_page.substitute(
+            head=page_head(path, True), fonts=fonts, styles=styles, content=content.rstrip(),
+            nav_url=nav_url, nav_label=nav_label,
+        ).encode("utf-8")
     return assets
 
 
