@@ -1,6 +1,6 @@
 # <img src="src/assets/mark.svg" width="32" height="32" alt=""> [Little Rounds](https://playlittlerounds.com/)
 
-A free daily pediatric physiotherapy puzzle for clinicians and students. No account required.
+Little Rounds is a free daily pediatric physiotherapy puzzle for clinicians and students. No account required.
 
 **[Play today’s round](https://playlittlerounds.com/#daily)** · [How to play](https://playlittlerounds.com/how-to-play/) · [Practice by topic](https://playlittlerounds.com/#practice) · [Clinic Q&A](https://playlittlerounds.com/#questions)
 
@@ -26,4 +26,4 @@ Open `index.html` in your browser to play offline.
 
 [Add a case](CONTRIBUTING.md#add-or-edit-a-five-clue-puzzle) · [Run the tests](CONTRIBUTING.md#build-and-check) · [Report a bug](https://github.com/MGaulia/little-rounds/issues/new)
 
-Maintained by [MGaulia](https://github.com/MGaulia).
+[About Little Rounds](https://playlittlerounds.com/about/) · Maintained by [MGaulia](https://github.com/MGaulia).

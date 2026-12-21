@@ -6,7 +6,7 @@ const { setTimeout: delay } = require('node:timers/promises');
 const { chromium } = require('@playwright/test');
 
 const home = 'https://playlittlerounds.com/';
-const guide = home + 'how-to-play/';
+const articles = [home + 'how-to-play/', home + 'about/'];
 const sitemap = home + 'sitemap.xml';
 
 function checkResponse(response, url, type) {
@@ -82,9 +82,11 @@ async function inspect(page) {
   assert.ok(questions.length, 'Empty question catalog');
   assert.deepEqual(questions.map(q => q.id), questionIds, 'Catalog IDs differ from homepage');
 
-  checkResponse(await page.goto(guide), guide, /^text\/html\b/);
-  await page.locator('main h1').waitFor();
-  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), guide);
+  for (const url of articles) {
+    checkResponse(await page.goto(url), url, /^text\/html\b/);
+    await page.locator('main h1').waitFor();
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), url);
+  }
   const xml = await page.goto(sitemap);
   checkResponse(xml, sitemap, /^(application|text)\/xml\b/);
   const urls = await page.evaluate(text => {
@@ -92,7 +94,7 @@ async function inspect(page) {
     if (doc.querySelector('parsererror') || doc.documentElement.namespaceURI !== 'http://www.sitemaps.org/schemas/sitemap/0.9') return [];
     return Array.from(doc.querySelectorAll('urlset > url > loc'), loc => loc.textContent.trim());
   }, await xml.text());
-  assert.ok(urls.includes(home) && urls.includes(guide), 'Sitemap must list the homepage and guide');
+  for (const url of [home, ...articles]) assert.ok(urls.includes(url), `Sitemap missing ${url}`);
   assert.equal(errors.length, 0, errors.join('\n'));
   return { ...metrics, dailyMs, clinicMs };
 }
@@ -111,7 +113,7 @@ async function main() {
       const time = n => Number.isFinite(n) ? Math.round(n) + ' ms' : 'Unavailable';
       report(`## Live game passed on attempt ${attempt}
 
-Homepage, Daily, Clinic Q&A, catalog, guide and sitemap checked.
+Homepage, Daily, Clinic Q&A, catalog, public articles and sitemap checked.
 
 | Synthetic mobile sample | Result |
 | --- | ---: |
