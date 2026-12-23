@@ -12,7 +12,11 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/#daily');
 });
 
-test('attempts distinguish guesses from skips and each miss appears once', async ({ page }) => {
+test('clues and missed guesses stay in order through a reload and a final solve', async ({ page, isMobile }) => {
+  const clues = await page.evaluate(() => Rounds.byId.get('lateral-ankle-sprain').clues.map(c => c.text));
+  const rows = page.locator('.clue-list > li');
+  const misses = page.locator('.tries li');
+  await expect(rows).toHaveText(clues.slice(0, 1));
   const marks = page.locator('.attempt-marks > span');
   const next = page.getByRole('button', { name: 'Next clue' });
   await expect(marks).toHaveCount(5);
@@ -26,14 +30,15 @@ test('attempts distinguish guesses from skips and each miss appears once', async
   await expect(marks.nth(1)).toHaveClass('current');
   await expect(next).toHaveAccessibleDescription('4 attempts left. A clue uses 1.');
   await expect(page.locator('#announcer')).toContainText('4 attempts left.');
-  const verdict = page.getByText('High ankle sprain was incorrect.', { exact: true }).filter({ visible: true });
-  await expect(verdict).toHaveCount(1);
-  await page.locator('.clue-history summary').click();
-  await expect(verdict).toHaveCount(1);
-  await expect(page.locator('.clue-history .guess-feedback')).toBeVisible();
+  await expect(isMobile ? page.locator('#current-clue') : field).toBeFocused();
+  await expect(page.locator('#current-clue')).toHaveCSS('outline-style', 'none');
+  await expect(rows).toHaveText(clues.slice(0, 2));
+  await expect(misses).toHaveText(['High ankle sprain']);
 
   await next.click();
   await page.reload();
+  await expect(rows).toHaveText(clues.slice(0, 3));
+  await expect(misses).toHaveText(['High ankle sprain']);
   await expect(marks.first()).toHaveClass('missed');
   await expect(marks.nth(1)).toHaveClass('skipped');
   await expect(marks.nth(2)).toHaveClass('current');
@@ -49,26 +54,57 @@ test('attempts distinguish guesses from skips and each miss appears once', async
   await next.click();
   await expect(marks.last()).toHaveClass('current');
   await expect(page.locator('#announcer')).toContainText('1 attempt left.');
-  await expect(page.locator('[data-action=skip]')).toHaveAccessibleDescription('Uses your last attempt.');
-  await page.locator('[data-action=skip]').click();
-  await expect(page.getByRole('dialog')).toContainText('You’ll see the answer and a follow-up question.');
-  await page.locator('[data-action=finish]').click();
-  await expect(page.locator('#identification')).toContainText('Answer revealed');
-  await expect(page.locator('#clinic-prompt')).toBeVisible();
-  await expect(page.locator('.round-fireworks, [data-action=continue-followup]')).toHaveCount(0);
-  await expect(page.locator('.solved')).toHaveCount(0);
+  await expect(rows).toHaveText(clues);
+  await expect(page.locator('[data-action=skip], [data-action=finish]')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Reveal answer/i })).toHaveCount(0);
+  await expect(field).toBeInViewport({ ratio: 1 });
+
+  // A duplicate must not spend the player's last attempt.
+  await field.fill('High ankle sprain');
+  await field.press('Enter');
+  await expect(page.locator('#form-error')).toContainText('already tried');
+  await expect(misses).toHaveText(['High ankle sprain']);
+  await field.fill('Lateral ankle sprain');
+  await field.press('Enter');
+  await expect(page.locator('#result-heading')).toHaveText('Correct!');
+  await expect(page.locator('#identification')).toContainText('Identified in 5 of 5');
   await expect(marks).toHaveCount(0);
 });
 
-test('an incorrect final guess goes straight to the decision without celebrating', async ({ page }) => {
-  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next clue' }).click();
+test('only the new clue animates and all clues settle to the same styling', async ({ page }) => {
+  const next = page.getByRole('button', { name: 'Next clue' });
+  // Inspect the animations in the click task, before a short transition can finish.
+  const advance = () => next.evaluate(button => {
+    button.click();
+    return [...document.querySelectorAll('.clue-list > li')].map(row =>
+      row.getAnimations({ subtree: true }).length > 0);
+  });
+  expect(await advance()).toEqual([false, false]); // Reduced motion by default.
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  expect(await advance()).toEqual([false, false, true]);
+  const styles = await page.locator('.clue-list > li').evaluateAll(async rows => {
+    await Promise.all(rows.flatMap(row => row.getAnimations({ subtree: true }).map(a => a.finished)));
+    return rows.map(row => {
+      const text = getComputedStyle(row.querySelector('.clue-text'));
+      return [getComputedStyle(row).backgroundColor, text.backgroundColor, text.color, text.font];
+    });
+  });
+  expect(styles).toEqual([styles[0], styles[0], styles[0]]);
+});
+
+test('five incorrect guesses go straight to the decision without celebrating', async ({ page }) => {
   const field = page.getByRole('combobox');
-  await field.fill('High ankle sprain');
-  await field.press('Enter');
+  const guesses = ['Jones fracture', 'Mallet finger', 'Meniscal tear', 'Pulled elbow', 'High ankle sprain'];
+  for (const [index, answer] of guesses.entries()) {
+    await expect(page.locator('.tries li')).toHaveText(guesses.slice(0, index));
+    await expect(page.locator('.clue-list > li')).toHaveCount(index + 1);
+    await field.fill(answer);
+    await field.press('Enter');
+  }
   await expect(page.locator('#identification')).toContainText('Unsolved');
   await expect(page.locator('#final-miss')).toContainText('High ankle sprain');
   await expect(page.locator('#clinic-prompt')).toBeVisible();
-  await expect(page.locator('.round-fireworks, [data-action=continue-followup]')).toHaveCount(0);
+  await expect(page.locator('.round-fireworks, [data-action=continue-followup], .solved, .attempt-marks')).toHaveCount(0);
 });
 
 test('enlarged attempt marks reflow and a correct guess gets success feedback', async ({ page }) => {

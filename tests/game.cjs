@@ -19,6 +19,11 @@ function submitGuess(game, answer) {
   if (game.element('#answer-field').dataset.confirmGuess) game.submit();
 }
 
+function suggestionNames(list) {
+  return [...list.innerHTML.matchAll(/<button\b[^>]*role="option"[^>]*>(.*?)<\/button>/g)]
+    .map(([, name]) => name.replace(/<\/?mark>/g, ''));
+}
+
 function caseCopy(html) {
   return html.replace(/<\/?span\b[^>]*>/g, '');
 }
@@ -54,7 +59,7 @@ test('the published page embeds its scripts, styles and logo', () => {
 });
 
 test('Home previews the daily case until completion and offers the appropriate action without changing progress', () => {
-  const game = openGame();
+  const game = openGame(new Map(), '', undefined, '2026-12-06');
   const item = game.rounds.dailyCase(game.rounds.dayKey());
   function checkHome(action) {
     const page = game.page();
@@ -63,7 +68,9 @@ test('Home previews the daily case until completion and offers the appropriate a
       assert(!caseCopy(page).includes(item.question));
       assert.match(page, /Identified in 2 of 5 attempts/);
       assert.match(page, /Follow-up correct/);
+      assert.match(page, /1-day streak/);
     } else {
+      assert.doesNotMatch(page, /day streak/);
       assert(caseCopy(page).includes(item.question));
     }
     assert(page.includes(`href="#daily">${action}`));
@@ -85,18 +92,22 @@ test('Home previews the daily case until completion and offers the appropriate a
   }
   game.navigate('daily');
   assert.deepEqual(game.currentNav(), ['daily']);
-  assert.match(game.page(), /Clue 1 of 5/);
+  assert.equal(visibleClueRows(game.page()).length, 1);
   game.input('answer-field', 'draft guess');
   revisit('Resume the daily round', 'Clue 1 of 5');
   game.action('skip');
   revisit('Resume the daily round', 'Clue 2 of 5');
-  assert.match(game.page(), /Clue 2 of 5/);
+  assert.equal(visibleClueRows(game.page()).length, 2);
   submitGuess(game, item.answer);
   revisit('Continue to the follow-up', 'Solved in 2 of 5');
   assert.match(game.page(), /id="clinic-prompt"/);
   game.pick(item.id, item.followup.correct);
   revisit('View today’s result', 'New round at midnight, your time.');
   assert.match(game.page(), /id="clinic-feedback"/);
+
+  // The streak still appears on return the next day, then expires after a missed day.
+  assert.match(openGame(game.storage, '#home', undefined, '2026-12-07').page(), /1-day streak/);
+  assert.doesNotMatch(openGame(game.storage, '#home', undefined, '2026-12-08').page(), /day streak/);
 });
 
 test('each case has five clues and unambiguous names', () => {
@@ -211,7 +222,10 @@ test('all five solve paths and the final loss open a pending follow-up', () => {
       assert.deepEqual(JSON.parse(JSON.stringify(rounds.cleanRound(round))), round);
     }
     const loss = { id: item.id, actions: [] };
-    for (let i = 0; i < 5; i++) assert(rounds.addAction(loss, null));
+    for (let i = 0; i < 4; i++) assert(rounds.addAction(loss, null));
+    assert.equal(rounds.addAction(loss, null), false);
+    assert.equal(loss.actions.length, 4);
+    assert(rounds.addAction(loss, rounds.cases.find(other => other.id !== item.id).id));
     assert(rounds.done(loss) && !rounds.won(loss));
     assert.equal(loss.followupAnswer, null);
     assert.equal(rounds.complete(loss), false);
@@ -280,7 +294,7 @@ test('a newly published puzzle is immediately selectable and joins the entire Da
   assert.notEqual(saved.id, game.rounds.dailyCase(date).id);
   const upgraded = openGame(old.storage, '#daily', data, date);
   assert(caseCopy(upgraded.page()).includes(upgraded.rounds.byId.get(saved.id).question));
-  assert.match(upgraded.page(), /Clue 2 of 5/);
+  assert.equal(visibleClueRows(upgraded.page()).length, 2);
 });
 
 test('the daily puzzle checks guesses, accepts keyboard selection and resumes after reload', () => {
@@ -324,12 +338,15 @@ test('a partial Guess reopens suggestions and a touch selection fills the answer
   const matches = game.rounds.matches('Ret').slice(0, 6);
   const index = matches.findIndex(item => item.id === 'rett-syndrome');
   assert(index >= 0);
-  assert(!list.hidden && list.innerHTML.includes(matches[index].answer));
+  assert(!list.hidden);
+  assert.match(list.innerHTML, /<mark>Ret<\/mark>t syndrome/);
+  assert.equal(suggestionNames(list)[index], matches[index].answer);
   game.blurAnswer(game.element('#menu-toggle'));
   assert(list.hidden);
   game.submit();
   assert.match(error.textContent, /Choose/);
-  assert(!list.hidden && list.innerHTML.includes(matches[index].answer));
+  assert(!list.hidden);
+  assert.equal(suggestionNames(list)[index], matches[index].answer);
   assert.equal(field.attrs['aria-expanded'], 'true');
   assert.equal(game.storage.has('little-rounds-v1'), false);
 
@@ -353,7 +370,7 @@ test('autocomplete excludes earlier guesses and their aliases only within the cu
   assert.notEqual(game.rounds.dailyCase(game.rounds.dayKey()).id, rejected.id);
   function suggests(query) {
     game.input('answer-field', query);
-    return game.element('#answer-list').innerHTML.includes(`>${rejected.answer}</button>`);
+    return suggestionNames(game.element('#answer-list')).includes(rejected.answer);
   }
   assert(suggests('tibial'));
   submitGuess(game, rejected.aliases[0]);
@@ -466,15 +483,25 @@ test('daily and practice ask for a name without giving away a narrow clinical ca
     assert(game.page().includes(`<label for="answer-field">${prompt}</label>`), id);
     assert.equal(game.element('.brand-context').textContent, 'Mixed practice');
     game.input('answer-field', target.aliases[0] || target.answer);
-    const options = game.element('#answer-list').innerHTML;
-    assert(options.includes(target.answer), id);
-    assert(!options.includes(`>${target.category}<`), id);
+    const options = game.element('#answer-list');
+    assert(suggestionNames(options).includes(target.answer), id);
+    assert(!options.innerHTML.includes(`>${target.category}<`), id);
     assert(!game.page().includes(target.clues[4].text), id);
   }
 });
 
-function clueRows(markup) {
+function listRows(markup) {
   return [...markup.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(([, row]) => row);
+}
+
+function visibleClueRows(page) {
+  const visible = page.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, '');
+  const lists = visible.match(/<ol class="clue-list"[^>]*>[\s\S]*?<\/ol>/g) || [];
+  assert.equal(lists.length, 1);
+  const [list] = lists;
+  const afterList = visible.slice(visible.indexOf(list) + list.length).trimStart();
+  assert(afterList.startsWith('<section class="answer-panel"'));
+  return listRows(list);
 }
 
 function recapSteps(page, summary) {
@@ -483,11 +510,11 @@ function recapSteps(page, summary) {
   assert.equal(matches.length, 1, summary);
   const [, attributes, , body] = matches[0];
   assert.doesNotMatch(attributes, /\bopen\b/);
-  return clueRows(body);
+  return listRows(body);
 }
 
 for (const mode of ['daily', 'practice']) {
-  test(`the ${mode} round lists each revealed clue with its own attempt in order`, () => {
+  test(`the ${mode} round keeps revealed clues in order and lists wrong guesses separately`, () => {
     const storage = new Map([['little-rounds-v1', JSON.stringify({ practice: { id: 'gmfcs', actions: [] } })]]);
     let game = openGame(storage, mode === 'practice' ? '#play' : '#daily');
     const target = mode === 'practice' ? game.rounds.byId.get('gmfcs') : game.rounds.dailyCase(game.rounds.dayKey());
@@ -498,31 +525,23 @@ for (const mode of ['daily', 'practice']) {
       assert.match(progress(game), /Identify/);
       assert.doesNotMatch(game.element('#round-menu').innerHTML, /data-action="case-notes"/);
       assert(game.element('#round-bookmark').innerHTML.includes(`data-case="${target.id}"`));
-      const visible = page.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, '');
-      const lists = visible.match(/<ol class="clue-list"[^>]*>[\s\S]*?<\/ol>/g) || [];
-      assert.equal(lists.length, 1);
-      const [list] = lists;
-      const afterList = visible.slice(visible.indexOf(list) + list.length).trimStart();
-      assert(afterList.startsWith('<section class="answer-panel"'));
-      const earlier = step ? recapSteps(page, `Earlier clues (${step})`) : [];
-      const rows = [...earlier, ...clueRows(list)];
+      const rows = visibleClueRows(page);
       assert.equal(rows.length, step + 1);
+      assert.doesNotMatch(page, /Earlier clues|Reveal answer|data-action="finish"/);
+      assert.equal(page.includes('data-action="skip"'), step < target.clues.length - 1);
       assert(!page.includes(target.answer));
       for (const clue of target.clues.slice(step + 1)) assert(!page.includes(clue.text));
-
-      assert.equal((rows.join('').match(/was incorrect\./g) || []).length, Math.min(step, wrong.length));
-      assert.equal((visible.match(/was incorrect\./g) || []).length, Number(step > 0 && step <= wrong.length));
       for (const [index, row] of rows.entries()) {
         const clue = target.clues[index];
-        assert(row.includes(`Clue ${index + 1} of ${target.clues.length}`));
-        assert(row.includes(clue.label) && row.includes(clue.text));
+        assert.equal(row.replace(/<[^>]*>/g, '').trim(), clue.text);
+        assert.equal(row.includes('id="current-clue"'), index === step);
         assert.equal(page.split(clue.text).length - 1, 1);
-        if (index === step) assert.doesNotMatch(row, /was incorrect\.|Skipped/);
-        else if (index < wrong.length) {
-          const feedback = `<strong>${wrong[index].answer}</strong> was incorrect.`;
-          assert(row.indexOf(feedback) > row.indexOf(clue.text));
-        } else assert(row.indexOf('Skipped') > row.indexOf(clue.text));
       }
+      const tries = page.match(/<ul class="tries"[^>]*>([\s\S]*?)<\/ul>/);
+      const names = listRows(tries?.[1] || '').map(row => row.replace(/<[^>]*>/g, '').trim());
+      assert.deepEqual(names, Array.from(wrong.slice(0, step), item => item.answer));
+      assert.equal((page.match(/class="missed"/g) || []).length, names.length);
+      assert.equal((page.match(/class="skipped"/g) || []).length, step - names.length);
       if (step < wrong.length) submitGuess(game, wrong[step].answer);
       else if (step < target.clues.length - 1) game.action('skip');
       if (step === 1) game = game.reload();
@@ -569,7 +588,7 @@ function assertFollowupLayout(game, nextAction, answered) {
   assert.equal((menu.match(/clinical-correction\.md/g) || []).length, 1);
   assert.match(game.element('#round-bookmark').innerHTML, /data-action="bookmark" data-kind="cases"/);
   assert.equal(menu.includes('data-action="skip-puzzle"'), !answered && nextAction === 'next-practice');
-  assert.doesNotMatch(page, /Choose an answer to finish the round|class="case-layout"|class="round-steps"/);
+  assert.doesNotMatch(page, /Choose an answer to finish the round|class="clue-list"|class="round-steps"/);
   assert.doesNotMatch(page, /class="explanation"|class="source-links"|data-action="case-notes"|clinical-correction\.md/);
   assert.doesNotMatch(page, /round-recap|data-action="(?:skip-puzzle|bookmark|continue-followup)"|class="chosen-answer"/);
   assert.doesNotMatch(steps, /Follow-up (?:in)?correct/);
@@ -663,7 +682,7 @@ test('a missed decision explains the selected option and cites its designated so
 
 for (const mode of ['daily', 'practice']) {
   for (const solve of [true, false]) {
-    test(`the ${mode} follow-up counts once after a ${solve ? 'solve' : 'reveal'}`, () => {
+    test(`the ${mode} follow-up counts once after a ${solve ? 'solve' : 'fifth miss'}`, () => {
       const isDaily = mode === 'daily';
       let game = openGame(new Map(), isDaily ? '#daily' : '#practice');
       const today = game.rounds.dayKey();
@@ -681,8 +700,10 @@ for (const mode of ['daily', 'practice']) {
         game.action('continue-followup');
         assert.deepEqual(game.storage, before);
       } else {
-        for (let i = 0; i < 5; i++) game.action('skip');
-        game.action('finish');
+        const guesses = game.rounds.cases.filter(other => other.id !== item.id).slice(0, 5);
+        for (const guess of guesses) submitGuess(game, guess.answer);
+        assert.deepEqual(current().actions, Array.from(guesses, guess => guess.id));
+        assert.match(progress(game), /Unsolved · 5 of 5 attempts used/);
       }
 
       assertFollowupLayout(game, nextAction, false);
@@ -702,7 +723,7 @@ for (const mode of ['daily', 'practice']) {
       const staleTab = game.reload();
       const correct = item.followup.correct;
       const wrong = (correct + 1) % item.followup.options.length;
-      // A wrong follow-up still finishes a solved case. A right one does not turn a reveal into a solve.
+      // A wrong follow-up still finishes a solved case. A right one does not turn a missed identification into a solve.
       const choice = solve ? wrong : correct;
       game.pick(item.id, choice);
       assert.match(game.page(), choice === correct ? /Follow-up correct!/ : /Follow-up incorrect/);
@@ -789,18 +810,23 @@ test('the cough-machine case continues the family story while Clinic Q&A retains
   assert.match(game.page(), /Follow-up correct!/);
 });
 
-test('practice excludes the daily answer, confirms revealing it and resumes its pending follow-up', () => {
+test('practice excludes the daily answer, requires a final guess and resumes its pending follow-up', () => {
   let game = openGame();
   game.navigate('practice');
   game.practice();
   const id = game.saved().practice.id;
   assert.notEqual(id, game.rounds.dailyCase(game.rounds.dayKey()).id);
-  for (let i = 0; i < 5; i++) game.action('skip');
-  assert.equal(game.saved().practice.actions.length, 4);
-  assert(game.element('#overlay').open);
-  game.action('close');
+  for (let i = 0; i < 4; i++) game.action('skip');
+  game = game.reload();
+  assert.equal(visibleClueRows(game.page()).length, 5);
+  assert.doesNotMatch(game.page(), /data-action="(?:skip|finish)"|Reveal answer/);
+  // Stale controls from a previous render cannot spend the last attempt.
   game.action('skip');
   game.action('finish');
+  assert(!game.element('#overlay').open);
+  assert.equal(game.saved().practice.actions.length, 4);
+  assert.match(game.page(), /id="guess-form"/);
+  submitGuess(game, game.rounds.cases.find(other => other.id !== id).answer);
   assert.match(game.page(), /Follow-up on this case/);
   assert.equal(game.saved().practice.followupAnswer, null);
   assert.equal(game.saved().completedPractice, 0);
@@ -855,7 +881,7 @@ test('skipping a practice puzzle starts an unseen case in the same topic without
     assert.equal(next.completedPractice, 0);
     assert.deepEqual(next.daily, daily);
     assert.equal(game.storage.get('little-rounds-questions-v1'), clinicBefore);
-    assert.match(game.page(), /Clue 1 of 5/);
+    assert.equal(visibleClueRows(game.page()).length, 1);
   }
   skipPuzzle();
   const inProgress = game.saved().practice.id;
@@ -1231,14 +1257,14 @@ test('practice keeps a draft through reopening and drops it when advancing a clu
   assert.doesNotMatch(game.reload().page(), /partial/);
 });
 
-test('a fifth incorrect guess names the miss, while a deliberate reveal does not', () => {
+test('a fifth incorrect guess names the miss, while a saved reveal from an earlier release does not', () => {
   const id = 'lateral-ankle-sprain';
   for (const reveal of [false, true]) {
-    const practice = { id, actions: [null, null, null, null] };
+    const practice = reveal
+      ? { id, actions: Array(5).fill(null), followupAnswer: null }
+      : { id, actions: Array(4).fill(null) };
     const game = openGame(new Map([['little-rounds-v1', JSON.stringify({ practice })]]), '#play');
     if (reveal) {
-      game.action('skip');
-      game.action('finish');
       assert.match(progress(game), /Answer revealed · 5 of 5 attempts used/);
       assert.doesNotMatch(game.page(), /id="final-miss"/);
     } else {
@@ -1370,10 +1396,11 @@ test('partial matches prioritize the prompt, exact aliases win and changing a gu
   const field = game.element('#answer-field');
   const list = game.element('#answer-list');
   game.input('answer-field', 'ankle');
-  const equipment = list.innerHTML.indexOf('Ankle-foot orthosis');
+  const names = suggestionNames(list);
+  const equipment = names.indexOf('Ankle-foot orthosis');
   assert(equipment > 0);
   for (const injury of ['Lateral ankle sprain', 'High ankle sprain']) {
-    const index = list.innerHTML.indexOf(injury);
+    const index = names.indexOf(injury);
     assert(index >= 0 && index < equipment);
   }
   game.submit();

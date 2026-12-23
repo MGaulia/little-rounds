@@ -60,6 +60,7 @@
     x: '<path d="m6 6 12 12M18 6 6 18"/>',
     skip: '<path d="m5 6 6 6-6 6m8-12 6 6-6 6"/>',
     flag: '<path d="M5 21V4c5-3 9 3 15 0v10c-6 3-10-3-15 0"/>',
+    flame: '<path d="M11 2c3 1.8 5 5.1 5.1 8.1 1.15-.55 2-1.85 2.25-3.1 1.7 2.1 2.35 4.5 2.15 6.85a8.52 8.52 0 0 1-17 0c-.1-2.28.7-4.55 2.05-6 .4 1.65 1.15 2.75 2.15 3.25C7.4 7 10.8 5.9 11 2Z"/><path d="M9 21c-1.4-2.3-1.25-4.6 2.7-8.2.3 2.75 4.85 4.4 3.3 8.2"/>',
     down: '<path d="m6 9 6 6 6-6"/>',
     copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h4"/>',
   };
@@ -249,6 +250,7 @@
   }
 
   function home() {
+    const { streak } = rounds.stats(state.daily, today);
     const daily = state.daily[today] || { id: rounds.dailyCase(today).id, actions: [] };
     const item = rounds.byId.get(daily.id);
     const date = new Date(today + 'T12:00:00').toLocaleDateString('en-US', {
@@ -273,7 +275,10 @@
         <div class="cover-copy">
           <div class="edition-head">
             <h1 id="st-home-title">${complete ? 'Round complete' : 'Daily round'}</h1>
-            <time datetime="${today}">${esc(date)}</time>
+            <div class="edition-date">
+              <time datetime="${today}">${esc(date)}</time>
+              ${streak ? `<span class="streak">${icon('flame')}${streak}-day streak</span>` : ''}
+            </div>
           </div>
           ${complete ? homeResult(daily, item) : `<p class="cover-case">${caseText(item.question)}</p>`}
           <div class="st-case-actions">
@@ -370,21 +375,18 @@
   function clueBoard(count) {
     const rows = puzzle.clues.slice(0, count).map((clue, index) => {
       const focusTarget = index === count - 1 ? ' id="current-clue" tabindex="-1"' : '';
-      return `<li${focusTarget ? ' class="active-clue"' : ''}>
-        <div class="clue-header">
-          <div class="clue-title"><h2${focusTarget}>Clue ${index + 1} of ${puzzle.clues.length}</h2>
-            <span class="clue-label">${esc(clue.label)}</span></div>
-          ${focusTarget ? attemptMarks() : ''}
-        </div>
-        <p class="clue-text">${esc(clue.text)}</p>${attemptStatus(current.actions[index])}
-      </li>`;
+      return `<li><p class="clue-text"${focusTarget}>${esc(clue.text)}</p></li>`;
     });
-    const active = rows.pop();
-    const lastGuess = rounds.byId.get(current.actions.at(-1));
-    const feedback = lastGuess ? `<p class="last-guess"><strong>${esc(lastGuess.answer)}</strong> was incorrect.</p>` : '';
-    const history = rows.length ? `<details class="recap clue-history"><summary>Earlier clues (${rows.length})</summary>
-      <ol class="clue-list" role="list" aria-label="Earlier clues">${rows.join('')}</ol></details>` : '';
-    return `${history}${feedback}<ol class="clue-list" start="${count}" role="list" aria-label="Current clue">${active}</ol>`;
+    return `<ol class="clue-list" role="list" aria-label="Revealed clues">${rows.join('')}</ol>`;
+  }
+
+  function wrongGuesses() {
+    const guesses = current.actions.filter(id => id !== null);
+    if (!guesses.length) return '';
+    const items = guesses.map(id =>
+      `<li>${icon('x', 14)}<span>${esc(rounds.byId.get(id).answer)}</span></li>`
+    );
+    return `<ul class="tries" role="list" aria-label="Incorrect guesses">${items.join('')}</ul>`;
   }
 
   function roundRecap() {
@@ -404,23 +406,25 @@
 
   function answerPanel() {
     const count = rounds.revealed(current);
-    const last = count === puzzle.clues.length;
-    const cost = last ? 'Uses your last attempt.' : `${attemptsLeft()} A clue uses 1.`;
+    const cost = `${attemptsLeft()} A clue uses 1.`;
+    const next = count < puzzle.clues.length ? `
+      <button type="button" class="text-btn" data-action="skip" aria-describedby="skip-cost" title="${cost}">Next clue</button>
+      <span id="skip-cost" hidden>${cost}</span>` : '';
     return `${clueBoard(count)}
       <section class="answer-panel" aria-label="Make a guess">
         <form id="guess-form" autocomplete="off">
-          <label for="answer-field">${guessPrompts.get(puzzle.category) || 'Name the clinical term'}</label>
-          <span id="answer-format" hidden>You can use an abbreviation.</span>
+          <div class="label-line">
+            <label for="answer-field">${guessPrompts.get(puzzle.category) || 'Name the clinical term'}</label>
+            ${attemptMarks()}
+          </div>
+          <span id="answer-format" hidden>You can use an abbreviation. ${attemptsLeft()}</span>
           <div class="answer-line"><div class="combo"><input id="answer-field" name="answer-field" type="text" role="combobox" aria-autocomplete="list" aria-controls="answer-list" aria-expanded="false" aria-describedby="answer-format" enterkeyhint="go" spellcheck="false" maxlength="140" value="${esc(readDraft(page, current))}">
             <div id="form-error" class="form-error" role="status"></div>
             <p id="answer-hint" class="answer-hint" role="status"></p>
             <ul id="answer-list" role="listbox" aria-label="Matching answers" hidden></ul></div>
             <button class="primary" type="submit">Guess</button></div>
         </form>
-        <div class="skip-line">
-          <button type="button" class="text-btn" data-action="skip" aria-describedby="skip-cost" title="${cost}">${last ? 'Reveal answer' : 'Next clue'}</button>
-          <span id="skip-cost" hidden>${cost}</span>
-        </div>
+        <div class="skip-line">${wrongGuesses()}${next}</div>
       </section>`;
   }
 
@@ -913,15 +917,11 @@
     if (current === celebratingRound) return correctGuess();
     celebratingRound = null;
     if (rounds.done(current)) return followup(practice);
-    return `<div class="case-layout">
-      <header class="case-heading">
+    return `<header class="case-heading">
         <h1 id="case-title" tabindex="-1">${caseText(puzzle.question)}</h1>
       </header>
-      <div class="case-work">
-        ${practice && practiceNotice ? `<p class="practice-notice" role="status">${esc(practiceNotice)}</p>` : ''}
-        ${answerPanel()}
-      </div>
-    </div>`;
+      ${practice && practiceNotice ? `<p class="practice-notice" role="status">${esc(practiceNotice)}</p>` : ''}
+      ${answerPanel()}`;
   }
 
   function pool(topic) {
@@ -1152,13 +1152,20 @@
     const tallHint = hint.getBoundingClientRect().height > viewportHeight * .15;
     hint.style.order = viewportHeight < 450 || tallHint ? '1' : '';
     const field = $('#answer-field');
-    const clue = $('.active-clue .clue-text');
+    const clue = $('#current-clue');
     const top = list.getBoundingClientRect().top;
     const minimum = $('#opt-0').getBoundingClientRect().height + 8;
     const room = height - (top - clue.getBoundingClientRect().top);
     const available = room >= minimum ? room : height - (top - field.getBoundingClientRect().top);
     list.style.maxHeight = `min(11.5rem, ${Math.max(minimum, available)}px)`;
-    keepRoundControlsInView($('.active-clue'), list, [clue, field]);
+    keepRoundControlsInView(clue, list, [field]);
+  }
+
+  function matchedName(name, query) {
+    const start = name.toLowerCase().indexOf(query.toLowerCase());
+    if (start < 0) return esc(name); // A match on an alias or abbreviation.
+    const end = start + query.length;
+    return `${esc(name.slice(0, start))}<mark>${esc(name.slice(start, end))}</mark>${esc(name.slice(end))}`;
   }
 
   function suggest() {
@@ -1184,7 +1191,7 @@
     optionIndex = -1;
     field.removeAttribute('aria-activedescendant');
     list.innerHTML = options.map((c, i) =>
-      `<li role="presentation"><button type="button" id="opt-${i}" data-option="${i}" role="option" tabindex="-1" aria-selected="false">${esc(c.answer)}</button></li>`
+      `<li role="presentation"><button type="button" id="opt-${i}" data-option="${i}" role="option" tabindex="-1" aria-selected="false" aria-label="${esc(c.answer)}">${matchedName(c.answer, q)}</button></li>`
       ).join('');
     list.hidden = false;
     list.scrollTop = 0;
@@ -1279,9 +1286,37 @@
     keepRoundControlsInView($('#round-progress'), $('.clinic-choice'));
   }
 
+  // Run only after an attempt. Opening or resuming a game shows the settled list.
+  function showNewClue(oldTop, backToInput, message) {
+    const clue = $('#current-clue');
+    const row = $('.clue-list li:last-child');
+    const panel = $('.answer-panel');
+    const controls = $('.skip-line');
+    const field = $('.answer-line');
+    const height = (window.visualViewport?.height ?? window.innerHeight) - 24;
+    const fits = controls.childElementCount && controls.getBoundingClientRect().bottom - row.getBoundingClientRect().top <= height;
+    const delta = oldTop - (panel.getBoundingClientRect().top + window.scrollY);
+    keepRoundControlsInView(row, fits ? controls : field, [clue, field]);
+
+    // Let keyboard players type again without reopening a phone's soft keyboard.
+    (backToInput ? $('#answer-field') : clue).focus({ preventScroll: true });
+    say(`${message} ${attemptsLeft()}${backToInput ? ' ' + clue.textContent : ''}`);
+    if (!row.animate || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    const easing = 'cubic-bezier(.2,.76,.25,1)';
+    if (delta < 0 && -delta < height / 2) {
+      panel.animate([{ transform: `translateY(${delta}px)` }, { transform: 'translateY(0)' }], { duration: 225, easing });
+    }
+    row.animate([
+      { opacity: 0, transform: 'translateY(5px)' },
+      { opacity: 1, transform: 'translateY(0)' }
+    ], { delay: 55, duration: 215, easing, fill: 'backwards' });
+  }
+
   function act(id) {
     if (!syncRound()) return;
     if (!rounds.addAction(current, id)) return;
+    const backToInput = document.activeElement?.matches(':focus-visible') && window.matchMedia('(pointer: fine)').matches;
+    const oldTop = $('.answer-panel').getBoundingClientRect().top + window.scrollY;
     if (rounds.done(current)) study.identify(current);
     writeDraft(page, current, '');
     practiceNotice = '';
@@ -1292,6 +1327,7 @@
     if (rounds.won(current)) celebratingRound = current;
     render();
     if (current === celebratingRound) {
+      say('');
       $('#result-heading').focus({ preventScroll: true });
       window.scrollTo(0, 0);
       keepRoundControlsInView($('#round-progress'), $('[data-action="continue-followup"]'), [$('.round-fireworks'), $('#result-heading')]);
@@ -1299,12 +1335,7 @@
       focusDecision();
       say('Case follow-up.');
     } else {
-      const msg = id === null ? 'Another clue revealed.' : 'That guess is incorrect.';
-      const i = rounds.revealed(current);
-      say(`${msg} ${attemptsLeft()} ${puzzle.clues[i-1].text}`);
-      $('.active-clue').dataset.arrival = 'true';
-      $('#current-clue').focus({ preventScroll: true });
-      keepRoundControlsInView($('.last-guess') || $('.active-clue'), $('.skip-line'));
+      showNewClue(oldTop, backToInput, id === null ? 'New clue.' : 'Incorrect guess.');
     }
   }
 
@@ -1729,16 +1760,7 @@
       pendingSkip = pendingSession = null;
       overlay.close();
     }
-    if (action === 'skip') {
-      if (current.actions.length === 4) dialog('Reveal the answer?',
-        `<p>This uses your final attempt. You’ll see the answer and a follow-up question. Answer it to finish the round.</p><div class="modal-actions"><button class="secondary" data-action="close">Keep playing</button><button class="primary" data-action="finish">Reveal answer</button></div>`
-        );
-      else act(null);
-    }
-    if (action === 'finish') {
-      overlay.close();
-      act(null);
-    }
+    if (action === 'skip') act(null);
     if (action === 'share' && current && rounds.complete(current)) copyResult();
     if (action === 'skip-puzzle' && page === 'play' && syncRound() && !rounds.complete(current)) {
       if (!current.actions.length && !readDraft(page, current)) drawPractice(state.topic, true);

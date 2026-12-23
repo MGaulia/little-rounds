@@ -22,7 +22,7 @@ test('a missing question file offers a page reload and keeps the daily draft and
   await expect(page.locator('#clinic-prompt')).toBeVisible();
   await expect(page).toHaveURL(/#questions$/);
   await page.goto('/#daily');
-  await expect(page.locator('#current-clue')).toHaveText('Clue 2 of 5');
+  await expect(page.locator('.clue-list > li')).toHaveCount(2);
   await expect(page.getByRole('combobox')).toHaveValue('ankle');
 });
 
