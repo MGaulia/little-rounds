@@ -149,6 +149,8 @@
 
   function addAction(round, guess) {
     if (done(round) || (guess !== null && (!byId.has(guess) || round.actions.includes(guess)))) return false;
+    // The last attempt is a guess. cleanRound still accepts reveals from older saves.
+    if (guess === null && revealed(round) === 5) return false;
     round.actions.push(guess);
     if (done(round)) round.followupAnswer = null;
     return true;

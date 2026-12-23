@@ -49,6 +49,7 @@ test('a correct guess pauses for recognition and a reload resumes at the follow-
   const field = page.getByRole('combobox');
   await field.fill('ankle');
   await expect(page.getByRole('option').first()).toHaveText(/ankle sprain/i);
+  await expect(page.getByRole('option').first().locator('mark')).toHaveText(/^ankle$/i);
   await field.press('Escape');
   await expect(page.getByRole('listbox')).toBeHidden();
   await field.fill('Lateral ankle sprain');
@@ -261,7 +262,7 @@ test('suggestions keep the clue readable even when the keyboard takes up space',
   await page.evaluate(() => document.fonts.ready);
   const field = page.getByRole('combobox');
   const first = page.getByRole('option').first();
-  const clue = page.locator('.active-clue .clue-text');
+  const clue = page.locator('#current-clue');
   const list = page.getByRole('listbox');
   await field.fill('a');
   for (const height of [page.viewportSize().height, 380]) {
@@ -281,7 +282,7 @@ test('suggestions keep the clue readable even when the keyboard takes up space',
   else await first.click();
   await expect(field).toHaveValue(choice);
   await expect(list).toBeHidden();
-  await expect(page.locator('#current-clue')).toHaveText('Clue 1 of 5');
+  await expect(page.locator('.clue-list > li')).toHaveCount(1);
 });
 
 test('a resumed follow-up brings the question into view at double text size', async ({ page }) => {

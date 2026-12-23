@@ -75,6 +75,7 @@ function openGame(storage = new Map(), hash = '', catalogText = catalog, today =
   const window = {
     document,
     innerHeight: 800,
+    scrollY: 0,
     visualViewport: {
       offsetTop: 0, height: 800,
       addEventListener: (name, fn) => { viewportHandlers[name] = fn; }

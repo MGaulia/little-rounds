@@ -1,6 +1,26 @@
 const { test, expect } = require('@playwright/test');
 const { AxeBuilder } = require('@axe-core/playwright');
 
+test('Home centers all four desktop links in one row and keeps mobile navigation in Menu', async ({ page, isMobile }) => {
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const links = page.locator('.nav-pages a');
+  if (isMobile) {
+    await expect(links.first()).toBeHidden();
+    await page.locator('#menu-toggle').click();
+    await expect(page.locator('#site-menu .nav-pages a')).toHaveCount(4);
+    await expect(links.last()).toBeVisible();
+    return;
+  }
+  for (const width of [1024, 1300, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const boxes = await links.evaluateAll(items => items.map(item => item.getBoundingClientRect().toJSON()));
+    expect(boxes).toHaveLength(4);
+    expect(new Set(boxes.map(box => box.top)).size).toBe(1);
+    expect((boxes[0].left + boxes[3].right) / 2).toBeCloseTo(width / 2, 0);
+  }
+});
+
 test('Home separates the daily outcomes without spoilers until local midnight', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-15T07:59:00Z')); // Dec 14 in Los Angeles
   await page.goto('/#daily');
@@ -17,6 +37,7 @@ test('Home separates the daily outcomes without spoilers until local midnight', 
   await page.goto('/#home');
   const cover = page.getByRole('region', { name: 'Round complete' });
   await expect(cover).toContainText('Identified in 2 of 5 attempts');
+  await expect(page.locator('.streak')).toContainText('1-day streak');
   await expect(cover).toContainText('Follow-up incorrect');
   await expect(cover).toContainText('New round at midnight, your time.');
   await expect(cover).not.toContainText(item.answer);
@@ -56,6 +77,7 @@ test('a correct follow-up does not turn a revealed or unsolved case into a win',
     await page.evaluate(() => document.fonts.ready);
     const cover = page.getByRole('region', { name: 'Round complete' });
     await expect(cover).toContainText(outcome);
+    await expect(page.locator('.streak')).toHaveCount(0);
     await expect(cover).toContainText('Follow-up correct');
     await expect(cover).not.toContainText('Identified in');
     expect(await cover.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);

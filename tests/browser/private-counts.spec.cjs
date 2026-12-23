@@ -114,13 +114,14 @@ test('Practice counts one start across clues and a reload, then the reveal and d
   await checkCounts(page, 'practice_start');
   await page.reload();
   for (let i = 0; i < 3; i++) await next.click();
-  await page.locator('[data-action=skip]').click();
+  await expect(next).toHaveCount(0);
   await checkCounts(page);
-  await page.locator('[data-action=finish]').click();
+  await page.getByRole('combobox').fill('Pediatric trigger thumb');
+  await page.getByRole('combobox').press('Enter');
   await answer(page, true);
   await page.getByRole('button', { name: 'Copy result' }).click();
   expect(await page.evaluate(() => window.copied)).toBe(
-    'Little Rounds · Pediatric physiotherapy puzzle\nPractice · Unsolved in 5\n⏭⏭⏭⏭⏭\nhttps://playlittlerounds.com/'
+    'Little Rounds · Pediatric physiotherapy puzzle\nPractice · Unsolved in 5\n⏭⏭⏭⏭🟪\nhttps://playlittlerounds.com/'
   );
   await checkCounts(page, 'practice_revealed', 'practice_correct', 'practice_copy');
 });
@@ -143,7 +144,7 @@ test('counts stay off for other origins, offline play and privacy signals', asyn
       for (const [key, value] of Object.entries(settings || {})) Object.defineProperty(navigator, key, { value });
     }, signals);
     await page.getByRole('button', { name: 'Next clue' }).click();
-    await expect(page.locator('#current-clue')).toHaveText('Clue 2 of 5');
+    await expect(page.locator('.clue-list > li')).toHaveCount(2);
     await checkCounts(page);
     await page.evaluate(() => localStorage.clear());
     await page.goto('about:blank');
