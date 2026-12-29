@@ -177,6 +177,33 @@ test('clinical terminology covers the original banks, puzzles, Clinic questions 
   assert.equal(findings.length, 0, findings.join('\n'));
 });
 
+test('standing ankle assessment asks for the test and distinguishes it from the movement', () => {
+  const { rounds } = openGame();
+  const item = rounds.byId.get('weight-bearing-lunge-test');
+  assert.match(item.question, /which standing test .*ankle dorsiflexion/i);
+  for (const name of ['Weight-bearing lunge test', 'WBLT', 'Knee-to-wall test']) {
+    assert.equal(rounds.exact(name)?.id, item.id, name);
+  }
+  for (const term of ['dorsiflexion', 'ankle dorsiflexion', 'plantar flexion']) {
+    assert.notEqual(rounds.exact(term)?.id, item.id, term);
+  }
+});
+
+test('terminology distinguishes ambiguous ankle direction from movement over a fixed foot', () => {
+  const item = {
+    id: 'movement', question: 'Which test measures ankle dorsiflexion?',
+    clues: [{ text: 'The tibia moves forward over the foot while the heel stays down.' }],
+    followup: { prompt: 'Can she bend forward with her knees straight?', options: ['Check passive ankle plantar flexion.'] }
+  };
+  assert.deepEqual(terminologyFindings(item, { reasons: [null] }), []);
+  for (const phrase of ['his ankle bends forward', 'the ankle bending forwards', 'the ankle can flex backwards']) {
+    item.question = 'Which test shows how far ' + phrase + '?';
+    const issues = terminologyFindings(item, { reasons: [null] });
+    assert.equal(issues.length, 1, phrase);
+    assert.match(issues[0], /movement question.*dorsiflexion/);
+  }
+});
+
 test('terminology checks include alternate prompts and feedback and leave reference titles and aliases alone', () => {
   const item = {
     id: 'example', question: 'My child has thigh pain. What could cause this?',

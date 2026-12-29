@@ -7,7 +7,7 @@
   ],
   "topic": "Motor development",
   "category": "Mobility aid",
-  "question": "A child can take steps if someone supports her trunk. Which mobility aid could help her practise stepping across the room to a friend?",
+  "question": "A child can take steps if someone supports her trunk. Which mobility aid could help her practise walking?",
   "clues": [
     {
       "label": "Goal",
@@ -15,7 +15,7 @@
     },
     {
       "label": "Trial",
-      "text": "Her feet remain on the ground and her stepping moves the device across the room."
+      "text": "She moves the frame forward with each step."
     },
     {
       "label": "Problem to solve",

@@ -10,7 +10,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Assessment",
-  "question": "My nine-year-old’s ankle keeps giving way on the playground. Her physio noticed her elbows are very flexible too. Which score could help check how flexible she is across several joints?",
+  "question": "My nine-year-old’s ankle keeps giving way on the playground. Her physio noticed her elbows are very flexible too. Which score helps screen for generalized joint hypermobility?",
   "clues": [
     {
       "label": "Both sides",
@@ -18,15 +18,15 @@
     },
     {
       "label": "Straightening",
-      "text": "The physio measures how far her elbows and knees bend back past straight."
+      "text": "The physio measures hyperextension at each elbow and knee."
     },
     {
       "label": "Hands",
-      "text": "She rests her hands flat on a table. The physio checks how far each little finger bends back at the knuckle."
+      "text": "With each palm flat on the table, the physio checks passive extension at the fifth metacarpophalangeal joint."
     },
     {
       "label": "Thumbs",
-      "text": "The physio checks whether each thumb can touch the forearm on the same side."
+      "text": "The physio checks whether each thumb can be brought passively against the forearm on the same side."
     },
     {
       "label": "Forward bend",

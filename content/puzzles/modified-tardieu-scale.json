@@ -11,23 +11,23 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Assessment",
-  "question": "My six-year-old has cerebral palsy. His calf feels stiff when I help him put on his shoes. Which assessment is his physiotherapist using to check how his calf responds to a stretch?",
+  "question": "My six-year-old has cerebral palsy. His calf feels stiff when I help him put on his shoes. Which assessment compares how his ankle plantar flexors respond to slow and fast stretches?",
   "clues": [
     {
       "label": "Position",
-      "text": "He lies on his back and relaxes while the therapist moves his foot toward his shin."
+      "text": "He lies on his back while the physiotherapist passively dorsiflexes his ankle."
     },
     {
       "label": "What it feels like",
-      "text": "The therapist grades the way his calf resists the movement."
+      "text": "She grades the resistance to stretch in his ankle plantar flexors."
     },
     {
       "label": "Slow stretch",
-      "text": "The therapist moves his ankle very slowly into dorsiflexion to measure the full passive range of motion."
+      "text": "She measures his full passive range of ankle dorsiflexion with a slow stretch."
     },
     {
       "label": "Fast stretch",
-      "text": "When she moves his foot quickly, she feels a sudden catch before the end of that range."
+      "text": "During rapid passive dorsiflexion, she feels a catch before the end of that range."
     },
     {
       "label": "Two angles",
@@ -52,11 +52,11 @@
     "casePrompt": "At his next visit, she repeats the assessment with his knee in the same position. R2 is unchanged. R1 is now closer to R2. What do the measurements show?",
     "options": [
       "The catch was nearer the end of his range on the fast stretch.",
-      "His ankle bent farther when the therapist moved it slowly.",
-      "He could lift his foot farther toward his shin without help."
+      "His passive dorsiflexion increased on the slow stretch.",
+      "He could actively dorsiflex his ankle farther."
     ],
     "correct": 0,
-    "rationale": "R1 marks the catch on the fast stretch. R2 measures the full passive range, which stayed the same. Both readings come from the therapist moving his foot. They can’t tell us how far he can lift it himself.",
+    "rationale": "R1 is the angle of the catch during fast passive dorsiflexion. The catch now occurs closer to R2, the unchanged end of slow passive dorsiflexion. Neither reading measures active dorsiflexion.",
     "source": 0
   }
 }

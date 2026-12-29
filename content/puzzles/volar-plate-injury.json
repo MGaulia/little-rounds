@@ -51,9 +51,9 @@
   "followup": {
     "prompt": "The hand clinic has prescribed a dorsal blocking splint for a child’s injured proximal interphalangeal (PIP) joint. Which movement should the splint limit?",
     "options": [
-      "Bending that joint backwards past straight.",
-      "Bending the fingertip to touch the palm.",
-      "Turning the forearm palm-up."
+      "Hyperextension at the PIP joint.",
+      "Flexion at the PIP joint.",
+      "Supination of the forearm."
     ],
     "correct": 0,
     "rationale": "The splint limits hyperextension of the healing PIP joint. The ball forced the finger back in that direction, putting tension on the volar plate.",

@@ -24,7 +24,7 @@
     },
     {
       "label": "Feedback",
-      "text": "On this model, a piston rises as the inspired volume increases and a second indicator gives feedback about speed."
+      "text": "On this model, a piston shows inspired volume. A second indicator shows whether the inspiratory flow rate is in the target range."
     },
     {
       "label": "Goal",

@@ -1,6 +1,8 @@
 // House wording for clinical cases. Match phrases, not ordinary descriptions of symptoms.
 // For example, "thigh pain" has a different meaning from a finding in the femur.
 const rules = [
+  [/\bankles?\s+(?:(?:can|could|to|is|was)\s+)?(?:bend(?:s|ing)?|bent|flex(?:es|ing|ed)?)\s+(?:forwards?|backwards?)\b/i,
+    'Name ankle dorsiflexion or plantar flexion, or describe how the tibia and foot move relative to each other.'],
   [/\bthigh[\s-]*bones?\b/i, 'Name the femur or the specific part described in the source.'],
   [/\bshin[\s-]*bones?\b/i, 'Identify the bones involved, such as the tibia and fibula.'],
   [/\b(?:hip|hand|brace|scoliosis|hearing|birth|clubfoot)[\s-]+teams?\b/i, 'Name the responsible service or describe the prescribed plan.'],

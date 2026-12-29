@@ -69,11 +69,11 @@
     ],
     "topic": "Motor development",
     "category": "Movement finding",
-    "question": "A baby sitting on the floor loses her balance when she reaches for a toy. What change in muscle tone might the therapist find on examination?",
+    "question": "A baby loses her balance when she reaches for a toy while sitting. The therapist suspects a change in muscle tone of central origin. What is the full clinical term for this finding?",
     "clues": [
       {
         "label": "Function",
-        "text": "An infant with this finding may have difficulty getting into sitting or maintaining a position to reach for a toy."
+        "text": "A baby with this finding may also have difficulty getting into sitting."
       },
       {
         "label": "Distribution",
@@ -359,7 +359,7 @@
     ],
     "topic": "Motor development",
     "category": "Movement finding",
-    "question": "At 9 months corrected age, a baby reaches across his body with the same hand for toys on either side. What is this pattern of hand use called?",
+    "question": "At 9 months corrected age, a baby consistently reaches with the same hand for toys on either side of his body. What is this pattern of hand use called?",
     "clues": [
       {
         "label": "Two toys",

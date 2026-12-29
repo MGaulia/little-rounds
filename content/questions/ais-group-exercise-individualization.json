@@ -5,7 +5,7 @@
   ],
   "question": "Can two classmates copy the same scoliosis exercises?",
   "followup": {
-    "prompt": "Two growing teenagers with idiopathic scoliosis join a supervised scoliosis-specific exercise group. Their curves bend in different directions. One asks if she should copy her friend’s correction during practice at home. How should their physiotherapist set them up?",
+    "prompt": "Two growing teenagers with idiopathic scoliosis join a supervised scoliosis-specific exercise group. They have different spinal curve patterns. One asks if she should copy her friend’s correction during practice at home. How should their physiotherapist set them up?",
     "options": [
       "Prescribe the same correction to everyone who is the same age.",
       "Teach each teen the correction that fits her curve and treatment plan.",

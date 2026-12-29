@@ -191,7 +191,8 @@ test('Next clue keeps the focused clue fully on screen at 320 × 568 with double
   else await next.click();
   await waitForLayout(page);
   const clue = page.locator('#current-clue');
-  await expect(clue).toHaveText('Swelling appeared around the bony bump on the outside of her ankle.');
+  const secondClue = await page.evaluate(() => Rounds.byId.get('lateral-ankle-sprain').clues[1].text);
+  await expect(clue).toHaveText(secondClue);
   await expect(clue).toBeFocused();
   await expect(clue).toBeInViewport({ ratio: 1 });
 });
