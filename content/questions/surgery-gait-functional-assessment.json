@@ -6,14 +6,14 @@
   ],
   "question": "What should the team assess before planning surgery to improve walking?",
   "followup": {
-    "prompt": "A teenager with spastic diplegic cerebral palsy wants to walk between lessons more easily. Her team is considering orthopaedic surgery to improve her gait. They have X-rays and passive joint measurements. What would most directly help them decide whether surgery fits her walking goal?",
+    "prompt": "A teenager with spastic diplegic cerebral palsy wants to walk between lessons more easily. Her team is considering orthopaedic surgery to improve her gait. They have X-rays and measurements of passive joint range of motion. What would most directly help them decide whether surgery fits her walking goal?",
     "options": [
       "Repeat the passive measurements after a rest and decide from those.",
       "Ask whether her GMFCS level changed since her last annual review.",
       "Assess her walking function in detail, preferably including gait analysis."
     ],
     "correct": 2,
-    "rationale": "Passive measurements and imaging describe the limbs at rest. A pre-operative functional assessment shows what happens when she walks. NICE recommends that it preferably include gait analysis when the purpose of surgery is to improve gait.",
+    "rationale": "Passive range of motion and X-rays alone cannot show how she walks. NICE recommends a preoperative functional assessment, preferably including gait analysis, when surgery aims to improve gait.",
     "source": 0
   },
   "sources": [

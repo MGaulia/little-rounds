@@ -8,19 +8,19 @@
   ],
   "topic": "Orthopedics",
   "category": "Injury",
-  "question": "A young soccer player twists his knee over a planted foot. The knee swells and he cannot straighten it fully. Which bony injury could explain this?",
+  "question": "A young soccer player has a swollen knee after an injury on the field. Which bony injury could explain his symptoms?",
   "clues": [
     {
       "label": "Mechanism",
-      "text": "A school-age player’s planted knee twists suddenly, followed by swelling."
+      "text": "His knee twisted over a planted foot."
     },
     {
       "label": "Posture",
-      "text": "He holds the knee bent and cannot regain full extension."
+      "text": "He holds the knee in flexion and cannot fully extend it."
     },
     {
       "label": "Comparison",
-      "text": "The injury produces instability that can resemble a tear of the ligament controlling forward motion of the shin."
+      "text": "The instability resembles a tear of the ligament that limits anterior translation of the tibia relative to the femur."
     },
     {
       "label": "Film",

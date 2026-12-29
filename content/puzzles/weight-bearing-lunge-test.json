@@ -12,7 +12,7 @@
   ],
   "topic": "Orthopedics",
   "category": "Assessment",
-  "question": "An eight-year-old treated for a right clubfoot finds it hard to squat low enough to play catcher. Which standing test can his physiotherapist use to measure how far his ankle bends forward?",
+  "question": "An eight-year-old treated for right clubfoot finds it hard to squat low enough to play catcher. Which standing test measures ankle dorsiflexion?",
   "clues": [
     {
       "label": "Set-up",
@@ -35,7 +35,7 @@
       "text": "The therapist records the greatest distance from his big toe to the wall at which his knee can still touch it."
     }
   ],
-  "explanation": "The weight-bearing lunge test measures ankle dorsiflexion with the foot on the ground and the knee bent. Recording the toe-to-wall distance in the same position gives the therapist a way to track this movement across visits.",
+  "explanation": "The weight-bearing lunge test measures ankle dorsiflexion. With the heel on the floor, the tibia moves forward over the foot as the knee bends. The physiotherapist can compare toe-to-wall distances across visits.",
   "sources": [
     {
       "org": "University of South Australia and Women’s and Children’s Hospital, Adelaide · PeerJ",
@@ -56,7 +56,7 @@
       "Track the right ankle’s distance at home and review his walking if the distance starts to fall."
     ],
     "correct": 1,
-    "rationale": "The test tracks ankle dorsiflexion during weight bearing. How the foot turns or lands can change even when the toe-to-wall distance stays the same. Observing his gait and examining the foot can help explain the change.",
+    "rationale": "The test tracks ankle dorsiflexion during weight bearing. It cannot show how he loads his foot while walking. Observing his gait and examining the foot can help explain the change.",
     "source": 0
   }
 }

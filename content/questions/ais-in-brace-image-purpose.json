@@ -5,7 +5,7 @@
   ],
   "question": "Does a straighter spine in the new brace mean treatment is finished?",
   "followup": {
-    "prompt": "A growing teenager with idiopathic scoliosis has an X-ray while wearing her new brace. Her curve measures smaller than on the X-ray taken without it. She asks if that means the curve will now stay smaller when she takes the brace off. How would you explain the result?",
+    "prompt": "A growing teenager with idiopathic scoliosis has an X-ray while wearing her new brace. Her Cobb angle is smaller than on the X-ray taken without the brace. She asks if that means the curve will now stay smaller when she takes the brace off. How would you explain the result?",
     "options": [
       "It shows how much her curve has permanently changed since fitting.",
       "It shows how many hours she wore the brace last week.",

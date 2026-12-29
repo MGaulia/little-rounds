@@ -42,8 +42,8 @@
     }
   ],
   "followup": {
-    "prompt": "He can balance on his right foot and manage one hop, but holds his free leg rigid when he tries several in a row. Which cue keeps the game on one foot?",
-    "casePrompt": "The boy can balance on his right foot and hop once. When he tries several hops, he holds his left leg stiff. Which cue could help him keep his balance?",
+    "prompt": "A boy can balance on his right foot and hop once. When he tries several hops, he holds his left leg stiff. Which cue could help him balance during repeated hops?",
+    "casePrompt": "The boy can balance on his right foot and hop once. When he tries several hops, he holds his left leg stiff. Which cue could help him balance during repeated hops?",
     "options": [
       "Put the left foot down between each square.",
       "Hold the arms against the body and keep the left leg still.",

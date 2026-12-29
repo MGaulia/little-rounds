@@ -24,11 +24,11 @@
     },
     {
       "label": "Swelling",
-      "text": "Swelling appeared around the bony bump on the outside of her ankle."
+      "text": "Swelling appeared around the lateral malleolus."
     },
     {
       "label": "Landing",
-      "text": "She landed on the outer edge of her foot with the sole turned inward."
+      "text": "Her foot was inverted as she landed on its outer edge."
     },
     {
       "label": "Tender spot",
@@ -39,7 +39,7 @@
       "text": "The doctor found a stretch injury to the anterior talofibular ligament. The ankle was stable."
     }
   ],
-  "explanation": "A lateral ankle sprain affects the ligaments on the outside of the ankle. The anterior talofibular ligament is the one most often injured when the foot rolls inward. A high ankle sprain involves the ligaments between the tibia and fibula above the ankle.",
+  "explanation": "A lateral ankle sprain affects the ligaments on the outside of the ankle. Inversion most often injures the anterior talofibular ligament. A high ankle sprain involves the ligaments between the tibia and fibula above the ankle.",
   "sources": [
     {
       "org": "The Royal Children’s Hospital Melbourne",

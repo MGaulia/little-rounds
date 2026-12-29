@@ -71,7 +71,7 @@
       "ais-brace-growth-review"
     ],
     "reasons": [
-      "Age alone can’t guide the correction when their curves bend in different directions.",
+      "Age alone can’t guide the correction when their spinal curve patterns differ.",
       null,
       "Comfort alone can’t tell her which correction fits her own curve and treatment phase."
     ]
@@ -579,7 +579,7 @@
     "reasons": [
       "A stretch with each step differs from the sustained stretch his team is planning.",
       null,
-      "His ankle movement is already decreasing while he walks independently, so the team can consider night use now."
+      "His ankle dorsiflexion is already decreasing while he still walks independently, so the team can consider night use now."
     ]
   },
   "dmd-back-pain-vertebral-fracture": {
@@ -853,7 +853,7 @@
     ],
     "reasons": [
       "His good control of hip and knee extension supports the hinged option in the NICE guidance on equinus.",
-      "For this boy’s equinus, NICE links the choice to how well he can actively straighten his hips and knees.",
+      "For gait-limiting equinus, NICE links the choice of orthosis to control of knee or hip extension.",
       null
     ]
   },
@@ -1424,7 +1424,7 @@
       "strength-for-bus-step"
     ],
     "reasons": [
-      "Repeating the measurements at rest still leaves the team without a view of her walking.",
+      "Repeating passive range-of-motion measurements still leaves the team without a view of her walking.",
       "Her GMFCS level alone gives too little detail about the way she walks between lessons.",
       null
     ]

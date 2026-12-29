@@ -24,11 +24,11 @@
     },
     {
       "label": "Septum",
-      "text": "Ultrasound showed an opening between the two pumping chambers."
+      "text": "Echocardiography showed a ventricular septal defect."
     },
     {
       "label": "Aorta",
-      "text": "The large artery supplying the body sat over this opening and received blood from both ventricles."
+      "text": "The aorta sat over this defect and received blood from both ventricles."
     }
   ],
   "explanation": "Tetralogy of Fallot combines right ventricular outflow obstruction, right ventricular hypertrophy, a ventricular septal defect and an overriding aorta.",
@@ -50,7 +50,7 @@
     }
   ],
   "followup": {
-    "prompt": "A child wants to join running games after repair of tetralogy of Fallot. Her cardiologist reports substantial backward flow through the pulmonary valve. Which finding should the physiotherapist ask about when discussing exercise with cardiology?",
+    "prompt": "A child wants to join running games after repair of tetralogy of Fallot. Her cardiologist reports substantial pulmonary regurgitation. Which finding should the physiotherapist ask about when discussing exercise with cardiology?",
     "options": [
       "Whether the right ventricle enlarges or loses function under the extra volume load",
       "Whether the left atrium becomes enlarged by leakage through the mitral valve",

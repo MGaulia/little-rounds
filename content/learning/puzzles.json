@@ -1051,7 +1051,7 @@
     "clue": 3,
     "reasons": [
       null,
-      "The thigh-foot angle helps assess rotation of the shin and leaves hip rotation untested.",
+      "The thigh-foot angle assesses tibial rotation and leaves hip rotation untested.",
       "The line from the heel helps assess the shape of the forefoot."
     ]
   },
@@ -1279,8 +1279,8 @@
     "clue": 5,
     "reasons": [
       null,
-      "A gain on the slow stretch would change R2, which stayed the same.",
-      "The therapist moved his foot for both readings, so neither measures active movement."
+      "An increase in passive dorsiflexion on the slow stretch would change R2, which stayed the same.",
+      "The physiotherapist moved his ankle for both readings, so neither measures active dorsiflexion."
     ]
   },
   "monteggia-fracture-dislocation": {
@@ -2215,8 +2215,8 @@
     "clue": 3,
     "reasons": [
       null,
-      "Curling the finger toward the palm moves it in the opposite direction from the original injury.",
-      "Turning the forearm leaves out the backward bend at the finger joint that the splint limits."
+      "PIP flexion moves the joint in the opposite direction from the original injury.",
+      "Supination rotates the forearm. The splint limits hyperextension at the PIP joint."
     ]
   },
   "weight-bearing-lunge-test": {
@@ -2226,9 +2226,9 @@
     ],
     "clue": 4,
     "reasons": [
-      "Comparing left and right toe-to-wall distances tells us little about how the right foot lands when he walks.",
+      "Comparing toe-to-wall distances cannot explain why his right foot rolls onto its outer edge when he walks.",
       null,
-      "The foot can start rolling outward even while the toe-to-wall distance stays the same."
+      "He can put more weight on the outer edge of his foot even if his toe-to-wall distance stays the same."
     ]
   }
 }

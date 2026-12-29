@@ -7,7 +7,7 @@
   ],
   "topic": "Neurorehabilitation",
   "category": "Movement finding",
-  "question": "As a therapist moves a child’s ankle through its range, the calf briefly resists the stretch. What type of increased muscle tone could cause that catch?",
+  "question": "A physiotherapist feels a catch in a child’s ankle plantar flexors during passive dorsiflexion. Which type of hypertonia could explain the catch?",
   "clues": [
     {
       "label": "At school",
@@ -19,7 +19,7 @@
     },
     {
       "label": "Available range",
-      "text": "The ankle can move farther when the examiner moves it gently and slowly."
+      "text": "The examiner can dorsiflex the ankle farther during a slow passive stretch."
     },
     {
       "label": "Change of speed",

@@ -20,7 +20,7 @@
     },
     {
       "label": "Position",
-      "text": "The shorter thigh rests bent at the hip, turned outward and away from the other leg."
+      "text": "On the shorter side, the hip rests in flexion, abduction and external rotation."
     },
     {
       "label": "Joint",
@@ -40,7 +40,7 @@
     }
   ],
   "followup": {
-    "prompt": "A child with mild proximal femoral focal deficiency is being assessed for limb lengthening. What should the physiotherapist document alongside predicted leg length?",
+    "prompt": "A child with mild proximal femoral focal deficiency is being assessed for limb lengthening. What should the physiotherapist document alongside the predicted difference in femoral length at skeletal maturity?",
     "options": [
       "How well the hip, knee, ankle and foot function and how stable they are",
       "Only the femoral shaft length on today’s film, regardless of joint function",
@@ -49,6 +49,6 @@
     "correct": 0,
     "rationale": "CHOP includes hip stability and usable, stable joints farther down the limb when evaluating possible lengthening. The current or predicted difference in length is only one part of that decision.",
     "source": 0,
-    "casePrompt": "Another child with a milder form is being assessed for possible limb lengthening. In addition to predicted leg length, what should the PT help document?"
+    "casePrompt": "Another child with a milder form is being assessed for limb lengthening. The team has estimated the difference in femoral length at skeletal maturity. What else should the physiotherapist document?"
   }
 }
