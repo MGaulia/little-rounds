@@ -36,7 +36,7 @@ test('the public guide explains the counts and both ways to opt out', async ({ p
   await page.goto(game);
   const href = await page.locator('link[rel="privacy-policy"]').getAttribute('href');
   await page.locator('#menu-toggle').press('Enter');
-  await page.getByRole('button', { name: 'How to play' }).press('Enter');
+  await page.locator('#site-menu').getByRole('button', { name: 'How to play' }).press('Enter');
   const privacy = page.getByRole('link', { name: /Privacy and how to opt out/ });
   await expect(privacy).toHaveAttribute('href', href);
   const tab = page.waitForEvent('popup');

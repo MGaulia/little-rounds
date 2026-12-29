@@ -68,7 +68,8 @@ function openGame(storage = new Map(), hash = '', catalogText = catalog, today =
   });
   const document = {
     body: element('body'),
-    querySelector: element,
+    // The Guide link exists in the hosted HTML only.
+    querySelector: selector => selector === '.home-guide > a' ? null : element(selector),
     querySelectorAll: selector => selector === '[data-nav]' ? navs : [],
     addEventListener: (name, fn) => { handlers[name] = fn; }
   };

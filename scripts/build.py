@@ -239,12 +239,38 @@ def public_assets(fonts, styles):
     return assets
 
 
+def daily_covers(catalog, assets, hosted):
+    """Keep the cover with the saved puzzle, independent of rotation order."""
+    titles = read_json(CONTENT / "covers.json")
+    expected = {p["id"] for bank in catalog["banks"].values() for p in bank}
+    expected.update(p["id"] for p in catalog["puzzles"])
+    folder = SOURCE / "assets" / "covers"
+    for label, ids in (("titles", set(titles)), ("illustrations", {p.stem for p in folder.glob("*.webp")})):
+        if ids != expected:
+            raise ValueError(f"Check daily cover {label} for {sorted(ids ^ expected)}")
+
+    covers = {}
+    for key, title in titles.items():
+        if not isinstance(title, str) or not title.strip():
+            raise ValueError(f"{key} needs a daily cover title.")
+        if hosted:
+            image = (folder / f"{key}.webp").read_bytes()
+            name = f"covers/{hashlib.sha256(image).hexdigest()[:12]}.webp"
+            assets[name] = image
+            src = "/" + name
+        else:
+            src = asset_uri(f"covers/{key}.webp", "image/webp")
+        covers[key] = {"title": title, "src": src}
+    return covers
+
+
 def build(hosted=False):
     catalog = load_catalog()
     catalog["learning"] = load_learning(catalog)
     # Progress can be saved before the standalone Clinic questions are fetched.
     catalog["choiceKeys"] = choice_keys(catalog)
     assets = {}
+    catalog["covers"] = daily_covers(catalog, assets, hosted)
     if hosted:
         assets["little-rounds.jpg"] = (SOURCE / "assets" / "little-rounds.jpg").read_bytes()
         questions = catalog.pop("questions")
@@ -271,9 +297,6 @@ def build(hosted=False):
         )
 
     template = Template((SOURCE / "index.html").read_text(encoding="utf-8"))
-    cover = "cover.webp"
-    if hosted:
-        assets[cover] = (SOURCE / "assets" / cover).read_bytes()
     fonts = "\n".join(font_rules)
     styles = (SOURCE / "styles.css").read_text(encoding="utf-8")
     if hosted:
@@ -288,7 +311,10 @@ def build(hosted=False):
             '<a href="/how-to-play/#privacy" target="_blank" rel="noopener noreferrer">Privacy and how to opt out'
             '<span class="sr"> (opens in a new tab)</span></a></p>'
         ) if hosted else "",
-        cover=cover if hosted else asset_uri(cover, "image/webp"),
+        home_links=(
+            '<a href="/examples/">Worked cases</a>'
+            '<a href="/about/">About Little Rounds</a>'
+        ) if hosted else "",
         icon=asset_uri("mark.svg", "image/svg+xml"),
         fireworks=(SOURCE / "assets" / "round-fireworks.svg").read_text(encoding="utf-8"),
         fonts=fonts, styles=styles,

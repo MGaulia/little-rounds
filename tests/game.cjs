@@ -9,7 +9,10 @@ const { html, catalog, openGame } = require('./browser.cjs');
 // Simulate another release through the real build mapping without editing the case files.
 function release(data) {
   const script = 'import json,sys\nfrom scripts.build import choice_keys\nprint(json.dumps(choice_keys(json.load(sys.stdin))))';
-  const keys = execFileSync('python3', ['-c', script], { cwd: path.join(__dirname, '..'), input: JSON.stringify(data) });
+  const { banks, puzzles, questions } = data;
+  const keys = execFileSync('python3', ['-c', script], {
+    cwd: path.join(__dirname, '..'), input: JSON.stringify({ banks, puzzles, questions })
+  });
   return JSON.stringify({ ...data, choiceKeys: JSON.parse(keys) });
 }
 
@@ -52,41 +55,65 @@ function caseNotes(game) {
   return notes;
 }
 
-test('the published page embeds its scripts, styles and logo', () => {
-  assert.doesNotMatch(html, /<script[^>]*src=|<link[^>]*href="(?!data:)|<img[^>]*src="(?!data:)/i);
-  assert.match(html, /<img\b[^>]*src="data:image\/svg\+xml;base64,/);
+test('the standalone page embeds its scripts, styles, logo and all Daily illustrations', () => {
+  const markup = html.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/g, '$1</script>');
+  assert.doesNotMatch(markup, /<script[^>]*src=|<link[^>]*href="(?!data:)|<img[^>]*src="(?!data:)/i);
+  assert.match(markup, /<img\b[^>]*src="data:image\/svg\+xml;base64,/);
   assert.doesNotMatch(html, /class="case-art"|__HERO_IMAGE__/);
+  const { rounds } = openGame();
+  const titles = require('../content/covers.json');
+  assert.deepEqual(Object.keys(rounds.covers).sort(), [...rounds.byId.keys()].sort());
+  const words = text => ' ' + text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + ' ';
+  for (const { id, answer, aliases } of rounds.cases) {
+    const { title, src } = rounds.covers[id];
+    assert.equal(title, titles[id], id);
+    assert(title.trim(), id);
+    for (const term of [answer, ...aliases]) {
+      assert(!words(title).includes(words(term)), `${id} cover gives away ${term}`);
+    }
+    assert(src.startsWith('data:image/webp;base64,'), id);
+    const bytes = Buffer.from(src.split(',')[1], 'base64');
+    assert(bytes.equals(readFileSync(path.join(__dirname, '../src/assets/covers', id + '.webp'))), id);
+    assert.equal(bytes.toString('ascii', 0, 4), 'RIFF', id);
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', id);
+    assert.equal(bytes.readUInt32LE(4) + 8, bytes.length, id);
+  }
 });
 
-test('Home previews the daily case until completion and offers the appropriate action without changing progress', () => {
+test('Home illustrates the saved Daily round without spoilers or changes to progress', () => {
   const game = openGame(new Map(), '', undefined, '2026-12-06');
   const item = game.rounds.dailyCase(game.rounds.dayKey());
+  const cover = game.rounds.covers[item.id];
   function checkHome(action) {
     const page = game.page();
     assert.deepEqual(game.currentNav(), ['home']);
-    if (action === 'View today’s result') {
-      assert(!caseCopy(page).includes(item.question));
+    assert(page.includes(`src="${cover.src}"`));
+    assert(page.includes(`>${cover.title}</h1>`));
+    assert(!caseCopy(page).includes(item.question));
+    assert(!page.includes(item.answer));
+    assert(!page.includes(item.clues[0].text));
+    if (action === 'View result') {
       assert.match(page, /Identified in 2 of 5 attempts/);
       assert.match(page, /Follow-up correct/);
       assert.match(page, /1-day streak/);
     } else {
       assert.doesNotMatch(page, /day streak/);
-      assert(caseCopy(page).includes(item.question));
     }
     assert(page.includes(`href="#daily">${action}`));
-    assert.doesNotMatch(page, /id="guess-form"|class="result-panel"/);
+    assert(page.includes('data-action="help"'));
+    assert.doesNotMatch(page, /id="guess-form"|class="result-panel"|class="st-dir-list"/);
     for (const mode of ['practice', 'questions', 'sources']) {
-      assert(page.includes(`href="#${mode}"`), mode);
+      assert(html.includes(`href="#${mode}" data-nav="${mode}"`), mode);
     }
   }
-  checkHome('Play the daily round');
+  checkHome('Start round');
   assert.equal(game.storage.size, 0);
 
   function revisit(action, progress) {
     const before = new Map(game.storage);
     game.navigate('home');
     checkHome(action);
-    assert(game.page().includes(`<p class="st-how">${progress}</p>`));
+    assert(game.page().includes(`<p class="st-how">${progress}</p>`), progress);
     assert.deepEqual(game.storage, before);
     game.navigate('daily');
   }
@@ -94,15 +121,16 @@ test('Home previews the daily case until completion and offers the appropriate a
   assert.deepEqual(game.currentNav(), ['daily']);
   assert.equal(visibleClueRows(game.page()).length, 1);
   game.input('answer-field', 'draft guess');
-  revisit('Resume the daily round', 'Clue 1 of 5');
+  revisit('Resume round', 'Clue 1 of 5');
+  assert(game.page().includes('value="draft guess"'));
   game.action('skip');
-  revisit('Resume the daily round', 'Clue 2 of 5');
+  revisit('Resume round', 'Clue 2 of 5');
   assert.equal(visibleClueRows(game.page()).length, 2);
   submitGuess(game, item.answer);
-  revisit('Continue to the follow-up', 'Solved in 2 of 5');
+  revisit('Resume round', 'Solved in 2 of 5');
   assert.match(game.page(), /id="clinic-prompt"/);
   game.pick(item.id, item.followup.correct);
-  revisit('View today’s result', 'New round at midnight, your time.');
+  revisit('View result', 'New round at midnight, your time.');
   assert.match(game.page(), /id="clinic-feedback"/);
 
   // The streak still appears on return the next day, then expires after a missed day.
@@ -277,6 +305,12 @@ test('a newly published puzzle is immediately selectable and joins the entire Da
   const data = JSON.stringify({ ...catalog, puzzles: [item, ...catalog.puzzles] });
   const date = '2026-12-08';
   const game = openGame(new Map(), '#practice', data, date);
+  const fresh = openGame(new Map(), '#home', data, date);
+  assert.equal(fresh.rounds.dailyCase(date).id, item.id);
+  assert.doesNotMatch(fresh.page(), /class="player"/);
+  assert.match(fresh.page(), /href="#daily">Start round/);
+  fresh.navigate('daily');
+  assert(fresh.page().includes(`<label for="answer-field">${item.question}</label>`));
   game.input('practice-search', item.question);
   assert(game.element('#practice-results').innerHTML.includes(item.question));
   assert(game.element('#practice-results').innerHTML.includes(`data-case="${item.id}"`));
@@ -293,8 +327,10 @@ test('a newly published puzzle is immediately selectable and joins the entire Da
   const saved = old.saved().daily[date];
   assert.notEqual(saved.id, game.rounds.dailyCase(date).id);
   const upgraded = openGame(old.storage, '#daily', data, date);
-  assert(caseCopy(upgraded.page()).includes(upgraded.rounds.byId.get(saved.id).question));
+  assert.equal(dailyQuestion(upgraded.page()), upgraded.rounds.byId.get(saved.id).question);
   assert.equal(visibleClueRows(upgraded.page()).length, 2);
+  upgraded.navigate('home');
+  assert(upgraded.page().includes(`src="${upgraded.rounds.covers[saved.id].src}"`));
 });
 
 test('the daily puzzle checks guesses, accepts keyboard selection and resumes after reload', () => {
@@ -462,9 +498,16 @@ test('a tap on Next clue keeps the control in place until the click advances the
   assert(list.hidden);
 });
 
-test('daily and practice ask for a name without giving away a narrow clinical category', () => {
+function dailyQuestion(page) {
+  const context = page.match(/class="lead"><p>([^<]+)<\/p>/)[1];
+  const question = page.match(/<label for="answer-field">([^<]+)<\/label>/)[1];
+  return context + ' ' + question;
+}
+
+test('Daily uses the clinical question as the label and Practice asks for a broad answer type', () => {
   const daily = openGame(new Map(), '#daily');
-  assert.match(daily.page(), /<label for="answer-field">Name the injury<\/label>/);
+  assert.equal(dailyQuestion(daily.page()), daily.rounds.dailyCase(daily.rounds.dayKey()).question);
+  assert.match(daily.page(), /<label for="answer-field">Which elbow injury could explain this\?<\/label>/);
   const examples = [
     ['primary-ciliary-dyskinesia', 'Name the condition'],
     ['gmfcs', 'Name the assessment or measure'],
@@ -1210,7 +1253,7 @@ test('completed daily and practice rounds from older saves keep their completion
   assert(!caseCopy(reopened.page()).includes(legacy.question));
   assert.match(reopened.page(), /Identified in 1 of 5 attempts/);
   assert.doesNotMatch(reopened.page(), /Follow-up/);
-  assert.match(reopened.page(), /View today’s result/);
+  assert.match(reopened.page(), /View result/);
   assert.deepEqual(reopened.storage, beforeHome);
   reopened.navigate('daily');
   assert.match(reopened.page(), /data-action="share"/);
@@ -1312,7 +1355,9 @@ test('a failed draft save warns immediately and the player can finish in memory'
   game.action('continue-followup');
   game.pick(item.id, item.followup.correct);
   game.navigate('home');
-  assert.match(game.page(), /Round complete/);
+  assert.match(game.page(), /class="cover-result"/);
+  assert.match(game.page(), /Follow-up correct/);
+  assert.match(game.page(), /href="#daily">View result/);
   assert.match(game.page(), /Identified in 1 of 5 attempts/);
   assert.doesNotMatch(game.page(), /Keep this tab open/);
 });
