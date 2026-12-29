@@ -148,6 +148,8 @@ test.describe('Public pages without JavaScript', () => {
         const help = page.getByRole('main').getByRole('link', { name: guideName });
         await expect(help).toHaveAttribute('href', guide);
         await expect(help).toBeVisible();
+        await expect(page.locator('main a[href="/examples/"]')).toBeVisible();
+        await expect(page.locator('main a[href="/about/"]')).toBeVisible();
       } else {
         expect(webPage.about['@id']).toBe(origin + '/#game');
         if (path === guide) {
@@ -236,9 +238,15 @@ test('Home and the guide link to each other without adding links during play', a
   await page.locator('a[data-nav="home"]').press('Enter');
   await expect(page).toHaveURL('/#home');
   await expect(page.locator('.st-launch')).toBeVisible();
-  await expect(extras).toHaveCount(0);
-  await expect(help).toHaveAccessibleName(guideName);
-  await expect(help).toBeVisible();
+  const footer = page.locator('main footer');
+  await expect(footer.getByRole('link', { name: 'Worked cases' })).toHaveAttribute('href', examples);
+  await expect(footer.getByRole('link', { name: 'About Little Rounds' })).toHaveAttribute('href', about);
+  const openMenu = async () => {
+    await page.locator('#menu-toggle').press('Enter');
+    await expect(help).toHaveAccessibleName('Game guide');
+    await expect(help).toBeVisible();
+  };
+  await openMenu();
   const title = await page.locator('meta[property="og:title"]').getAttribute('content');
   expect(title).toMatch(/daily pediatric physiotherapy puzzle/i);
   await expect(page).toHaveTitle(title);
@@ -246,16 +254,17 @@ test('Home and the guide link to each other without adding links during play', a
 
   await page.goto('/');
   await expect(page).toHaveTitle(title);
-  await expect(extras).toHaveCount(0);
+  await expect(footer.getByRole('link')).toHaveCount(2);
   await expect(page.getByRole('main')).toContainText('daily pediatric physiotherapy puzzle');
   await page.addStyleTag({ content: 'html { font-size: 200% }' });
   await checkWidth(page);
+  await openMenu();
   await help.press('Enter');
   await expect(page).toHaveURL(guide);
   await expect(page.getByRole('heading', { name: guideName })).toBeVisible();
   await page.locator('header a[href="/"]').press('Enter');
   await expect(page).toHaveURL('/');
-  await expect(help).toBeVisible();
+  await openMenu();
   await help.press('Enter');
   await page.locator('main a[href="/#practice"]').press('Enter');
   await expect(page).toHaveURL('/#practice');

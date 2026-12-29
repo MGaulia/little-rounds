@@ -1,7 +1,7 @@
 /* A round has up to five clue actions and a follow-up. A null action is a skipped clue. */
 (() => {
   const {
-    banks, rotation, learning = {}, choiceKeys = {}, puzzles = [], questions = [],
+    banks, rotation, covers = {}, learning = {}, choiceKeys = {}, puzzles = [], questions = [],
     questionFile, questionIds = questions.map(item => item.id)
   } = JSON.parse(document.querySelector('#case-data').textContent);
   const byId = new Map([...Object.values(banks).flat(), ...puzzles].map(item => [item.id, item]));
@@ -175,6 +175,7 @@
   }
   window.Rounds = {
     cases,
+    covers,
     learning,
     archive,
     questions,

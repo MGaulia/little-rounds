@@ -6,7 +6,6 @@ $head
   <style>
 $fonts
 $styles
-.cover-art { background-image: url("$cover"); }
   </style>
 </head>
 
@@ -21,7 +20,7 @@ $styles
       <div id="round-progress" hidden></div>
       <nav class="st-nav" aria-label="Main navigation">
         <div class="nav-pages">
-          <a href="#daily" data-nav="daily">Daily round</a>
+          <a href="#daily" data-nav="daily">Daily</a>
           <a href="#practice" data-nav="practice">Practice</a>
           <a href="#questions" data-nav="questions">Clinic Q&amp;A</a>
           <a href="#sources" data-nav="sources">Sources</a>
@@ -36,6 +35,7 @@ $styles
               <button type="button" data-action="help">How to play</button>
               <button type="button" data-action="stats">Your statistics</button>
               <button type="button" data-action="about">About the evidence</button>
+              <div id="menu-guide"></div>
             </div>
           </div>
         </details>
@@ -48,6 +48,7 @@ $styles
     <p class="home-guide guide-links">
       <span>A free daily pediatric physiotherapy puzzle for clinicians and students.</span>
       $help_link
+      <span class="home-links">$home_links</span>
     </p>
     <noscript>
       <p>Use up to five clues to solve a fictional case, then choose a next step for the child.</p>

@@ -179,17 +179,19 @@ A short clinical case sheet for pediatric physiotherapists. Start with the famil
 
 ## Colors
 
-Use plum for actions and peach for the case. In Daily and Practice, mark both steps in the header and put the verdict beside the answer. Use green for a correct answer and blue to explain a missed choice. Reserve rust for actual errors. Clinic Q&A shows the selected answer and the correct answer separately. Use faint rules as dividers and darker edges on controls.
+Use plum for actions, peach for the daily cover and opening story, and blue for follow-up context. Use green for a correct answer and blue to explain a missed choice. Reserve rust for actual errors. Clinic Q&A shows the selected answer and the correct answer separately. Use faint rules as dividers and darker edges on controls.
 
 ## Typography
 
 Bricolage Grotesque sets headings, questions and key labels. DM Sans sets clues, controls, and citations. The fonts are local and included in the offline build.
 
-Keep the family’s opening scenario quieter than its question. Give the clinical context and question equal emphasis during a round follow-up. Keep body text in sentence case, allow clinical names to wrap, and hold prose near 68 characters across.
+In Daily, give the story and clues the same reading size. Set the question one step larger immediately above the input or choices. Keep body text in sentence case, allow clinical names to wrap, and hold prose near 68 characters across.
 
 ## Layout
 
-On Home, center the navigation when space permits and show earned streaks beside the date. Frame the daily case with the foam play equipment photo and put the other three modes directly below. During play, stack the case, revealed clues and guess controls in one centered column up to 48rem wide. Keep progress, the edition and the bookmark in the header throughout Daily and Practice. For follow-ups, keep one centered column up to 45rem wide. Open a resumed follow-up at the decision. Practice, Clinic Q&A, and Sources put filters near their results.
+On Home, center the navigation when space permits and show earned streaks beside the date. Pair the short title and Start round action with a [case-specific illustration](CONTRIBUTING.md#daily-cover) on peach. On phones, place the artwork above the title. Keep the question for the round.
+
+During Daily play, use a centered reading column up to 40rem wide. Keep the brand, bookmark and menu in the header. Show the opening story, revealed clues and question in that order. The question labels the input. In the follow-up, separate the new context from the question when both are present. Open a resumed follow-up at the decision. Practice keeps its step indicators in the header. Practice, Clinic Q&A, and Sources put filters near their results.
 
 ## Elevation & Depth
 
@@ -202,7 +204,7 @@ Use fully rounded primary actions, softer corners on fields and panels, and the 
 ## Components
 
 - **Clues.** Show every revealed clue in order as plain text with thin rules between rows. A new clue rises and fades in briefly, then looks like every other row. Skip the animation on resume and with reduced motion. Keep clue labels in the completed round recap.
-- **Guess controls.** Place the five attempt marks beside the answer label and previous misses below the input. Offer Next clue only on the first four attempts. The last attempt is always a guess. Put How to play and the practice skip in the three-dot menu. Keep abbreviation and attempt guidance in the rules and accessible control descriptions. Keep suggestions in view and explain how to recover from an invalid guess.
+- **Guess controls.** In Daily, place the five attempt marks opposite Next clue below the input, then list previous misses. In Practice, keep the marks beside the answer label. Offer Next clue only on the first four attempts. The last attempt is always a guess. Put How to play and the practice skip in the three-dot menu. Keep abbreviation and attempt guidance in the rules and accessible control descriptions. Keep suggestions in view and explain how to recover from an invalid guess.
 - **Correct identification.** On a fresh solve, show “Correct!”, the answer and a single Continue to follow-up action. A brief burst of play equipment settles around the checkmark. Show the resting artwork for reduced motion. Reveals, missed identifications and resumed rounds go directly to the follow-up.
 - **Clinical choices.** Lead with the follow-up verdict. On a miss, keep the selected choice above the best answer and one explanation. The three-dot menu holds the clinical review notice, correction link and Case notes. Keep the full choice review and evidence in Case notes, with the designated source first.
 - **Sources.** Pair references with publishers and let people clear active filters.

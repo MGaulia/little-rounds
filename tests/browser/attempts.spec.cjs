@@ -19,9 +19,16 @@ test('clues and missed guesses stay in order through a reload and a final solve'
   await expect(rows).toHaveText(clues.slice(0, 1));
   const marks = page.locator('.attempt-marks > span');
   const next = page.getByRole('button', { name: 'Next clue' });
+  const meter = page.locator('.skip-line .marks');
   await expect(marks).toHaveCount(5);
   await expect(marks.first()).toHaveClass('current');
+  await expect(meter).toHaveAccessibleName('5 attempts left.');
+  await expect(page.locator('.skip-line')).toHaveText('Next clue', { useInnerText: true });
+  await expect(next).not.toHaveAttribute('title');
+  await expect(page.locator('#skip-cost')).toBeHidden();
   await expect(next).toHaveAccessibleDescription('5 attempts left. A clue uses 1.');
+  const bookmark = page.locator('#round-bookmark .bookmark');
+  await bookmark.click();
 
   const field = page.getByRole('combobox');
   await field.fill('High ankle sprain');
@@ -34,14 +41,26 @@ test('clues and missed guesses stay in order through a reload and a final solve'
   await expect(page.locator('#current-clue')).toHaveCSS('outline-style', 'none');
   await expect(rows).toHaveText(clues.slice(0, 2));
   await expect(misses).toHaveText(['High ankle sprain']);
+  await expect(field).toHaveValue('');
+  await expect(page.locator('.skip-line + .tries')).toHaveAccessibleName('Incorrect guesses');
 
+  await field.fill('Lateral');
+  await field.press('Escape');
   await next.click();
+  await expect(field).toHaveValue('Lateral');
+  await page.locator('.st-brand').press('Enter');
+  await expect(page.locator('.st-how')).toHaveText('Clue 3 of 5');
+  await expect(page.locator('.focus-cover')).not.toContainText('High ankle sprain');
   await page.reload();
+  await page.getByRole('link', { name: 'Resume round' }).press('Enter');
+  await expect(bookmark).toHaveAttribute('aria-pressed', 'true');
+  await expect(field).toHaveValue('Lateral');
   await expect(rows).toHaveText(clues.slice(0, 3));
   await expect(misses).toHaveText(['High ankle sprain']);
   await expect(marks.first()).toHaveClass('missed');
   await expect(marks.nth(1)).toHaveClass('skipped');
   await expect(marks.nth(2)).toHaveClass('current');
+  await expect(meter).toHaveAccessibleName('3 attempts left.');
   await expect(next).toHaveAccessibleDescription('3 attempts left. A clue uses 1.');
   const toggle = page.locator('#menu-toggle');
   await toggle.press('Enter');
@@ -53,6 +72,8 @@ test('clues and missed guesses stay in order through a reload and a final solve'
   await next.click();
   await next.click();
   await expect(marks.last()).toHaveClass('current');
+  await expect(meter).toHaveAccessibleName('1 attempt left.');
+  await expect(page.locator('.last-note')).toHaveText('Last guess');
   await expect(page.locator('#announcer')).toContainText('1 attempt left.');
   await expect(rows).toHaveText(clues);
   await expect(page.locator('[data-action=skip], [data-action=finish]')).toHaveCount(0);
@@ -68,6 +89,7 @@ test('clues and missed guesses stay in order through a reload and a final solve'
   await field.press('Enter');
   await expect(page.locator('#result-heading')).toHaveText('Correct!');
   await expect(page.locator('#identification')).toContainText('Identified in 5 of 5');
+  await expect(page.locator('.scoreline')).toHaveText('Solved in 5 of 5');
   await expect(marks).toHaveCount(0);
 });
 
@@ -102,6 +124,10 @@ test('five incorrect guesses go straight to the decision without celebrating', a
     await field.press('Enter');
   }
   await expect(page.locator('#identification')).toContainText('Unsolved');
+  await expect(page.locator('.scoreline')).toHaveText('Out of attempts. The answer was');
+  await expect(page.locator('#result-heading')).toHaveText('Lateral ankle sprain');
+  await expect(page.locator('#result-heading')).toBeFocused();
+  await expect(page.locator('#result-heading')).toBeInViewport({ ratio: 1 });
   await expect(page.locator('#final-miss')).toContainText('High ankle sprain');
   await expect(page.locator('#clinic-prompt')).toBeVisible();
   await expect(page.locator('.round-fireworks, [data-action=continue-followup], .solved, .attempt-marks')).toHaveCount(0);
@@ -115,7 +141,9 @@ test('enlarged attempt marks reflow and a correct guess gets success feedback', 
   await page.getByRole('combobox').fill('Lateral ankle sprain');
   await page.getByRole('combobox').press('Enter');
   await expect(page.locator('#identification.solved')).toContainText('Identified in 2 of 5');
-  await expect(page.locator('.round-steps .solved')).toBeVisible();
+  await expect(page.locator('.round-steps')).toBeHidden();
+  await expect(page.locator('.scoreline')).toHaveText('Solved in 2 of 5');
+  await expect(page.locator('.scoreline')).toBeVisible();
   await expect(page.locator('#result-heading')).toHaveText('Correct!');
   await expect(page.locator('#identified-answer')).toHaveText('Lateral ankle sprain');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
@@ -129,4 +157,56 @@ test('a short viewport fits the celebration and Continue together', async ({ pag
   await field.press('Enter');
   await expect(page.locator('.round-fireworks svg')).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole('button', { name: 'Continue to follow-up' })).toBeInViewport({ ratio: 1 });
+});
+
+async function waitForLayout(page) {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+}
+
+async function openAtDoubleSize(page) {
+  await page.setViewportSize({ width: 320, height: 568 });
+  // Apply the text preference before the game runs, including after reload.
+  await page.addInitScript(() => {
+    function enlarge() {
+      if (!document.documentElement) return;
+      document.documentElement.style.fontSize = '200%';
+      observer.disconnect();
+    }
+    const observer = new MutationObserver(enlarge);
+    observer.observe(document, { childList: true });
+    enlarge();
+  });
+  await page.reload();
+  await waitForLayout(page);
+  await expect(page.locator('html')).toHaveCSS('font-size', '32px');
+}
+
+test('Next clue keeps the focused clue fully on screen at 320 × 568 with double text', async ({ page, isMobile }) => {
+  await openAtDoubleSize(page);
+  const next = page.getByRole('button', { name: 'Next clue' });
+  if (isMobile) await next.tap();
+  else await next.click();
+  await waitForLayout(page);
+  const clue = page.locator('#current-clue');
+  await expect(clue).toHaveText('Swelling appeared around the bony bump on the outside of her ankle.');
+  await expect(clue).toBeFocused();
+  await expect(clue).toBeInViewport({ ratio: 1 });
+});
+
+test('reloading before Continue keeps the focused follow-up visible at double text', async ({ page }) => {
+  await openAtDoubleSize(page);
+  const field = page.getByRole('combobox');
+  await field.fill('Lateral ankle sprain');
+  await field.press('Enter');
+  await expect(page.locator('#result-heading')).toHaveText('Correct!');
+  await waitForLayout(page);
+  await page.reload();
+  await waitForLayout(page);
+  await expect(page.locator('html')).toHaveCSS('font-size', '32px');
+  const prompt = page.locator('#clinic-prompt');
+  await expect(prompt).toBeFocused();
+  await expect(prompt).toBeInViewport({ ratio: 1 });
 });

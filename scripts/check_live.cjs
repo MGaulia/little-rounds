@@ -42,6 +42,10 @@ async function inspect(page) {
   const daily = page.locator('main a[href="#daily"]');
   await daily.waitFor();
   await page.evaluate(() => document.fonts.ready);
+  const cover = page.locator('main img.player');
+  await cover.waitFor();
+  assert.match(await cover.getAttribute('src'), /^\/?covers\/[0-9a-f]{12}\.webp$/);
+  await cover.evaluate(image => image.decode());
   const { questionFile, questionIds } = await page.evaluate(() => {
     const catalog = JSON.parse(document.querySelector('#case-data').textContent);
     return { questionFile: catalog.questionFile, questionIds: catalog.questionIds };
@@ -62,7 +66,8 @@ async function inspect(page) {
   });
 
   await page.goto(home + '#home');
-  const clinic = page.locator('main a[href="#questions"]');
+  await page.locator('#menu-toggle').click();
+  const clinic = page.locator('#site-menu a[href="#questions"]');
   await clinic.waitFor();
   const clinicStart = performance.now();
   const [response] = await Promise.all([

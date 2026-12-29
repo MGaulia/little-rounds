@@ -33,13 +33,21 @@ For a new puzzle, add one JSON object at `content/puzzles/<id>.json` on its own 
 | `explanation`, `sources` | Why the answer fits, plus the organization, title, and direct HTTPS link for each reference. |
 | `followup` | A clinical decision with three distinct options, one correct answer, and a rationale. `correct` indexes the options and `source` indexes the case references. Both start at zero. |
 
-Write the opening from the family’s or clinician’s point of view. Introduce the child and describe what the family or therapist noticed. Make the final question ask for the kind of name the player should enter, such as a condition, assessment or piece of equipment. Check that a player can tell who did what and when, especially if a clue or follow-up moves the case to a later visit. Keep distinctive examination findings, tests and mechanisms in their intended clues. The guess field groups clinical categories into broader prompts such as “Name the injury” and “Name the equipment.”
+Write the opening from the family’s or clinician’s point of view. Introduce the child and describe what the family or therapist noticed. Make the final question ask for the kind of name the player should enter, such as a condition, assessment or piece of equipment. Check that a player can tell who did what and when, especially if a clue or follow-up moves the case to a later visit. Keep distinctive examination findings, tests and mechanisms in their intended clues. Daily uses the final question as the label for the guess field. Practice uses a category prompt such as “Name the injury.”
 
 The follow-up also appears on its own in Clinic Q&A, so include the facts needed to answer it in `followup.prompt`. If the same question reads more naturally as a continuation of the case, add an optional `followup.casePrompt` for Daily and Practice rounds. Both wordings use the same options, correct answer, rationale and source.
 
 Prefer the organization that issued the guideline or developed the assessment. If a referral pathway is local, name the service or jurisdiction in the case. Check that the cited passage supports the specific decision in the rationale.
 
 Publish each question in full with its content PR. When Pages deploys, all five-clue puzzles are selectable by their opening question in Practice and belong to the shared Daily pool. Standalone questions are immediately selectable in Clinic Q&A. Do not create dated editions or stage questions for later release. Existing edition files preserve historical rounds.
+
+### Daily cover
+
+Give each five-clue puzzle a short, distinct title in [content/covers.json](content/covers.json) and a square, transparent WebP at `src/assets/covers/<id>.webp`. Use the same ID as the puzzle so saved rounds keep their cover. Clinic Q&A items don’t need covers.
+
+Show an everyday moment from the opening story. A child painting and the title “The class mural” can set the scene without revealing which piece of equipment might help. Check the child’s age, activity and abilities against the case. Avoid showing a solution or giving away a later clue. The illustration is decorative and players must be able to solve the case from the text alone.
+
+Match the existing colored-pencil illustrations. Vary skin tones, hair, ages, clothing, activities and mobility across the collection. Check the silhouette on peach at phone and desktop sizes. The hosted game requests just the current cover. The standalone file embeds them all, so keep each file small.
 
 ## Learning notes
 

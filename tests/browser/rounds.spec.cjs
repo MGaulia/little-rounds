@@ -31,17 +31,62 @@ async function openAnkleCase(page) {
   await page.goto('/#daily');
 }
 
-test('the opening question stays distinct from the family story at normal and enlarged text sizes', async ({ page }) => {
+test('Daily places the question by the field and the clues below the story at both text sizes', async ({ page }) => {
   await openAnkleCase(page);
-  const question = page.locator('#case-title .case-ask');
-  const size = page.viewportSize().width <= 640 ? 20 : 27;
-  await expect(question).toHaveCSS('font-size', `${size}px`);
-  await expect(question).toHaveCSS('font-weight', '650');
-  await expect(page.locator('#case-title .case-context')).toHaveCSS('font-weight', '400');
+  const header = page.getByRole('banner');
+  await expect(header.locator('.st-brand')).toBeVisible();
+  await expect(header.locator('.brand-context')).toBeHidden();
+  await expect(header.locator('#round-progress')).toBeHidden();
+  await expect(header.locator('[data-nav=daily]')).toHaveAttribute('aria-current', 'page');
+  await expect(header.getByRole('button', { name: 'Bookmark case' })).toBeVisible();
+  await expect(header.locator('#menu-toggle')).toBeVisible();
+  const lead = page.locator('.lead p');
+  const question = page.locator('#case-title label');
+  const field = page.getByRole('combobox');
+  const clue = page.locator('#current-clue');
+  await expect(question).toHaveText('Which ankle injury fits the findings?');
+  await expect(field).toHaveAccessibleName(await question.innerText());
+  await expect(field).toHaveAccessibleDescription(/abbreviation.*5 attempts left/);
+  const story = await page.evaluate(() => Rounds.byId.get('lateral-ankle-sprain').question);
+  expect(await lead.innerText() + ' ' + await question.innerText()).toBe(story);
+  const readSize = await lead.evaluate(el => getComputedStyle(el).fontSize);
+  await expect(lead).toHaveCSS('font-weight', '400');
+  await expect(clue).toHaveCSS('font-size', readSize);
+  await expect(field).toHaveCSS('font-size', readSize);
+  await expect(page.getByRole('button', { name: 'Next clue' })).toHaveCSS('font-size', readSize);
+  const size = await question.evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+  expect(size).toBeGreaterThan(parseFloat(readSize));
+  await expect(question).toHaveCSS('font-weight', '680');
+  const order = await page.locator('.lead, #current-clue, #case-title, #answer-field, .skip-line')
+    .evaluateAll(rows => rows.map(el => el.id || el.className));
+  expect(order).toEqual(['lead', 'current-clue', 'case-title', 'answer-field', 'skip-line']);
 
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   expect(await question.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThan(size);
   await checkScreen(page, 'enlarged opening question');
+});
+
+test('splitting a Daily case or follow-up never loses clinical details or leaves an empty panel', async ({ page }) => {
+  await page.goto('/#daily');
+  const issues = await page.evaluate(() => {
+    const date = Rounds.dayKey();
+    const key = 'little-rounds-v1';
+    const issues = [];
+    function show(round, selector, expected) {
+      localStorage.setItem(key, JSON.stringify({ daily: { [date]: round } }));
+      window.dispatchEvent(new StorageEvent('storage', { key }));
+      const context = document.querySelector('.lead')?.textContent.trim();
+      const question = document.querySelector(selector)?.textContent.trim();
+      const text = context ? context + ' ' + question : question;
+      if (text !== expected || context === '') issues.push({ id: round.id, selector, text, expected });
+    }
+    for (const { id, question, followup } of Rounds.cases) {
+      show({ id, actions: [] }, '#case-title label', question);
+      show({ id, actions: [id], followupAnswer: null }, '#clinic-prompt', followup.casePrompt || followup.prompt);
+    }
+    return issues;
+  });
+  expect(issues).toEqual([]);
 });
 
 test('a correct guess pauses for recognition and a reload resumes at the follow-up', async ({ page }) => {
@@ -62,7 +107,8 @@ test('a correct guess pauses for recognition and a reload resumes at the follow-
   await expect(heading).toBeInViewport({ ratio: 1 });
   await expect(page.locator('#identified-answer')).toHaveText('Lateral ankle sprain');
   await expect(page.locator('#identification')).toContainText('Identified in 1 of 5');
-  await expect(page.locator('.result-kicker')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.scoreline')).toHaveText('Solved in 1 of 5');
+  await expect(page.locator('.scoreline')).toBeInViewport({ ratio: 1 });
   await expect(fireworks).toHaveAttribute('aria-hidden', 'true');
   expect(await fireworks.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
   await expect(page.locator('#clinic-prompt, .clinic-choice')).toHaveCount(0);
@@ -71,12 +117,20 @@ test('a correct guess pauses for recognition and a reload resumes at the follow-
 
   await page.reload();
   await expect(fireworks).toHaveCount(0);
-  await expect(page.locator('#clinic-prompt')).toBeFocused();
-  await expect(page.locator('#clinic-prompt')).toBeVisible();
+  const prompt = page.locator('#clinic-prompt');
+  const context = page.locator('.round-pending .lead p');
+  await expect(prompt).toBeFocused();
+  await expect(prompt).toBeInViewport({ ratio: 1 });
+  await expect(prompt).toHaveAccessibleDescription(await context.innerText());
+  const followup = await page.evaluate(() => Rounds.byId.get('lateral-ankle-sprain').followup);
+  expect(await context.innerText() + ' ' + await prompt.innerText()).toBe(followup.casePrompt || followup.prompt);
+  await expect(page.locator('.clinic-choice .choice-body')).toHaveText(followup.options);
   await expect(heading).toHaveText('Lateral ankle sprain');
+  await expect(heading).not.toHaveClass(/\bsr\b/);
   await expect(heading).toBeInViewport({ ratio: 1 });
   await expect(page.locator('#identification')).toContainText('Identified in 1 of 5');
-  await expect(page.locator('.result-kicker')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('#round-progress')).toBeHidden();
+  await expect(page.locator('.scoreline, .player')).toHaveCount(0);
   await checkScreen(page, 'resumed');
   await answerDecision(page, true);
   await expect(heading).toHaveText('Follow-up correct!');
@@ -85,6 +139,23 @@ test('a correct guess pauses for recognition and a reload resumes at the follow-
   await expect(page.locator('#picked-answer, .round-fireworks')).toHaveCount(0);
   await expect(page.locator('[data-action=share]')).toBeVisible();
   await checkScreen(page, 'completed');
+});
+
+test('Continue keeps the answer available to screen readers and Home restores it on resume', async ({ page }) => {
+  await openAnkleCase(page);
+  const field = page.getByRole('combobox');
+  await field.fill('Lateral ankle sprain');
+  await field.press('Enter');
+  await page.getByRole('button', { name: 'Continue to follow-up' }).press('Enter');
+  const answer = page.getByRole('heading', { name: 'Lateral ankle sprain', exact: true });
+  await expect(answer).toHaveClass(/\bsr\b/);
+  await expect(page.locator('#clinic-prompt')).toBeFocused();
+  await page.locator('.st-brand').press('Enter');
+  await page.getByRole('link', { name: 'Resume round' }).press('Enter');
+  await expect(answer).not.toHaveClass(/\bsr\b/);
+  await expect(answer).toBeVisible();
+  await expect(page.locator('#clinic-prompt')).toBeFocused();
+  await expect(page.locator('.round-fireworks')).toHaveCount(0);
 });
 
 test('Practice keeps the guessing area clear and moves round tools to the header', async ({ page }) => {
@@ -378,7 +449,7 @@ test('a different answer type needs confirmation and the new verdict is visible'
   await expect(page.locator('#form-error')).toBeInViewport({ ratio: 1 });
   await field.fill('Lateral ankle sprain');
   await field.press('Enter');
-  await expect(page.locator('.result-kicker')).toContainText('Identified in 1 of 5');
+  await expect(page.locator('.scoreline')).toHaveText('Solved in 1 of 5');
   await expect(page.locator('#result-heading')).toBeInViewport({ ratio: 1 });
   await page.getByRole('button', { name: 'Continue to follow-up' }).click();
   const correct = await page.evaluate(() => Rounds.byId.get('lateral-ankle-sprain').followup.correct);

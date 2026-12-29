@@ -4,8 +4,10 @@
   const $ = sel => document.querySelector(sel);
   const main = $('#main');
   const homeTitle = document.title;
-  // Reuse the description and guide link from the initial HTML on every return to Home.
-  const homeGuide = $('.home-guide')?.outerHTML ?? '';
+  // Only the hosted page has links to the site's reading pages.
+  const homeLinks = $('.home-links')?.innerHTML || '';
+  const guideLink = $('.home-guide > a');
+  if (guideLink) guideLink.textContent = 'Game guide';
   const overlay = $('#overlay');
   // Keep the guide links in the initial HTML. Other dialogs reuse this container.
   const helpContents = $('#dialog-content').innerHTML;
@@ -158,6 +160,7 @@
   let practiceNotice = '';
   // Only the tab that just solved this round pauses. Saved games resume at the question.
   let celebratingRound = null;
+  let continuedRound = null;
 
   // Drafts are independent of scored progress. A keystroke must never overwrite another tab’s round.
   const drafts = new Map();
@@ -221,14 +224,25 @@
   }
 
   function finalQuestion(question) {
-    const ask = sentenceBoundaries && Array.from(sentenceBoundaries.segment(question)).at(-1);
-    return ask?.segment.trimEnd().endsWith('?') ? ask : null;
+    if (!question.trimEnd().endsWith('?')) return null;
+    const last = sentenceBoundaries && Array.from(sentenceBoundaries.segment(question)).at(-1);
+    if (last) return last;
+    // Older browsers without Intl.Segmenter can still split after a closing quotation mark.
+    const segment = question.match(/[.!?]["'”’]?\s+([^.!?]+\?\s*)$/)?.[1] || question;
+    return { index: question.length - segment.length, segment };
+  }
+
+  function splitQuestion(question) {
+    // Keep the entire story together. A one-sentence decision needs no separate context.
+    const last = finalQuestion(question);
+    if (!last?.index) return { context: '', ask: question };
+    return { context: question.slice(0, last.index).trimEnd(), ask: last.segment.trim() };
   }
 
   function caseText(question) {
-    const ask = finalQuestion(question);
-    if (!ask?.index) return esc(question);
-    return `<span class="case-context">${esc(question.slice(0, ask.index).trimEnd())}</span> <span class="case-ask">${esc(ask.segment.trim())}</span>`;
+    const { context, ask } = splitQuestion(question);
+    if (!context) return esc(ask);
+    return `<span class="case-context">${esc(context)}</span> <span class="case-ask">${esc(ask)}</span>`;
   }
 
   function roundOutcome(round) {
@@ -243,7 +257,7 @@
     const correct = round.followupAnswer === item.followup.correct;
     const followup = Number.isInteger(round.followupAnswer) ? `<p class="${correct ? 'correct' : 'incorrect'}">
       ${icon(correct ? 'check' : 'x', 16)}${correct ? 'Follow-up correct' : 'Follow-up incorrect'}</p>` : '';
-    return `<div class="cover-case cover-result">
+    return `<div class="cover-result">
       <p class="${solved ? 'correct' : 'unsolved'}">${icon(solved ? 'check' : 'flag', 16)}<strong>${identification}</strong></p>
       ${followup}
     </div>`;
@@ -253,46 +267,47 @@
     const { streak } = rounds.stats(state.daily, today);
     const daily = state.daily[today] || { id: rounds.dailyCase(today).id, actions: [] };
     const item = rounds.byId.get(daily.id);
+    const cover = rounds.covers?.[daily.id];
     const date = new Date(today + 'T12:00:00').toLocaleDateString('en-US', {
       weekday: 'long', month: 'long', day: 'numeric'
     });
     const complete = rounds.complete(daily);
-    let action = 'Play the daily round';
-    let progress = 'Up to five clues and one case decision.';
+    let action = 'Start round';
+    let progress = '';
     if (complete) {
-      action = 'View today’s result';
+      action = 'View result';
       progress = 'New round at midnight, your time.';
     } else if (rounds.done(daily)) {
-      action = 'Continue to the follow-up';
+      action = 'Resume round';
       progress = roundOutcome(daily);
     } else if (daily.actions.length || readDraft('daily', daily).trim()) {
-      action = 'Resume the daily round';
+      action = 'Resume round';
       progress = `Clue ${rounds.revealed(daily)} of 5`;
     }
 
-    return `<section class="st-today" aria-labelledby="st-home-title">
-        <div class="cover-art" aria-hidden="true"></div>
-        <div class="cover-copy">
-          <div class="edition-head">
-            <h1 id="st-home-title">${complete ? 'Round complete' : 'Daily round'}</h1>
-            <div class="edition-date">
+    return `<section class="focus-cover" aria-labelledby="st-home-title">
+        <div class="focus-content">
+          ${cover?.src ? `<img class="player" width="800" height="800" fetchpriority="high" alt="" src="${esc(cover.src)}">` : ''}
+          <div class="intro">
+            <div class="edition">
+              Daily round #${rounds.dailyNumber(today)} <span aria-hidden="true">·</span>
               <time datetime="${today}">${esc(date)}</time>
               ${streak ? `<span class="streak">${icon('flame')}${streak}-day streak</span>` : ''}
             </div>
-          </div>
-          ${complete ? homeResult(daily, item) : `<p class="cover-case">${caseText(item.question)}</p>`}
-          <div class="st-case-actions">
-            <a class="st-launch" href="#daily">${action}${icon('arrow', 17)}</a>
-            <p class="st-how">${progress}</p>
+            <h1 id="st-home-title">${esc(cover?.title || 'Daily round')}</h1>
+            ${complete ? homeResult(daily, item) : ''}
+            ${progress ? `<p class="st-how">${progress}</p>` : ''}
+            <div class="cover-actions">
+              <a class="st-launch" href="#daily">${action}${icon('arrow', 21)}</a>
+              <button type="button" class="rules-link" data-action="help" aria-haspopup="dialog">How to play</button>
+            </div>
           </div>
         </div>
       </section>
-      <nav class="st-dir-list" aria-label="More ways to use Little Rounds">
-        <a class="st-dir-row" href="#practice"><strong>Practice</strong><span>Play a puzzle or review missed questions.</span>${icon('arrow', 18)}</a>
-        <a class="st-dir-row" href="#questions"><strong>Clinic Q&amp;A</strong><span>Decide what you would do next in clinic.</span>${icon('arrow', 18)}</a>
-        <a class="st-dir-row" href="#sources"><strong>Sources</strong><span>Find the guidance behind a puzzle.</span>${icon('arrow', 18)}</a>
-      </nav>
-      ${homeGuide}`;
+      <footer class="focus-foot">
+        <span>A daily pediatric physiotherapy puzzle</span>
+        ${homeLinks ? `<div>${homeLinks}</div>` : ''}
+      </footer>`;
   }
 
   function editionName() {
@@ -335,8 +350,11 @@
     const progress = $('#round-progress');
     const actions = $('#round-menu');
     const bookmark = $('#round-bookmark');
-    progress.hidden = actions.hidden = bookmark.hidden = navigation.hidden = !inRound;
+    actions.hidden = bookmark.hidden = navigation.hidden = !inRound;
+    // Daily uses the answer itself for visible progress. Keep the identification description for assistive tech.
+    progress.hidden = page !== 'play';
     destinations.hidden = inRound;
+    $('#menu-guide').innerHTML = page === 'home' && guideLink ? guideLink.outerHTML : '';
     navigation.textContent = guessing ? 'Navigation' : 'Navigation and help';
     navigation.setAttribute('aria-expanded', 'false');
     // Keep the rules one tap inside the menu while the player is guessing.
@@ -404,19 +422,28 @@
     return remaining === 1 ? '1 attempt left.' : `${remaining} attempts left.`;
   }
 
-  function answerPanel() {
+  function answerPanel(question) {
     const count = rounds.revealed(current);
     const cost = `${attemptsLeft()} A clue uses 1.`;
     const next = count < puzzle.clues.length ? `
-      <button type="button" class="text-btn" data-action="skip" aria-describedby="skip-cost" title="${cost}">Next clue</button>
+      <button type="button" class="text-btn" data-action="skip" aria-describedby="skip-cost"${question ? '' : ` title="${cost}"`}>Next clue</button>
       <span id="skip-cost" hidden>${cost}</span>` : '';
+    const label = question
+      ? `<h1 id="case-title" tabindex="-1"><label for="answer-field">${esc(question)}</label></h1>`
+      : `<div class="label-line">
+          <label for="answer-field">${guessPrompts.get(puzzle.category) || 'Name the clinical term'}</label>
+          ${attemptMarks()}
+        </div>`;
+    const controls = question
+      ? `<div class="skip-line">
+          <span class="marks" role="img" aria-label="${attemptsLeft()}">${attemptMarks()}</span>
+          ${next || '<span class="last-note">Last guess</span>'}
+        </div>${wrongGuesses()}`
+      : `<div class="skip-line">${wrongGuesses()}${next}</div>`;
     return `${clueBoard(count)}
       <section class="answer-panel" aria-label="Make a guess">
         <form id="guess-form" autocomplete="off">
-          <div class="label-line">
-            <label for="answer-field">${guessPrompts.get(puzzle.category) || 'Name the clinical term'}</label>
-            ${attemptMarks()}
-          </div>
+          ${label}
           <span id="answer-format" hidden>You can use an abbreviation. ${attemptsLeft()}</span>
           <div class="answer-line"><div class="combo"><input id="answer-field" name="answer-field" type="text" role="combobox" aria-autocomplete="list" aria-controls="answer-list" aria-expanded="false" aria-describedby="answer-format" enterkeyhint="go" spellcheck="false" maxlength="140" value="${esc(readDraft(page, current))}">
             <div id="form-error" class="form-error" role="status"></div>
@@ -424,7 +451,7 @@
             <ul id="answer-list" role="listbox" aria-label="Matching answers" hidden></ul></div>
             <button class="primary" type="submit">Guess</button></div>
         </form>
-        <div class="skip-line">${wrongGuesses()}${next}</div>
+        ${controls}
       </section>`;
   }
 
@@ -599,10 +626,15 @@
     }).join('');
     const question = inRound && q.casePrompt ? q.casePrompt : q.prompt;
     const promptId = inRound && answered ? 'review-prompt' : 'clinic-prompt';
-    // A case follow-up keeps the clinical context in the question at the same emphasis.
+    const review = `<div class="clinic-choices" role="group" aria-labelledby="${promptId}">${choices}</div>`;
+    if (inRound && !answered && page === 'daily') {
+      const { context, ask } = splitQuestion(question);
+      const lead = context ? `<div class="lead"><p id="decision-context">${esc(context)}</p></div>` : '';
+      const prompt = `${lead}<h2 id="${promptId}" tabindex="-1"${context ? ' aria-describedby="decision-context"' : ''}>${esc(ask)}</h2>`;
+      return { prompt, review, answered };
+    }
     const longPrompt = inRound && question.length > 125 ? ' class="long-prompt"' : '';
     const prompt = `<h2 id="${promptId}"${longPrompt} tabindex="-1">${inRound ? esc(question) : caseText(question)}</h2>`;
-    const review = `<div class="clinic-choices" role="group" aria-labelledby="${promptId}">${choices}</div>`;
     return { prompt, review, answered };
   }
 
@@ -843,13 +875,15 @@
     const picked = current.followupAnswer;
     const { prompt, review, answered } = decisionContent(puzzle, picked, true);
     const others = puzzle.sources.filter((_, index) => index !== q.source);
-    const choice = answered ? `<h3>Your choice</h3>
+    const choice = answered ? `<h3>${page === 'daily' ? 'Your follow-up choice' : 'Your choice'}</h3>
       <p>${String.fromCharCode(65 + picked)}. ${esc(q.options[picked])}</p>
       <details class="recap answer-review"><summary>Review answer choices</summary>
         ${prompt}${review}<p class="explanation">${esc(q.rationale)}</p>
       </details>` : '';
     dialog('Case notes', `<div class="case-notes">
-      <h3>${esc(puzzle.answer)}</h3><p>${esc(puzzle.question)}</p>
+      <h3>${esc(puzzle.answer)}</h3>
+      ${page === 'daily' ? `<p>${roundOutcome(current)}</p>` : ''}
+      <p>${esc(puzzle.question)}</p>
       ${sourceLinks([puzzle.sources[q.source]])}
       ${choice}
       <details class="recap"><summary>About this answer</summary><p class="explanation">${esc(puzzle.explanation)}</p></details>
@@ -864,6 +898,7 @@
       <div class="round-fireworks" aria-hidden="true">${$('#fireworks-art').innerHTML}</div>
       <h1 tabindex="-1" id="result-heading" aria-describedby="identified-answer identification">Correct!</h1>
       <p id="identified-answer">${esc(puzzle.answer)}</p>
+      ${page === 'daily' ? `<p class="scoreline">${roundOutcome(current)}</p>` : ''}
       <button type="button" class="primary" data-action="continue-followup">Continue to follow-up ${icon('arrow', 20)}</button>
     </div>`;
   }
@@ -893,8 +928,11 @@
     const answered = Number.isInteger(picked);
     const lastMiss = !complete && !rounds.won(current) && rounds.byId.get(current.actions.at(-1));
     const question = answered ? null : decisionContent(puzzle, picked, true);
+    // The player just saw the answer on Continue. Restore it when they return to the case later.
+    const compact = !practice && !complete && current === continuedRound;
     return `<div class="${complete ? 'round-complete' : 'round-pending'}">
-      ${answered ? '' : `<h1 tabindex="-1" id="result-heading" aria-describedby="identification${lastMiss ? ' final-miss' : ''}">${esc(puzzle.answer)}</h1>`}
+      ${!practice && !complete && !rounds.won(current) ? '<p class="scoreline">Out of attempts. The answer was</p>' : ''}
+      ${answered ? '' : `<h1 tabindex="-1" id="result-heading"${compact ? ' class="sr"' : ''} aria-describedby="identification${lastMiss ? ' final-miss' : ''}">${esc(puzzle.answer)}</h1>`}
       ${lastMiss ? `<p class="last-guess" id="final-miss">Your last guess, ${esc(lastMiss.answer)}, was incorrect.</p>` : ''}
       <section class="clinic-card embedded" aria-label="Follow-up on this case">
         ${answered ? roundFeedback(picked) : question.prompt + question.review}
@@ -917,10 +955,17 @@
     if (current === celebratingRound) return correctGuess();
     celebratingRound = null;
     if (rounds.done(current)) return followup(practice);
+    if (!practice) {
+      const { context, ask } = splitQuestion(puzzle.question);
+      return `<section aria-labelledby="case-title">
+          ${context ? `<div class="lead"><p>${esc(context)}</p></div>` : ''}
+          ${answerPanel(ask)}
+        </section>`;
+    }
     return `<header class="case-heading">
         <h1 id="case-title" tabindex="-1">${caseText(puzzle.question)}</h1>
       </header>
-      ${practice && practiceNotice ? `<p class="practice-notice" role="status">${esc(practiceNotice)}</p>` : ''}
+      ${practiceNotice ? `<p class="practice-notice" role="status">${esc(practiceNotice)}</p>` : ''}
       ${answerPanel()}`;
   }
 
@@ -1082,7 +1127,10 @@
     const requested = route();
     today = rounds.dayKey();
     page = requested === 'play' && !state.practice ? 'practice' : requested;
-    if (previousPage !== page) celebratingRound = null;
+    if (previousPage !== page) {
+      celebratingRound = null;
+      continuedRound = null;
+    }
     document.body.dataset.page = page;
     options = [];
     optionIndex = -1;
@@ -1119,6 +1167,13 @@
     }
     if (previousPage !== page && ['daily', 'play'].includes(page) && current.followupAnswer === null) {
       focusPrompt();
+      if (!previousPage) {
+        // A reload can restore the celebration's scroll position after the prompt takes focus.
+        const prompt = $('#clinic-prompt');
+        window.addEventListener('pageshow', () => requestAnimationFrame(() => {
+          if (document.activeElement === prompt) keepRoundControlsInView(prompt, $('.clinic-choice'));
+        }), { once: true });
+      }
     }
     if (page === 'sources' && sourceFilters.scrollY) window.scrollTo(0, sourceFilters.scrollY);
     previousPage = page;
@@ -1154,10 +1209,10 @@
     const field = $('#answer-field');
     const clue = $('#current-clue');
     const top = list.getBoundingClientRect().top;
-    const minimum = $('#opt-0').getBoundingClientRect().height + 8;
+    const minimum = Math.max(...options.map((_, i) => $('#opt-' + i).getBoundingClientRect().height)) + 8;
     const room = height - (top - clue.getBoundingClientRect().top);
     const available = room >= minimum ? room : height - (top - field.getBoundingClientRect().top);
-    list.style.maxHeight = `min(11.5rem, ${Math.max(minimum, available)}px)`;
+    list.style.maxHeight = `max(${minimum}px, min(11.5rem, ${available}px))`;
     keepRoundControlsInView(clue, list, [field]);
   }
 
@@ -1291,12 +1346,13 @@
     const clue = $('#current-clue');
     const row = $('.clue-list li:last-child');
     const panel = $('.answer-panel');
-    const controls = $('.skip-line');
+    const controls = page === 'daily' ? panel : $('.skip-line');
     const field = $('.answer-line');
     const height = (window.visualViewport?.height ?? window.innerHeight) - 24;
     const fits = controls.childElementCount && controls.getBoundingClientRect().bottom - row.getBoundingClientRect().top <= height;
     const delta = oldTop - (panel.getBoundingClientRect().top + window.scrollY);
-    keepRoundControlsInView(row, fits ? controls : field, [clue, field]);
+    // At large text sizes, prioritize the element that's about to receive focus.
+    keepRoundControlsInView(row, fits ? controls : field, backToInput ? [clue, field] : [clue]);
 
     // Let keyboard players type again without reopening a phone's soft keyboard.
     (backToInput ? $('#answer-field') : clue).focus({ preventScroll: true });
@@ -1318,7 +1374,7 @@
     const backToInput = document.activeElement?.matches(':focus-visible') && window.matchMedia('(pointer: fine)').matches;
     const oldTop = $('.answer-panel').getBoundingClientRect().top + window.scrollY;
     if (rounds.done(current)) study.identify(current);
-    writeDraft(page, current, '');
+    writeDraft(page, current, id === null && page === 'daily' ? $('#answer-field').value : '');
     practiceNotice = '';
     save();
     const mode = page === 'daily' ? 'daily' : 'practice';
@@ -1681,6 +1737,7 @@
     const action = button?.dataset.action;
     if (action === 'pick-practice' && page === 'bookmarks' && button.dataset.case === protectedDaily()) return go('daily');
     if (action === 'continue-followup' && celebratingRound && current === celebratingRound && syncRound()) {
+      continuedRound = current;
       celebratingRound = null;
       render();
       focusPrompt();
@@ -1846,7 +1903,8 @@
         field.value = draft;
         if (wasTyping) field.focus();
       } else if (currentChanged && (page === 'daily' || page === 'play') && current.followupAnswer === null) {
-        focusDecision();
+        if (page === 'daily' && rounds.won(current)) focusPrompt();
+        else focusDecision();
       }
       say('Round progress updated from another tab.');
     }
